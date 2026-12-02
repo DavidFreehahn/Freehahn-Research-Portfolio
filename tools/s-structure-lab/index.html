@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<title>s-Structure Lab</title>
+<meta name="description" content="Wilson's octonions, E8 and the Leech lattice: left and right multiplication by s, the code map, and Hermitian structures. Exact arithmetic in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout: an instrument bench. A narrow rail of inputs on the left, wide readouts on the right; every vector set in mono,
+   every symbol in a mathematical serif. Blue marks t (and right multiplication), amber marks t-bar (and minus signs). */
+:root {
+  --bg: #f3f4f7; --panel: #ffffff; --panel-2: #f7f8fb; --ink: #141821; --muted: #586172; --faint: #8a92a1; --line: #dcdfe7; --grid: #eceef3;
+  --accent: #2941c2; --accent-soft: #e7eafb; --accent-ink: #ffffff;
+  --warm: #b0510b; --warm-soft: #fbede2;
+  --good: #11753a; --good-soft: #e2f2e7; --bad: #b02a1d; --bad-soft: #fbe6e3;
+  --display: "STIX Two Text", Cambria, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --panel: #151a22; --panel-2: #11151c; --ink: #e5e8ee; --muted: #9ba3b2; --faint: #6d7586; --line: #27303e; --grid: #1c222c;
+    --accent: #8fa0ff; --accent-soft: #1d2645; --accent-ink: #0e1116;
+    --warm: #f0a35a; --warm-soft: #3a2614;
+    --good: #5bd389; --good-soft: #13291c; --bad: #ff8a7a; --bad-soft: #3a1915;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --panel: #151a22; --panel-2: #11151c; --ink: #e5e8ee; --muted: #9ba3b2; --faint: #6d7586; --line: #27303e; --grid: #1c222c;
+  --accent: #8fa0ff; --accent-soft: #1d2645; --accent-ink: #0e1116;
+  --warm: #f0a35a; --warm-soft: #3a2614;
+  --good: #5bd389; --good-soft: #13291c; --bad: #ff8a7a; --bad-soft: #3a1915;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m { font-family: var(--display); font-style: italic; font-weight: 500; }
+.mr { font-family: var(--display); font-weight: 500; }
+.mono, code { font-family: var(--mono); font-size: 12.5px; }
+sub { font-size: .72em; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1400px; margin: 0 auto; padding-block: 10px; padding-inline: 16px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .mark { width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: italic 600 21px/1 var(--display); flex: none; }
+.brand b { display: block; font: 600 18px/1.15 var(--display); letter-spacing: .1px; }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; justify-content: flex-end; }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs button { background: none; border: 1px solid transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 13.5px; }
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button[aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--ink); font-weight: 500; }
+@media (max-width: 900px) { nav.tabs { flex-basis: 100%; justify-content: flex-start; } }
+
+main { max-width: 1400px; margin: 0 auto; padding-block: 16px 40px; padding-inline: 16px; }
+.pane { display: none; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pane.on { display: grid; }
+@media (max-width: 900px) { .pane.on { grid-template-columns: minmax(0, 1fr); } }
+.lede { grid-column: 1 / -1; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; margin: 2px 0 2px; }
+.lede h1 { font: 600 24px/1.2 var(--display); margin: 0; text-wrap: balance; }
+.lede p { margin: 0; color: var(--muted); max-width: 78ch; }
+.col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.card h2 { font: 600 16.5px/1.3 var(--display); margin: 0; flex: 1; min-width: 0; text-wrap: balance; }
+.card h3 { font-size: 11.5px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.ref { font-size: 11.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+.err { color: var(--bad); font-size: 12.5px; min-height: 0; margin-top: 4px; }
+
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 5px 11px; min-height: 32px; cursor: pointer; color: var(--ink); }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.btn.small { min-height: 26px; padding: 2px 8px; font-size: 12.5px; }
+.btn.ghost { background: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copy { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 6px; font-size: 12px; padding: 1px 8px; cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--muted); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.row + .row { margin-top: 8px; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.chips button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 6px; padding: 1px 8px; font-size: 12.5px; cursor: pointer; color: var(--ink); min-height: 26px; }
+.chips button:hover { border-color: var(--accent); color: var(--accent); }
+label.f { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+label.f:first-of-type { margin-top: 0; }
+input[type=text], select { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; min-height: 34px; font-family: var(--mono); font-size: 12.5px; }
+select { font-family: var(--body); font-size: 13.5px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: none; background: var(--panel); padding: 4px 11px; min-height: 30px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+.kv { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 5px 14px; align-items: baseline; }
+.kv > .k { color: var(--muted); font-family: var(--display); font-size: 14.5px; }
+.kv > .v { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.kv > .v .alt { display: block; color: var(--muted); }
+.ok { color: var(--good); } .no { color: var(--bad); }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 0 8px; font-size: 12px; font-family: var(--body); line-height: 20px; border: 1px solid transparent; white-space: nowrap; }
+.pill.ok { background: var(--good-soft); color: var(--good); }
+.pill.no { background: var(--bad-soft); color: var(--bad); }
+.pill.n { background: var(--panel-2); color: var(--muted); border-color: var(--line); }
+.pill.a { background: var(--accent-soft); color: var(--accent); }
+
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+td.mono { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+tr.sel td { background: var(--accent-soft); }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--panel-2); }
+tr.hit td { background: var(--good-soft); }
+#cTable td, #sScanOut td { white-space: nowrap; }
+.yes { color: var(--good); font-weight: 600; } .nop { color: var(--faint); }
+.scroll { max-height: 360px; overflow: auto; }
+
+.fano { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.fano svg { width: 100%; max-width: 260px; height: auto; margin: 0 auto; display: block; }
+.fano .pt { cursor: pointer; }
+.fano .pt circle { stroke: var(--panel); stroke-width: 2.5; }
+.fano .pt.plus circle { fill: var(--accent); }
+.fano .pt.minus circle { fill: var(--warm); }
+.fano .pt text { fill: var(--accent-ink); font: italic 500 12.5px var(--display); pointer-events: none; }
+.fano .pt:focus-visible circle { stroke: var(--ink); }
+.fano .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+.fano .ar { fill: var(--faint); }
+.fano .expr { font-family: var(--mono); font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+.fano .meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.key { display: flex; gap: 12px; justify-content: center; font-size: 12px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+
+.progress { height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; margin-top: 8px; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.status { font-size: 12.5px; color: var(--muted); margin-top: 6px; min-height: 18px; }
+.big { font: 600 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.verdict { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 3px 10px; align-items: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bars .b { height: 12px; border-radius: 2px; background: var(--accent); min-width: 1px; }
+.slot { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); }
+.slot:first-of-type { border-top: none; }
+.slot .nm { font-family: var(--display); font-style: italic; font-size: 14.5px; }
+.signs { display: flex; gap: 3px; flex-wrap: wrap; }
+.signs button { width: 30px; min-height: 28px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent-soft); color: var(--accent); cursor: pointer; font: 500 12px var(--display); padding: 0; }
+.signs button.minus { background: var(--warm-soft); color: var(--warm); }
+.checks { display: flex; flex-direction: column; }
+.check { display: grid; grid-template-columns: 22px minmax(0, 1fr) max-content; gap: 8px; padding: 7px 0; border-top: 1px solid var(--grid); align-items: baseline; }
+.check:first-child { border-top: none; }
+.check .st { text-align: center; font-weight: 600; }
+.check .d { color: var(--muted); font-size: 12.5px; }
+.check .r { font-size: 11.5px; color: var(--faint); }
+details.more summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.mt td, .mt th { text-align: center; font-family: var(--display); font-size: 13px; padding: 3px 2px; border: 1px solid var(--grid); }
+.mt td.neg { color: var(--warm); }
+#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: calc(100vw - 32px); }
+#toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true">s</span><div><b>s-Structure Lab</b><small>Wilson's octonions, E<sub>8</sub> and the Leech lattice · Master 12, §26–36</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="mul" aria-selected="true">Multiply</button>
+      <button role="tab" data-tab="lr" aria-selected="false">Left &amp; right</button>
+      <button role="tab" data-tab="codes" aria-selected="false">Code map</button>
+      <button role="tab" data-tab="struct" aria-selected="false">Structures</button>
+      <button role="tab" data-tab="checks" aria-selected="false">Checks</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================================================== MULTIPLY -->
+<section class="pane on" id="tab-mul" role="tabpanel">
+  <div class="lede"><h1>Octonion products</h1><p>Wilson's table, <span class="m">i<sub>t</sub> i<sub>t+1</sub> = i<sub>t+3</sub></span>, coordinates <span class="mr">(x<sub>∞</sub>; x<sub>0</sub>, …, x<sub>6</sub>)</span>. Everything is exact rational arithmetic.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Inputs</h2></header>
+      <label class="f" for="mx">x</label>
+      <input type="text" id="mx" spellcheck="false" autocomplete="off" value="½(1 − i0 + i1 + i2 − i3 + i4 − i5 + i6)">
+      <div class="chips" data-for="mx"></div>
+      <div class="err" id="mxErr"></div>
+      <label class="f" for="my">y</label>
+      <input type="text" id="my" spellcheck="false" autocomplete="off" value="s">
+      <div class="chips" data-for="my"></div>
+      <div class="err" id="myErr"></div>
+      <p class="note">Type 8 numbers, or an expression in <code>1, i0…i6, s, sb, t, tb</code> (<code>sb</code> is <span class="m">s̄</span>). Products by <code>*</code> or juxtaposition, read left to right; <code>y</code> may use <code>x</code>. Example: <code>(x*t)*tb − 2x</code>.</p>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2><span class="ref">§28.4, §36.2</span></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="mulOut"><header><h2>Products</h2><button class="copy" data-copy="mulOut">Copy</button></header><div class="kv" id="mulKv"></div></div>
+    <div class="card" id="mulMem"><header><h2>Where they lie</h2><span class="ref">§27.2, §30.1</span><button class="copy" data-copy="mulMem">Copy</button></header>
+      <p class="sub">Membership is tested exactly: <span class="m">x ∈ Lt</span> iff <span class="m">½ x t̄ ∈ L</span>, and <span class="m">x ∈ tL</span> iff <span class="m">½ t̄ x ∈ L</span>.</p>
+      <div class="tw"><table id="mulTable"></table></div></div>
+    <div class="card"><details class="more"><summary>Multiplication table of the units</summary><div class="tw" style="margin-top:8px"><table class="mt" id="mtab"></table></div></details></div>
+  </div>
+</section>
+
+<!-- ===================================================== LEFT & RIGHT -->
+<section class="pane" id="tab-lr" role="tabpanel">
+  <div class="lede"><h1>Left versus right multiplication</h1><p>Supplement 36: <span class="m">L<sub>t</sub></span> and <span class="m">R<sub>t</sub></span> commute, agree on <span class="m">V<sub>+</sub> = ℚ1 + ℚt</span> and differ by the Galois twist on <span class="m">V<sub>−</sub></span>, where <span class="m">L ∩ V<sub>−</sub></span> is an <span class="mr">A<sub>6</sub></span>.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Vector <span class="m">x</span></h2></header>
+      <input type="text" id="lx" spellcheck="false" autocomplete="off" aria-label="x" value="½(1 − i0 + i1 + i2 − i3 + i4 − i5 + i6)">
+      <div class="chips" id="lxChips"></div>
+      <div class="err" id="lxErr"></div>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="lrProd"><header><h2>The four products</h2><span class="ref">36.1, 36.2</span><button class="copy" data-copy="lrProd">Copy</button></header><div class="kv" id="lrProdKv"></div></div>
+    <div class="card" id="lrSplit"><header><h2>The split 7x = y + z</h2><span class="ref">36.1 step 2, 36.3</span><button class="copy" data-copy="lrSplit">Copy</button></header>
+      <p class="sub"><span class="m">D = L<sub>t</sub> − R<sub>t</sub></span>, so <span class="m">Dx = tx − xt</span>. Then <span class="m">y = 7x + D²x</span> lies in <span class="m">V<sub>+</sub></span> and <span class="m">z = −D²x</span> in <span class="m">V<sub>−</sub></span>.</p>
+      <div class="kv" id="lrSplitKv"></div></div>
+    <div class="card" id="lrRoots"><header><h2>Over the 240 roots of <span class="m">L</span></h2><span class="ref">36.2, 36.3</span><button class="copy" data-copy="lrRoots">Copy</button></header>
+      <p class="sub">How many of the 240 products land in each sublattice, for the current <span class="m">t</span>.</p>
+      <div class="tw"><table id="lrRootTable"></table></div>
+      <div class="row" id="lrRootEq" style="margin-top:10px"></div></div>
+    <div class="card" id="lrMod2"><header><h2>Modulo 2<span class="m">L</span></h2><span class="ref">36.3 item 5</span><button class="copy" data-copy="lrMod2">Copy</button></header>
+      <p class="sub">Each of the four index-16 sublattices is a 4-dimensional subspace of <span class="m">L/2L ≅ 𝔽<sub>2</sub><sup>8</sup></span>. Entries are dimensions of the intersections.</p>
+      <div class="tw"><table id="lrMod2Table"></table></div></div>
+    <div class="card" id="lrSplitL"><header><h2><span class="m">Λ<sub>O</sub></span> on the two sides of the split</h2><span class="ref">36.5</span><button class="copy" data-copy="lrSplitL">Copy</button></header>
+      <p class="sub">Vectors of <span class="m">Λ<sub>+</sub> = Λ<sub>O</sub> ∩ V<sub>+</sub><sup>3</sup></span> and <span class="m">Λ<sub>−</sub> = Λ<sub>O</sub> ∩ V<sub>−</sub><sup>3</sup></span> by norm <span class="m">N = ½Σ|x<sub>i</sub>|²</span>. <span class="m">Λ<sub>O</sub></span> is always Wilson's (built from <span class="m">s</span>); <span class="m">V<sub>±</sub></span> follow the chosen <span class="m">t</span>.</p>
+      <div class="tw"><table id="lrSplitTable"></table></div><div class="status" id="lrSplitSt"></div></div>
+    <div class="card" id="lr128"><header><h2>All 128 multipliers</h2><span class="ref">36.2, 28.4</span><button class="copy" data-copy="lr128">Copy</button></header>
+      <p class="sub">For each <span class="m">t = ½(−1 ± i<sub>0</sub> ± ⋯ ± i<sub>6</sub>)</span>: whether <span class="m">tL</span>, <span class="m">Lt ⊆ L</span>, the mod-2 intersections, the root counts, and whether <span class="m">R<sub>t</sub></span> or <span class="m">L<sub>t</sub></span> in all three slots preserves <span class="m">Λ<sub>O</sub></span>. Rows group the <span class="m">t</span> that agree on every column.</p>
+      <button class="btn" id="lr128Run">Tabulate the 128</button>
+      <div class="tw" id="lr128Out" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== CODE MAP -->
+<section class="pane" id="tab-codes" role="tabpanel">
+  <div class="lede"><h1>The code-to-lattice map</h1><p>Supplement 27: for a binary code <span class="m">C</span> of length <span class="m">n</span>, <span class="m">Λ(C) = {x ∈ L<sup>n</sup> : x mod t ∈ C ⊗ 𝔽<sub>2</sub><sup>4</sup>, x mod t̄ ∈ C<sup>⊥</sup> ⊗ 𝔽<sub>2</sub><sup>4</sup>}</span>. Wilson's <span class="m">Λ<sub>O</sub></span> is the repetition code at <span class="m">n = 3</span>; the same-bar lattice of 26.8 is the zero code.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Settings</h2></header>
+      <label class="f">Length <span class="m">n</span> (rank 8<span class="m">n</span>)</label>
+      <div class="seg" id="cN"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" aria-pressed="true">3</button><button data-v="4">4</button></div>
+      <label class="f">Structure on <span class="m">L</span></label>
+      <div class="seg" id="cSide"><button data-v="R" aria-pressed="true">right, x ↦ xt</button><button data-v="L">left, x ↦ tx</button></div>
+      <label class="f">Theta series up to</label>
+      <div class="seg" id="cMax"><button data-v="4">N = 4</button><button data-v="6" aria-pressed="true">N = 6</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="cRun">Run</button><span class="status" id="cSt"></span></div>
+      <div class="progress"><i id="cProg"></i></div>
+      <p class="note">Length 4 takes a few seconds. Counts come from the 256 classes of <span class="m">L/2L</span> in each shell of <span class="m">L</span>, so they are exact.</p>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="cTableCard"><header><h2>Codes of length <span id="cNLab">3</span>, up to coordinate permutation</h2><span class="ref">27.5, 27.6</span><button class="copy" data-copy="cTableCard">Copy</button></header>
+      <p class="sub">Click a row to test vectors against that code below. Odd norms must vanish (the lattices are even); a rootless lattice of rank 24 is the Leech lattice (Conway), and one of rank 32 is extremal.</p>
+      <div class="tw" id="cTable"><p class="sub">Run to fill the table.</p></div></div>
+    <div class="card" id="cVec"><header><h2>Vector checker</h2><span class="ref">26.8, 27.4</span><button class="copy" data-copy="cVec">Copy</button></header>
+      <div class="row"><button class="btn small" id="cWilson">Wilson's rule (repetition)</button><button class="btn small" id="cSame">Same bar (zero code)</button><button class="btn small" id="cRand">Random vector of N = 4</button><button class="btn small" id="cRand2">Random root</button></div>
+      <p class="sub" id="cCodeLab" style="margin-top:8px"></p>
+      <div id="cInputs"></div>
+      <div id="cVecOut" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== STRUCTURES -->
+<section class="pane" id="tab-struct" role="tabpanel">
+  <div class="lede"><h1>Hermitian structures and Nebe's table</h1><p>Supplements 28, 29, 36: a slot-wise operator <span class="m">A</span> with <span class="m">A² + A + 2 = 0</span> that preserves a Leech lattice <span class="m">Λ</span> gives the 72-dimensional lattice <span class="m">Γ(A) = P<sub>b</sub> ⊗ (Λ, A)</span>. Its norm-6 count names the structure's row in Nebe's Table 1.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Lattice</h2></header>
+      <div class="seg" id="sLat"><button data-v="LO" aria-pressed="true">Λ<sub>O</sub> (Wilson)</button><button data-v="LP">Λ′ (Theorem 29.4)</button></div>
+      <p class="note" id="sLatNote"></p>
+    </div>
+    <div class="card">
+      <header><h2>Operator <span class="m">A</span></h2></header>
+      <div class="chips" id="sPresets"></div>
+      <div id="sSlots" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="sIdentify">Identify the structure</button></div>
+      <div class="progress"><i id="sProg"></i></div><div class="status" id="sSt"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" id="sOp"><header><h2>Does <span class="m">A</span> preserve the lattice?</h2><button class="copy" data-copy="sOp">Copy</button></header><div class="kv" id="sOpKv"></div></div>
+    <div class="card" id="sRes"><header><h2>The Barnes tensor product <span class="m">Γ(A)</span></h2><span class="ref">28.1–28.3</span><button class="copy" data-copy="sRes">Copy</button></header><div id="sResOut"><p class="sub">Press “Identify the structure”. The first run enumerates the 196560 minimal vectors (a second or two).</p></div></div>
+    <div class="card" id="sNebe"><header><h2>Nebe's Table 1</h2><span class="ref">Nebe 2010; Hentschel 2009</span></header><div class="tw"><table id="sNebeTable"></table></div></div>
+    <div class="card" id="sScan"><header><h2>All slot-wise operators</h2><span class="ref">28.4</span><button class="copy" data-copy="sScan">Copy</button></header>
+      <p class="sub">Each slot takes left or right multiplication by one of the 128 <span class="m">t</span>: 256³ = 16,777,216 operators. The scan finds every one that preserves the lattice; “Identify all” then names each structure.</p>
+      <div class="row"><button class="btn" id="sScanRun">Scan 256³ operators</button><button class="btn" id="sIdAll" disabled>Identify all</button></div>
+      <div class="progress"><i id="sScanProg"></i></div><div class="status" id="sScanSt"></div>
+      <div id="sScanOut"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== CHECKS -->
+<section class="pane" id="tab-checks" role="tabpanel">
+  <div class="lede"><h1>Self-checks</h1><p>Each line recomputes a certified statement of Master 12 in this browser. The repository certificates (<code>scripts/*.py</code>) remain the reference; these show the page computes the same objects.</p></div>
+  <div class="col">
+    <div class="card"><header><h2>Run</h2></header>
+      <div class="row"><button class="btn primary" id="kRun">Run all checks</button><button class="btn" id="kQuick">Quick checks only</button></div>
+      <div class="progress"><i id="kProg"></i></div><div class="status" id="kSt"></div>
+      <p class="note">The full run takes about 40 seconds, most of it naming the structure of each of the 1026 operators.</p></div>
+  </div>
+  <div class="col">
+    <div class="card" id="kCard"><header><h2>Results</h2><button class="copy" data-copy="kCard">Copy</button></header><div class="checks" id="kList"></div></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="core-src">
+/* s-Structure Lab core: exact arithmetic for Wilson's octonions, E8 = L, the code map and Hermitian structures.
+   No DOM. Runs in the page and in its worker. Conventions (Master 12, Supplements 23-36):
+   index 0 is the real part, 1..7 are i_0..i_6, i_t i_{t+1} = i_{t+3};
+   L = {x in Z^8, sum even} u {x in (Z+1/2)^8, sum odd};  s = (-1 + i_0 + ... + i_6)/2.
+   Bulk code stores L vectors doubled (Y = 2x, integers) and multipliers t doubled (T = 2t, entries +-1). */
+var Core = (function () {
+  'use strict';
+  const C = {};
+
+  // ---------------- multiplication table ----------------
+  const MS = new Int8Array(64), MK = new Int8Array(64);
+  for (let i = 0; i < 8; i++) { MS[i] = 1; MK[i] = i; MS[i * 8] = 1; MK[i * 8] = i; }
+  for (let i = 1; i < 8; i++) { MS[i * 9] = -1; MK[i * 9] = 0; }
+  const LINES = [];
+  for (let t = 0; t < 7; t++) {
+    const a = 1 + t, b = 1 + (t + 1) % 7, c = 1 + (t + 3) % 7;
+    LINES.push([t, (t + 1) % 7, (t + 3) % 7]);
+    for (const [x, y, z] of [[a, b, c], [b, c, a], [c, a, b]]) {
+      MS[x * 8 + y] = 1; MK[x * 8 + y] = z; MS[y * 8 + x] = -1; MK[y * 8 + x] = z;
+    }
+  }
+  C.MS = MS; C.MK = MK; C.LINES = LINES;
+
+  function mulI(u, v) {
+    const r = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < 8; i++) {
+      const a = u[i]; if (!a) continue;
+      for (let j = 0; j < 8; j++) { const b = v[j]; if (!b) continue; const k = i * 8 + j; r[MK[k]] += MS[k] * a * b; }
+    }
+    return r;
+  }
+  C.mulI = mulI;
+  C.barI = u => [u[0], -u[1], -u[2], -u[3], -u[4], -u[5], -u[6], -u[7]];
+
+  // ---------------- exact rationals (BigInt) for the calculator ----------------
+  const babs = a => (a < 0n ? -a : a);
+  function bgcd(a, b) { a = babs(a); b = babs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+  function Q(n, d) {
+    n = BigInt(n); d = d === undefined ? 1n : BigInt(d);
+    if (d === 0n) throw new Error('division by zero');
+    if (d < 0n) { n = -n; d = -d; }
+    const g = bgcd(n, d) || 1n; return { n: n / g, d: d / g };
+  }
+  const q0 = Q(0), q1 = Q(1);
+  const qadd = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+  const qsub = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+  const qmul = (a, b) => Q(a.n * b.n, a.d * b.d);
+  const qdiv = (a, b) => Q(a.n * b.d, a.d * b.n);
+  const qneg = a => ({ n: -a.n, d: a.d });
+  const qeq = (a, b) => a.n === b.n && a.d === b.d;
+  const qzero = a => a.n === 0n;
+  function qstr(a) { return a.d === 1n ? a.n.toString() : a.n.toString() + '/' + a.d.toString(); }
+  Object.assign(C, { Q, q0, q1, qadd, qsub, qmul, qdiv, qneg, qeq, qzero, qstr, bgcd });
+
+  const O = {
+    zero: () => Array.from({ length: 8 }, () => q0),
+    unit: k => Array.from({ length: 8 }, (_, i) => (i === k ? q1 : q0)),
+    add: (x, y) => x.map((c, i) => qadd(c, y[i])),
+    sub: (x, y) => x.map((c, i) => qsub(c, y[i])),
+    scale: (x, a) => x.map(c => qmul(c, a)),
+    neg: x => x.map(qneg),
+    bar: x => x.map((c, i) => (i ? qneg(c) : c)),
+    eq: (x, y) => x.every((c, i) => qeq(c, y[i])),
+    isZero: x => x.every(qzero),
+    dot: (x, y) => x.reduce((s, c, i) => qadd(s, qmul(c, y[i])), q0),
+    mul(x, y) {
+      const r = O.zero();
+      for (let i = 0; i < 8; i++) {
+        if (qzero(x[i])) continue;
+        for (let j = 0; j < 8; j++) {
+          if (qzero(y[j])) continue;
+          const k = i * 8 + j, p = qmul(x[i], y[j]);
+          r[MK[k]] = MS[k] > 0 ? qadd(r[MK[k]], p) : qsub(r[MK[k]], p);
+        }
+      }
+      return r;
+    },
+    fromInts: (v, d) => v.map(c => Q(c, d === undefined ? 1 : d)),
+  };
+  O.norm = x => O.dot(x, x);
+  O.real = x => x[0];
+  // denominator lcm and doubled integer form
+  O.den = x => x.reduce((m, c) => m / bgcd(m, c.d) * c.d, 1n);
+  O.half = x => O.scale(x, Q(1, 2));
+  C.O = O;
+
+  // x in L ?  (BigInt rational form)
+  function inLQ(x) {
+    const Y = [];
+    for (const c of x) { const v = qmul(c, Q(2)); if (v.d !== 1n) return false; Y.push(v.n); }
+    let ev = true, od = true, s = 0n;
+    for (const c of Y) { if (c % 2n === 0n) od = false; else ev = false; s += c; }
+    const m = ((s % 4n) + 4n) % 4n;
+    return (ev && m === 0n) || (od && m === 2n);
+  }
+  C.inLQ = inLQ;
+
+  // membership in the sublattices Lt, tL, 2L, D8, for a rational octonion x and t with t tbar = 2
+  C.member = function (x, t) {
+    const tb = O.bar(t), h = Q(1, 2);
+    return {
+      L: inLQ(x),
+      twoL: inLQ(O.scale(x, h)),
+      D8: x.every(c => c.d === 1n) && inLQ(x),
+      Lt: inLQ(O.scale(O.mul(x, tb), h)),      // x in L t     iff  (1/2) x tbar in L
+      Ltb: inLQ(O.scale(O.mul(x, t), h)),      // x in L tbar  iff  (1/2) x t in L
+      tL: inLQ(O.scale(O.mul(tb, x), h)),      // x in t L     iff  (1/2) tbar x in L
+      tbL: inLQ(O.scale(O.mul(t, x), h)),
+    };
+  };
+
+  // ---------------- parsing and formatting ----------------
+  // Accepts 8 numbers ("-1/2, 1/2, ...") or an expression in 1, i0..i6, s, sb (s-bar), t, tb, x, y,
+  // with +, -, numbers (3, -1/2, 0.25, ½), parentheses and products (* or juxtaposition, left to right).
+  function parseOct(str, env) {
+    env = env || {};
+    const src = String(str).trim().replace(/[₀₁₂₃₄₅₆₇₈₉]/g, d => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/½/g, '(1/2)').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/s̄/g, 'sb').replace(/t̄/g, 'tb');
+    if (!src) throw new Error('empty');
+    const parts = src.replace(/^[\[(]\s*|\s*[\])]$/g, '').split(/[\s,;]+/).filter(Boolean);
+    if (parts.length === 8 && parts.every(p => /^[+-]?\d+(\/\d+)?$|^[+-]?\d*\.\d+$/.test(p))) return parts.map(parseNum);
+    const s = src.replace(/\s+/g, '');
+    let pos = 0;
+    const peek = () => s[pos];
+    const toOct = v => (v.scalar ? O.scale(O.unit(0), v.scalar) : v);
+    const add = (a, b) => (a.scalar && b.scalar ? { scalar: qadd(a.scalar, b.scalar) } : O.add(toOct(a), toOct(b)));
+    const sub = (a, b) => (a.scalar && b.scalar ? { scalar: qsub(a.scalar, b.scalar) } : O.sub(toOct(a), toOct(b)));
+    const neg = a => (a.scalar ? { scalar: qneg(a.scalar) } : O.neg(a));
+    const mul = (a, b) => {
+      if (a.scalar && b.scalar) return { scalar: qmul(a.scalar, b.scalar) };
+      if (a.scalar) return O.scale(b, a.scalar);
+      if (b.scalar) return O.scale(a, b.scalar);
+      return O.mul(a, b);
+    };
+    function expr() {
+      let v = term();
+      while (peek() === '+' || peek() === '-') { const op = s[pos++]; const w = term(); v = op === '+' ? add(v, w) : sub(v, w); }
+      return v;
+    }
+    function term() {
+      let sign = 1;
+      while (peek() === '+' || peek() === '-') { if (s[pos++] === '-') sign = -sign; }
+      let v = factor();
+      while (pos < s.length && peek() !== '+' && peek() !== '-' && peek() !== ')') {
+        if (peek() === '*') pos++;
+        v = mul(v, factor());
+      }
+      return sign < 0 ? neg(v) : v;
+    }
+    function factor() {
+      if (pos >= s.length) throw new Error('expression ends too early');
+      if (peek() === '(') { pos++; const v = expr(); if (s[pos++] !== ')') throw new Error('missing )'); return v; }
+      let m = /^(\d+\.\d*|\.\d+|\d+)(\/\d+)?/.exec(s.slice(pos));
+      if (m) { pos += m[0].length; return { scalar: parseNum(m[0]) }; }
+      m = /^(i[0-6]|sb|tb|s|t|x|y)/.exec(s.slice(pos));
+      if (m) {
+        pos += m[0].length; const k = m[0];
+        if (k[0] === 'i') return O.unit(1 + +k[1]);
+        if (k === 's') return S.s;
+        if (k === 'sb') return S.sb;
+        if (env[k]) return env[k];
+        throw new Error(k + ' is not defined here');
+      }
+      throw new Error('cannot read "' + s.slice(pos, pos + 6) + '"');
+    }
+    const v = expr();
+    if (pos !== s.length) throw new Error('unexpected "' + s.slice(pos, pos + 6) + '"');
+    return toOct(v);
+  }
+  function parseNum(p) {
+    if (/^[+-]?\d*\.\d+$|^[+-]?\d+\.\d*$/.test(p)) {
+      const neg = p[0] === '-'; p = p.replace(/^[+-]/, '');
+      const [a, b = ''] = p.split('.'); return Q((neg ? -1n : 1n) * BigInt((a || '0') + b), 10n ** BigInt(b.length));
+    }
+    const [a, b] = p.split('/'); return Q(BigInt(a), b ? BigInt(b) : 1n);
+  }
+  C.parseOct = parseOct; C.parseNum = parseNum;
+
+  const SUB = '₀₁₂₃₄₅₆';
+  C.unitName = k => (k === 0 ? '1' : 'i' + SUB[k - 1]);
+  // "(1/2)(-1, 1, 1, 1, 1, 1, 1, 1)" style
+  C.fmtVec = function (x) {
+    const d = O.den(x);
+    const ints = x.map(c => c.n * (d / c.d));
+    const body = ints.map(v => (v < 0n ? '−' + (-v) : '' + v)).join(', ');
+    return d === 1n ? '(' + body + ')' : '(1/' + d + ')·(' + body + ')';
+  };
+  // "½(−1 + i₀ + … )" style
+  C.fmtExpr = function (x) {
+    if (O.isZero(x)) return '0';
+    const d = O.den(x);
+    const ints = x.map(c => c.n * (d / c.d));
+    let g = 0n; for (const v of ints) g = bgcd(g, v);
+    const terms = [];
+    ints.forEach((v, k) => {
+      if (!v) return; const w = v / g, a = w < 0n ? -w : w;
+      const coef = a === 1n && k ? '' : a.toString();
+      terms.push({ neg: w < 0n, k, s: coef + (k ? C.unitName(k) : '') });
+    });
+    const body = terms.map((t, i) => (i ? (t.neg ? ' − ' : ' + ') : (t.neg ? '−' : '')) + t.s).join('');
+    const pre = Q(g, d);
+    if (pre.n === 1n && pre.d === 1n) return body;
+    const ps = pre.d === 1n ? pre.n.toString() : (pre.n === 1n && pre.d === 2n ? '½' : qstr(pre));
+    if (terms.length === 1 && !terms[0].neg) return terms[0].k === 0 ? ps : ps + terms[0].s;
+    return ps + '(' + body + ')';
+  };
+
+  // ---------------- named elements ----------------
+  const S = {};
+  S.s = parseOct('-1/2,1/2,1/2,1/2,1/2,1/2,1/2,1/2');
+  S.sb = O.bar(S.s);
+  C.S = S;
+  // the 128 elements t = (-1 +- i_0 +- ... +- i_6)/2, indexed by a 7-bit mask of minus signs (bit a set: coefficient of i_a is -1/2)
+  C.tFromMask = m => [-1, ...Array.from({ length: 7 }, (_, a) => ((m >> a) & 1 ? -1 : 1))];   // doubled
+  C.tQ = m => C.tFromMask(m).map(c => Q(c, 2));
+  C.maskOfT = T => T.slice(1).reduce((m, c, a) => m | (c < 0 ? 1 << a : 0), 0);
+  C.barMask = m => m ^ 127;
+
+  // ---------------- L: basis, coordinates, labels (doubled integers) ----------------
+  // B2: rows are 2 * basis vectors (HNF of the doubled roots); coords(x) = (2x) K / 4
+  const B2 = [[1, 1, 1, 1, 1, 1, 1, -1], [0, 2, 0, 2, 2, 2, 2, -2], [0, 0, 2, 2, 2, 2, 2, -2], [0, 0, 0, 2, 4, 2, 2, -2], [0, 0, 0, 0, 2, -2, 0, 0], [0, 0, 0, 0, 0, 2, -2, 0], [0, 0, 0, 0, 0, 0, 2, -2], [0, 0, 0, 0, 0, 0, 0, 4]];
+  const KL = [[4, -2, -2, 2, -2, -2, -2, -1], [0, 2, 0, -2, 2, 2, 2, 1], [0, 0, 2, -2, 2, 2, 2, 1], [0, 0, 0, 2, -4, -6, -8, -3], [0, 0, 0, 0, 2, 2, 2, 1], [0, 0, 0, 0, 0, 2, 2, 1], [0, 0, 0, 0, 0, 0, 2, 1], [0, 0, 0, 0, 0, 0, 0, 1]];
+  C.B2 = B2;
+  function inL2(Y) {
+    let ev = true, od = true, s = 0;
+    for (const c of Y) {
+      if (!Number.isInteger(c)) return false;
+      if (c % 2 === 0) od = false; else ev = false; s += c;
+    }
+    const m = ((s % 4) + 4) % 4;
+    return (ev && m === 0) || (od && m === 2);
+  }
+  C.inL2 = inL2;
+  function coordsL(Y) {
+    const c = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (let k = 0; k < 8; k++) { const y = Y[k]; if (y) for (let i = 0; i < 8; i++) c[i] += y * KL[k][i]; }
+    for (let i = 0; i < 8; i++) c[i] /= 4;
+    return c;
+  }
+  C.coordsL = coordsL;
+  function mask2(Y) { const c = coordsL(Y); let m = 0; for (let i = 0; i < 8; i++) if (((c[i] % 2) + 2) % 2 === 1) m |= 1 << i; return m; }
+  C.mask2 = mask2;
+  const half = v => v.map(c => c / 2), quarter = v => v.map(c => c / 4);
+  // products of doubled L vectors by doubled t: 2(x t) = (2x)(2t)/2
+  C.rmul = (Y, T) => half(mulI(Y, T));
+  C.lmul = (T, Y) => half(mulI(T, Y));
+  // label of x in L / (structure image): right: x -> x tbar mod 2L (kernel L t); left: x -> tbar x mod 2L (kernel t L)
+  C.labelU = (Y, T, side) => mask2(side === 'L' ? half(mulI(C.barI(T), Y)) : half(mulI(Y, C.barI(T))));
+  C.labelV = (Y, T, side) => mask2(side === 'L' ? half(mulI(T, Y)) : half(mulI(Y, T)));
+  C.inLt2 = (Y, T) => inL2(quarter(mulI(Y, C.barI(T))));
+  C.intL2 = (Y, T) => inL2(quarter(mulI(C.barI(T), Y)));
+  C.basisL2 = () => B2.map(r => r.slice());
+
+  // F2 helpers on bitmasks
+  function basis2(rows) {
+    const B = [];
+    for (let v of rows) {
+      for (const b of B) { const hb = 31 - Math.clz32(b); if ((v >>> hb) & 1) v ^= b; }
+      if (v) { B.push(v); B.sort((a, b) => b - a); }
+    }
+    return B;
+  }
+  C.basis2 = basis2;
+  C.rank2 = rows => basis2(rows).length;
+  C.popParity = function (x) { x ^= x >>> 16; x ^= x >>> 8; x ^= x >>> 4; x ^= x >>> 2; x ^= x >>> 1; return x & 1; };
+  // nullspace (functionals) of rows given as bitmasks over nbits: f with parity(row & f) = 0 for all rows
+  C.null2 = function (rows, nbits) {
+    // row reduce to RREF
+    const R = []; const pivs = [];
+    for (let v of rows) {
+      for (let i = 0; i < R.length; i++) if ((v >>> pivs[i]) & 1) v ^= R[i];
+      if (!v) continue;
+      const p = 31 - Math.clz32(v);
+      for (let i = 0; i < R.length; i++) if ((R[i] >>> p) & 1) R[i] ^= v;
+      R.push(v); pivs.push(p);
+    }
+    const isPiv = new Set(pivs), out = [];
+    for (let f = 0; f < nbits; f++) {
+      if (isPiv.has(f)) continue;
+      let v = 1 << f;
+      for (let i = 0; i < R.length; i++) if ((R[i] >>> f) & 1) v |= 1 << pivs[i];
+      out.push(v >>> 0);
+    }
+    return out;
+  };
+
+  // ---------------- shells of L ----------------
+  // all doubled vectors Y in L with |x|^2 = n for even n <= maxN; returned as {n: Int8Array(count*8)}
+  C.shells = function (maxN) {
+    const lim = 4 * maxN, out = {}, buf = {};
+    for (let n = 2; n <= maxN; n += 2) buf[n] = [];
+    const Y = new Int8Array(8);
+    function rec(k, ss, sum, vals, minsq, needMod) {
+      if (k === 8) {
+        if (ss === 0 || ((sum % 4) + 4) % 4 !== needMod) return;
+        const n = ss / 4; if (buf[n]) buf[n].push(...Y);
+        return;
+      }
+      for (const v of vals) {
+        const ns = ss + v * v;
+        if (ns + (7 - k) * minsq > lim) continue;
+        Y[k] = v; rec(k + 1, ns, sum + v, vals, minsq, needMod);
+      }
+    }
+    let m = 0; while ((2 * m + 2) * (2 * m + 2) <= lim) m++;
+    const ev = []; for (let v = -2 * m; v <= 2 * m; v += 2) ev.push(v);
+    let o = 0; while ((2 * o + 3) * (2 * o + 3) + 7 <= lim) o++;
+    const od = []; for (let v = -(2 * o + 1); v <= 2 * o + 1; v += 2) od.push(v);
+    rec(0, 0, 0, ev, 0, 0);
+    rec(0, 0, 0, od, 1, 2);
+    for (const n in buf) out[n] = Int8Array.from(buf[n]);
+    return out;
+  };
+
+  // ---------------- binary codes ----------------
+  const popc = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
+  C.popc = popc;
+  C.codewords = gens => { let W = [0]; for (const g of gens) { if (W.includes(g)) continue; W = W.concat(W.map(w => w ^ g)); } return W.sort((a, b) => a - b); };
+  C.dual = (gens, n) => C.null2(gens, n);
+  // all subspaces of F2^n, as sorted codeword lists, grouped by coordinate permutation
+  C.allCodes = function (n) {
+    const N = 1 << n, subs = new Map();
+    (function rec(start, gens) {
+      const W = C.codewords(gens), k = W.join(',');
+      if (!subs.has(k)) subs.set(k, W);
+      for (let v = start; v < N; v++) if (!W.includes(v)) rec(v + 1, gens.concat(v));
+    })(1, []);
+    const perms = permutations(n), seen = new Map();
+    for (const W of subs.values()) {
+      let best = null;
+      for (const p of perms) { const img = W.map(w => applyPerm(w, p)).sort((a, b) => a - b).join(','); if (best === null || img < best) best = img; }
+      if (!seen.has(best)) seen.set(best, { words: W, count: 0 });
+      seen.get(best).count++;
+    }
+    return [...seen.values()].map(o => ({ words: o.words, gens: basis2(o.words.filter(Boolean)), count: o.count, n }))
+      .sort((a, b) => a.gens.length - b.gens.length || a.words.join(',').localeCompare(b.words.join(',')));
+  };
+  function permutations(n) { const out = []; const a = [...Array(n).keys()]; (function rec(k) { if (k === n) { out.push(a.slice()); return; } for (let i = k; i < n; i++) { [a[k], a[i]] = [a[i], a[k]]; rec(k + 1); [a[k], a[i]] = [a[i], a[k]]; } })(0); return out; }
+  function applyPerm(w, p) { let r = 0; for (let i = 0; i < p.length; i++) if ((w >> i) & 1) r |= 1 << p[i]; return r; }
+  C.wordStr = (w, n) => Array.from({ length: n }, (_, i) => (w >> i) & 1).join('');
+
+  // ---------------- the code map Lambda(C) ----------------
+  // label bins: for each shell n, counts by (u << 8 | v); zero vector included as shell 0
+  C.labelBins = function (shells, T, side) {
+    const bins = { 0: new Int32Array(65536) }; bins[0][0] = 1;
+    const Ys = new Array(8);
+    for (const n in shells) {
+      const A = shells[n], b = new Int32Array(65536);
+      for (let i = 0; i < A.length; i += 8) {
+        for (let k = 0; k < 8; k++) Ys[k] = A[i + k];
+        b[(C.labelU(Ys, T, side) << 8) | C.labelV(Ys, T, side)]++;
+      }
+      bins[n] = b;
+    }
+    return bins;
+  };
+  function tuples(vals, n) { let out = [[]]; for (let i = 0; i < n; i++) { const nx = []; for (const t of out) for (const v of vals) nx.push(t.concat(v)); out = nx; } return out; }
+  // (u_1..u_n) allowed iff XOR over each check word vanishes
+  function allowed(vals, n, checks) { return tuples(vals, n).filter(t => checks.every(h => { let x = 0; for (let i = 0; i < n; i++) if ((h >> i) & 1) x ^= t[i]; return x === 0; })); }
+  function compositions(total, parts, allowedParts) {
+    const out = []; const cur = [];
+    (function rec(k, rem) { if (k === parts) { if (rem === 0) out.push(cur.slice()); return; } for (const a of allowedParts) if (a <= rem) { cur.push(a); rec(k + 1, rem - a); cur.pop(); } })(0, total);
+    return out;
+  }
+  // theta coefficients N = 1..maxNN of Lambda(C) (N = (1/2) sum |x_i|^2), from label bins
+  C.codeTheta = function (gens, n, bins, maxNN) {
+    const dualGens = C.dual(gens, n);
+    const used = new Set(); for (const k in bins) { const b = bins[k]; for (let i = 0; i < 65536; i++) if (b[i]) used.add(i); }
+    const Uvals = [...new Set([...used].map(i => i >> 8))], Vvals = [...new Set([...used].map(i => i & 255))];
+    const VU = allowed(Uvals, n, dualGens), VV = allowed(Vvals, n, gens);
+    const parts = Object.keys(bins).map(Number);
+    const theta = [1];
+    for (let NN = 1; NN <= maxNN; NN++) {
+      let tot = 0;
+      for (const comp of compositions(2 * NN, n, parts)) {
+        const bs = comp.map(m => bins[m]);
+        for (const u of VU) for (const v of VV) {
+          let p = 1;
+          for (let i = 0; i < n && p; i++) p *= bs[i][(u[i] << 8) | v[i]];
+          tot += p;
+        }
+      }
+      theta.push(tot);
+    }
+    return { theta, sizeU: VU.length, sizeV: VV.length, dual: dualGens };
+  };
+  // explicit vectors of N = 2 (roots) of Lambda(C), and their root system
+  C.codeRoots = function (gens, n, shells, T, side) {
+    const dualGens = C.dual(gens, n);
+    const okTuple = (U, V) => dualGens.every(h => { let x = 0; for (let i = 0; i < n; i++) if ((h >> i) & 1) x ^= U[i]; return x === 0; }) &&
+      gens.every(g => { let x = 0; for (let i = 0; i < n; i++) if ((g >> i) & 1) x ^= V[i]; return x === 0; });
+    const lab = A => { const out = []; const Y = new Array(8); for (let i = 0; i < A.length; i += 8) { for (let k = 0; k < 8; k++) Y[k] = A[i + k]; out.push([C.labelU(Y, T, side), C.labelV(Y, T, side), i]); } return out; };
+    const L4 = lab(shells[4]), L2 = lab(shells[2]);
+    const roots = [];
+    for (let p = 0; p < n; p++) for (const [u, v, i] of L4) {
+      const U = new Array(n).fill(0), V = new Array(n).fill(0); U[p] = u; V[p] = v;
+      if (okTuple(U, V)) { const r = new Int8Array(8 * n); r.set(shells[4].subarray(i, i + 8), 8 * p); roots.push(r); }
+    }
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) for (const [u1, v1, i] of L2) for (const [u2, v2, j] of L2) {
+      const U = new Array(n).fill(0), V = new Array(n).fill(0); U[p] = u1; V[p] = v1; U[q] = u2; V[q] = v2;
+      if (okTuple(U, V)) { const r = new Int8Array(8 * n); r.set(shells[2].subarray(i, i + 8), 8 * p); r.set(shells[2].subarray(j, j + 8), 8 * q); roots.push(r); }
+    }
+    return { roots, system: C.rootSystem(roots) };
+  };
+  // components of a root set under non-orthogonality, each identified by (count, rank)
+  C.rootSystem = function (roots) {
+    const R = roots.length, par = Int32Array.from({ length: R }, (_, i) => i);
+    const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    const dim = R ? roots[0].length : 0;
+    for (let i = 0; i < R; i++) for (let j = i + 1; j < R; j++) {
+      const a = roots[i], b = roots[j]; let s = 0; for (let k = 0; k < dim; k++) s += a[k] * b[k];
+      if (s) { const x = find(i), y = find(j); if (x !== y) par[x] = y; }
+    }
+    const comp = new Map(); for (let i = 0; i < R; i++) { const r = find(i); if (!comp.has(r)) comp.set(r, []); comp.get(r).push(roots[i]); }
+    const parts = [...comp.values()].map(vs => { const k = rankModP(vs); return { count: vs.length, rank: k, name: rootName(vs.length, k) }; });
+    parts.sort((a, b) => b.count - a.count);
+    const names = new Map(); for (const p of parts) names.set(p.name, (names.get(p.name) || 0) + 1);
+    const label = parts.length ? [...names.entries()].map(([nm, c]) => nm + (c > 1 ? sup(c) : '')).join(' + ') : '∅';
+    return { parts, label, count: R };
+  };
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function sup(n) { return String(n).split('').map(d => SUP[+d]).join(''); }
+  function rootName(r, k) {
+    if (r === 72 && k === 6) return 'E₆'; if (r === 126 && k === 7) return 'E₇'; if (r === 240 && k === 8) return 'E₈';
+    if (r === k * (k + 1)) return 'A' + subn(k);
+    if (k >= 4 && r === 2 * k * (k - 1)) return 'D' + subn(k);
+    return '?' + r + '/' + k;
+  }
+  function subn(n) { return String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join(''); }
+  function rankModP(vs) {
+    const P = 32749, rows = vs.map(v => Array.from(v, x => ((x % P) + P) % P));
+    let r = 0; const m = rows.length ? rows[0].length : 0;
+    for (let c = 0; c < m && r < rows.length; c++) {
+      let p = -1; for (let i = r; i < rows.length; i++) if (rows[i][c]) { p = i; break; }
+      if (p < 0) continue;[rows[r], rows[p]] = [rows[p], rows[r]];
+      const inv = modInv(rows[r][c], P);
+      for (let i = 0; i < rows.length; i++) if (i !== r && rows[i][c]) { const f = rows[i][c] * inv % P; for (let k = c; k < m; k++) rows[i][k] = ((rows[i][k] - f * rows[r][k]) % P + P) % P; }
+      r++;
+    }
+    return r;
+  }
+  function modInv(a, p) { let [o, r] = [a, p], [x, y] = [1, 0]; while (r) { const q = Math.floor(o / r);[o, r] = [r, o - q * r];[x, y] = [y, x - q * y]; } return ((x % p) + p) % p; }
+
+  // ---------------- Leech lattices ----------------
+  // bases are 24 x 24 integers, vectors = rows / 8; form <x,y> = (1/2) sum x.y, so G = B B^T / 128
+  C.prepLattice = function (B) {
+    const n = 24, G = B.map(x => B.map(y => { let s = 0; for (let k = 0; k < 24; k++) s += x[k] * y[k]; return s / 128; }));
+    const M = G.map((r, i) => [...r, ...r.map((_, j) => +(i === j))]);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]]; const pv = M[c][c];
+      for (let k = 0; k < 2 * n; k++) M[c][k] /= pv;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let k = 0; k < 2 * n; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const Gi = M.map(r => r.slice(n).map(Math.round));
+    const unimod = G.every((r, i) => r.every((_, j) => r.reduce((s, v, k) => s + v * Gi[k][j], 0) === +(i === j)));
+    const even = G.every((r, i) => r.every(Number.isInteger) && G[i][i] % 2 === 0);
+    return { B, G, Gi, unimod, even };
+  };
+  // matrix (scaled by 256) of a slot-wise operator restricted to slot k: rows = coords of (0,..,A_k b_ik,..,0)
+  C.slotMatrix = function (lat, k, side, T) {
+    const { B, Gi } = lat, out = new Int32Array(576);
+    const S = new Array(24);
+    for (let i = 0; i < 24; i++) {
+      const b = B[i].slice(8 * k, 8 * k + 8);
+      const P = side === 'L' ? mulI(T, b) : mulI(b, T);          // = 16 * (t b) or 16 * (b t)
+      for (let j = 0; j < 24; j++) { const bj = B[j]; let s = 0; for (let a = 0; a < 8; a++) s += P[a] * bj[8 * k + a]; S[j] = s; }   // 256 <a_i, b_j>
+      for (let l = 0; l < 24; l++) { const g = Gi[l]; let s = 0; for (let j = 0; j < 24; j++) if (g[j]) s += g[j] * S[j]; out[i * 24 + l] = s; }
+    }
+    return out;
+  };
+  // full matrix of a slot-wise operator ops = [{side, T} x 3]; returns {M (integers) | null if not integral, raw}
+  C.opMatrix = function (lat, ops) {
+    const raw = new Int32Array(576);
+    ops.forEach((o, k) => { const m = C.slotMatrix(lat, k, o.side, o.T); for (let e = 0; e < 576; e++) raw[e] += m[e]; });
+    let integral = true; for (let e = 0; e < 576; e++) if (raw[e] % 256 !== 0) { integral = false; break; }
+    if (!integral) {
+      let den = 1; for (let e = 0; e < 576; e++) { let d = 256 / gcdN(Math.abs(raw[e]) % 256 || 256, 256); if (d > den) den = d; }
+      return { M: null, den };
+    }
+    const M = []; for (let i = 0; i < 24; i++) M.push(Array.from(raw.subarray(i * 24, i * 24 + 24), x => x / 256));
+    return { M, den: 1 };
+  };
+  function gcdN(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+  C.matMul = (X, Y) => X.map(r => Y[0].map((_, j) => r.reduce((s, v, k) => s + v * Y[k][j], 0)));
+  C.rowMasks = M => M.map(r => r.reduce((m, v, j) => (Math.abs(v) % 2 ? m | (1 << j) : m), 0) >>> 0);
+
+  // Fincke-Pohst: all x with x^T G x = target (one of each +-pair), as Int8Array rows; chunked through a callback
+  C.enumerate = function (G, target, onChunk, onDone, opts) {
+    opts = opts || {};
+    const n = G.length, qm = G.map(r => Float64Array.from(r));
+    for (let i = 0; i < n; i++) { for (let j = i + 1; j < n; j++) { qm[j][i] = qm[i][j]; qm[i][j] = qm[i][j] / qm[i][i]; } for (let k = i + 1; k < n; k++) for (let l = k; l < n; l++) qm[k][l] -= qm[k][i] * qm[i][l]; }
+    const Cb = target + 1e-6, x = new Int32Array(n), T = new Float64Array(n), U = new Float64Array(n), UB = new Int32Array(n);
+    let i = n - 1, state = 2; T[i] = Cb; U[i] = 0;
+    const found = []; let startTop = null;
+    const step = () => {
+      const tEnd = Date.now() + (opts.slice || 40); let ops = 0;
+      for (;;) {
+        if (state === 2) { const Z = Math.sqrt(Math.max(0, T[i] / qm[i][i])); UB[i] = Math.floor(Z - U[i]); x[i] = Math.ceil(-Z - U[i]) - 1; if (i === n - 1 && startTop === null) startTop = x[i] + 1; state = 3; }
+        x[i]++;
+        if (x[i] > UB[i]) { i++; if (i >= n) { onDone(found); return; } continue; }
+        if (i > 0) { let s = 0; for (let j = i; j < n; j++) s += qm[i - 1][j] * x[j]; U[i - 1] = s; T[i - 1] = T[i] - qm[i][i] * (x[i] + U[i]) ** 2; i--; state = 2; continue; }
+        let zero = true; for (let a = 0; a < n; a++) if (x[a]) { zero = false; break; }
+        if (zero) { onDone(found); return; }
+        let Qx = 0; for (let a = 0; a < n; a++) { if (!x[a]) continue; let s = 0; for (let b = 0; b < n; b++) if (x[b]) s += G[a][b] * x[b]; Qx += x[a] * s; }
+        if (Qx === target) found.push(Int8Array.from(x));
+        if ((++ops & 255) === 0 && Date.now() > tEnd) break;
+      }
+      const frac = startTop === null ? 0 : (x[n - 1] - startTop) / Math.max(1, -startTop);
+      onChunk(found.length, frac, step);
+    };
+    step();
+  };
+
+  // labels of minimal vectors (coefficient rows, one per +-pair) for a structure with integer matrix M
+  C.structureLabels = function (mins, M) {
+    const fu = C.null2(C.rowMasks(M), 24);
+    const Mb = M.map((r, i) => r.map((v, j) => -(i === j ? 1 : 0) - v));
+    const fv = C.null2(C.rowMasks(Mb), 24);
+    const N = mins.length, lu = new Uint16Array(N), lv = new Uint16Array(N);
+    for (let a = 0; a < N; a++) {
+      const x = mins[a]; let m = 0; for (let j = 0; j < 24; j++) if (x[j] & 1) m |= 1 << j;
+      let u = 0, v = 0;
+      for (let k = 0; k < fu.length; k++) u |= C.popParity(m & fu[k]) << k;
+      for (let k = 0; k < fv.length; k++) v |= C.popParity(m & fv[k]) << k;
+      lu[a] = u; lv[a] = v;
+    }
+    return { lu, lv, ku: fu.length, kv: fv.length };
+  };
+  // norm-6 vectors of the Barnes tensor product Gamma(A): triples of minimal vectors, a = b = c mod Lambda A, a+b+c = 0 mod Lambda Abar.
+  // mins hold one vector of each +-pair; both signs carry the same labels, so the total is 8 x the count over representatives.
+  C.norm6 = function (lab) {
+    const { lu, lv, ku } = lab, nCls = 1 << ku;
+    const start = new Int32Array(nCls + 1); for (let a = 0; a < lu.length; a++) start[lu[a] + 1]++;
+    for (let c = 0; c < nCls; c++) start[c + 1] += start[c];
+    const ord = new Int32Array(lu.length), fill = start.slice(0, nCls);
+    for (let a = 0; a < lu.length; a++) ord[fill[lu[a]]++] = a;
+    const cnt = new Int32Array(1 << lab.kv);
+    let total = 0; const perClass = new Float64Array(nCls), sizes = new Map();
+    for (let c = 0; c < nCls; c++) {
+      const a0 = start[c], a1 = start[c + 1]; const sz = 2 * (a1 - a0);
+      sizes.set(sz, (sizes.get(sz) || 0) + 1);
+      if (a1 === a0) continue;
+      for (let a = a0; a < a1; a++) cnt[lv[ord[a]]]++;
+      let t = 0;
+      for (let a = a0; a < a1; a++) { const va = lv[ord[a]]; for (let b = a0; b < a1; b++) t += cnt[va ^ lv[ord[b]]]; }
+      for (let a = a0; a < a1; a++) cnt[lv[ord[a]]] = 0;
+      perClass[c] = 8 * t; total += 8 * t;
+    }
+    const hist = new Map(); for (let c = 1; c < nCls; c++) hist.set(perClass[c], (hist.get(perClass[c]) || 0) + 1);
+    return { total, zeroClass: start[1] - start[0], sizes: [...sizes.entries()].sort((a, b) => a[0] - b[0]), hist: [...hist.entries()].sort((a, b) => a[0] - b[0]) };
+  };
+  // all slot-wise operators x -> (A_1 x_1, A_2 x_2, A_3 x_3), A_k = left or right multiplication by one of the 128 t,
+  // that preserve the lattice: 256^3 candidates, found by hashing the slot matrices mod 256 and verified exactly.
+  C.choice = c => ({ side: c & 128 ? 'L' : 'R', T: C.tFromMask(c & 127), mask: c & 127 });
+  C.scanOps = function (lat) {
+    const mats = [0, 1, 2].map(k => Array.from({ length: 256 }, (_, c) => { const o = C.choice(c); const m = C.slotMatrix(lat, k, o.side, o.T); const u = new Uint8Array(576); for (let e = 0; e < 576; e++) u[e] = ((m[e] % 256) + 256) % 256; return u; }));
+    let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) >>> 24;
+    const H = 8, R = Array.from({ length: H }, () => Uint8Array.from({ length: 576 }, rnd));
+    const hash = m => { const h = new Uint8Array(H); for (let j = 0; j < H; j++) { let s = 0; const r = R[j]; for (let e = 0; e < 576; e++) s += r[e] * m[e]; h[j] = s & 255; } return h; };
+    const hs = mats.map(row => row.map(hash));
+    const key = h => String.fromCharCode.apply(null, h);
+    const idx = new Map(); hs[2].forEach((h, c) => { const k = key(h); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(c); });
+    const out = [], tgt = new Uint8Array(H);
+    for (let c1 = 0; c1 < 256; c1++) for (let c2 = 0; c2 < 256; c2++) {
+      const a = hs[0][c1], b = hs[1][c2];
+      for (let j = 0; j < H; j++) tgt[j] = (512 - a[j] - b[j]) & 255;
+      const cand = idx.get(key(tgt)); if (!cand) continue;
+      const m1 = mats[0][c1], m2 = mats[1][c2];
+      for (const c3 of cand) { const m3 = mats[2][c3]; let ok = true; for (let e = 0; e < 576; e++) if ((m1[e] + m2[e] + m3[e]) & 255) { ok = false; break; } if (ok) out.push([c1, c2, c3]); }
+    }
+    return out;
+  };
+  C.opsFromChoices = cs => cs.map(c => { const o = C.choice(c); return { side: o.side, T: o.T }; });
+  C.NEBE = [[1, 'SL₂(25)', 0], [2, '2.A₆ × D₈', 40320], [3, 'SL₂(13).2', 104832], [4, '(SL₂(5) × A₅).2', 201600], [5, '(SL₂(5) × A₅).2', 201600], [6, 'soluble', 354816], [7, '±PSL₂(7) × (C₇:C₃)', 612864], [8, 'PSL₂(7) × 2.A₇', 1008000], [9, '2.J₂.2', 2419200]];
+  C.nebeRows = total => C.NEBE.filter(r => r[2] === total).map(r => r[0]);
+
+  return C;
+})();
+if (typeof module !== 'undefined') module.exports = Core;
+
+</script>
+<script id="handler-src">
+/* Long-running jobs for the s-Structure Lab. Runs inside a Web Worker (or in the page if workers are unavailable). */
+function makeHandler(C, BASES) {
+  'use strict';
+  const lat = {}, mins = {};
+  let shells = null;
+  const getLat = name => lat[name] || (lat[name] = C.prepLattice(BASES[name]));
+  const getShells = () => shells || (shells = C.shells(12));
+  const pause = () => new Promise(r => setTimeout(r, 0));
+  const sMask = 0, sbMask = 127;
+  const diag = (side, mask) => [0, 1, 2].map(() => ({ side, T: C.tFromMask(mask) }));
+
+  function getMins(name, progress) {
+    if (mins[name]) return Promise.resolve(mins[name]);
+    return new Promise(resolve => {
+      C.enumerate(getLat(name).G, 4,
+        (n, frac, step) => { if (progress) progress({ stage: 'Enumerating minimal vectors', done: 2 * n, frac }); setTimeout(step, 0); },
+        found => { mins[name] = found; resolve(found); });
+    });
+  }
+
+  function quadAndHerm(M, G) {
+    const M2 = C.matMul(M, M);
+    const quad = M2.every((r, i) => r.every((v, j) => v + M[i][j] + 2 * (i === j) === 0));
+    const MT = M[0].map((_, j) => M.map(r => r[j]));
+    const H = C.matMul(C.matMul(M, G), MT);
+    const herm = H.every((r, i) => r.every((v, j) => v === 2 * G[i][j]));
+    return { quad, herm };
+  }
+
+  function span2(M) { return C.basis2(C.rowMasks(M)); }
+  function interDim(A, B) { return A.length + B.length - C.basis2([...A, ...B]).length; }
+
+  async function identify({ lattice, ops }, progress) {
+    const L = getLat(lattice), r = C.opMatrix(L, ops);
+    if (!r.M) return { preserves: false, den: r.den };
+    const M = r.M, qh = quadAndHerm(M, L.G);
+    const ms = await getMins(lattice, progress);
+    if (progress) progress({ stage: 'Counting norm-6 vectors', frac: 1 });
+    const lab = C.structureLabels(ms, M), n6 = C.norm6(lab);
+    const Rs = C.opMatrix(L, diag('R', sMask)).M, Rsb = C.opMatrix(L, diag('R', sbMask)).M;
+    const A = span2(M), out = { preserves: true, den: 1, quad: qh.quad, herm: qh.herm, ku: lab.ku, kv: lab.kv, dimA: A.length, nMins: 2 * ms.length };
+    if (Rs) { out.dimRs = interDim(A, span2(Rs)); out.dimRsb = interDim(A, span2(Rsb)); }
+    return Object.assign(out, n6, { rows: C.nebeRows(n6.total) });
+  }
+
+  async function scan({ lattice }, progress) {
+    if (progress) progress({ stage: 'Scanning 256³ operators', frac: 0 });
+    await pause();
+    const found = C.scanOps(getLat(lattice));
+    return { lattice, ops: found };
+  }
+
+  async function identifyAll({ lattice, list }, progress) {
+    const L = getLat(lattice), ms = await getMins(lattice, progress), totals = [];
+    for (let i = 0; i < list.length; i++) {
+      const r = C.opMatrix(L, C.opsFromChoices(list[i]));
+      totals.push(r.M ? C.norm6(C.structureLabels(ms, r.M)).total : null);
+      if (i % 8 === 7) { if (progress) progress({ stage: 'Identifying structures', done: i + 1, of: list.length, frac: (i + 1) / list.length }); await pause(); }
+    }
+    return { lattice, totals };
+  }
+
+  async function minimal({ lattice }, progress) {
+    const ms = await getMins(lattice, progress);
+    // slot-norm shapes of the minimal vectors: (1/2)|x|^2 per slot, sorted
+    const B = getLat(lattice).B, shapes = new Map(), dens = new Map(), v = new Int32Array(24);
+    for (const x of ms) {
+      v.fill(0);
+      for (let a = 0; a < 24; a++) { const c = x[a]; if (c) { const Ba = B[a]; for (let k = 0; k < 24; k++) v[k] += c * Ba[k]; } }
+      const sn = [0, 0, 0]; for (let k = 0; k < 24; k++) sn[k >> 3] += v[k] * v[k];
+      const key = sn.map(q => q / 128).sort((a, b) => b - a).join(', ');
+      shapes.set(key, (shapes.get(key) || 0) + 2);
+      let den = 1; for (let k = 0; k < 24; k++) { const g = v[k] % 8 === 0 ? 1 : v[k] % 4 === 0 ? 2 : v[k] % 2 === 0 ? 4 : 8; if (g > den) den = g; }
+      dens.set(den, (dens.get(den) || 0) + 2);
+    }
+    return { lattice, count: 2 * ms.length, shapes: [...shapes].sort((a, b) => b[1] - a[1]), dens: [...dens].sort((a, b) => a[0] - b[0]) };
+  }
+
+  async function codes({ n, maxNN, mask, side }, progress) {
+    const SH = getShells(), T = C.tFromMask(mask);
+    const bins = C.labelBins(SH, T, side);
+    const list = C.allCodes(n), rows = [];
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i], th = C.codeTheta(c.gens, n, bins, maxNN), rr = C.codeRoots(c.gens, n, SH, T, side);
+      rows.push({ words: c.words, gens: c.gens, dual: th.dual, count: c.count, theta: th.theta, roots: rr.system.count, system: rr.system.label, parts: rr.system.parts });
+      if (progress) progress({ stage: 'Codes of length ' + n, done: i + 1, of: list.length, frac: (i + 1) / list.length });
+      await pause();
+    }
+    return { n, maxNN, mask, side, rows };
+  }
+
+  async function splitTheta({ mask, maxNN }) {
+    // Lambda_O (Wilson's, built from s) meets V+(t)^3 and V-(t)^3
+    const SH = getShells(), T = C.tFromMask(mask), eps = T.slice(1);
+    const inVp = Y => { const c = Y[1] * eps[0]; for (let k = 2; k < 8; k++) if (Y[k] * eps[k - 1] !== c) return false; return true; };
+    const inVm = Y => { if (Y[0]) return false; let s = 0; for (let k = 1; k < 8; k++) s += Y[k] * eps[k - 1]; return s === 0; };
+    const filt = f => { const o = {}; for (const m in SH) { const A = SH[m], keep = [], Y = new Array(8); for (let i = 0; i < A.length; i += 8) { for (let k = 0; k < 8; k++) Y[k] = A[i + k]; if (f(Y)) keep.push(...Y); } o[m] = Int8Array.from(keep); } return o; };
+    const S = C.tFromMask(sMask);
+    const plus = C.codeTheta([7], 3, C.labelBins(filt(inVp), S, 'R'), maxNN).theta;
+    const minus = C.codeTheta([7], 3, C.labelBins(filt(inVm), S, 'R'), maxNN).theta;
+    return { plus, minus };
+  }
+
+  const CMDS = { identify, scan, identifyAll, minimal, codes, splitTheta };
+  return {
+    run(cmd, args, progress) {
+      if (!CMDS[cmd]) return Promise.reject(new Error('unknown job ' + cmd));
+      try { return Promise.resolve(CMDS[cmd](args || {}, progress)); } catch (e) { return Promise.reject(e); }
+    },
+  };
+}
+if (typeof module !== 'undefined') module.exports = makeHandler;
+
+</script>
+<script>
+const BASES = {"LO":[[-4,4,-4,-4,-4,-12,-4,4,-4,4,-4,-4,-4,-12,-4,4,0,0,0,0,0,0,0,0],[0,-8,8,0,0,8,0,-8,0,0,0,0,-8,8,0,0,0,0,0,0,8,-8,0,0],[12,-4,-4,-4,4,4,4,-4,4,-4,4,4,4,4,4,4,0,0,0,0,0,8,0,-8],[0,8,0,0,-8,0,-8,8,0,0,0,0,0,-8,0,8,0,0,0,0,0,8,0,-8],[-12,-4,4,4,-4,4,-4,4,4,4,-4,-4,-4,-4,-4,4,0,0,-8,0,8,0,0,0],[8,8,-8,-8,8,-8,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-12,-4,4,4,4,-4,4,-4,-4,4,-4,-4,-4,-12,-4,4,0,0,0,0,0,0,0,0],[8,0,0,8,0,8,0,-8,8,0,0,0,8,0,0,0,0,0,-8,0,0,8,0,0],[-8,-8,8,8,8,8,-8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[4,-4,4,4,-4,-12,-4,4,4,4,-4,-4,-4,-4,-4,4,0,0,-8,0,8,0,0,0],[0,0,0,0,-8,-8,8,8,-8,0,0,0,0,-8,0,0,0,0,8,0,-8,0,0,0],[-4,4,-4,12,-4,4,-4,4,4,-4,4,4,4,12,4,-4,0,0,0,0,0,0,0,0],[4,4,-4,-4,4,-4,-4,-4,-8,0,0,0,8,-8,0,-8,-4,-4,4,4,-4,4,4,4],[-4,-4,4,4,4,12,-4,-4,-4,-4,-4,4,4,4,4,4,0,0,0,0,8,0,0,-8],[0,0,-8,0,0,-8,8,8,0,0,0,0,0,0,0,0,0,0,-8,0,0,8,8,-8],[0,-8,0,0,8,8,0,-8,4,4,4,4,-4,4,4,4,-4,4,4,4,4,4,-4,-4],[0,0,8,8,0,8,0,8,0,8,0,0,0,0,0,-8,0,0,-8,0,8,0,0,0],[0,8,0,0,0,-8,-8,8,0,0,0,0,-8,0,0,8,0,-8,8,0,0,0,0,0],[-4,4,-4,4,4,4,4,-4,8,0,0,0,8,8,0,-8,4,-4,4,-4,-4,-4,-4,4],[-4,12,-4,4,-4,4,-4,4,-4,-4,-4,-4,4,-4,-4,-4,0,0,-8,0,0,8,0,0],[-4,4,-4,-4,-4,-4,-12,4,0,0,0,0,0,-8,8,0,-4,-4,4,4,-4,4,4,4],[4,-4,-4,4,12,-4,4,-4,0,0,8,0,8,0,0,0,4,4,4,-4,-4,4,4,-4],[0,0,-8,-8,0,-8,8,0,-4,-4,-4,4,4,-4,4,-4,4,-4,4,4,-4,4,4,-4],[-4,12,-4,-4,-4,-4,-4,4,4,4,-4,4,4,-4,-4,4,0,0,-8,-8,0,0,0,0]],"LP":[[0,0,0,0,0,0,0,0,0,-8,0,0,-8,8,8,0,0,8,0,0,-8,8,-8,0],[0,0,0,0,0,0,0,0,-8,-8,-8,-8,-8,8,8,8,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,4,4,4,12,4,-4,-4,4,-4,-4,-4,4,-4,-12,4,-4],[0,-2,0,6,-4,0,-2,2,5,-1,1,3,-1,9,5,-7,5,1,1,-3,3,9,-9,7],[0,0,0,0,0,0,0,0,0,8,0,0,8,-8,-8,0,-8,0,-8,8,0,0,0,-8],[-1,3,7,3,-3,3,1,-3,0,6,-8,2,0,-4,-2,6,1,-5,-7,7,3,-7,5,-7],[1,-5,1,3,-1,-3,-3,-3,1,5,-3,-3,3,-7,-5,-1,-8,2,4,2,12,4,6,-6],[-1,5,7,5,1,3,3,3,7,3,3,3,5,-1,-3,-7,0,-10,4,-2,-4,-4,-6,6],[0,2,0,-6,4,8,2,6,7,-3,11,1,-3,3,-1,-5,-1,-5,3,-1,-7,3,-3,5],[0,-2,0,-2,-4,0,-2,-6,13,-1,1,3,-1,1,-3,1,-3,9,-7,5,3,9,-1,-1],[0,0,0,0,0,8,0,8,-4,-4,-4,-4,4,4,4,-4,4,-4,4,4,4,4,-12,4],[1,-3,1,5,3,-3,-1,3,-4,-10,-4,2,4,0,6,-2,-5,1,3,-3,1,11,-9,3],[1,3,1,-5,-1,5,5,-3,1,-11,5,5,-5,1,3,7,8,2,-4,2,-4,4,-2,-6],[-1,1,-1,-7,1,3,-1,-1,5,5,1,-3,-1,-3,3,-9,6,4,-6,4,-10,2,-4,-8],[-1,3,-1,-5,-3,3,1,-3,-4,-6,-4,6,-4,0,10,-6,5,7,-3,3,-9,-3,1,-3],[-1,1,-1,1,1,-5,-1,-1,-3,-11,-7,-3,-1,5,3,-1,-10,-4,2,4,6,2,-4,-8],[-1,7,7,-1,5,3,5,1,10,4,2,0,-2,6,0,-8,3,5,3,1,1,3,-5,7],[-3,5,-3,-3,-1,1,-1,3,2,0,2,4,6,-2,-4,4,-3,-13,5,-1,7,-3,-3,9],[1,1,-7,1,-5,-3,3,-1,2,8,2,4,6,-2,-4,-4,1,-1,1,11,11,1,1,-3],[0,0,0,8,0,0,8,0,4,4,-4,4,4,4,-4,-4,4,-4,-4,4,-4,-4,-12,-4],[2,-6,10,2,-2,-6,-2,-2,-4,0,-4,0,-4,-4,0,8,2,-2,2,-2,-2,-6,10,-6],[-3,-7,-3,1,-1,-7,-5,7,4,6,4,2,4,-8,-2,-2,-1,-3,7,1,-3,-9,3,-1],[1,3,1,3,-1,5,5,5,1,5,-3,-3,11,-7,-5,-9,0,2,4,-6,4,-4,-2,2],[-1,-1,-1,7,-3,-5,-3,1,-10,-8,-2,4,-6,2,4,4,-1,1,-9,5,5,-1,-1,-5]]};
+</script>
+<script>
+(function () {
+  'use strict';
+  const C = Core, O = C.O;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmtN = n => (n === null || n === undefined ? '–' : Number(n).toLocaleString('en-US'));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('sslab:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('sslab:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  };
+  let toastTimer = null;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1800); }
+  const pill = (ok, yes, no) => `<span class="pill ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${esc(ok ? yes : (no === undefined ? yes : no))}</span>`;
+  const npill = s => `<span class="pill n">${s}</span>`;
+  const lazy = f => { let v; return () => (v === undefined ? (v = f()) : v); };
+
+  // ---------------- copy as Markdown ----------------
+  const MD = {};
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const text = MD[b.dataset.copy]; if (!text) { toast('Nothing to copy yet'); return; }
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove(); toast(ok ? 'Copied as Markdown' : 'Copying is blocked in this view');
+    };
+    try { navigator.clipboard.writeText(text).then(() => toast('Copied as Markdown'), fallback); } catch (err) { fallback(); }
+  });
+  const mdTable = (head, rows) => '| ' + head.join(' | ') + ' |\n|' + head.map(() => '---').join('|') + '|\n' + rows.map(r => '| ' + r.join(' | ') + ' |').join('\n');
+  const plain = s => String(s).replace(/<sub>(.*?)<\/sub>/g, '_$1').replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<[^>]+>/g, '');
+
+  // ---------------- background jobs ----------------
+  const LOCAL = makeHandler(C, BASES);
+  const JOBS = (function () {
+    let w = null, seq = 0; const pending = new Map();
+    try {
+      const src = $('#core-src').textContent + '\n' + $('#handler-src').textContent + '\nconst BASES = ' + JSON.stringify(BASES) + ';\n' +
+        'const H = makeHandler(Core, BASES);\nonmessage = e => { const { id, cmd, args } = e.data; H.run(cmd, args, d => postMessage({ id, type: "progress", data: d })).then(r => postMessage({ id, type: "done", data: r }), err => postMessage({ id, type: "error", error: String((err && err.message) || err) })); };';
+      w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      w.onmessage = e => {
+        const m = e.data, p = pending.get(m.id); if (!p) return;
+        if (m.type === 'progress') { if (p.onProgress) p.onProgress(m.data); return; }
+        pending.delete(m.id); if (m.type === 'error') p.reject(new Error(m.error)); else p.resolve(m.data);
+      };
+      w.onerror = () => { w = null; for (const [id, p] of pending) { pending.delete(id); LOCAL.run(p.cmd, p.args, p.onProgress).then(p.resolve, p.reject); } };
+    } catch (e) { w = null; }
+    return {
+      run(cmd, args, onProgress) {
+        if (!w) return LOCAL.run(cmd, args, onProgress);
+        return new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject, onProgress, cmd, args }); w.postMessage({ id, cmd, args }); });
+      },
+    };
+  })();
+  function progressTo(bar, status) {
+    return d => {
+      if (bar) bar.style.width = Math.max(2, Math.min(100, 100 * (d.frac || 0))) + '%';
+      if (status) status.textContent = d.stage + (d.of ? ` · ${fmtN(d.done)} of ${fmtN(d.of)}` : d.done ? ` · ${fmtN(d.done)}` : '') + '…';
+    };
+  }
+
+  // ---------------- the multiplier t ----------------
+  const okMask = n => (Number.isInteger(n) && n >= 0 && n < 128 ? n : 0);
+  const ST = { mask: okMask(store.get('mask', 0)) };
+  const tInts = () => C.tFromMask(ST.mask);
+  const tRat = () => C.tQ(ST.mask);
+  const tSym = m => (m === 0 ? 's' : m === 127 ? 's̄' : 't');
+  const tbSym = m => (m === 0 ? 's̄' : m === 127 ? 's' : 't̄');
+  const LINESETS = C.LINES.map(l => l.reduce((m, a) => m | (1 << a), 0));
+  function maskKind(m) {
+    if (m === 0) return 'no minus signs (t = s)';
+    if (m === 127) return 'seven minus signs (t = s̄)';
+    if (LINESETS.includes(m)) return 'minus signs on a Fano line';
+    if (LINESETS.includes(127 ^ m)) return 'minus signs off a Fano line';
+    return (C.popc(m) % 2 ? 'odd' : 'even') + ' number of minus signs, other';
+  }
+  const signStr = m => Array.from({ length: 7 }, (_, a) => ((m >> a) & 1 ? '−' : '+')).join('');
+  const multName = m => (m === 0 ? 's' : m === 127 ? 's̄' : 't(' + signStr(m) + ')');
+
+  // Fano plane: i_a at the 7 points, lines {t, t+1, t+3} with arrows a -> b meaning i_a i_b = i_c
+  const H = 138.564, Y0 = 18, CY = Y0 + 2 * H / 3, CR = Y0 + H - CY;
+  const FP = { 3: [100, Y0], 5: [20, Y0 + H], 6: [180, Y0 + H], 2: [60, Y0 + H / 2], 4: [140, Y0 + H / 2], 1: [100, Y0 + H], 0: [100, CY] };
+  function arrow(x, y, dx, dy) {
+    const l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+    const p = (a, b) => (x + a * ux + b * nx).toFixed(1) + ',' + (y + a * uy + b * ny).toFixed(1);
+    return `<path class="ar" d="M${p(5, 0)} L${p(-4, 3.6)} L${p(-4, -3.6)} Z"/>`;
+  }
+  const FANO_LINES = (function () {
+    let s = '';
+    for (const ln of C.LINES) {
+      const set = new Set(ln);
+      if (set.has(1) && set.has(2) && set.has(4) && !set.has(0)) {
+        s += `<circle class="ln" cx="100" cy="${CY.toFixed(2)}" r="${CR.toFixed(2)}"/>`;
+        const ang = a => Math.atan2(FP[a][1] - CY, FP[a][0] - 100), mod = v => ((v % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        for (let k = 0; k < 3; k++) {
+          const p = ln[k], q = ln[(k + 1) % 3], r = ln[(k + 2) % 3];
+          const dq = mod(ang(q) - ang(p)), dr = mod(ang(r) - ang(p));
+          const dir = dq < dr ? 1 : -1, span = dir > 0 ? dq : mod(ang(p) - ang(q)), th = ang(p) + dir * span / 2;
+          s += arrow(100 + CR * Math.cos(th), CY + CR * Math.sin(th), -dir * Math.sin(th), dir * Math.cos(th));
+        }
+      } else {
+        const mid = set.has(0) ? 0 : ln.find(v => v === 1 || v === 2 || v === 4);
+        const [e1, e2] = ln.filter(v => v !== mid);
+        s += `<line class="ln" x1="${FP[e1][0]}" y1="${FP[e1][1].toFixed(2)}" x2="${FP[e2][0]}" y2="${FP[e2][1].toFixed(2)}"/>`;
+        const rots = [ln, [ln[1], ln[2], ln[0]], [ln[2], ln[0], ln[1]]];
+        const fwd = rots.some(r => r[0] === e1 && r[1] === mid && r[2] === e2);
+        const [a, b] = fwd ? [e1, e2] : [e2, e1];
+        for (const [u, v] of [[a, mid], [mid, b]]) {
+          const x = (FP[u][0] + FP[v][0]) / 2, y = (FP[u][1] + FP[v][1]) / 2;
+          s += arrow(x, y, FP[v][0] - FP[u][0], FP[v][1] - FP[u][1]);
+        }
+      }
+    }
+    return s;
+  })();
+  const FANOS = [];
+  function mountFano(el) {
+    el.innerHTML = `<div class="fano"><svg viewBox="0 0 200 176" role="group" aria-label="Fano plane: tap a point to flip the sign of that unit in t"></svg>
+      <div class="expr"></div><div class="meta"></div>
+      <div class="key"><span><i style="background:var(--accent)"></i>+½</span><span><i style="background:var(--warm)"></i>−½</span><span>arrows: i<sub>a</sub>i<sub>b</sub> = i<sub>c</sub></span></div>
+      <div class="row" style="justify-content:center"><button class="btn small" data-set="s">t = s</button><button class="btn small" data-set="sb">t = s̄</button><button class="btn small" data-set="rand">Random t</button></div></div>`;
+    const svg = $('svg', el);
+    const render = () => {
+      let pts = '';
+      for (let a = 0; a < 7; a++) {
+        const [x, y] = FP[a], minus = (ST.mask >> a) & 1;
+        pts += `<g class="pt ${minus ? 'minus' : 'plus'}" data-a="${a}" tabindex="0" role="button" aria-label="i${a}, coefficient ${minus ? 'minus' : 'plus'} one half"><circle cx="${x}" cy="${y.toFixed(2)}" r="13"/><text x="${x - 1}" y="${(y + 4).toFixed(2)}" text-anchor="middle">i<tspan font-size="9" dy="2.5">${a}</tspan></text></g>`;
+      }
+      svg.innerHTML = FANO_LINES + pts;
+      $('.expr', el).textContent = (ST.mask === 0 ? 's = ' : ST.mask === 127 ? 's̄ = ' : 't = ') + C.fmtExpr(tRat());
+      $('.meta', el).innerHTML = `<span>${esc(maskKind(ST.mask))}</span><span>·</span><span>index ${ST.mask} of 128</span>`;
+    };
+    const flip = a => setMask(ST.mask ^ (1 << a));
+    svg.addEventListener('click', e => { const g = e.target.closest('.pt'); if (g) flip(+g.dataset.a); });
+    svg.addEventListener('keydown', e => { const g = e.target.closest('.pt'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(+g.dataset.a); const again = $(`.pt[data-a="${g.dataset.a}"]`, svg); if (again) again.focus(); } });
+    el.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b) return; setMask(b.dataset.set === 's' ? 0 : b.dataset.set === 'sb' ? 127 : Math.floor(Math.random() * 128)); });
+    FANOS.push(render); render();
+  }
+  function setMask(m) {
+    ST.mask = okMask(m); store.set('mask', ST.mask);
+    FANOS.forEach(r => r());
+    const p = PANES[ST.tab]; if (p && p.onT) p.onT();
+    for (const k in PANES) if (k !== ST.tab && PANES[k].stale) PANES[k].stale();
+  }
+
+  // ---------------- L data (main thread) ----------------
+  const SH8 = lazy(() => C.shells(8));
+  const shellList = n => { const A = SH8()[n], out = []; for (let i = 0; i < A.length; i += 8) out.push(Array.from(A.subarray(i, i + 8))); return out; };
+  const ROOTS = lazy(() => shellList(2));
+  const N4 = lazy(() => shellList(4));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const fromY = Y => O.fromInts(Y, 2);
+  const LAT_MAIN = { LO: lazy(() => C.prepLattice(BASES.LO)), LP: lazy(() => C.prepLattice(BASES.LP)) };
+
+  function memberRow(x, t) {
+    const m = C.member(x, t);
+    return [m.L, m.twoL, m.D8, m.Lt, m.Ltb, m.tL, m.tbL];
+  }
+  const memberHead = mask => ['L', '2L', 'D₈', 'L' + tSym(mask), 'L' + tbSym(mask), tSym(mask) + 'L', tbSym(mask) + 'L'];
+  const vcell = x => `<div class="v">${esc(C.fmtExpr(x))}<span class="alt">${esc(C.fmtVec(x))}</span></div>`;
+
+  // ======================================================== MULTIPLY
+  const MUL = {
+    init() {
+      $('#mx').value = store.get('mx', $('#mx').value); $('#my').value = store.get('my', $('#my').value);
+      const chipsX = [['s', 's'], ['s̄', 'sb'], ['t', 't'], ['i₀', 'i0'], ['1', '1'], ['random root', '@root'], ['random norm 4', '@n4']];
+      const chipsY = [['s', 's'], ['s̄', 'sb'], ['t', 't'], ['t̄', 'tb'], ['i₁', 'i1'], ['x', 'x'], ['random root', '@root']];
+      for (const [id, list] of [['mx', chipsX], ['my', chipsY]]) {
+        const box = $(`.chips[data-for="${id}"]`);
+        box.innerHTML = list.map(([l, v]) => `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+        box.addEventListener('click', e => {
+          const b = e.target.closest('button'); if (!b) return; let v = b.dataset.v;
+          if (v === '@root') v = C.fmtExpr(fromY(pick(ROOTS()))); else if (v === '@n4') v = C.fmtExpr(fromY(pick(N4())));
+          $('#' + id).value = v; this.update();
+        });
+        $('#' + id).addEventListener('input', () => this.update());
+      }
+      const units = ['1', 'i₀', 'i₁', 'i₂', 'i₃', 'i₄', 'i₅', 'i₆'];
+      let h = '<tr><th></th>' + units.map(u => `<th>${u}</th>`).join('') + '</tr>';
+      for (let i = 0; i < 8; i++) {
+        h += `<tr><th>${units[i]}</th>`;
+        for (let j = 0; j < 8; j++) { const k = i * 8 + j, sg = C.MS[k]; h += `<td class="${sg < 0 ? 'neg' : ''}">${sg < 0 ? '−' : ''}${units[C.MK[k]]}</td>`; }
+        h += '</tr>';
+      }
+      $('#mtab').innerHTML = h;
+    },
+    show() { this.update(); },
+    onT() { this.update(); },
+    read() {
+      const t = tRat(), env = { t, tb: O.bar(t) };
+      let x = null, y = null;
+      try { x = C.parseOct($('#mx').value, env); $('#mxErr').textContent = ''; } catch (e) { $('#mxErr').textContent = e.message; }
+      if (x) { try { y = C.parseOct($('#my').value, Object.assign({ x }, env)); $('#myErr').textContent = ''; } catch (e) { $('#myErr').textContent = e.message; } }
+      return { x, y, t };
+    },
+    update() {
+      const { x, y, t } = this.read(); if (!x || !y) return;
+      store.set('mx', $('#mx').value); store.set('my', $('#my').value);
+      const ts = tSym(ST.mask);
+      const xy = O.mul(x, y), yx = O.mul(y, x), com = O.sub(xy, yx), asc = O.sub(O.mul(xy, t), O.mul(x, O.mul(y, t)));
+      const rows = [['x', x], ['y', y], ['x·y', xy], ['y·x', yx], ['xy − yx', com], [`(xy)${ts} − x(y${ts})`, asc]];
+      const nx = O.norm(x), ny = O.norm(y), nxy = O.norm(xy);
+      let h = rows.map(([k, v]) => `<div class="k">${esc(k)}</div>${vcell(v)}`).join('');
+      h += `<div class="k">norms</div><div class="v">|x|² = ${C.qstr(nx)}, |y|² = ${C.qstr(ny)}, |xy|² = ${C.qstr(nxy)} ${pill(C.qeq(nxy, C.qmul(nx, ny)), '|xy|² = |x|²|y|²')}</div>`;
+      $('#mulKv').innerHTML = h;
+      MD.mulOut = '**Products** (t = ' + C.fmtExpr(t) + ')\n\n' + mdTable(['', 'value', 'coordinates'], rows.map(([k, v]) => [k, '`' + C.fmtExpr(v) + '`', '`' + C.fmtVec(v) + '`'])) + `\n\n|x|² = ${C.qstr(nx)}, |y|² = ${C.qstr(ny)}, |xy|² = ${C.qstr(nxy)}`;
+      const head = memberHead(ST.mask), items = [['x', x], ['y', y], ['x·y', xy], ['y·x', yx], [ts, t]];
+      const mrows = items.map(([k, v]) => [k, memberRow(v, t)]);
+      $('#mulTable').innerHTML = '<tr><th></th>' + head.map(c => `<th class="c mr">${esc(c)}</th>`).join('') + '</tr>' +
+        mrows.map(([k, r]) => `<tr><td class="mr">${esc(k)}</td>${r.map(b => `<td class="c">${b ? '<span class="yes">✓</span>' : '<span class="nop">·</span>'}</td>`).join('')}</tr>`).join('');
+      MD.mulMem = '**Where they lie**\n\n' + mdTable(['', ...head], mrows.map(([k, r]) => [k, ...r.map(b => (b ? '✓' : '·'))]));
+    },
+  };
+
+  // ======================================================== LEFT & RIGHT
+  const LR = {
+    cache: {},
+    init() {
+      $('#lx').value = store.get('lx', $('#lx').value);
+      const chips = [['random root', '@root'], ['random norm 4', '@n4'], ['A₆ root i₀ − i₁', 'i0 - i1'], ['2', '2'], ['s', 's'], ['i₀', 'i0'], ['x from Multiply', '@mul']];
+      $('#lxChips').innerHTML = chips.map(([l, v]) => `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+      $('#lxChips').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return; let v = b.dataset.v;
+        if (v === '@root') v = C.fmtExpr(fromY(pick(ROOTS()))); else if (v === '@n4') v = C.fmtExpr(fromY(pick(N4()))); else if (v === '@mul') v = $('#mx').value;
+        $('#lx').value = v; this.update();
+      });
+      $('#lx').addEventListener('input', () => this.update());
+      $('#lr128Run').addEventListener('click', () => this.run128());
+    },
+    show() { this.update(); this.lattice(); },
+    onT() { this.update(); this.lattice(); },
+    update() {
+      const t = tRat(), tb = O.bar(t), ts = tSym(ST.mask), tbs = tbSym(ST.mask);
+      let x; try { x = C.parseOct($('#lx').value, { t, tb }); $('#lxErr').textContent = ''; } catch (e) { $('#lxErr').textContent = e.message; return; }
+      store.set('lx', $('#lx').value);
+      const inL = C.inLQ(x);
+      const tx = O.mul(t, x), xt = O.mul(x, t), tbx = O.mul(tb, x), xtb = O.mul(x, tb);
+      const prods = [[ts + '·x', tx], ['x·' + ts, xt], [tbs + '·x', tbx], ['x·' + tbs, xtb]];
+      let h = `<div class="k">x</div><div class="v">${esc(C.fmtExpr(x))} ${inL ? npill('x ∈ L') : '<span class="pill no">x ∉ L</span>'}<span class="alt">${esc(C.fmtVec(x))}</span></div>`;
+      h += prods.map(([k, v]) => `<div class="k">${esc(k)}</div><div class="v">${esc(C.fmtExpr(v))} ${C.inLQ(v) ? '<span class="pill ok">∈ L</span>' : '<span class="pill n">∉ L</span>'}<span class="alt">${esc(C.fmtVec(v))}</span></div>`).join('');
+      const flex = O.eq(O.mul(t, xt), O.mul(tx, t));
+      h += `<div class="k">laws</div><div class="v">${pill(flex, `${ts}(x${ts}) = (${ts}x)${ts}`)} ${pill(O.eq(tx, xt), `${ts}x = x${ts}`, `${ts}x ≠ x${ts}`)}</div>`;
+      $('#lrProdKv').innerHTML = h;
+      MD.lrProd = `**Left and right products** (t = ${C.fmtExpr(t)})\n\n` + mdTable(['', 'value', 'in L'], [['x', '`' + C.fmtExpr(x) + '`', inL ? 'yes' : 'no'], ...prods.map(([k, v]) => [k, '`' + C.fmtExpr(v) + '`', C.inLQ(v) ? 'yes' : 'no'])]);
+
+      const D = v => O.sub(O.mul(t, v), O.mul(v, t));
+      const Dx = D(x), D2 = D(Dx), D3 = D(D2), cubic = O.eq(D3, O.scale(Dx, C.Q(-7)));
+      const y = O.add(O.scale(x, C.Q(7)), D2), z = O.neg(D2);
+      const q = C.qdiv(y[1], t[1]);
+      const yLine = y.slice(1).every((c, k) => C.qeq(c, C.qmul(q, t[k + 1])));
+      const p = C.qdiv(C.qsub(y[0], C.qmul(q, t[0])), C.Q(2));
+      const yInt = yLine && p.d === 1n && q.d === 1n;
+      const sumEps = z.slice(1).reduce((s, c, k) => C.qadd(s, C.qmul(c, C.qmul(t[k + 1], C.Q(2)))), C.q0);
+      const zA6 = C.qzero(z[0]) && C.qzero(sumEps) && C.inLQ(z);
+      const ty = O.eq(O.mul(t, y), O.mul(y, t)), tz = O.eq(O.mul(t, z), O.mul(z, tb));
+      const xp = O.scale(y, C.Q(1, 7)), xm = O.scale(z, C.Q(1, 7));
+      let k = '';
+      k += `<div class="k">Dx</div>${vcell(Dx)}<div class="k">D²x</div>${vcell(D2)}`;
+      k += `<div class="k">D³x</div><div class="v">${esc(C.fmtExpr(D3))} ${pill(cubic, 'D³x = −7·Dx')}</div>`;
+      k += `<div class="k">y = 7x + D²x</div><div class="v">${esc(C.fmtExpr(y))}<span class="alt">${yLine ? `= 2·(${esc(C.qstr(p))}) + (${esc(C.qstr(q))})·${ts}` : 'not on the line ℚ1 + ℚt'} ${pill(yInt, `y ∈ ℤ·2 + ℤ·${ts}`, `y ∉ ℤ·2 + ℤ·${ts}`)}</span></div>`;
+      k += `<div class="k">z = −D²x</div><div class="v">${esc(C.fmtExpr(z))}<span class="alt">${pill(C.qzero(z[0]), 'z∞ = 0')} ${pill(C.qzero(sumEps), 'orthogonal to Im ' + ts)} ${pill(C.inLQ(z), 'z ∈ L')}${zA6 ? ' ' + npill('z ∈ A₆') : ''}</span></div>`;
+      k += `<div class="k">x₊ = y/7</div>${vcell(xp)}<div class="k">x₋ = z/7</div>${vcell(xm)}`;
+      k += `<div class="k">on the parts</div><div class="v">${pill(ty, `${ts}y = y${ts}`)} ${pill(tz, `${ts}z = z${tbs}`)}</div>`;
+      if (!inL) k += `<div class="k"></div><div class="v"><span class="alt">x is not in L, so the identities hold over ℚ but the integrality statements of 36.1 need not.</span></div>`;
+      $('#lrSplitKv').innerHTML = k;
+      MD.lrSplit = `**The split 7x = y + z** (t = ${C.fmtExpr(t)}, x = ${C.fmtExpr(x)})\n\n` + mdTable(['', 'value'], [['Dx', '`' + C.fmtExpr(Dx) + '`'], ['D²x', '`' + C.fmtExpr(D2) + '`'], ['D³x = −7Dx', cubic ? 'yes' : 'no'], ['y = 7x + D²x', '`' + C.fmtExpr(y) + '`' + (yLine ? ` = 2·(${C.qstr(p)}) + (${C.qstr(q)})·${ts}` : '')], ['y ∈ ℤ2 + ℤt', yInt ? 'yes' : 'no'], ['z = −D²x', '`' + C.fmtExpr(z) + '`'], ['z ∈ A₆', zA6 ? 'yes' : 'no'], ['ty = yt; tz = z t̄', (ty ? 'yes' : 'no') + '; ' + (tz ? 'yes' : 'no')]]);
+      this.roots(); this.mod2();
+    },
+    roots() {
+      const mask = ST.mask, T = C.tFromMask(mask), Tb = C.barI(T), ts = tSym(mask), tbs = tbSym(mask), R = ROOTS();
+      const prods = [[ts + 'r', r => C.lmul(T, r)], ['r' + ts, r => C.rmul(r, T)], [tbs + 'r', r => C.lmul(Tb, r)], ['r' + tbs, r => C.rmul(r, Tb)]];
+      const tests = [['L', Y => C.inL2(Y)], ['L' + ts, Y => C.inLt2(Y, T)], ['L' + tbs, Y => C.inLt2(Y, Tb)], [ts + 'L', Y => C.intL2(Y, T)], [tbs + 'L', Y => C.intL2(Y, Tb)], ['2L', Y => C.inL2(Y.map(c => c / 2))]];
+      const rows = prods.map(([nm, f]) => { const imgs = R.map(f); return [nm, tests.map(([, g]) => imgs.filter(g).length)]; });
+      $('#lrRootTable').innerHTML = '<tr><th>product</th>' + tests.map(([n]) => `<th class="n mr">${esc(n)}</th>`).join('') + '</tr>' +
+        rows.map(([nm, cs]) => `<tr><td class="mr">${esc(nm)}</td>${cs.map(c => `<td class="n">${c}</td>`).join('')}</tr>`).join('');
+      const same = R.filter(r => { const a = C.lmul(T, r), b = C.rmul(r, T); return a.every((v, i) => v === b[i]); }).length;
+      const twist = R.filter(r => { const a = C.lmul(T, r), b = C.rmul(r, Tb); return a.every((v, i) => v === b[i]); }).length;
+      $('#lrRootEq').innerHTML = `${npill(`${ts}r = r${ts}: ${same} roots`)} ${npill(`${ts}r = r${tbs}: ${twist} roots (the A₆)`)}`;
+      MD.lrRoots = `**Products over the 240 roots** (t = ${C.fmtExpr(tRat())})\n\n` + mdTable(['product', ...tests.map(([n]) => n)], rows.map(([n, cs]) => [n, ...cs])) + `\n\n${ts}r = r${ts} for ${same} roots; ${ts}r = r${tbs} for ${twist} roots.`;
+    },
+    mod2() {
+      const mask = ST.mask, T = C.tFromMask(mask), Tb = C.barI(T), ts = tSym(mask), tbs = tbSym(mask);
+      const im = f => C.basis2(C.B2.map(b => C.mask2(f(b))));
+      const subs = [[ts + 'L', im(b => C.lmul(T, b))], [tbs + 'L', im(b => C.lmul(Tb, b))], ['L' + ts, im(b => C.rmul(b, T))], ['L' + tbs, im(b => C.rmul(b, Tb))]];
+      const inter = (A, B) => A.length + B.length - C.basis2([...A, ...B]).length;
+      const M = subs.map(([, A]) => subs.map(([, B]) => inter(A, B)));
+      $('#lrMod2Table').innerHTML = '<tr><th></th>' + subs.map(([n]) => `<th class="n mr">${esc(n)}</th>`).join('') + '</tr>' +
+        subs.map(([n], i) => `<tr><td class="mr">${esc(n)}</td>${M[i].map((d, j) => `<td class="n">${i === j ? `<b>${d}</b>` : d}</td>`).join('')}</tr>`).join('');
+      MD.lrMod2 = `**Intersections modulo 2L** (t = ${C.fmtExpr(tRat())})\n\n` + mdTable(['', ...subs.map(([n]) => n)], subs.map(([n], i) => [n, ...M[i]]));
+    },
+    lattice() {
+      const mask = ST.mask, st = $('#lrSplitSt');
+      const render = r => {
+        const NN = r.plus.length - 1, cols = [...Array(NN).keys()].map(i => i + 1).filter(n => n % 2 === 0);
+        $('#lrSplitTable').innerHTML = '<tr><th></th>' + cols.map(n => `<th class="n">N = ${n}</th>`).join('') + '</tr>' +
+          [['Λ₊ (on V₊)', r.plus], ['Λ₋ (on V₋)', r.minus]].map(([nm, th]) => `<tr><td class="mr">${nm}</td>${cols.map(n => `<td class="n">${fmtN(th[n])}</td>`).join('')}</tr>`).join('');
+        st.textContent = mask === 0 ? 'With t = s these are the lattices of Computation 36.5.' : 'V± are taken for this t; the lattice is still Wilson’s.';
+        MD.lrSplitL = `**Λ_O ∩ V±³** (V± for t = ${C.fmtExpr(tRat())})\n\n` + mdTable(['', ...cols.map(n => 'N = ' + n)], [['Λ₊', ...cols.map(n => r.plus[n])], ['Λ₋', ...cols.map(n => r.minus[n])]]);
+      };
+      if (this.cache[mask]) { render(this.cache[mask]); return; }
+      st.textContent = 'Counting…';
+      JOBS.run('splitTheta', { mask, maxNN: 6 }).then(r => { this.cache[mask] = r; if (ST.mask === mask) render(r); }, e => { st.textContent = 'Failed: ' + e.message; });
+    },
+    run128() {
+      const LO = LAT_MAIN.LO(), R = ROOTS(), groups = new Map();
+      const im = f => C.basis2(C.B2.map(b => C.mask2(f(b))));
+      const inter = (A, B) => A.length + B.length - C.basis2([...A, ...B]).length;
+      for (let m = 0; m < 128; m++) {
+        const T = C.tFromMask(m), Tb = C.barI(T);
+        const both = C.B2.every(b => C.inL2(C.lmul(T, b)) && C.inL2(C.rmul(b, T)));
+        const tL = im(b => C.lmul(T, b)), Lt = im(b => C.rmul(b, T)), Ltb = im(b => C.rmul(b, Tb));
+        const same = R.filter(r => { const a = C.lmul(T, r), b = C.rmul(r, T); return a.every((v, i) => v === b[i]); }).length;
+        const tw = R.filter(r => { const a = C.lmul(T, r), b = C.rmul(r, Tb); return a.every((v, i) => v === b[i]); }).length;
+        const Rp = !!C.opMatrix(LO, [0, 1, 2].map(() => ({ side: 'R', T }))).M, Lp = !!C.opMatrix(LO, [0, 1, 2].map(() => ({ side: 'L', T }))).M;
+        const row = [maskKind(m).replace(/ \(t = s̄?\)/, ''), both, inter(tL, Lt), inter(tL, Ltb), same, tw, Rp, Lp];
+        const key = JSON.stringify(row);
+        if (!groups.has(key)) groups.set(key, { row, masks: [] });
+        groups.get(key).masks.push(m);
+      }
+      const G = [...groups.values()].sort((a, b) => a.masks[0] - b.masks[0]);
+      const yn = b => (b ? '<span class="yes">yes</span>' : '<span class="nop">no</span>');
+      $('#lr128Out').innerHTML = `<table><tr><th class="n">t's</th><th>sign pattern</th><th class="c">tL, Lt ⊆ L</th><th class="n">dim tL∩Lt</th><th class="n">dim tL∩Lt̄</th><th class="n">tr = rt</th><th class="n">tr = rt̄</th><th class="c">R<sub>t</sub> on Λ<sub>O</sub></th><th class="c">L<sub>t</sub> on Λ<sub>O</sub></th><th>examples (click to use)</th></tr>` +
+        G.map(g => `<tr><td class="n">${g.masks.length}</td><td>${esc(g.row[0])}</td><td class="c">${yn(g.row[1])}</td><td class="n">${g.row[2]}</td><td class="n">${g.row[3]}</td><td class="n">${g.row[4]}</td><td class="n">${g.row[5]}</td><td class="c">${yn(g.row[6])}</td><td class="c">${yn(g.row[7])}</td><td>${g.masks.slice(0, 4).map(m => `<button class="btn small ghost mono" data-mask="${m}">${esc(signStr(m))}</button>`).join(' ')}${g.masks.length > 4 ? ' …' : ''}</td></tr>`).join('') + '</table>';
+      $$('#lr128Out [data-mask]').forEach(b => b.addEventListener('click', () => setMask(+b.dataset.mask)));
+      MD.lr128 = '**All 128 multipliers t = ½(−1 ± i₀ ± … ± i₆)**\n\n' + mdTable(['count', 'sign pattern', 'tL, Lt ⊆ L', 'dim tL∩Lt', 'dim tL∩Lt̄', 'tr = rt', 'tr = rt̄', 'R_t on Λ_O', 'L_t on Λ_O'],
+        G.map(g => [g.masks.length, g.row[0], g.row[1] ? 'yes' : 'no', g.row[2], g.row[3], g.row[4], g.row[5], g.row[6] ? 'yes' : 'no', g.row[7] ? 'yes' : 'no']));
+    },
+  };
+
+  // ======================================================== CODE MAP
+  const CODES = {
+    n: 3, side: 'R', maxNN: 6, sel: null, result: null, list: null, dirty: true, running: false,
+    init() {
+      const seg = (id, key, after) => {
+        $('#' + id).addEventListener('click', e => {
+          const b = e.target.closest('button'); if (!b) return;
+          $$('#' + id + ' button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+          this[key] = key === 'side' ? b.dataset.v : +b.dataset.v; after();
+        });
+      };
+      seg('cN', 'n', () => this.setN(this.n));
+      seg('cSide', 'side', () => { this.markDirty(); this.check(); });
+      seg('cMax', 'maxNN', () => this.markDirty());
+      $('#cRun').addEventListener('click', () => this.run());
+      $('#cWilson').addEventListener('click', () => this.pickCode(3, [7]));
+      $('#cSame').addEventListener('click', () => this.pickCode(3, []));
+      $('#cRand').addEventListener('click', () => this.random(8));
+      $('#cRand2').addEventListener('click', () => this.random(4));
+      this.list = C.allCodes(3);
+      this.sel = this.list.findIndex(c => c.words.join(',') === '0,7');
+      this.inputs(true);
+    },
+    setN(n) {
+      this.n = n; this.sel = null; this.list = C.allCodes(n);
+      $$('#cN button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === n ? 'true' : 'false'));
+      if (n === 4 && this.maxNN > 4) this.setMax(4);
+      if (n === 3) this.sel = this.list.findIndex(c => c.words.join(',') === '0,7');
+      this.result = null; this.dirty = true; $('#cSt').textContent = ''; $('#cProg').style.width = '0';
+      $('#cNLab').textContent = n;
+      $('#cTable').innerHTML = `<p class="sub">${n === 4 ? 'Press Run. Length 4 takes a few seconds.' : 'Running…'}</p>`;
+      this.inputs();
+      if (n <= 3) this.run();
+    },
+    setMax(v) { this.maxNN = v; $$('#cMax button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === v ? 'true' : 'false')); },
+    show() { if (this.dirty && this.n <= 3) this.run(); else this.check(); },
+    onT() { this.markDirty(); if (this.n <= 3) this.run(); this.check(); },
+    stale() { this.markDirty(); },
+    markDirty() { this.dirty = true; if (!this.running) $('#cSt').textContent = this.result ? 'Settings changed; press Run.' : ''; },
+    run() {
+      if (this.running) { this.again = true; return; }
+      this.running = true; $('#cRun').disabled = true; $('#cProg').style.width = '2%'; $('#cSt').textContent = 'Running…';
+      const args = { n: this.n, maxNN: this.n === 4 ? Math.min(this.maxNN, 6) : this.maxNN, mask: ST.mask, side: this.side };
+      const t0 = performance.now();
+      JOBS.run('codes', args, progressTo($('#cProg'), $('#cSt'))).then(r => {
+        this.running = false; $('#cRun').disabled = false;
+        if (this.again || r.n !== this.n) { this.again = false; this.run(); return; }
+        this.result = r; this.dirty = false;
+        $('#cSt').textContent = `Done in ${((performance.now() - t0) / 1000).toFixed(1)} s.`; $('#cProg').style.width = '100%';
+        this.render();
+      }, e => { this.running = false; $('#cRun').disabled = false; $('#cSt').textContent = 'Failed: ' + e.message; });
+    },
+    lattName(r, n) {
+      if (r.roots === 0) return n === 3 ? 'Leech' : n === 4 ? 'rootless: extremal, minimum N = 4' : 'rootless';
+      if (n === 3 && r.system === 'E₈³') return 'E₈³ (Niemeier)';
+      if (n === 2 && r.system === 'D₁₆') return 'D₁₆⁺';
+      return r.system + (r.parts.reduce((a, p) => a + p.rank, 0) === 8 * n ? '' : ' + rootless part');
+    },
+    render() {
+      const r = this.result, n = r.n, NN = r.maxNN;
+      $('#cNLab').textContent = n;
+      const evens = [...Array(NN).keys()].map(i => i + 1).filter(k => k % 2 === 0);
+      const odds = [...Array(NN).keys()].map(i => i + 1).filter(k => k % 2 === 1);
+      const wordsOf = c => (c.words.length <= 8 ? c.words : c.gens).map(w => C.wordStr(w, n)).join(' ');
+      let h = `<table><tr><th>code C</th><th class="n">codes</th><th class="n">dim</th>${evens.map(k => `<th class="n">N = ${k}</th>`).join('')}<th class="c">odd N</th><th>roots</th><th>lattice</th></tr>`;
+      r.rows.forEach((row, i) => {
+        const oddOk = odds.every(k => row.theta[k] === 0);
+        h += `<tr class="click${i === this.sel ? ' sel' : ''}${row.roots === 0 ? ' hit' : ''}" data-i="${i}"><td class="mono">${esc(wordsOf(row))}</td><td class="n">${row.count}</td><td class="n">${row.gens.length}</td>${evens.map(k => `<td class="n">${fmtN(row.theta[k])}</td>`).join('')}<td class="c">${oddOk ? '<span class="yes">0</span>' : '<span class="no">≠ 0</span>'}</td><td class="mr">${row.roots ? fmtN(row.roots) + ' · ' + esc(row.system) : '0'}</td><td>${esc(this.lattName(row, n))}</td></tr>`;
+      });
+      h += '</table>';
+      const tot = r.rows.reduce((a, x) => a + x.count, 0), rootless = r.rows.filter(x => x.roots === 0).reduce((a, x) => a + x.count, 0);
+      h += `<p class="note">${tot} codes in ${r.rows.length} permutation classes; ${rootless} of them give a rootless lattice. Structure: ${r.side === 'R' ? 'right' : 'left'} multiplication by ${esc(multName(r.mask))}.</p>`;
+      $('#cTable').innerHTML = h;
+      $$('#cTable tr.click').forEach(tr => tr.addEventListener('click', () => { this.sel = +tr.dataset.i; $$('#cTable tr.click').forEach(x => x.classList.toggle('sel', x === tr)); this.inputs(); }));
+      MD.cTableCard = `**Code map Λ(C), length ${n}** (${r.side === 'R' ? 'right' : 'left'} multiplication by ${multName(r.mask)})\n\n` +
+        mdTable(['C', 'codes', 'dim', ...evens.map(k => 'N = ' + k), 'roots', 'lattice'], r.rows.map(x => [wordsOf(x), x.count, x.gens.length, ...evens.map(k => x.theta[k]), x.roots ? x.roots + ' ' + x.system : 0, this.lattName(x, n)]));
+    },
+    pickCode(n, gens) {
+      if (this.n !== n) this.setN(n);
+      const words = C.codewords(gens).join(',');
+      this.sel = this.list.findIndex(c => c.words.join(',') === words);
+      if (this.result && this.result.n === n) $$('#cTable tr.click').forEach(x => x.classList.toggle('sel', +x.dataset.i === this.sel));
+      this.inputs();
+    },
+    code() { return this.list[this.sel] || this.list[0]; },
+    inputs(initial) {
+      const n = this.n, prev = store.get('cvec' + n, null);
+      const defaults = n === 3 ? ['2i0 + 2i1', '0', '0'] : Array.from({ length: n }, (_, i) => (i ? '0' : '2i0 + 2i1'));
+      const vals = (initial && prev && prev.length === n) ? prev : defaults;
+      $('#cInputs').innerHTML = Array.from({ length: n }, (_, i) => `<label class="f" for="cv${i}">slot ${i + 1}</label><input type="text" id="cv${i}" spellcheck="false" autocomplete="off" value="${esc(vals[i])}">`).join('');
+      $$('#cInputs input').forEach(inp => inp.addEventListener('input', () => this.check()));
+      this.check();
+    },
+    labelBases() {
+      const T = tInts(), side = this.side;
+      const bu = C.basis2(C.B2.map(b => C.labelU(b, T, side))), bv = C.basis2(C.B2.map(b => C.labelV(b, T, side)));
+      const coords = (m, B) => B.map(b => { const hb = 31 - Math.clz32(b); if ((m >>> hb) & 1) { m ^= b; return 1; } return 0; }).join('');
+      return { u: m => coords(m, bu), v: m => coords(m, bv) };
+    },
+    check() {
+      const n = this.n, code = this.code(), t = tRat(), tb = O.bar(t), ts = tSym(ST.mask), tbs = tbSym(ST.mask);
+      const dual = C.dual(code.gens, n);
+      const sideTxt = this.side === 'R' ? `right multiplication: x mod ${ts} means x in L/L${ts}` : `left multiplication: x mod ${ts} means x in L/${ts}L`;
+      $('#cCodeLab').innerHTML = `Code <span class="mono">${esc(code.words.map(w => C.wordStr(w, n)).join(' '))}</span> (dimension ${code.gens.length}); ${esc(sideTxt)}.`;
+      const xs = [];
+      for (let i = 0; i < n; i++) {
+        const el = $('#cv' + i); if (!el) return;
+        try { xs.push(C.parseOct(el.value, { t, tb })); } catch (e) { $('#cVecOut').innerHTML = `<p class="err">slot ${i + 1}: ${esc(e.message)}</p>`; return; }
+      }
+      store.set('cvec' + n, $$('#cInputs input').map(i => i.value));
+      const allL = xs.every(C.inLQ);
+      if (!allL) { $('#cVecOut').innerHTML = `<p class="err">Every slot must lie in L. Not in L: ${xs.map((x, i) => (C.inLQ(x) ? null : 'slot ' + (i + 1))).filter(Boolean).join(', ')}.</p>`; MD.cVec = ''; return; }
+      const T = tInts(), lb = this.labelBases();
+      const Ys = xs.map(x => x.map(c => Number(C.qmul(c, C.Q(2)).n)));
+      const U = Ys.map(Y => C.labelU(Y, T, this.side)), V = Ys.map(Y => C.labelV(Y, T, this.side));
+      const conds = [];
+      for (const h of dual) { let x = 0; const pos = []; for (let i = 0; i < n; i++) if ((h >> i) & 1) { x ^= U[i]; pos.push(i + 1); } conds.push({ txt: pos.length === 1 ? `slot ${pos[0]} ≡ 0 mod ${ts}` : `mod ${ts}: slots ${pos.join(' + ')} sum to 0`, ok: x === 0 }); }
+      for (const g of code.gens) { let x = 0; const pos = []; for (let i = 0; i < n; i++) if ((g >> i) & 1) { x ^= V[i]; pos.push(i + 1); } conds.push({ txt: pos.length === 1 ? `slot ${pos[0]} ≡ 0 mod ${tbs}` : `mod ${tbs}: slots ${pos.join(' + ')} sum to 0`, ok: x === 0 }); }
+      const inside = conds.every(c => c.ok);
+      const NN = xs.reduce((s, x) => C.qadd(s, O.norm(x)), C.q0); const Nv = C.qdiv(NN, C.Q(2));
+      let h = '<div class="tw"><table><tr><th>slot</th><th>x<sub>i</sub></th><th class="n">|x<sub>i</sub>|²</th><th class="c">mod ' + ts + '</th><th class="c">mod ' + tbs + '</th></tr>' +
+        xs.map((x, i) => `<tr><td class="n">${i + 1}</td><td class="mono">${esc(C.fmtExpr(x))}</td><td class="n">${C.qstr(O.norm(x))}</td><td class="c mono">${lb.u(U[i])}</td><td class="c mono">${lb.v(V[i])}</td></tr>`).join('') + '</table></div>';
+      h += '<div class="chips" style="margin-top:8px">' + (conds.length ? conds.map(c => pill(c.ok, c.txt)).join(' ') : npill('no conditions')) + '</div>';
+      let wil = '';
+      if (n === 3 && this.side === 'R' && (code.words.join(',') === '0,7' || code.words.join(',') === '0')) {
+        const [a, b, c] = xs, sum = O.add(O.add(a, b), c);
+        const P = [O.add(a, b), O.add(b, c), O.add(c, a)].map(v => C.member(v, t).Lt);
+        const tri = code.words.join(',') === '0,7' ? C.member(sum, t).Ltb : C.member(sum, t).Lt;
+        wil = `<p class="sub" style="margin-top:8px">${code.words.join(',') === '0,7' ? "Wilson's rule" : 'Same bar'}: ${pill(P[0], `x+y ∈ L${ts}`)} ${pill(P[1], `y+z ∈ L${ts}`)} ${pill(P[2], `z+x ∈ L${ts}`)} ${pill(tri, `x+y+z ∈ L${code.words.join(',') === '0,7' ? tbs : ts}`)}</p>`;
+      }
+      h += wil + `<div class="verdict" style="margin-top:10px"><span class="big">${inside ? 'in' : 'not in'} Λ(C)</span><span class="mr">N = ½Σ|x<sub>i</sub>|² = ${C.qstr(Nv)}</span></div>`;
+      $('#cVecOut').innerHTML = h;
+      MD.cVec = `**Vector checker**: code ${code.words.map(w => C.wordStr(w, n)).join(' ')}, ${this.side === 'R' ? 'right' : 'left'} multiplication by ${multName(ST.mask)}\n\n` +
+        mdTable(['slot', 'x_i', '|x_i|²', 'mod t', 'mod t̄'], xs.map((x, i) => [i + 1, '`' + C.fmtExpr(x) + '`', C.qstr(O.norm(x)), lb.u(U[i]), lb.v(V[i])])) +
+        '\n\n' + conds.map(c => (c.ok ? '✓ ' : '✗ ') + c.txt).join('\n') + `\n\nResult: ${inside ? 'in' : 'not in'} Λ(C), N = ${C.qstr(Nv)}`;
+    },
+    random(total) {
+      const n = this.n, code = this.code(), T = tInts(), side = this.side, dual = C.dual(code.gens, n);
+      const sh = SH8(), parts = [0, 2, 4, 6, 8].filter(k => k <= total);
+      const comps = []; (function rec(k, rem, cur) { if (k === n) { if (rem === 0) comps.push(cur.slice()); return; } for (const a of parts) if (a <= rem) { cur.push(a); rec(k + 1, rem - a, cur); cur.pop(); } })(0, total, []);
+      const vecOf = (k, i) => (k === 0 ? [0, 0, 0, 0, 0, 0, 0, 0] : Array.from(sh[k].subarray(8 * i, 8 * i + 8)));
+      const ok = (U, V) => dual.every(h => { let x = 0; for (let i = 0; i < n; i++) if ((h >> i) & 1) x ^= U[i]; return x === 0; }) && code.gens.every(g => { let x = 0; for (let i = 0; i < n; i++) if ((g >> i) & 1) x ^= V[i]; return x === 0; });
+      for (let tries = 0; tries < 400; tries++) {
+        const comp = pick(comps), Ys = [], U = [], V = [];
+        for (let i = 0; i < n - 1; i++) { const k = comp[i]; const Y = vecOf(k, k ? Math.floor(Math.random() * (sh[k].length / 8)) : 0); Ys.push(Y); U.push(C.labelU(Y, T, side)); V.push(C.labelV(Y, T, side)); }
+        const k = comp[n - 1], cnt = k ? sh[k].length / 8 : 1, start = Math.floor(Math.random() * cnt);
+        for (let j = 0; j < cnt; j++) {
+          const Y = vecOf(k, (start + j) % cnt), u = C.labelU(Y, T, side), v = C.labelV(Y, T, side);
+          if (ok([...U, u], [...V, v])) {
+            if (Ys.concat([Y]).every(y => y.every(c => c === 0))) continue;
+            [...Ys, Y].forEach((y, i) => { $('#cv' + i).value = C.fmtExpr(fromY(y)); });
+            this.check(); return;
+          }
+        }
+      }
+      toast(total === 4 ? 'This lattice has no roots' : 'No vector found; try again');
+    },
+  };
+
+  // ======================================================== STRUCTURES
+  const STRUCT = {
+    lat: 'LO', slots: [{ side: 'R', mask: 0 }, { side: 'R', mask: 0 }, { side: 'R', mask: 0 }], last: null, scan: null, totals: null, busy: false,
+    init() {
+      $('#sLat').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        $$('#sLat button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        this.lat = b.dataset.v; this.last = null; this.scan = null; this.totals = null; $('#sScanOut').innerHTML = ''; $('#sScanSt').textContent = ''; $('#sIdAll').disabled = true;
+        this.latNote(); this.update(); this.renderResult();
+      });
+      const presets = [['R<sub>s</sub>', 'R', 0], ['L<sub>s</sub>', 'L', 0], ['R<sub>s̄</sub>', 'R', 127], ['L<sub>s̄</sub>', 'L', 127], ['R<sub>t</sub> from the picker', 'R', -1], ['L<sub>t</sub> from the picker', 'L', -1]];
+      $('#sPresets').innerHTML = presets.map(([l], i) => `<button type="button" data-i="${i}">${l}</button>`).join('');
+      $('#sPresets').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return; const [, s, m] = presets[+b.dataset.i];
+        const mask = m < 0 ? ST.mask : m; this.slots = [0, 1, 2].map(() => ({ side: s, mask })); this.renderSlots(); this.update();
+      });
+      $('#sSlots').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return; const k = +b.closest('[data-slot]').dataset.slot;
+        if (b.dataset.side) this.slots[k].side = b.dataset.side; else if (b.dataset.bit) this.slots[k].mask ^= 1 << +b.dataset.bit;
+        this.renderSlots(); this.update();
+      });
+      $('#sIdentify').addEventListener('click', () => this.identify());
+      $('#sScanRun').addEventListener('click', () => this.runScan());
+      $('#sIdAll').addEventListener('click', () => this.identifyAll());
+      this.latNote(); this.renderSlots(); this.renderNebe([]);
+    },
+    show() { this.update(); },
+    latNote() {
+      $('#sLatNote').innerHTML = this.lat === 'LO' ? "Wilson's Λ<sub>O</sub> = {(x,y,z) ∈ L³ : x+y, y+z, z+x ∈ Ls; x+y+z ∈ Ls̄}." : 'Λ′ = {x ∈ Λ<sub>O</sub> : ⟨x,y<sub>1</sub>⟩, ⟨x,y<sub>2</sub>⟩ ∈ ℤ} + ℤy<sub>1</sub> + ℤy<sub>2</sub>, the Leech lattice of Theorem 29.4 whose right structure gives Nebe’s extremal lattice.';
+    },
+    opLabel(o) { return o.side === 'R' ? 'x·' + multName(o.mask) : multName(o.mask) + '·x'; },
+    renderSlots() {
+      const names = ['x', 'y', 'z'];
+      $('#sSlots').innerHTML = this.slots.map((o, k) => `<div class="slot" data-slot="${k}"><span class="nm">${names[k]} ↦</span><div>
+        <div class="row"><span class="seg"><button data-side="R" aria-pressed="${o.side === 'R'}">right</button><button data-side="L" aria-pressed="${o.side === 'L'}">left</button></span><span class="mono" style="color:var(--muted)">${esc(this.opLabel(o).replace('x', names[k]))}</span></div>
+        <div class="signs" style="margin-top:6px">${Array.from({ length: 7 }, (_, a) => `<button data-bit="${a}" class="${(o.mask >> a) & 1 ? 'minus' : ''}" aria-label="i${a} sign ${(o.mask >> a) & 1 ? 'minus' : 'plus'}">${(o.mask >> a) & 1 ? '−' : '+'}i<sub>${a}</sub></button>`).join('')}</div></div></div>`).join('');
+    },
+    ops() { return this.slots.map(o => ({ side: o.side, T: C.tFromMask(o.mask) })); },
+    update() {
+      const L = LAT_MAIN[this.lat](), r = C.opMatrix(L, this.ops());
+      let h = `<div class="k">A</div><div class="v">${esc(this.slots.map((o, k) => this.opLabel(o).replace('x', 'xyz'[k])).join(', '))}</div>`;
+      if (!r.M) {
+        h += `<div class="k">verdict</div><div class="v"><span class="pill no">✗ does not preserve ${this.lat === 'LO' ? 'Λ_O' : 'Λ′'}</span><span class="alt">its matrix on a basis has denominators up to ${r.den}</span></div>`;
+        $('#sIdentify').disabled = true;
+      } else {
+        const M = r.M, M2 = C.matMul(M, M), quad = M2.every((row, i) => row.every((v, j) => v + M[i][j] + 2 * (i === j) === 0));
+        const MT = M[0].map((_, j) => M.map(rw => rw[j])), Hm = C.matMul(C.matMul(M, L.G), MT), herm = Hm.every((row, i) => row.every((v, j) => v === 2 * L.G[i][j]));
+        h += `<div class="k">verdict</div><div class="v">${pill(true, 'preserves ' + (this.lat === 'LO' ? 'Λ_O' : 'Λ′'))} ${pill(quad, 'A² + A + 2 = 0')} ${pill(herm, '⟨Ax, Ay⟩ = 2⟨x, y⟩')}</div>`;
+        h += `<div class="k">matrix</div><div class="v">integral on a ℤ-basis (24 × 24); rank of ΛA/2Λ: ${C.basis2(C.rowMasks(M)).length}</div>`;
+        $('#sIdentify').disabled = false;
+      }
+      $('#sOpKv').innerHTML = h;
+      MD.sOp = `**Operator** on ${this.lat === 'LO' ? 'Λ_O' : 'Λ′'}: ${this.slots.map((o, k) => this.opLabel(o).replace('x', 'xyz'[k])).join(', ')} — ${r.M ? 'preserves the lattice' : 'does not preserve the lattice (denominators ' + r.den + ')'}`;
+      if (this.last && JSON.stringify(this.last.key) !== JSON.stringify(this.key())) { this.last = null; this.renderResult(); $('#sSt').textContent = ''; $('#sProg').style.width = '0'; }
+    },
+    key() { return [this.lat, this.slots]; },
+    identify() {
+      if (this.busy) return; this.busy = true; $('#sIdentify').disabled = true; $('#sSt').textContent = 'Running…'; $('#sProg').style.width = '2%';
+      const key = JSON.parse(JSON.stringify(this.key())), t0 = performance.now();
+      JOBS.run('identify', { lattice: this.lat, ops: this.ops() }, progressTo($('#sProg'), $('#sSt'))).then(r => {
+        this.busy = false; $('#sIdentify').disabled = false; $('#sProg').style.width = '100%';
+        $('#sSt').textContent = `Done in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
+        this.last = { key, r }; this.renderResult();
+      }, e => { this.busy = false; $('#sIdentify').disabled = false; $('#sSt').textContent = 'Failed: ' + e.message; });
+    },
+    renderResult() {
+      if (!this.last) { $('#sResOut').innerHTML = '<p class="sub">Press “Identify the structure”. The first run enumerates the 196560 minimal vectors (a second or two).</p>'; this.renderNebe([]); MD.sRes = ''; return; }
+      const r = this.last.r;
+      if (!r.preserves) { $('#sResOut').innerHTML = '<p class="sub">This operator does not preserve the lattice, so it is not a structure on it.</p>'; return; }
+      const rows = r.rows, row = rows.length ? C.NEBE.find(x => x[0] === rows[0]) : null;
+      const maxCount = Math.max(...r.hist.map(([, c]) => c));
+      let h = `<div class="verdict"><span class="big">${fmtN(r.total)}</span><span>vectors of norm 6 in Γ(A)</span>${rows.length ? `<span class="pill a">Nebe row ${rows.join(' or ')}: ${esc(row[1])}${row[0] === 1 ? ', the extremal lattice' : ''}</span>` : '<span class="pill no">matches no row of Table 1</span>'}</div>`;
+      h += `<div class="kv" style="margin-top:12px"><div class="k">minimal vectors</div><div class="v">${fmtN(r.nMins)} of norm 4 in Λ</div>`;
+      h += `<div class="k">Λ / ΛA</div><div class="v">𝔽₂^${r.ku} (and Λ/ΛĀ = 𝔽₂^${r.kv}); zero class holds ${r.zeroClass} minimal vectors; ${r.sizes.filter(([s]) => s > 0).map(([s, c]) => `${fmtN(c)} classes of ${s}`).join(', ')}</div>`;
+      if (r.dimRs !== undefined) h += `<div class="k">against R<sub>s</sub></div><div class="v">dim (ΛA ∩ ΛR<sub>s</sub>)/2Λ = ${r.dimRs}; dim (ΛA ∩ ΛR<sub>s̄</sub>)/2Λ = ${r.dimRsb} (each of ΛA/2Λ, ΛR<sub>s</sub>/2Λ has dimension ${r.dimA})</div>`;
+      h += '</div><h3>Contribution of each non-zero class</h3><p class="sub">For a class u, the number of norm-6 triples (a, b, c) with all three in u. The bars count classes.</p><div class="bars">' +
+        r.hist.map(([v, c]) => `<span class="mono">${fmtN(v)}</span><span class="b" style="width:${(100 * c / maxCount).toFixed(1)}%"></span><span>${fmtN(c)} classes</span>`).join('') + '</div>';
+      h += `<p class="note">Check: ${r.hist.map(([v, c]) => `${fmtN(c)} × ${fmtN(v)}`).join(' + ')} = ${fmtN(r.hist.reduce((a, [v, c]) => a + v * c, 0))}.</p>`;
+      $('#sResOut').innerHTML = h; this.renderNebe(rows);
+      const L = this.last.key;
+      MD.sRes = `**Γ(A) = P_b ⊗ (Λ, A)** on ${L[0] === 'LO' ? 'Λ_O' : 'Λ′'}, A = ${L[1].map((o, k) => this.opLabel(o).replace('x', 'xyz'[k])).join(', ')}\n\n` +
+        `- norm-6 vectors: ${r.total}${rows.length ? ` → Nebe row ${rows.join('/')} (${row[1]})` : ' (no row matches)'}\n- Λ/ΛA = F2^${r.ku}; zero class ${r.zeroClass}; ${r.sizes.filter(([s]) => s > 0).map(([s, c]) => `${c} classes of ${s}`).join(', ')}\n` +
+        (r.dimRs !== undefined ? `- dim(ΛA ∩ ΛR_s)/2Λ = ${r.dimRs}, dim(ΛA ∩ ΛR_s̄)/2Λ = ${r.dimRsb}\n` : '') +
+        `- per-class contributions: ${r.hist.map(([v, c]) => `${c} × ${v}`).join(' + ')}`;
+    },
+    renderNebe(hits) {
+      $('#sNebeTable').innerHTML = '<tr><th class="n">no.</th><th>Aut<sub>ℤ[α]</sub></th><th class="n">norm-6 vectors of Γ</th></tr>' +
+        C.NEBE.map(([no, g, c]) => `<tr class="${hits.includes(no) ? 'hit' : ''}"><td class="n">${no}</td><td class="mr">${esc(g)}</td><td class="n">${c ? '2 · ' + fmtN(c / 2) : '0 (extremal)'}</td></tr>`).join('');
+    },
+    runScan() {
+      if (this.busy) return; this.busy = true; $('#sScanRun').disabled = true;
+      const lat = this.lat, t0 = performance.now();
+      JOBS.run('scan', { lattice: lat }, progressTo($('#sScanProg'), $('#sScanSt'))).then(r => {
+        this.busy = false; $('#sScanRun').disabled = false; $('#sScanProg').style.width = '100%';
+        $('#sScanSt').textContent = `${fmtN(r.ops.length)} of 16,777,216 operators preserve ${lat === 'LO' ? 'Λ_O' : 'Λ′'} (${((performance.now() - t0) / 1000).toFixed(1)} s).`;
+        this.scan = r; this.totals = null; $('#sIdAll').disabled = !r.ops.length; this.renderScan();
+      }, e => { this.busy = false; $('#sScanRun').disabled = false; $('#sScanSt').textContent = 'Failed: ' + e.message; });
+    },
+    identifyAll() {
+      if (this.busy || !this.scan) return; this.busy = true; $('#sIdAll').disabled = true; $('#sScanRun').disabled = true;
+      const t0 = performance.now();
+      JOBS.run('identifyAll', { lattice: this.scan.lattice, list: this.scan.ops }, progressTo($('#sScanProg'), $('#sScanSt'))).then(r => {
+        this.busy = false; $('#sIdAll').disabled = false; $('#sScanRun').disabled = false; $('#sScanProg').style.width = '100%';
+        this.totals = r.totals; $('#sScanSt').textContent = `Identified ${fmtN(r.totals.length)} structures in ${((performance.now() - t0) / 1000).toFixed(1)} s.`; this.renderScan();
+      }, e => { this.busy = false; $('#sIdAll').disabled = false; $('#sScanRun').disabled = false; $('#sScanSt').textContent = 'Failed: ' + e.message; });
+    },
+    renderScan() {
+      const r = this.scan; if (!r) { $('#sScanOut').innerHTML = ''; return; }
+      const lab = (c, k) => { const o = C.choice(c), v = 'xyz'[k]; return o.side === 'R' ? v + '·' + multName(o.mask) : multName(o.mask) + '·' + v; };
+      const groups = new Map();
+      r.ops.forEach((cs, i) => { const sides = cs.map(c => C.choice(c).side).join(''); const tot = this.totals ? this.totals[i] : null; const k = sides + '|' + tot; if (!groups.has(k)) groups.set(k, { sides, tot, n: 0 }); groups.get(k).n++; });
+      let h = '<h3>Summary</h3><div class="tw"><table><tr><th>sides (x, y, z)</th><th class="n">operators</th><th class="n">norm-6 count</th><th>Nebe row</th></tr>' +
+        [...groups.values()].map(g => `<tr><td class="mono">${g.sides.split('').map(s => (s === 'R' ? 'right' : 'left')).join(', ')}</td><td class="n">${fmtN(g.n)}</td><td class="n">${g.tot === null ? '–' : fmtN(g.tot)}</td><td>${g.tot === null ? '–' : C.nebeRows(g.tot).join(', ') || 'none'}</td></tr>`).join('') + '</table></div>';
+      h += `<h3>Operators</h3><p class="sub">Click a row to load it into the builder.</p><div class="tw scroll"><table><tr><th class="n">#</th><th>x ↦</th><th>y ↦</th><th>z ↦</th><th class="n">norm-6</th></tr>` +
+        r.ops.map((cs, i) => `<tr class="click" data-i="${i}"><td class="n">${i + 1}</td>${cs.map((c, k) => `<td class="mono">${esc(lab(c, k))}</td>`).join('')}<td class="n">${this.totals ? fmtN(this.totals[i]) : '–'}</td></tr>`).join('') + '</table></div>';
+      $('#sScanOut').innerHTML = h;
+      $$('#sScanOut tr.click').forEach(tr => tr.addEventListener('click', () => {
+        const cs = r.ops[+tr.dataset.i]; this.slots = cs.map(c => { const o = C.choice(c); return { side: o.side, mask: o.mask }; });
+        this.renderSlots(); this.update(); toast('Loaded operator ' + (+tr.dataset.i + 1));
+      }));
+      MD.sScan = `**Slot-wise operators preserving ${r.lattice === 'LO' ? 'Λ_O' : 'Λ′'}**: ${r.ops.length} of 256³\n\n` + mdTable(['sides', 'operators', 'norm-6', 'Nebe row'], [...groups.values()].map(g => [g.sides, g.n, g.tot === null ? '–' : g.tot, g.tot === null ? '–' : C.nebeRows(g.tot).join(', ')])) +
+        '\n\nOperators (x ↦, y ↦, z ↦):\n' + r.ops.slice(0, 60).map(cs => '- ' + cs.map((c, k) => lab(c, k)).join(', ')).join('\n') + (r.ops.length > 60 ? `\n- … ${r.ops.length - 60} more` : '');
+    },
+  };
+
+  // ======================================================== CHECKS
+  const CHECKS = {
+    list: null,
+    init() {
+      const S = C.tFromMask(0), Sb = C.barI(S);
+      const eqv = (a, b) => a.every((v, i) => v === b[i]);
+      const job = (cmd, args) => JOBS.run(cmd, args);
+      this.list = [
+        { ref: '§23', label: "Wilson's table: i_t i_{t+1} = i_{t+3}; alternative, Moufang and |xy|² = |x|²|y|² on 200 random triples", quick: true, run() {
+          const u = k => O.unit(1 + k); let ok = [...Array(7).keys()].every(t => O.eq(O.mul(u(t), u((t + 1) % 7)), u((t + 3) % 7)));
+          const rnd = () => Array.from({ length: 8 }, () => C.Q(Math.floor(Math.random() * 9) - 4, 1 + Math.floor(Math.random() * 4)));
+          let nonassoc = false;
+          for (let k = 0; k < 200 && ok; k++) { const a = rnd(), b = rnd(), c = rnd();
+            ok = O.eq(O.mul(O.mul(a, a), b), O.mul(a, O.mul(a, b))) && O.eq(O.mul(O.mul(a, b), b), O.mul(a, O.mul(b, b))) && O.eq(O.mul(O.mul(a, b), O.mul(c, a)), O.mul(O.mul(a, O.mul(b, c)), a)) && C.qeq(O.norm(O.mul(a, b)), C.qmul(O.norm(a), O.norm(b)));
+            if (!O.eq(O.mul(O.mul(a, b), c), O.mul(a, O.mul(b, c)))) nonassoc = true; }
+          return { ok: ok && nonassoc, detail: nonassoc ? 'and not associative' : '' }; } },
+        { ref: '27.1', label: 's² + s + 2 = 0 and s s̄ = 2', quick: true, run() { const s = C.S.s; return { ok: O.isZero(O.add(O.add(O.mul(s, s), s), O.scale(O.unit(0), C.Q(2)))) && C.fmtExpr(O.mul(s, C.S.sb)) === '2' }; } },
+        { ref: '§23', label: 'Shells of L: 240, 2160, 6720, 17520 vectors with |x|² = 2, 4, 6, 8', quick: true, run() { const sh = SH8(); const c = [2, 4, 6, 8].map(n => sh[n].length / 8); return { ok: c.join() === '240,2160,6720,17520', detail: c.join(', ') }; } },
+        { ref: '36.1', label: 'sL ⊆ L and Ls ⊆ L on a basis; s·i_a and i_a·s have all coordinates ±½ with five minus signs', quick: true, run() {
+          const basis = C.B2.every(b => C.inL2(C.lmul(S, b)) && C.inL2(C.rmul(b, S)));
+          let five = true; for (let a = 1; a < 8; a++) { const e = [0, 0, 0, 0, 0, 0, 0, 0]; e[a] = 2; for (const v of [C.lmul(S, e), C.rmul(e, S)]) { if (!v.every(c => Math.abs(c) === 1) || v.filter(c => c < 0).length !== 5 || !C.inL2(v)) five = false; } }
+          return { ok: basis && five }; } },
+        { ref: '36.2', label: 'All 128 elements t = ½(−1 ± i₀ ± ⋯ ± i₆) multiply L into L on both sides', quick: true, run() { let ok = true; for (let m = 0; m < 128; m++) { const T = C.tFromMask(m); if (!C.B2.every(b => C.inL2(C.lmul(T, b)) && C.inL2(C.rmul(b, T)))) ok = false; } return { ok }; } },
+        { ref: '36.3', label: 'L_s and R_s commute, and D = L_s − R_s satisfies D³ = −7D, on a basis of L', quick: true, run() {
+          const D = Y => { const a = C.lmul(S, Y), b = C.rmul(Y, S); return a.map((v, i) => v - b[i]); };
+          const ok = C.B2.every(b => eqv(C.lmul(S, C.rmul(b, S)), C.rmul(C.lmul(S, b), S)) && eqv(D(D(D(b))), D(b).map(v => -7 * v)));
+          return { ok }; } },
+        { ref: '36.3', label: 'Exactly 42 roots satisfy s r = r s̄ (they form the A₆ of V₋), and 2 satisfy s r = r s', quick: true, run() {
+          const R = ROOTS(); const tw = R.filter(r => eqv(C.lmul(S, r), C.rmul(r, Sb))).length, same = R.filter(r => eqv(C.lmul(S, r), C.rmul(r, S))).length;
+          const inVm = R.filter(r => r[0] === 0 && r.slice(1).reduce((a, b) => a + b, 0) === 0).length;
+          return { ok: tw === 42 && same === 2 && inVm === 42, detail: `${tw}, ${same}` }; } },
+        { ref: '36.3', label: 'Modulo 2L: sL meets Ls in dimension 1 and Ls̄ in dimension 3', quick: true, run() {
+          const im = f => C.basis2(C.B2.map(b => C.mask2(f(b)))), inter = (A, B) => A.length + B.length - C.basis2([...A, ...B]).length;
+          const sL = im(b => C.lmul(S, b)), Ls = im(b => C.rmul(b, S)), Lsb = im(b => C.rmul(b, Sb));
+          const d = [sL.length, inter(sL, Ls), inter(sL, Lsb)]; return { ok: d.join() === '4,1,3', detail: d.join(', ') }; } },
+        { ref: '27.4', label: "Λ(repetition) = Λ_O: no roots, 196560 vectors of N = 4, 16773120 of N = 6", async run() {
+          const r = await job('codes', { n: 3, maxNN: 6, mask: 0, side: 'R' }); const row = r.rows.find(x => x.words.join(',') === '0,7');
+          return { ok: row.theta[2] === 0 && row.theta[4] === 196560 && row.theta[6] === 16773120, detail: `${row.theta[2]}, ${row.theta[4]}, ${row.theta[6]}`, cache: r }; } },
+        { ref: '26.8', label: 'Same bar (zero code): 720 roots, root system E₈³', async run() {
+          const r = await job('codes', { n: 3, maxNN: 6, mask: 0, side: 'R' }); const row = r.rows.find(x => x.words.join(',') === '0');
+          return { ok: row.roots === 720 && row.system === 'E₈³', detail: `${row.roots}, ${row.system}` }; } },
+        { ref: '27.5', label: 'All 16 codes of length 3: 2 give Leech (no roots), 14 give 720 roots', async run() {
+          const r = await job('codes', { n: 3, maxNN: 4, mask: 0, side: 'R' });
+          const leech = r.rows.filter(x => x.roots === 0).reduce((a, x) => a + x.count, 0), e8 = r.rows.filter(x => x.roots === 720).reduce((a, x) => a + x.count, 0);
+          return { ok: leech === 2 && e8 === 14, detail: `${leech} + ${e8}` }; } },
+        { ref: '36.5', label: 'Λ₊ = Λ_O ∩ V₊³ has 42 vectors of norm 4; Λ₋ = Λ_O ∩ V₋³ has 5418', async run() {
+          const r = await job('splitTheta', { mask: 0, maxNN: 4 }); return { ok: r.plus[4] === 42 && r.minus[4] === 5418, detail: `${r.plus[4]}, ${r.minus[4]}` }; } },
+        { ref: '30.3', label: 'The bases of Λ_O and Λ′ are even and unimodular', quick: true, run() { const a = LAT_MAIN.LO(), b = LAT_MAIN.LP(); return { ok: a.unimod && a.even && b.unimod && b.even }; } },
+        { ref: '35.6, 36.7', label: 'R_s and L_s preserve Λ_O; R_s preserves Λ′ but L_s does not (denominator 4)', quick: true, run() {
+          const d = (lat, side) => C.opMatrix(LAT_MAIN[lat](), [0, 1, 2].map(() => ({ side, T: S }))).den;
+          const v = [d('LO', 'R'), d('LO', 'L'), d('LP', 'R'), d('LP', 'L')]; return { ok: v.join() === '1,1,1,4', detail: 'denominators ' + v.join(', ') }; } },
+        { ref: '28.1', label: 'Λ_O and Λ′ each have 196560 minimal vectors', async run() {
+          const a = await job('minimal', { lattice: 'LO' }), b = await job('minimal', { lattice: 'LP' });
+          return { ok: a.count === 196560 && b.count === 196560, detail: `${a.count}, ${b.count}; shapes of Λ_O: ${a.shapes.map(([k, c]) => `(${k}) ${c}`).join(', ')}` }; } },
+        { ref: '28.3', label: 'Γ(R_s) on Λ_O has 1008000 vectors of norm 6: Nebe row 8', async run() { const r = await job('identify', { lattice: 'LO', ops: [0, 1, 2].map(() => ({ side: 'R', T: S })) }); return { ok: r.total === 1008000 && r.rows.join() === '8', detail: fmtN(r.total) }; } },
+        { ref: '28.3', label: 'Γ(L_s) on Λ_O has 612864 vectors of norm 6: Nebe row 7', async run() { const r = await job('identify', { lattice: 'LO', ops: [0, 1, 2].map(() => ({ side: 'L', T: S })) }); return { ok: r.total === 612864 && r.rows.join() === '7', detail: fmtN(r.total) }; } },
+        { ref: '29.2', label: 'Γ(R_s) on Λ′ has no vectors of norm 6: Nebe row 1, the extremal lattice', async run() { const r = await job('identify', { lattice: 'LP', ops: [0, 1, 2].map(() => ({ side: 'R', T: S })) }); return { ok: r.total === 0 && r.rows.join() === '1', detail: fmtN(r.total) }; } },
+        { ref: '28.4', label: 'Exactly 1026 slot-wise operators preserve Λ_O', async run() { const r = await job('scan', { lattice: 'LO' }); this._scan = r; return { ok: r.ops.length === 1026, detail: fmtN(r.ops.length) }; } },
+        { ref: '28.4', label: 'Of the 1026, two give Nebe row 8 and 1024 give row 7', slow: true, async run() {
+          const sc = this._scan || await job('scan', { lattice: 'LO' }); const r = await job('identifyAll', { lattice: 'LO', list: sc.ops });
+          const c8 = r.totals.filter(x => x === 1008000).length, c7 = r.totals.filter(x => x === 612864).length; return { ok: c8 === 2 && c7 === 1024, detail: `${c8} + ${c7}` }; } },
+      ];
+      this.render();
+      $('#kRun').addEventListener('click', () => this.runAll(false));
+      $('#kQuick').addEventListener('click', () => this.runAll(true));
+    },
+    show() { if (!this.ran) this.runAll(true); },
+    render() {
+      $('#kList').innerHTML = this.list.map((c, i) => `<div class="check" id="k${i}"><span class="st" aria-label="${c.state || 'not run'}">${c.state === 'pass' ? '<span class="ok">✓</span>' : c.state === 'fail' ? '<span class="no">✗</span>' : c.state === 'run' ? '…' : '<span class="nop">·</span>'}</span><div>${esc(c.label)}${c.detail ? `<div class="d">${esc(c.detail)}</div>` : ''}</div><span class="r">${esc(c.ref)}${c.ms !== undefined ? ' · ' + (c.ms < 1000 ? Math.round(c.ms) + ' ms' : (c.ms / 1000).toFixed(1) + ' s') : ''}</span></div>`).join('');
+      const done = this.list.filter(c => c.state === 'pass' || c.state === 'fail');
+      MD.kCard = '**s-Structure Lab self-checks**\n\n' + this.list.map(c => `- ${c.state === 'pass' ? '✓' : c.state === 'fail' ? '✗' : '·'} ${c.label} (${c.ref})${c.detail ? ': ' + c.detail : ''}`).join('\n') + (done.length ? `\n\n${done.filter(c => c.state === 'pass').length} of ${done.length} run checks pass.` : '');
+    },
+    async runAll(quick) {
+      if (this.running) return; this.running = true; this.ran = true; $('#kRun').disabled = true; $('#kQuick').disabled = true;
+      const todo = this.list.filter(c => (quick ? c.quick : true));
+      let k = 0;
+      for (const c of todo) {
+        c.state = 'run'; c.detail = ''; this.render(); $('#kSt').textContent = 'Running: ' + c.label;
+        await new Promise(r => setTimeout(r, 10));
+        const t0 = performance.now();
+        try { const r = await c.run.call(this); c.state = r.ok ? 'pass' : 'fail'; c.detail = r.detail || ''; } catch (e) { c.state = 'fail'; c.detail = 'error: ' + e.message; }
+        c.ms = performance.now() - t0; k++; $('#kProg').style.width = (100 * k / todo.length) + '%'; this.render();
+      }
+      const pass = todo.filter(c => c.state === 'pass').length;
+      $('#kSt').textContent = `${pass} of ${todo.length} checks pass${quick ? ' (quick set)' : ''}.`;
+      this.running = false; $('#kRun').disabled = false; $('#kQuick').disabled = false;
+    },
+  };
+
+  // ---------------- tabs and start ----------------
+  const PANES = { mul: MUL, lr: LR, codes: CODES, struct: STRUCT, checks: CHECKS };
+  function showTab(k) {
+    if (!PANES[k]) k = 'mul';
+    ST.tab = k; store.set('tab', k);
+    $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === k ? 'true' : 'false'));
+    $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'tab-' + k));
+    if (PANES[k].show) PANES[k].show();
+  }
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $$('.fanoMount').forEach(mountFano);
+  for (const k in PANES) PANES[k].init();
+  const hash = (location.hash || '').slice(1);
+  showTab(PANES[hash] ? hash : store.get('tab', 'mul'));
+})();
+
+</script>
+
+</body></html>

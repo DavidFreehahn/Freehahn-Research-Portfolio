@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+**/venv/
+**/.venv/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+**/node_modules/
+**/dist/
+**/target/
+**/.vite/
+**/gen/schemas
+**/pnpm-lock.yaml
+**/package-lock.json
+**/.claude/
+
+# Docker volumes
+results_data/
+
+# Model cache
+.lpips_cache/

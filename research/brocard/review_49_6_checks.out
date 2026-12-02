@@ -1,0 +1,4 @@
+t with t^2 = 0 mod 5040: 12 [0, 420, 840] ...; all multiples of 420: True
+square roots of 1 mod 5040: 32 | 71 among them: True
+|W(F4)| = 1152 | derived subgroup: 288 -> linear characters: 4 | conjugacy classes: 25 | element orders: [1, 2, 3, 4, 6, 8, 12]
+(Z/5040)^x: 1152 linear characters, 1152 classes, exponent 12

@@ -1,0 +1,326 @@
+<title>s-Structure Lab</title>
+<meta name="description" content="Wilson's octonions, E8 and the Leech lattice: left and right multiplication by s, the code map, and Hermitian structures. Exact arithmetic in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout: an instrument bench. A narrow rail of inputs on the left, wide readouts on the right; every vector set in mono,
+   every symbol in a mathematical serif. Blue marks t (and right multiplication), amber marks t-bar (and minus signs). */
+:root {
+  --bg: #f3f4f7; --panel: #ffffff; --panel-2: #f7f8fb; --ink: #141821; --muted: #586172; --faint: #8a92a1; --line: #dcdfe7; --grid: #eceef3;
+  --accent: #2941c2; --accent-soft: #e7eafb; --accent-ink: #ffffff;
+  --warm: #b0510b; --warm-soft: #fbede2;
+  --good: #11753a; --good-soft: #e2f2e7; --bad: #b02a1d; --bad-soft: #fbe6e3;
+  --display: "STIX Two Text", Cambria, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --panel: #151a22; --panel-2: #11151c; --ink: #e5e8ee; --muted: #9ba3b2; --faint: #6d7586; --line: #27303e; --grid: #1c222c;
+    --accent: #8fa0ff; --accent-soft: #1d2645; --accent-ink: #0e1116;
+    --warm: #f0a35a; --warm-soft: #3a2614;
+    --good: #5bd389; --good-soft: #13291c; --bad: #ff8a7a; --bad-soft: #3a1915;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --panel: #151a22; --panel-2: #11151c; --ink: #e5e8ee; --muted: #9ba3b2; --faint: #6d7586; --line: #27303e; --grid: #1c222c;
+  --accent: #8fa0ff; --accent-soft: #1d2645; --accent-ink: #0e1116;
+  --warm: #f0a35a; --warm-soft: #3a2614;
+  --good: #5bd389; --good-soft: #13291c; --bad: #ff8a7a; --bad-soft: #3a1915;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m { font-family: var(--display); font-style: italic; font-weight: 500; }
+.mr { font-family: var(--display); font-weight: 500; }
+.mono, code { font-family: var(--mono); font-size: 12.5px; }
+sub { font-size: .72em; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1400px; margin: 0 auto; padding-block: 10px; padding-inline: 16px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .mark { width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: italic 600 21px/1 var(--display); flex: none; }
+.brand b { display: block; font: 600 18px/1.15 var(--display); letter-spacing: .1px; }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; justify-content: flex-end; }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs button { background: none; border: 1px solid transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 13.5px; }
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button[aria-selected="true"] { background: var(--panel); border-color: var(--line); color: var(--ink); font-weight: 500; }
+@media (max-width: 900px) { nav.tabs { flex-basis: 100%; justify-content: flex-start; } }
+
+main { max-width: 1400px; margin: 0 auto; padding-block: 16px 40px; padding-inline: 16px; }
+.pane { display: none; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pane.on { display: grid; }
+@media (max-width: 900px) { .pane.on { grid-template-columns: minmax(0, 1fr); } }
+.lede { grid-column: 1 / -1; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; margin: 2px 0 2px; }
+.lede h1 { font: 600 24px/1.2 var(--display); margin: 0; text-wrap: balance; }
+.lede p { margin: 0; color: var(--muted); max-width: 78ch; }
+.col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.card h2 { font: 600 16.5px/1.3 var(--display); margin: 0; flex: 1; min-width: 0; text-wrap: balance; }
+.card h3 { font-size: 11.5px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.ref { font-size: 11.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+.err { color: var(--bad); font-size: 12.5px; min-height: 0; margin-top: 4px; }
+
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 5px 11px; min-height: 32px; cursor: pointer; color: var(--ink); }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.btn.small { min-height: 26px; padding: 2px 8px; font-size: 12.5px; }
+.btn.ghost { background: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copy { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 6px; font-size: 12px; padding: 1px 8px; cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--muted); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.row + .row { margin-top: 8px; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.chips button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 6px; padding: 1px 8px; font-size: 12.5px; cursor: pointer; color: var(--ink); min-height: 26px; }
+.chips button:hover { border-color: var(--accent); color: var(--accent); }
+label.f { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+label.f:first-of-type { margin-top: 0; }
+input[type=text], select { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; min-height: 34px; font-family: var(--mono); font-size: 12.5px; }
+select { font-family: var(--body); font-size: 13.5px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: none; background: var(--panel); padding: 4px 11px; min-height: 30px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+.kv { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 5px 14px; align-items: baseline; }
+.kv > .k { color: var(--muted); font-family: var(--display); font-size: 14.5px; }
+.kv > .v { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.kv > .v .alt { display: block; color: var(--muted); }
+.ok { color: var(--good); } .no { color: var(--bad); }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 0 8px; font-size: 12px; font-family: var(--body); line-height: 20px; border: 1px solid transparent; white-space: nowrap; }
+.pill.ok { background: var(--good-soft); color: var(--good); }
+.pill.no { background: var(--bad-soft); color: var(--bad); }
+.pill.n { background: var(--panel-2); color: var(--muted); border-color: var(--line); }
+.pill.a { background: var(--accent-soft); color: var(--accent); }
+
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+td.mono { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+tr.sel td { background: var(--accent-soft); }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--panel-2); }
+tr.hit td { background: var(--good-soft); }
+#cTable td, #sScanOut td { white-space: nowrap; }
+.yes { color: var(--good); font-weight: 600; } .nop { color: var(--faint); }
+.scroll { max-height: 360px; overflow: auto; }
+
+.fano { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.fano svg { width: 100%; max-width: 260px; height: auto; margin: 0 auto; display: block; }
+.fano .pt { cursor: pointer; }
+.fano .pt circle { stroke: var(--panel); stroke-width: 2.5; }
+.fano .pt.plus circle { fill: var(--accent); }
+.fano .pt.minus circle { fill: var(--warm); }
+.fano .pt text { fill: var(--accent-ink); font: italic 500 12.5px var(--display); pointer-events: none; }
+.fano .pt:focus-visible circle { stroke: var(--ink); }
+.fano .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+.fano .ar { fill: var(--faint); }
+.fano .expr { font-family: var(--mono); font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+.fano .meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.key { display: flex; gap: 12px; justify-content: center; font-size: 12px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+
+.progress { height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; margin-top: 8px; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.status { font-size: 12.5px; color: var(--muted); margin-top: 6px; min-height: 18px; }
+.big { font: 600 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.verdict { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 3px 10px; align-items: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bars .b { height: 12px; border-radius: 2px; background: var(--accent); min-width: 1px; }
+.slot { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); }
+.slot:first-of-type { border-top: none; }
+.slot .nm { font-family: var(--display); font-style: italic; font-size: 14.5px; }
+.signs { display: flex; gap: 3px; flex-wrap: wrap; }
+.signs button { width: 30px; min-height: 28px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent-soft); color: var(--accent); cursor: pointer; font: 500 12px var(--display); padding: 0; }
+.signs button.minus { background: var(--warm-soft); color: var(--warm); }
+.checks { display: flex; flex-direction: column; }
+.check { display: grid; grid-template-columns: 22px minmax(0, 1fr) max-content; gap: 8px; padding: 7px 0; border-top: 1px solid var(--grid); align-items: baseline; }
+.check:first-child { border-top: none; }
+.check .st { text-align: center; font-weight: 600; }
+.check .d { color: var(--muted); font-size: 12.5px; }
+.check .r { font-size: 11.5px; color: var(--faint); }
+details.more summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.mt td, .mt th { text-align: center; font-family: var(--display); font-size: 13px; padding: 3px 2px; border: 1px solid var(--grid); }
+.mt td.neg { color: var(--warm); }
+#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: calc(100vw - 32px); }
+#toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true">s</span><div><b>s-Structure Lab</b><small>Wilson's octonions, E<sub>8</sub> and the Leech lattice · Master 12, §26–36</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="mul" aria-selected="true">Multiply</button>
+      <button role="tab" data-tab="lr" aria-selected="false">Left &amp; right</button>
+      <button role="tab" data-tab="codes" aria-selected="false">Code map</button>
+      <button role="tab" data-tab="struct" aria-selected="false">Structures</button>
+      <button role="tab" data-tab="checks" aria-selected="false">Checks</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================================================== MULTIPLY -->
+<section class="pane on" id="tab-mul" role="tabpanel">
+  <div class="lede"><h1>Octonion products</h1><p>Wilson's table, <span class="m">i<sub>t</sub> i<sub>t+1</sub> = i<sub>t+3</sub></span>, coordinates <span class="mr">(x<sub>∞</sub>; x<sub>0</sub>, …, x<sub>6</sub>)</span>. Everything is exact rational arithmetic.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Inputs</h2></header>
+      <label class="f" for="mx">x</label>
+      <input type="text" id="mx" spellcheck="false" autocomplete="off" value="½(1 − i0 + i1 + i2 − i3 + i4 − i5 + i6)">
+      <div class="chips" data-for="mx"></div>
+      <div class="err" id="mxErr"></div>
+      <label class="f" for="my">y</label>
+      <input type="text" id="my" spellcheck="false" autocomplete="off" value="s">
+      <div class="chips" data-for="my"></div>
+      <div class="err" id="myErr"></div>
+      <p class="note">Type 8 numbers, or an expression in <code>1, i0…i6, s, sb, t, tb</code> (<code>sb</code> is <span class="m">s̄</span>). Products by <code>*</code> or juxtaposition, read left to right; <code>y</code> may use <code>x</code>. Example: <code>(x*t)*tb − 2x</code>.</p>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2><span class="ref">§28.4, §36.2</span></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="mulOut"><header><h2>Products</h2><button class="copy" data-copy="mulOut">Copy</button></header><div class="kv" id="mulKv"></div></div>
+    <div class="card" id="mulMem"><header><h2>Where they lie</h2><span class="ref">§27.2, §30.1</span><button class="copy" data-copy="mulMem">Copy</button></header>
+      <p class="sub">Membership is tested exactly: <span class="m">x ∈ Lt</span> iff <span class="m">½ x t̄ ∈ L</span>, and <span class="m">x ∈ tL</span> iff <span class="m">½ t̄ x ∈ L</span>.</p>
+      <div class="tw"><table id="mulTable"></table></div></div>
+    <div class="card"><details class="more"><summary>Multiplication table of the units</summary><div class="tw" style="margin-top:8px"><table class="mt" id="mtab"></table></div></details></div>
+  </div>
+</section>
+
+<!-- ===================================================== LEFT & RIGHT -->
+<section class="pane" id="tab-lr" role="tabpanel">
+  <div class="lede"><h1>Left versus right multiplication</h1><p>Supplement 36: <span class="m">L<sub>t</sub></span> and <span class="m">R<sub>t</sub></span> commute, agree on <span class="m">V<sub>+</sub> = ℚ1 + ℚt</span> and differ by the Galois twist on <span class="m">V<sub>−</sub></span>, where <span class="m">L ∩ V<sub>−</sub></span> is an <span class="mr">A<sub>6</sub></span>.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Vector <span class="m">x</span></h2></header>
+      <input type="text" id="lx" spellcheck="false" autocomplete="off" aria-label="x" value="½(1 − i0 + i1 + i2 − i3 + i4 − i5 + i6)">
+      <div class="chips" id="lxChips"></div>
+      <div class="err" id="lxErr"></div>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="lrProd"><header><h2>The four products</h2><span class="ref">36.1, 36.2</span><button class="copy" data-copy="lrProd">Copy</button></header><div class="kv" id="lrProdKv"></div></div>
+    <div class="card" id="lrSplit"><header><h2>The split 7x = y + z</h2><span class="ref">36.1 step 2, 36.3</span><button class="copy" data-copy="lrSplit">Copy</button></header>
+      <p class="sub"><span class="m">D = L<sub>t</sub> − R<sub>t</sub></span>, so <span class="m">Dx = tx − xt</span>. Then <span class="m">y = 7x + D²x</span> lies in <span class="m">V<sub>+</sub></span> and <span class="m">z = −D²x</span> in <span class="m">V<sub>−</sub></span>.</p>
+      <div class="kv" id="lrSplitKv"></div></div>
+    <div class="card" id="lrRoots"><header><h2>Over the 240 roots of <span class="m">L</span></h2><span class="ref">36.2, 36.3</span><button class="copy" data-copy="lrRoots">Copy</button></header>
+      <p class="sub">How many of the 240 products land in each sublattice, for the current <span class="m">t</span>.</p>
+      <div class="tw"><table id="lrRootTable"></table></div>
+      <div class="row" id="lrRootEq" style="margin-top:10px"></div></div>
+    <div class="card" id="lrMod2"><header><h2>Modulo 2<span class="m">L</span></h2><span class="ref">36.3 item 5</span><button class="copy" data-copy="lrMod2">Copy</button></header>
+      <p class="sub">Each of the four index-16 sublattices is a 4-dimensional subspace of <span class="m">L/2L ≅ 𝔽<sub>2</sub><sup>8</sup></span>. Entries are dimensions of the intersections.</p>
+      <div class="tw"><table id="lrMod2Table"></table></div></div>
+    <div class="card" id="lrSplitL"><header><h2><span class="m">Λ<sub>O</sub></span> on the two sides of the split</h2><span class="ref">36.5</span><button class="copy" data-copy="lrSplitL">Copy</button></header>
+      <p class="sub">Vectors of <span class="m">Λ<sub>+</sub> = Λ<sub>O</sub> ∩ V<sub>+</sub><sup>3</sup></span> and <span class="m">Λ<sub>−</sub> = Λ<sub>O</sub> ∩ V<sub>−</sub><sup>3</sup></span> by norm <span class="m">N = ½Σ|x<sub>i</sub>|²</span>. <span class="m">Λ<sub>O</sub></span> is always Wilson's (built from <span class="m">s</span>); <span class="m">V<sub>±</sub></span> follow the chosen <span class="m">t</span>.</p>
+      <div class="tw"><table id="lrSplitTable"></table></div><div class="status" id="lrSplitSt"></div></div>
+    <div class="card" id="lr128"><header><h2>All 128 multipliers</h2><span class="ref">36.2, 28.4</span><button class="copy" data-copy="lr128">Copy</button></header>
+      <p class="sub">For each <span class="m">t = ½(−1 ± i<sub>0</sub> ± ⋯ ± i<sub>6</sub>)</span>: whether <span class="m">tL</span>, <span class="m">Lt ⊆ L</span>, the mod-2 intersections, the root counts, and whether <span class="m">R<sub>t</sub></span> or <span class="m">L<sub>t</sub></span> in all three slots preserves <span class="m">Λ<sub>O</sub></span>. Rows group the <span class="m">t</span> that agree on every column.</p>
+      <button class="btn" id="lr128Run">Tabulate the 128</button>
+      <div class="tw" id="lr128Out" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== CODE MAP -->
+<section class="pane" id="tab-codes" role="tabpanel">
+  <div class="lede"><h1>The code-to-lattice map</h1><p>Supplement 27: for a binary code <span class="m">C</span> of length <span class="m">n</span>, <span class="m">Λ(C) = {x ∈ L<sup>n</sup> : x mod t ∈ C ⊗ 𝔽<sub>2</sub><sup>4</sup>, x mod t̄ ∈ C<sup>⊥</sup> ⊗ 𝔽<sub>2</sub><sup>4</sup>}</span>. Wilson's <span class="m">Λ<sub>O</sub></span> is the repetition code at <span class="m">n = 3</span>; the same-bar lattice of 26.8 is the zero code.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Settings</h2></header>
+      <label class="f">Length <span class="m">n</span> (rank 8<span class="m">n</span>)</label>
+      <div class="seg" id="cN"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" aria-pressed="true">3</button><button data-v="4">4</button></div>
+      <label class="f">Structure on <span class="m">L</span></label>
+      <div class="seg" id="cSide"><button data-v="R" aria-pressed="true">right, x ↦ xt</button><button data-v="L">left, x ↦ tx</button></div>
+      <label class="f">Theta series up to</label>
+      <div class="seg" id="cMax"><button data-v="4">N = 4</button><button data-v="6" aria-pressed="true">N = 6</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="cRun">Run</button><span class="status" id="cSt"></span></div>
+      <div class="progress"><i id="cProg"></i></div>
+      <p class="note">Length 4 takes a few seconds. Counts come from the 256 classes of <span class="m">L/2L</span> in each shell of <span class="m">L</span>, so they are exact.</p>
+    </div>
+    <div class="card"><header><h2>Multiplier <span class="m">t</span></h2></header><div class="fanoMount"></div></div>
+  </div>
+  <div class="col">
+    <div class="card" id="cTableCard"><header><h2>Codes of length <span id="cNLab">3</span>, up to coordinate permutation</h2><span class="ref">27.5, 27.6</span><button class="copy" data-copy="cTableCard">Copy</button></header>
+      <p class="sub">Click a row to test vectors against that code below. Odd norms must vanish (the lattices are even); a rootless lattice of rank 24 is the Leech lattice (Conway), and one of rank 32 is extremal.</p>
+      <div class="tw" id="cTable"><p class="sub">Run to fill the table.</p></div></div>
+    <div class="card" id="cVec"><header><h2>Vector checker</h2><span class="ref">26.8, 27.4</span><button class="copy" data-copy="cVec">Copy</button></header>
+      <div class="row"><button class="btn small" id="cWilson">Wilson's rule (repetition)</button><button class="btn small" id="cSame">Same bar (zero code)</button><button class="btn small" id="cRand">Random vector of N = 4</button><button class="btn small" id="cRand2">Random root</button></div>
+      <p class="sub" id="cCodeLab" style="margin-top:8px"></p>
+      <div id="cInputs"></div>
+      <div id="cVecOut" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== STRUCTURES -->
+<section class="pane" id="tab-struct" role="tabpanel">
+  <div class="lede"><h1>Hermitian structures and Nebe's table</h1><p>Supplements 28, 29, 36: a slot-wise operator <span class="m">A</span> with <span class="m">A² + A + 2 = 0</span> that preserves a Leech lattice <span class="m">Λ</span> gives the 72-dimensional lattice <span class="m">Γ(A) = P<sub>b</sub> ⊗ (Λ, A)</span>. Its norm-6 count names the structure's row in Nebe's Table 1.</p></div>
+  <div class="col">
+    <div class="card">
+      <header><h2>Lattice</h2></header>
+      <div class="seg" id="sLat"><button data-v="LO" aria-pressed="true">Λ<sub>O</sub> (Wilson)</button><button data-v="LP">Λ′ (Theorem 29.4)</button></div>
+      <p class="note" id="sLatNote"></p>
+    </div>
+    <div class="card">
+      <header><h2>Operator <span class="m">A</span></h2></header>
+      <div class="chips" id="sPresets"></div>
+      <div id="sSlots" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="sIdentify">Identify the structure</button></div>
+      <div class="progress"><i id="sProg"></i></div><div class="status" id="sSt"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" id="sOp"><header><h2>Does <span class="m">A</span> preserve the lattice?</h2><button class="copy" data-copy="sOp">Copy</button></header><div class="kv" id="sOpKv"></div></div>
+    <div class="card" id="sRes"><header><h2>The Barnes tensor product <span class="m">Γ(A)</span></h2><span class="ref">28.1–28.3</span><button class="copy" data-copy="sRes">Copy</button></header><div id="sResOut"><p class="sub">Press “Identify the structure”. The first run enumerates the 196560 minimal vectors (a second or two).</p></div></div>
+    <div class="card" id="sNebe"><header><h2>Nebe's Table 1</h2><span class="ref">Nebe 2010; Hentschel 2009</span></header><div class="tw"><table id="sNebeTable"></table></div></div>
+    <div class="card" id="sScan"><header><h2>All slot-wise operators</h2><span class="ref">28.4</span><button class="copy" data-copy="sScan">Copy</button></header>
+      <p class="sub">Each slot takes left or right multiplication by one of the 128 <span class="m">t</span>: 256³ = 16,777,216 operators. The scan finds every one that preserves the lattice; “Identify all” then names each structure.</p>
+      <div class="row"><button class="btn" id="sScanRun">Scan 256³ operators</button><button class="btn" id="sIdAll" disabled>Identify all</button></div>
+      <div class="progress"><i id="sScanProg"></i></div><div class="status" id="sScanSt"></div>
+      <div id="sScanOut"></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== CHECKS -->
+<section class="pane" id="tab-checks" role="tabpanel">
+  <div class="lede"><h1>Self-checks</h1><p>Each line recomputes a certified statement of Master 12 in this browser. The repository certificates (<code>scripts/*.py</code>) remain the reference; these show the page computes the same objects.</p></div>
+  <div class="col">
+    <div class="card"><header><h2>Run</h2></header>
+      <div class="row"><button class="btn primary" id="kRun">Run all checks</button><button class="btn" id="kQuick">Quick checks only</button></div>
+      <div class="progress"><i id="kProg"></i></div><div class="status" id="kSt"></div>
+      <p class="note">The full run takes about 40 seconds, most of it naming the structure of each of the 1026 operators.</p></div>
+  </div>
+  <div class="col">
+    <div class="card" id="kCard"><header><h2>Results</h2><button class="copy" data-copy="kCard">Copy</button></header><div class="checks" id="kList"></div></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="core-src">
+/*@CORE@*/
+</script>
+<script id="handler-src">
+/*@HANDLER@*/
+</script>
+<script>
+const BASES = /*@BASES@*/;
+</script>
+<script>
+/*@UI@*/
+</script>
