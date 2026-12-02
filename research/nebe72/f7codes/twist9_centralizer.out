@@ -1,0 +1,4 @@
+|Aut(C)| = 480 | centre: 2 | derived subgroup: 120 | element orders: {1: 1, 2: 31, 3: 20, 4: 192, 5: 24, 6: 20, 10: 24, 12: 120, 20: 48}
+derived subgroup: element orders {1: 1, 2: 31, 3: 20, 5: 24, 6: 20, 10: 24} | its centre: 2
+C(c)/{+-1}: element orders {1: 1, 2: 51, 3: 20, 4: 60, 5: 24, 6: 60, 10: 24}
+  equal to those of 2 x S5: True | of 2^2 x A5: False

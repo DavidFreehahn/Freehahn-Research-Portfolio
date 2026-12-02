@@ -1,0 +1,15 @@
+13#+1 = 30031: smallest factor 59 -> composite
+17#+1 = 510511: smallest factor 19 -> composite
+19#+1 = 9699691: smallest factor 347 -> composite
+23#+1 = 223092871: smallest factor 317 -> composite
+29#+1 = 6469693231: smallest factor 331 -> composite
+p=3: p#+1 has 1 digits, prime (Pocklington proved), = 7 mod 8; primes = 3 mod 4 up to p: 1 (0.0s)
+p=5: p#+1 has 2 digits, prime (Pocklington proved), = 7 mod 8; primes = 3 mod 4 up to p: 1 (0.0s)
+p=7: p#+1 has 3 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 2 (0.0s)
+p=11: p#+1 has 4 digits, prime (Pocklington proved), = 7 mod 8; primes = 3 mod 4 up to p: 3 (0.0s)
+p=31: p#+1 has 12 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 6 (0.0s)
+p=379: p#+1 has 154 digits, prime (Pocklington proved), = 7 mod 8; primes = 3 mod 4 up to p: 39 (0.2s)
+p=1019: p#+1 has 425 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 88 (3.5s)
+p=1021: p#+1 has 428 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 88 (6.5s)
+p=2657: p#+1 has 1115 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 194 (126.6s)
+p=3229: p#+1 has 1368 digits, prime (Pocklington proved), = 3 mod 8; primes = 3 mod 4 up to p: 230 (352.8s)

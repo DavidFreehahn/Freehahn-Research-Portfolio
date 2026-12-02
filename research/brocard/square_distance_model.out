@@ -1,0 +1,6 @@
+Open 17.6: jumps n of lcm(1..n) at which the distance to the next square is a square: [4, 5, 8, 9, 11, 13, 16, 17, 23, 25, 27, 29, 31, 32]
+  jumps up to 36: 16, hits 14, model 8.22
+  model, expected hits for 37 <= n <= 60: 0.7567; actual 0
+  model, expected hits for 61 <= n <= 100: 0.1065; actual 0
+  model, expected hits for 101 <= n <= 4000: 0.0020; actual 0
+Brocard, the same model: expected solutions 0.34 at n = 4, 0.23 at n = 5, 0.11 at n = 7; 0.064 at n = 8, 1.5e-06 at n = 20; 0.126 for all n >= 8 together

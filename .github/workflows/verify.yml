@@ -1,0 +1,115 @@
+name: Verify certificates
+
+# Runs once per change: on pull requests, and on pushes to main. Changes that touch only text or pictures
+# (README, docs, results images) skip it, to save the monthly Actions minutes of a private repository.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "**/*.png", "**/*.jpg", "**/*.json", "docs/**"]
+  pull_request:
+    paths-ignore: ["**/*.md", "**/*.png", "**/*.jpg", "**/*.json", "docs/**"]
+  workflow_dispatch:
+
+concurrency:                      # a newer push cancels an older run still in progress
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Claims index (documents and certificates in step)
+        run: python3 scripts/claims_index.py
+      - name: PARI census twin (Appendix P)
+        run: python3 scripts/verify_pari.py
+      - name: Atlas tests (tools/atlas)
+        run: python3 tools/atlas/tests/test_atlas.py
+      - name: Atlas image tests (tools/atlas)
+        run: |
+          pip install -q pillow numpy
+          python3 tools/atlas/tests/test_atlas_image.py
+      - name: Canonical definitions (baseline)
+        run: python3 scripts/framework_defs.py
+      - name: Master 11 theorems
+        run: python3 scripts/master11_checks.py
+      - name: Supplement 26 (log2 3 exact, Rabinowitsch, 1001)
+        run: python3 scripts/supp26_checks.py
+      - name: Same bar gives E8^3, opposite bars give Leech (26.8)
+        run: python3 scripts/octoleech_bars.py
+      - name: Code-to-lattice map, length 3 (Supplement 27)
+        run: python3 scripts/octoleech_tensor.py
+      - name: Wilson s in the Hentschel-Nebe classification (Supplement 28)
+        run: python3 scripts/nebe72_counts.py
+      - name: Nebe extremal 72 from Wilson octonions (Supplement 29)
+        run: python3 scripts/nebe72_extremal.py
+      - name: Left and right multiplication by s (Supplement 36)
+        run: python3 scripts/left_right_split.py
+      - name: From s to the Monster (Supplement 37)
+        run: python3 scripts/s_to_monster.py
+      - name: The Galois twist and (A7 x L2(7)):2 (Supplement 38)
+        run: python3 scripts/s_twist.py
+      - name: (A7 x L2(7)):2 is the Co1 maximal subgroup; the twist of Lambda' (Supplement 39)
+        run: python3 scripts/co1_maximal.py
+      - name: Lab observations 37.8 certified (Supplement 39)
+        run: python3 scripts/lab_certify.py
+      - name: The twists are complex conjugation; F_7 codes for nos. 1, 8, 9 (Supplement 40)
+        run: python3 scripts/twist_codes.py
+      - name: All twisted Hermitian Leech lattices from the 64 self-dual F_7 codes (Supplement 41)
+        run: python3 scripts/twisted_structures.py
+      - name: Structure no. 7 and the K3 surfaces with a symmetry of order 7 (Supplements 50-52)
+        run: python3 scripts/k3_order7.py
+      - name: Adinkra codes, Construction A lattices, frames, 1152 and 675, isomorphisms and the 71x71 grid (Supplement 53)
+        run: python3 scripts/adinkra_codes.py
+      - name: Logged registry entries regenerated with base-rate controls (Supplement 54)
+        run: python3 scripts/registry_logged_sweep.py
+      - name: The 71/127 lock on the Brocard-Pell unit, 4 <= n <= 55 (Supplement 55)
+        run: python3 scripts/brocard_lock127.py
+      - name: Lab observations, Correction 29.4.1 (Supplement 30)
+        run: python3 scripts/lab_observations.py
+      - name: QR family and the [72,36,16] question (Supplement 31)
+        run: python3 scripts/code72.py
+      - name: Order-5 automorphism of a putative [72,36,16] code (Supplement 32)
+        run: python3 scripts/code72_order5.py
+      - name: Brocard-Pell dictionary (Theorems 2.1, 4.1; Prop 2.0)
+        run: python3 scripts/brocard_pell.py --upto 16 --prop20 20000
+      - name: Brocard-Pell audit (Supplement 43)
+        run: python3 scripts/brocard_audit.py --full
+      - name: Brocard-Pell audit, independent cross-check with SymPy (Supplement 43, Part D)
+        run: |
+          pip install --quiet sympy==1.14.0
+          python3 research/brocard/crosscheck_sympy.py
+      - name: Brocard hunter self-test (Supplement 44)
+        run: python3 scripts/brocard_hunter.py --selftest
+      - name: What would shrink the Brocard search (Supplement 45)
+        run: python3 scripts/brocard_bounds.py --selftest
+      - name: The exponent of a Brocard solution is 1, 2, 3 or 6 (Supplement 46)
+        run: python3 scripts/brocard_j.py --selftest
+      - name: The class groups behind Open 45.8 (Supplement 47)
+        run: python3 scripts/brocard_class.py --selftest
+      - name: The ledger for Open 46.6 (Supplement 48)
+        run: python3 scripts/brocard_ledger.py --selftest
+      - name: Supplements 46 and 48, independent recomputation with mpmath and NumPy (Review 48.6)
+        run: |
+          pip install --quiet mpmath==1.3.0 numpy
+          python3 research/brocard/audit_46_48.py
+      - name: Z/5040Z identities (Section 9)
+        run: python3 scripts/ring5040.py
+      - name: Geometric Sorting (baseline §3; Supplement 25)
+        run: python3 scripts/gs_rotation.py --full
+      - name: Golay standard (Supplement 22)
+        run: python3 scripts/golay_standard.py
+      - name: H = 2.A8 on the octonionic Leech lattice (Supplement 23)
+        run: python3 scripts/octoleech_symmetry.py --order
+      - name: Gross-Zagier predictor (Supplement 24.A3)
+        run: |
+          python3 scripts/gross_zagier.py -43 -163 | tee gz.txt
+          grep -qx 'J(-43,-163)^2 = +- 2^38 \* 3^12 \* 5^6 \* 7^6 \* 37^2 \* 433^2' gz.txt
+      - name: Archive audit (Supplement 24 Part B)
+        run: python3 scripts/archive_checks.py --full

@@ -1,0 +1,17 @@
+brocard_ledger.py  sha256 7e1b593b55202a92
+parity-only scan of every n in [1000, 10000000] (97 s)
+  j = 2: worst ratio 1.6273 at n = 1040; failures 6533490; last failure 10000000
+  j = 3: worst ratio 0.9483 at n = 4128; failures 0; last failure 0
+  j = 6: worst ratio 0.8141 at n = 10058; failures 0; last failure 0
+  n >= 10000: j = 2 worst 1.4462 at n = 16442
+  n >= 10000: j = 3 worst 0.9160 at n = 72910
+  n >= 10000: j = 6 worst 0.8141 at n = 10058
+  n >= 100000: j = 2 worst 1.3811 at n = 115205
+  n >= 100000: j = 3 worst 0.8998 at n = 1571906
+  n >= 100000: j = 6 worst 0.8065 at n = 4742650
+  n >= 1000000: j = 2 worst 1.3490 at n = 1571906
+  n >= 1000000: j = 3 worst 0.8998 at n = 1571906
+  n >= 1000000: j = 6 worst 0.8065 at n = 4742650
+  n >= 10000000: j = 2 worst 1.0539 at n = 10000000
+  n >= 10000000: j = 3 worst 0.7017 at n = 10000000
+  n >= 10000000: j = 6 worst 0.6332 at n = 10000000

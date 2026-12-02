@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Freehahn Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ed;--panel:#ffffff;--panel2:#f8f7f3;--ink:#16181d;--muted:#646a76;--line:#e1dfd8;--accent:#2f54d6;--accent-soft:#e6ebfb;--accent-ink:#ffffff;--warm:#c2410c;--good:#13803d;--bad:#b42318;--stage:#fbfaf7;--grid:#ebe9e2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f13;--panel:#151920;--panel2:#11141a;--ink:#e6e8ed;--muted:#99a0ac;--line:#262c36;--accent:#7d9bff;--accent-soft:#1d2540;--accent-ink:#0d0f13;--warm:#fb923c;--good:#4ade80;--bad:#f87171;--stage:#0a0c10;--grid:#1a1f27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f13;--panel:#151920;--panel2:#11141a;--ink:#e6e8ed;--muted:#99a0ac;--line:#262c36;--accent:#7d9bff;--accent-soft:#1d2540;--accent-ink:#0d0f13;--warm:#fb923c;--good:#4ade80;--bad:#f87171;--stage:#0a0c10;--grid:#1a1f27;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.mono,code,textarea.mono,input.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{font-weight:600;letter-spacing:.2px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:18px;height:18px;border-radius:5px;background:conic-gradient(from 30deg,var(--accent),var(--warm),var(--accent))}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:500}
+.hact{display:flex;gap:6px;align-items:center}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:32px}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.ghost{background:none}
+button.small{padding:3px 8px;min-height:26px;font-size:12.5px}
+button:disabled{opacity:.45;cursor:default}
+main{max-width:1440px;margin:0 auto;padding:16px}
+.pane{display:none;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+.pane.on{display:grid}
+.pane.wide{grid-template-columns:minmax(0,1fr)}
+@media (max-width:880px){.pane{grid-template-columns:minmax(0,1fr)}main{padding:12px 16px}#tab-explorer>aside{order:2}}
+@media (max-width:700px){.hbar{flex-wrap:wrap;row-gap:6px}nav.tabs{order:3;flex-basis:100%}.hact{margin-left:auto}canvas.stage{height:min(62vh,560px)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card+.card{margin-top:12px}
+.card h3{margin:0 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:600}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row+.row{margin-top:8px}
+.grow{flex:1;min-width:0}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+select,input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:32px}
+textarea{resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:6px}
+.stagewrap{position:relative}
+canvas.stage{width:100%;height:min(68vh,720px);min-height:320px;display:block;border-radius:12px;background:var(--stage);border:1px solid var(--line);touch-action:none;cursor:grab}
+.overlay{position:absolute;left:12px;top:10px;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.5}
+.overlay b{color:var(--ink);font-weight:500}
+.hint{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:var(--muted);pointer-events:none;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend button{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 8px;min-height:26px}
+.legend button.off{opacity:.35}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px}
+.kv>div:nth-child(odd){color:var(--muted)}
+.kv>div{overflow-wrap:anywhere}
+.ok{color:var(--good)} .no{color:var(--bad)} .warm{color:var(--warm)}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.grid2 .card+.card{margin-top:0}
+.octin{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}
+.octin b{font-family:"IBM Plex Mono",monospace;font-weight:500;text-align:center}
+.presets{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 34px}
+.out{font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow-wrap:anywhere}
+.mtab td,.mtab th{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:4px 2px;border:1px solid var(--line)}
+.mtab td.neg{color:var(--warm)}
+.mtab td.hi,.mtab th.hi{background:var(--accent-soft)}
+svg text{font-family:"IBM Plex Mono",monospace}
+.find{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2)}
+.find+.find{margin-top:8px}
+.find .t{font-weight:600}
+.find .m{font-size:12px;color:var(--muted)}
+.find .n{white-space:pre-wrap;margin-top:6px;font-size:13.5px}
+.find .row{margin-top:8px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+#modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;padding:16px;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+.mini{height:200px;width:100%;display:block;background:var(--stage);border:1px solid var(--line);border-radius:10px}
+.circ{width:100%;aspect-ratio:1/1;max-height:520px;display:block;background:var(--stage);border:1px solid var(--line);border-radius:10px}
+.progress{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:8px}
+.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+.rotrow{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:6px;align-items:center;margin-top:4px;font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0;min-height:28px;padding:3px 10px;font-size:12.5px}
+.seg button.on{background:var(--accent-soft);color:var(--accent)}
+</style>
+
+<header>
+  <div class="hbar">
+    <div class="brand"><i></i>Freehahn Lab</div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="explorer" class="on">Explorer 3D/4D/8D</button>
+      <button data-tab="octonions">Octonions</button>
+      <button data-tab="leech">Leech &amp; Λ′</button>
+      <button data-tab="numbers">Numbers</button>
+      <button data-tab="notebook">Notebook <span id="nbCount" class="pill">0</span></button>
+    </nav>
+    <div class="hact">
+      <button class="ghost small" id="themeBtn" title="Theme">◐</button>
+      <button class="primary" id="saveFindingBtn">Save finding</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== EXPLORER ===================== -->
+<section class="pane on" id="tab-explorer">
+  <aside>
+    <div class="card">
+      <h3>Object</h3>
+      <select id="exSet">
+        <optgroup label="4D polytopes">
+          <option value="tess">Tesseract (16)</option>
+          <option value="c16">16-cell (8)</option>
+          <option value="c24">24-cell (24)</option>
+          <option value="c600" selected>600-cell = 120 icosian units</option>
+          <option value="c120">120-cell (600)</option>
+        </optgroup>
+        <optgroup label="Root systems & lattice shells">
+          <option value="f4">F4 roots (48)</option>
+          <option value="e8">E8 roots, standard coords (240)</option>
+          <option value="e8w">E8 roots, Wilson octonion coords (240)</option>
+          <option value="e8i">E8 roots, icosian coords / H4 fold (240)</option>
+          <option value="e8w4">E8 norm-4 shell, Wilson coords (2160)</option>
+        </optgroup>
+        <optgroup label="Leech (enumerate in the Leech tab first)">
+          <option value="leechO" disabled>Λ_O minimal vectors (196560)</option>
+          <option value="leechP" disabled>Λ′ minimal vectors (196560)</option>
+        </optgroup>
+        <optgroup label="Your own">
+          <option value="custom">Custom point set…</option>
+        </optgroup>
+      </select>
+      <div id="customBox" style="display:none">
+        <label class="f">One vector per line. Commas or spaces; fractions are fine (1/2, -3/8)</label>
+        <textarea id="customText" class="mono" rows="6" placeholder="1, 1, 0, 0&#10;1, -1, 0, 0&#10;..."></textarea>
+        <div class="row"><button class="small" id="customLoad">Load points</button><button class="small ghost" id="customSym">Close under ± and permutations</button></div>
+      </div>
+      <p class="sub" id="exSetNote" style="margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h3>View</h3>
+      <div class="row">
+        <button class="small" id="vCox">Coxeter plane</button>
+        <button class="small" id="vCoord">Coordinate axes</button>
+        <button class="small" id="vRand">Random</button>
+        <button class="small" id="vFold" style="display:none">H4 fold (first 4)</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="vFlat"> Flat: orthogonal projection to the X–Y plane</label>
+      <label class="chk"><input type="checkbox" id="vP4" checked> 4D perspective (W axis)</label>
+      <label class="f">Point size <span id="psVal" class="mono"></span></label>
+      <input type="range" id="vPs" min="0.5" max="8" step="0.25" value="3">
+      <label class="f">Edges</label>
+      <select id="vEdges">
+        <option value="auto">Nearest neighbours</option>
+        <option value="none">None</option>
+        <option value="starA">Star of A (⟨p,A⟩ = chosen value)</option>
+      </select>
+      <div id="starBox" style="display:none"><label class="f">Inner product value for the star</label><select id="starVal"></select></div>
+      <label class="f">Edge opacity</label>
+      <input type="range" id="vEo" min="0" max="1" step="0.05" value="0.35">
+      <label class="f">Colour by</label>
+      <select id="vColor">
+        <option value="class">Class</option>
+        <option value="ring">Ring (radius in the X–Y plane)</option>
+        <option value="ipA">Inner product with A</option>
+        <option value="norm">Norm</option>
+        <option value="depth">Depth</option>
+        <option value="flag" id="vColorFlag" disabled>Lattice flag</option>
+      </select>
+    </div>
+    <div class="card">
+      <h3>Rotation</h3>
+      <div class="row"><button class="small primary" id="rPlay">▶ Play</button><button class="small" id="rStep">Step</button><button class="small ghost" id="rClear">Clear planes</button></div>
+      <div id="rotList"></div>
+      <div class="row" style="margin-top:8px">
+        <select id="rA" style="width:72px"></select><select id="rB" style="width:72px"></select>
+        <button class="small" id="rAdd">+ plane</button>
+      </div>
+      <p class="sub" style="margin-top:8px">Drag rotates the 3D camera. Shift-drag (or the 4D-drag toggle) turns the X–W and Y–W planes. Wheel or pinch zooms. Click a point to pick A; shift-click (or B-mode) picks B.</p>
+      <label class="chk"><input type="checkbox" id="drag4"> 4D-drag</label>
+      <label class="chk"><input type="checkbox" id="pickB"> B-mode (next tap picks B)</label>
+    </div>
+    <div class="card">
+      <h3>Export</h3>
+      <div class="row"><button class="small" id="xPng">PNG</button><button class="small" id="xCsv">Points CSV</button><button class="small" id="xView">View JSON</button><button class="small" id="xIp">A's inner products CSV</button></div>
+    </div>
+  </aside>
+  <div>
+    <div class="stagewrap">
+      <canvas class="stage" id="exCanvas"></canvas>
+      <div class="overlay" id="exOverlay"></div>
+      <div class="hint" id="exHint"></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Legend · tap to hide or show</h3><div class="legend" id="exLegend"></div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><h3>Selection</h3><div id="exSel" class="kv"></div>
+        <div class="row" style="margin-top:10px"><button class="small" id="selToOct" disabled>A, B → Octonions</button><button class="small" id="selToLeech" disabled>(2A, 0, 0) → Leech</button><button class="small ghost" id="selClear">Clear</button></div>
+      </div>
+      <div class="card"><h3>Inner products with A</h3><div class="tablewrap" id="exIp"><p class="sub">Pick a point.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OCTONIONS ===================== -->
+<section class="pane" id="tab-octonions">
+  <aside>
+    <div class="card">
+      <h3>Inputs</h3>
+      <p class="sub">Wilson's coordinates: (real, i0, …, i6), rule i<sub>t</sub> i<sub>t+1</sub> = i<sub>t+3</sub>. Eight entries each; fractions allowed.</p>
+      <div class="octin"><b>a</b><input type="text" class="mono" id="oa"></div>
+      <div class="presets" data-for="oa"></div>
+      <div class="octin"><b>b</b><input type="text" class="mono" id="ob"></div>
+      <div class="presets" data-for="ob"></div>
+      <div class="octin"><b>c</b><input type="text" class="mono" id="oc"></div>
+      <div class="presets" data-for="oc"></div>
+      <div class="row" style="margin-top:10px"><label class="chk" style="margin:0"><input type="checkbox" id="oForm"> show as a + b·i0 + …</label></div>
+    </div>
+    <div class="card">
+      <h3>Experiments</h3>
+      <div class="row"><button class="small" id="oxRoots">All 240×240 root products</button></div>
+      <div class="row"><button class="small" id="oxAssoc">Associator census (20k root triples)</button></div>
+      <div class="row"><button class="small" id="oxSpow">x → x·s orbit of a</button></div>
+      <div class="row"><button class="small" id="oxSact">How s acts on L/2L</button></div>
+      <p class="sub" style="margin-top:8px">Results land in the panel on the right; save them with Save finding.</p>
+    </div>
+  </aside>
+  <div>
+    <div class="grid2">
+      <div class="card"><h3>Results</h3><div id="oOut" class="kv"></div></div>
+      <div class="card"><h3>Fano plane · tap two points</h3>
+        <svg id="fano" viewBox="-130 -125 260 245" style="width:100%;max-height:340px"></svg>
+        <div id="fanoOut" class="out" style="margin-top:6px;min-height:20px"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Experiment output</h3><div id="oxOut"><p class="sub">Run an experiment from the left panel.</p></div></div>
+    <div class="card"><h3>Multiplication table (row × column)</h3><div class="tablewrap"><table class="mtab" id="mtab"></table></div></div>
+  </div>
+</section>
+
+<!-- ===================== LEECH ===================== -->
+<section class="pane" id="tab-leech">
+  <aside>
+    <div class="card">
+      <h3>Lattice</h3>
+      <div class="seg" id="lLat"><button data-l="LO" class="on">Λ_O (Wilson)</button><button data-l="LP">Λ′ (structure no. 1)</button></div>
+      <p class="sub" style="margin-top:8px">Both are Leech lattices of octonion triples. Λ′ = {x ∈ Λ_O : ⟨x,y1⟩, ⟨x,y2⟩ ∈ Z} + Zy1 + Zy2 (Supplement 29). Form ⟨x,y⟩ = ½ Σ x·y; minimal norm 4.</p>
+      <div id="lChecks" class="out"></div>
+    </div>
+    <div class="card">
+      <h3>Enumerate minimal vectors</h3>
+      <p class="sub">Fincke–Pohst on the LLL Gram matrix, in your browser. Collects slot shapes, coordinate denominators, overlap with the other lattice, and inner products with a probe vector.</p>
+      <div class="row"><button class="primary small" id="lEnum">Enumerate norm 4</button><button class="small" id="lStop" disabled>Stop</button></div>
+      <div class="progress"><i id="lProg"></i></div>
+      <div id="lEnumMsg" class="sub" style="margin-top:6px"></div>
+      <details style="margin-top:6px"><summary>Count norm-6 vectors too (slow, about a minute)</summary>
+        <div class="row" style="margin-top:6px"><button class="small" id="lEnum6">Count Q ≤ 6</button></div>
+      </details>
+    </div>
+  </aside>
+  <div>
+    <div class="card">
+      <h3>Vector workbench</h3>
+      <p class="sub">A triple (x | y | z) of octonions, 24 entries. Membership is tested two ways: Wilson's conditions for Λ_O, and integrality against the basis (both lattices are self-dual).</p>
+      <div class="octin"><b>x</b><input type="text" class="mono" id="lx"></div>
+      <div class="octin"><b>y</b><input type="text" class="mono" id="ly"></div>
+      <div class="octin"><b>z</b><input type="text" class="mono" id="lz"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="small" data-lp="y1">y1</button><button class="small" data-lp="y2">y2</button><button class="small" data-lp="4y1">4·y1</button>
+        <button class="small" data-lp="2r">(2λ, 0, 0)</button><button class="small" data-lp="basis">basis vector</button><button class="small" data-lp="rand">random minimal</button>
+        <button class="small" data-lp="xs">× s (each slot)</button><button class="small" data-lp="neg1">negate slot 1</button><button class="small ghost" data-lp="zero">clear</button>
+      </div>
+      <div id="lOut" class="kv" style="margin-top:12px"></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><h3>Slot shapes of minimal vectors</h3><div class="tablewrap" id="lShapes"><p class="sub">Run the enumeration.</p></div></div>
+      <div class="card"><h3>Summary</h3><div id="lSum" class="kv"><div>status</div><div>not run</div></div>
+        <div class="row" style="margin-top:10px"><button class="small" id="lToEx" disabled>Open in Explorer</button><button class="small" id="lCsv" disabled>Shapes CSV</button><button class="small" id="lVec" disabled>Vectors CSV</button></div>
+      </div>
+    </div>
+    <div class="card"><h3>Inner products with the probe</h3><p class="sub">Probe = the current workbench vector if it lies in the lattice, otherwise the first basis vector.</p><div class="tablewrap" id="lProbe"></div></div>
+  </div>
+</section>
+
+<!-- ===================== NUMBERS ===================== -->
+<section class="pane wide" id="tab-numbers">
+  <div class="grid2">
+    <div class="card">
+      <h2>Z/n multiplication</h2>
+      <p class="sub">Chords x → a·x mod n. Defaults: n = 5040, a = 71 (the involution).</p>
+      <div class="row"><div class="grow"><label class="f">n</label><input type="number" id="mN" value="5040" min="2" max="100000"></div><div class="grow"><label class="f">a</label><input type="number" id="mA" value="71"></div></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="mUnits" checked> units only</label><button class="small" id="mDraw">Draw</button><button class="small" id="mCensus">Order census</button><button class="small" id="mPng">PNG</button></div>
+      <canvas class="circ" id="mCanvas" style="margin-top:10px"></canvas>
+    </div>
+    <div class="card">
+      <h2>Readout</h2>
+      <div id="mOut" class="kv"></div>
+      <div class="tablewrap" id="mCen" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>GS classes and the Sophie Germain race</h2>
+      <p class="sub">GS (40 classes mod 630) against its half-turn GS* = −GS. Primes 11 ≤ p &lt; N; a Sophie Germain prime has 2p+1 prime. Predicted ratios from Supplement 25.5: GS* 26/5, GS 13/220.</p>
+      <div class="row"><div class="grow"><label class="f">N</label><select id="gN"><option>100000</option><option selected>1000000</option><option>10000000</option></select></div>
+      <div class="grow"><label class="f">custom multiplier u (set u·GS)</label><input type="number" id="gU" value="71"></div></div>
+      <div class="row"><button class="primary small" id="gRun">Run</button><button class="small" id="gBest">Rank all 144 multipliers</button><button class="small" id="gCsv" disabled>Class table CSV</button></div>
+      <div id="gOut" style="margin-top:10px"></div>
+      <canvas class="mini" id="gChart" style="margin-top:10px"></canvas>
+    </div>
+    <div class="card">
+      <h2>Cunningham chains</h2>
+      <p class="sub">Count p in [11, N) with p, 2p+1, 4p+3, 8p+7 all prime (Supplement 25.9; 157 below 10⁶ and 890 below 10⁷), plus the full chain-length census for both kinds.</p>
+      <div class="row"><div class="grow"><label class="f">N</label><select id="cN"><option>100000</option><option selected>1000000</option><option>10000000</option></select></div></div>
+      <div class="row"><button class="primary small" id="cRun">Run</button><button class="small" id="cCsv" disabled>Chains CSV</button></div>
+      <div id="cOut" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Brocard and Pell</h2>
+      <p class="sub">n! + 1 = m² exactly when x² − n!·y² = 1 has a solution with y = 1, which happens exactly when √(n!) has continued fraction [a0; 1, 2a0].</p>
+      <div class="row"><div class="grow"><label class="f">scan n up to</label><input type="number" id="bMax" value="300" min="1" max="3000"></div><div class="grow"><label class="f">continued fraction of √(n!) for n =</label><input type="number" id="bN" value="10" min="2" max="40"></div></div>
+      <div class="row"><button class="primary small" id="bScan">Scan</button><button class="small" id="bCf">Continued fraction</button><button class="small" id="bCsv" disabled>Certificates CSV</button></div>
+      <div id="bOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOTEBOOK ===================== -->
+<section class="pane wide" id="tab-notebook">
+  <div class="grid2">
+    <div class="card" style="grid-column:1/-1">
+      <h2>Findings</h2>
+      <p class="sub" id="nbStatus">Connecting…</p>
+      <div class="row"><button class="small" id="nbJson">Export all · JSON</button><button class="small" id="nbMd">Export all · Markdown</button><button class="small" id="nbCsv">Export all · CSV</button></div>
+      <div id="nbList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>Self-checks</h3>
+      <p class="sub">Run at load. They confirm the lab's objects match the repo's numbers.</p>
+      <div id="checks" class="out"></div>
+    </div>
+    <div class="card">
+      <h3>How sharing works</h3>
+      <p class="sub" style="margin:0">Saved findings live in this page's private database: you can open them on any device, and Claude can read them back in your chat when you ask. Nothing leaves this page unless you export it or share the page link yourself.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   Shared utilities
+   ========================================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const PHI = (1 + Math.sqrt(5)) / 2;
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const c of kids) e.append(c); return e; };
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rng = mulberry32(20261002);
+function gauss() { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function fmtRat(x) {
+  if (Math.abs(x) < 1e-12) return '0';
+  if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
+  for (const d of [2, 4, 8, 16, 32, 64, 128, 3, 5, 6, 10, 12]) { const n = x * d; if (Math.abs(n - Math.round(n)) < 1e-7) return Math.round(n) + '/' + d; }
+  return x.toFixed(5);
+}
+function fmtZphi(a, b) {
+  if (Math.abs(b) < 1e-12) return fmtRat(a);
+  const bb = Math.abs(b) === 1 ? 'φ' : fmtRat(Math.abs(b)) + 'φ';
+  if (Math.abs(a) < 1e-12) return (b < 0 ? '-' : '') + bb;
+  return fmtRat(a) + (b < 0 ? ' - ' : ' + ') + bb;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function isDark() { const t = document.documentElement.getAttribute('data-theme'); if (t) return t === 'dark'; return matchMedia('(prefers-color-scheme: dark)').matches; }
+const PALETTE_L = ['#2f54d6', '#c2410c', '#0f8a6a', '#a21caf', '#b45309', '#0369a1', '#be123c', '#4d7c0f', '#7c3aed', '#0e7490', '#9a3412', '#475569'];
+const PALETTE_D = ['#7d9bff', '#fb923c', '#34d399', '#e879f9', '#fbbf24', '#38bdf8', '#fb7185', '#a3e635', '#a78bfa', '#22d3ee', '#fdba74', '#cbd5e1'];
+const pal = i => (isDark() ? PALETTE_D : PALETTE_L)[i % 12];
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function csvCell(s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function toCsv(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n'; }
+function stamp() { const d = new Date(); return d.toISOString().slice(0, 16).replace(/[:T]/g, '-'); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* Exact rationals (Number-backed, enough for the dyadic coordinates used here) */
+class Q {
+  constructor(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; this.n = n / g; this.d = d / g; }
+  add(o) { return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { return new Q(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { return new Q(this.n * o.n, this.d * o.d); }
+  neg() { return new Q(-this.n, this.d); }
+  isZero() { return this.n === 0; }
+  isInt() { return this.d === 1; }
+  val() { return this.n / this.d; }
+  toString() { return this.d === 1 ? String(this.n) : this.n + '/' + this.d; }
+}
+const q0 = () => new Q(0), q = (n, d = 1) => new Q(n, d);
+function parseQ(s) {
+  s = s.trim().replace(/−/g, '-');
+  if (/^[-+]?\d+\/\d+$/.test(s)) { const [a, b] = s.split('/'); if (+b === 0) throw new Error('zero denominator'); return new Q(+a, +b); }
+  if (/^[-+]?\d+$/.test(s)) return new Q(+s, 1);
+  if (/^[-+]?\d*\.\d+$/.test(s)) { const k = s.split('.')[1].length; return new Q(Math.round(parseFloat(s) * 10 ** k), 10 ** k); }
+  throw new Error('cannot read "' + s + '"');
+}
+function parseVec(str, len) {
+  const toks = str.replace(/[()\[\]{}|]/g, ' ').split(/[\s,;]+/).filter(Boolean);
+  if (len && toks.length !== len) throw new Error('need ' + len + ' entries, got ' + toks.length);
+  return toks.map(parseQ);
+}
+const vecStr = v => '(' + v.map(String).join(', ') + ')';
+
+/* =========================================================================
+   Capabilities: db (findings), user, downloads
+   ========================================================================= */
+let DB = null, USER = null, DL = null, ME = null, capsReady = false;
+let FINDINGS = [], LOCAL_FINDINGS = [];
+async function initCaps() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { capsReady = true; renderNotebook(); return; }
+  const [dl, us, db] = await Promise.all([
+    c.use('downloads').catch(() => null), c.use('user').catch(() => null), c.use('db').catch(() => null)]);
+  DL = dl; USER = us; DB = db;
+  if (USER) { try { ME = await USER.id(); } catch (e) { ME = null; } }
+  capsReady = true;
+  if (DB) {
+    DB.collection('findings').orderBy('createdAt', 'desc').limit(500).onSnapshot(snap => {
+      FINDINGS = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      renderNotebook();
+    }, err => { $('#nbStatus').textContent = 'Could not load saved findings (' + (err && err.code || 'error') + '). New ones are kept for this visit only.'; DB = null; renderNotebook(); });
+  }
+  renderNotebook();
+}
+async function saveFile(filename, data) {
+  if (!DL) { fallbackShow(filename, data); return; }
+  try { const r = await DL.save({ filename, data }); toast(r && r.status === 'delivered' ? 'Sent' : 'Saved ' + filename); }
+  catch (e) {
+    const code = e && e.code;
+    if (code === 'declined') toast('Download cancelled');
+    else if (code === 'rate_limited') toast('A download prompt is already open');
+    else if (code === 'too_large') toast('That file is too large for this destination');
+    else if (code === 'extension_not_enabled') toast('That format is not available here');
+    else fallbackShow(filename, data);
+  }
+}
+function fallbackShow(filename, data) {
+  const box = el('div');
+  box.append(el('h2', { text: filename }), el('p', { class: 'sub', text: 'Downloads are not available in this view. Copy the contents below, or long-press the image to save it.' }));
+  if (data instanceof Blob && data.type.startsWith('image/')) {
+    const img = el('img', { style: 'max-width:100%;border-radius:8px;border:1px solid var(--line)' }); img.src = URL.createObjectURL(data); box.append(img);
+  } else if (typeof data === 'string') {
+    const ta = el('textarea', { class: 'mono', rows: '14', readonly: '' }); ta.value = data.length > 2e6 ? data.slice(0, 2e6) + '\n…(truncated)' : data; box.append(ta);
+  }
+  box.append(el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { text: 'Close', onclick: closeModal })));
+  openModal(box);
+}
+function openModal(node) { const b = $('#modalBox'); b.innerHTML = ''; b.append(node); $('#modal').classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+/* =========================================================================
+   Tabs, theme
+   ========================================================================= */
+let CUR_TAB = 'explorer';
+function showTab(t) {
+  CUR_TAB = t;
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'tab-' + t));
+  if (t === 'explorer') { EX.resize(); EX.dirty = true; }
+  if (t === 'numbers' && !MODN.drawn) MODN.run();
+  try { localStorage.setItem('flab.tab', t); } catch (e) { }
+}
+$$('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+(function theme() {
+  let t = null; try { t = localStorage.getItem('flab.theme'); } catch (e) { }
+  if (t) document.documentElement.setAttribute('data-theme', t);
+  $('#themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : cur === 'light' ? null : (isDark() ? 'light' : 'dark');
+    if (next) document.documentElement.setAttribute('data-theme', next); else document.documentElement.removeAttribute('data-theme');
+    try { next ? localStorage.setItem('flab.theme', next) : localStorage.removeItem('flab.theme'); } catch (e) { }
+    EX.dirty = true; if (MODN.drawn) MODN.draw(); if (GS.last) GS.chart();
+    OCT.fano();
+  });
+})();
+
+/* =========================================================================
+   Self-check log
+   ========================================================================= */
+const CHECKS = [];
+function check(label, ok, detail = '') { CHECKS.push({ label, ok, detail }); }
+function renderChecks() {
+  $('#checks').innerHTML = CHECKS.map(c => `<div><span class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '✗'}</span> ${esc(c.label)}${c.detail ? ' <span style="color:var(--muted)">' + esc(c.detail) + '</span>' : ''}</div>`).join('');
+}
+
+/* =========================================================================
+   Octonions in Wilson's coordinates (index 0 = real, 1..7 = i0..i6)
+   ========================================================================= */
+const OT = (() => {
+  const T = [...Array(8)].map(() => Array(8));
+  for (let i = 0; i < 8; i++) { T[0][i] = [1, i]; T[i][0] = [1, i]; }
+  for (let i = 1; i < 8; i++) T[i][i] = [-1, 0];
+  for (let t = 0; t < 7; t++) {
+    const a = 1 + t % 7, b = 1 + (t + 1) % 7, c = 1 + (t + 3) % 7;
+    for (const [x, y, z] of [[a, b, c], [b, c, a], [c, a, b]]) { T[x][y] = [1, z]; T[y][x] = [-1, z]; }
+  }
+  return T;
+})();
+function omulQ(u, v) {
+  const r = Array.from({ length: 8 }, q0);
+  for (let i = 0; i < 8; i++) { if (u[i].isZero()) continue; for (let j = 0; j < 8; j++) { if (v[j].isZero()) continue; const [sg, k] = OT[i][j]; const p = u[i].mul(v[j]); r[k] = sg > 0 ? r[k].add(p) : r[k].sub(p); } }
+  return r;
+}
+function omulI(u, v) { // plain numbers (integers or exact dyadics)
+  const r = [0, 0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < 8; i++) { const ui = u[i]; if (!ui) continue; const Ti = OT[i]; for (let j = 0; j < 8; j++) { if (!v[j]) continue; const t = Ti[j]; r[t[1]] += t[0] * ui * v[j]; } }
+  return r;
+}
+const oconj = u => u.map((x, i) => i ? x.neg() : x);
+const onorm = u => u.reduce((s, x) => s.add(x.mul(x)), q0());
+const oadd = (u, v) => u.map((x, i) => x.add(v[i]));
+const osub = (u, v) => u.map((x, i) => x.sub(v[i]));
+const oscale = (u, c) => u.map(x => x.mul(c));
+const S_ = [q(-1, 2), q(1, 2), q(1, 2), q(1, 2), q(1, 2), q(1, 2), q(1, 2), q(1, 2)];
+const SB_ = [q(-1, 2), q(-1, 2), q(-1, 2), q(-1, 2), q(-1, 2), q(-1, 2), q(-1, 2), q(-1, 2)];
+function inL(x) { // Wilson's E8: integer coords with even sum, or all-half-odd coords with odd sum
+  if (x.every(c => c.d === 1)) return x.reduce((s, c) => s + c.n, 0) % 2 === 0;
+  if (x.every(c => c.d === 2)) { const s = x.reduce((a, c) => a.add(c), q0()); return s.isInt() && Math.abs(s.n) % 2 === 1; }
+  return false;
+}
+const inLs = v => inL(oscale(omulQ(v, SB_), q(1, 2)));   // v in L·s  iff (v·s̄)/2 in L
+const inLsb = v => inL(oscale(omulQ(v, S_), q(1, 2)));   // v in L·s̄ iff (v·s)/2 in L
+const in2L = v => inL(oscale(v, q(1, 2)));
+function inLnum(x) { // numbers version, x exact dyadic floats
+  if (x.every(c => Number.isInteger(c))) return (x.reduce((a, b) => a + b, 0) % 2 + 2) % 2 === 0;
+  if (x.every(c => Number.isInteger(c * 2) && !Number.isInteger(c))) { const s = x.reduce((a, b) => a + b, 0); return Number.isInteger(s) && (s % 2 + 2) % 2 === 1; }
+  return false;
+}
+const ONAMES = ['1', 'i0', 'i1', 'i2', 'i3', 'i4', 'i5', 'i6'];
+function oFormat(v, form) {
+  if (!form) return vecStr(v);
+  const parts = []; v.forEach((c, i) => { if (c.isZero()) return; const s = c.toString(); const coef = i === 0 ? s : (s === '1' ? '' : s === '-1' ? '-' : s + '·') + ONAMES[i]; parts.push(coef); });
+  return parts.length ? parts.join(' + ').replace(/\+ -/g, '- ') : '0';
+}
+
+/* =========================================================================
+   Point sets
+   ========================================================================= */
+function permsOf(arr) { const res = [], used = Array(arr.length).fill(false), cur = []; (function rec() { if (cur.length === arr.length) { res.push(cur.slice()); return; } for (let i = 0; i < arr.length; i++) { if (used[i]) continue; used[i] = true; cur.push(arr[i]); rec(); cur.pop(); used[i] = false; } })(); return res; }
+function parity(p) { let s = 0; for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (p[i] > p[j]) s ^= 1; return s; }
+const P4 = permsOf([0, 1, 2, 3]), EVEN4 = P4.filter(p => !parity(p));
+const zp = (a, b = 0) => [a, b];
+function signVariants(vec) { const nz = []; vec.forEach((c, i) => { if (c[0] || c[1]) nz.push(i); }); const out = []; for (let m = 0; m < 1 << nz.length; m++) { const v = vec.map(c => c.slice()); nz.forEach((i, b) => { if (m >> b & 1) v[i] = [-v[i][0], -v[i][1]]; }); out.push(v); } return out; }
+const allPermsVec = v => P4.map(p => p.map(i => v[i]));
+const evenPermsVec = v => EVEN4.map(p => p.map(i => v[i]));
+function collect(gens, tagFn) { const seen = new Set(), out = [], tags = []; for (const [v, tag] of gens) { const k = v.map(c => (c[0] + 0) + ':' + (c[1] + 0)).join('|'); if (!seen.has(k)) { seen.add(k); out.push(v); tags.push(tag); } } return { ex: out, cls: tags }; }
+const fam = (vecs, tag) => vecs.map(v => [v, tag]);
+const zval = c => c[0] + c[1] * PHI;
+const zconj = c => c[0] + c[1] * (1 - PHI);
+
+function makeZSet(id, name, ex, cls, opts = {}) {
+  const d = ex[0].length, n = ex.length;
+  const realFn = opts.real || (v => v.map(zval));
+  const D = opts.dim || d;
+  const pts = new Float32Array(n * D);
+  ex.forEach((v, i) => { const r = realFn(v); for (let k = 0; k < D; k++) pts[i * D + k] = r[k]; });
+  const form = opts.form || 'euclid';
+  const S = {
+    id, name, d: D, n, pts, cls, note: opts.note || '', rootsFor: opts.rootsFor || null,
+    label: i => (opts.labelPrefix ? opts.labelPrefix(i) : '') + '(' + ex[i].map(c => fmtZphi(c[0], c[1])).join(', ') + ')',
+    dotEx(i, j) {
+      const A = ex[i], B = ex[j]; let a = 0, b = 0;
+      for (let k = 0; k < A.length; k++) { const p = A[k][0], qq = A[k][1], r = B[k][0], s = B[k][1]; a += p * r + qq * s; b += p * s + qq * r + qq * s; }
+      if (form === 'trace') { const v = 2 * (a + b); return { val: v, str: fmtRat(v) }; }
+      return { val: a + b * PHI, str: fmtZphi(a, b) };
+    },
+    exact: i => ex[i], fold: !!opts.fold, octo: !!opts.octo,
+  };
+  return S;
+}
+const ONE = zp(1), Z0 = zp(0), HALF = zp(.5), PHI_2 = zp(0, .5), IPHI_2 = zp(-.5, .5);
+function genIcosians() {
+  return collect([
+    ...fam(allPermsVec([ONE, Z0, Z0, Z0]).flatMap(signVariants), 'Hurwitz unit'),
+    ...fam(signVariants([HALF, HALF, HALF, HALF]), 'Hurwitz unit'),
+    ...fam(evenPermsVec([Z0, HALF, PHI_2, IPHI_2]).flatMap(signVariants), 'golden unit')]);
+}
+function genB4() { const ex = []; for (let i = 0; i < 4; i++) for (const s of [1, -1]) { const v = [0, 0, 0, 0]; v[i] = s; ex.push(v); } for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) for (const s of [1, -1]) for (const t of [1, -1]) { const v = [0, 0, 0, 0]; v[i] = s; v[j] = t; ex.push(v); } return ex; }
+function genF4ex() {
+  return collect([
+    ...fam(allPermsVec([ONE, ONE, Z0, Z0]).flatMap(signVariants), 'long root'),
+    ...fam(allPermsVec([ONE, Z0, Z0, Z0]).flatMap(signVariants), 'short root'),
+    ...fam(signVariants([HALF, HALF, HALF, HALF]), 'short root')]);
+}
+function genE8(parityOdd) {
+  const gens = [];
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) for (const s of [1, -1]) for (const t of [1, -1]) { const v = Array.from({ length: 8 }, () => zp(0)); v[i] = zp(s); v[j] = zp(t); gens.push([v, 'integer']); }
+  for (let m = 0; m < 256; m++) { let neg = 0; const v = []; for (let k = 0; k < 8; k++) { const sgn = m >> k & 1; neg += sgn; v.push(zp(sgn ? -.5 : .5)); } if ((neg % 2 === 1) === parityOdd) gens.push([v, 'half-integer']); }
+  return collect(gens);
+}
+function genE8norm4W() {
+  const gens = [];
+  for (let i = 0; i < 8; i++) for (const s of [2, -2]) { const v = Array.from({ length: 8 }, () => zp(0)); v[i] = zp(s); gens.push([v, '±2e_i']); }
+  const idx = [0, 1, 2, 3, 4, 5, 6, 7];
+  for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) for (let c = b + 1; c < 8; c++) for (let d = c + 1; d < 8; d++) for (let m = 0; m < 16; m++) { const v = Array.from({ length: 8 }, () => zp(0)); [a, b, c, d].forEach((p, k) => v[p] = zp(m >> k & 1 ? -1 : 1)); gens.push([v, '(±1)^4']); }
+  for (let p = 0; p < 8; p++) for (let m = 0; m < 256; m++) { const v = []; let s = 0; for (let k = 0; k < 8; k++) { const mag = k === p ? 1.5 : .5; const val = m >> k & 1 ? -mag : mag; s += val; v.push(zp(val)); } if (((s % 2) + 2) % 2 === 1) gens.push([v, '3/2 & halves']); }
+  void idx; return collect(gens);
+}
+const SETS = {};
+function buildSets() {
+  const tess = []; for (let m = 0; m < 16; m++) tess.push([0, 1, 2, 3].map(k => zp(m >> k & 1 ? -1 : 1)));
+  SETS.tess = () => makeZSet('tess', 'Tesseract', tess, tess.map(() => 'vertex'), { rootsFor: 'B4', note: '16 vertices (±1,±1,±1,±1); symmetry group B4, Coxeter number 8.' });
+  const c16 = []; for (let i = 0; i < 4; i++) for (const s of [1, -1]) { const v = [Z0, Z0, Z0, Z0].map(c => c.slice()); v[i] = zp(s); c16.push(v); }
+  SETS.c16 = () => makeZSet('c16', '16-cell', c16, c16.map(() => 'vertex'), { rootsFor: 'B4', note: '8 vertices ±e_i; dual of the tesseract.' });
+  SETS.c24 = () => { const g = collect(fam(allPermsVec([ONE, ONE, Z0, Z0]).flatMap(signVariants), 'vertex')); return makeZSet('c24', '24-cell', g.ex, g.cls, { rootsFor: 'F4', note: '24 vertices = the D4 roots; Coxeter-plane view uses F4 (h = 12).' }); };
+  SETS.c600 = () => { const g = genIcosians(); return makeZSet('c600', '600-cell (icosians)', g.ex, g.cls, { rootsFor: 'self', note: 'The 120 unit icosians: 24 Hurwitz units plus 96 even permutations of ½(0, ±1, ±φ, ±1/φ). They are the H4 roots (h = 30).' }); };
+  SETS.c120 = () => {
+    const TWO = zp(2), R5 = zp(-1, 2), IP2 = zp(2, -1), P = zp(0, 1), IP = zp(-1, 1), P2 = zp(1, 1);
+    const g = collect([
+      ...fam(allPermsVec([Z0, Z0, TWO, TWO]).flatMap(signVariants), 'A (0,0,2,2)'),
+      ...fam(allPermsVec([ONE, ONE, ONE, R5]).flatMap(signVariants), 'B (1,1,1,√5)'),
+      ...fam(allPermsVec([IP2, P, P, P]).flatMap(signVariants), 'C (φ⁻²,φ,φ,φ)'),
+      ...fam(allPermsVec([IP, IP, IP, P2]).flatMap(signVariants), 'D (φ⁻¹,φ⁻¹,φ⁻¹,φ²)'),
+      ...fam(evenPermsVec([Z0, IP2, ONE, P2]).flatMap(signVariants), 'E even (0,φ⁻²,1,φ²)'),
+      ...fam(evenPermsVec([Z0, IP, P, R5]).flatMap(signVariants), 'F even (0,φ⁻¹,φ,√5)'),
+      ...fam(evenPermsVec([IP, ONE, P, TWO]).flatMap(signVariants), 'G even (φ⁻¹,1,φ,2)')]);
+    return makeZSet('c120', '120-cell', g.ex, g.cls, { rootsFor: 'H4', note: '600 vertices of norm 8 in Z[φ] coordinates, seven families. Same H4 symmetry as the 600-cell.' });
+  };
+  SETS.f4 = () => { const g = genF4ex(); return makeZSet('f4', 'F4 roots', g.ex, g.cls, { rootsFor: 'self', note: '24 long roots (a 24-cell) and 24 short roots (its dual). Coxeter number 12.' }); };
+  SETS.e8 = () => { const g = genE8(false); return makeZSet('e8', 'E8 roots (standard)', g.ex, g.cls, { rootsFor: 'self', note: '112 integer roots ±e_i±e_j and 128 half-integer roots with an even number of minus signs. Coxeter number 30.' }); };
+  SETS.e8w = () => { const g = genE8(true); return makeZSet('e8w', 'E8 roots (Wilson)', g.ex, g.cls, { rootsFor: 'self', octo: true, note: "Wilson's L: integer coordinates with even sum, or all half-integers with odd sum. Slots are (real, i0, …, i6), so these roots can go straight to the Octonions tab." }); };
+  SETS.e8w4 = () => { const g = genE8norm4W(); return makeZSet('e8w4', 'E8 norm-4 shell (Wilson)', g.ex, g.cls, { rootsFor: 'E8W', octo: true, note: '2160 vectors of norm 4 in L. Same Weyl group as the roots.' }); };
+  SETS.e8i = () => {
+    const ico = genIcosians();
+    const ex = [], cls = [];
+    ico.ex.forEach(v => { ex.push(v); cls.push('unit'); });
+    ico.ex.forEach(v => { ex.push(v.map(c => [c[1] - c[0], c[0]])); cls.push('unit / φ'); });   // (φ-1)(a+bφ) = (b-a) + aφ
+    const c1 = Math.sqrt(2 * PHI / Math.sqrt(5)), c2 = Math.sqrt(2 / (PHI * Math.sqrt(5)));
+    return makeZSet('e8i', 'E8 roots (icosian)', ex, cls, {
+      form: 'trace', dim: 8, fold: true, rootsFor: 'self',
+      real: v => [...v.map(c => c1 * zval(c)), ...v.map(c => c2 * zconj(c))],
+      labelPrefix: i => 'icosian q = ',
+      note: 'E8 as the icosian ring with the form 2(a+b), where N(q) = a + bφ. The 240 roots are the 120 units and the 120 units divided by φ. The first four coordinates show two 600-cells with radius ratio φ (use the H4 fold view).'
+    });
+  };
+}
+const ROOTS_CACHE = {};
+function rootsFor(S) {
+  const key = S.rootsFor; if (!key) return null;
+  if (key === 'self') return S;
+  if (ROOTS_CACHE[key]) return ROOTS_CACHE[key];
+  let R = null;
+  if (key === 'B4') { const ex = genB4().map(v => v.map(x => zp(x))); R = makeZSet('b4', 'B4', ex, ex.map(() => 'root')); }
+  if (key === 'F4') R = SETS.f4();
+  if (key === 'H4') R = SETS.c600();
+  if (key === 'E8W') R = SETS.e8w();
+  return ROOTS_CACHE[key] = R;
+}
+
+/* Generic Coxeter plane: simple roots w.r.t. a generic functional, Coxeter element, projector onto exponent ±1. */
+function coxeterPlane(S) {
+  const d = S.d, n = S.n, P = S.pts, f = Array.from({ length: d }, () => gauss());
+  const dot = (i, v) => { let s = 0; for (let k = 0; k < d; k++) s += P[i * d + k] * v[k]; return s; };
+  const dotij = (i, j) => { let s = 0; for (let k = 0; k < d; k++) s += P[i * d + k] * P[j * d + k]; return s; };
+  const pos = []; for (let i = 0; i < n; i++) if (dot(i, f) > 1e-9) pos.push(i);
+  const fv = pos.map(i => dot(i, f));
+  const simple = [];
+  pos.forEach((a, ia) => { const aa = dotij(a, a), af = fv[ia]; let ok = true; for (let ib = 0; ib < pos.length && ok; ib++) { const b = pos[ib]; if (b === a) continue; if (fv[ib] - 2 * dotij(a, b) / aa * af <= 1e-9) ok = false; } if (ok) simple.push(a); });
+  if (simple.length !== d) return null;
+  let C = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => +(i === j)));
+  for (const a of simple) {
+    const av = Array.from({ length: d }, (_, k) => P[a * d + k]), aa = dotij(a, a);
+    const Rm = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => +(i === j) - 2 * av[i] * av[j] / aa));
+    C = C.map(row => Rm[0].map((_, j) => row.reduce((s, x, k) => s + x * Rm[k][j], 0)));
+  }
+  const h = Math.round(n / d);
+  let Ck = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => +(i === j)));
+  const M = Array.from({ length: d }, () => new Array(d).fill(0));
+  for (let k = 0; k < h; k++) {
+    const c = Math.cos(2 * Math.PI * k / h);
+    for (let i = 0; i < d; i++) for (let j = 0; j < d; j++) M[i][j] += c * Ck[i][j];
+    Ck = Ck.map(row => C[0].map((_, j) => row.reduce((s, x, kk) => s + x * C[kk][j], 0)));
+  }
+  const cols = Array.from({ length: d }, (_, j) => M.map(r => r[j]));
+  const nrm = v => Math.hypot(...v);
+  cols.sort((a, b) => nrm(b) - nrm(a));
+  const u = cols[0].map(x => x / nrm(cols[0]));
+  let best = null, bn = 0;
+  for (const c of cols) { const p = c.reduce((s, x, k) => s + x * u[k], 0); const w = c.map((x, k) => x - p * u[k]); const wn = nrm(w); if (wn > bn) { bn = wn; best = w; } }
+  if (!best || bn < 1e-6) return null;
+  return { u, v: best.map(x => x / bn), h, simple: simple.length };
+}
+
+/* =========================================================================
+   EXPLORER
+   ========================================================================= */
+const EX = {
+  S: null, R: null, d: 4, yaw: 0, pitch: 0, zoom: 1, flat: false, p4: true, ps: 3, eo: .35, edgeMode: 'auto', starVal: null,
+  colorMode: 'class', hidden: new Set(), A: -1, B: -1, rots: [], playing: false, dirty: true, edges: null, cats: null, catIdx: null,
+  proj: null, depth: null, canvas: null, ctx: null, W: 0, H: 0, dpr: 1, rmax: 1, lastT: 0, fps: 0, ipCache: null, keyMap: null,
+};
+EX.axisName = k => k < 4 ? 'XYZW'[k] : String(k + 1);
+EX.init = function () {
+  this.canvas = $('#exCanvas'); this.ctx = this.canvas.getContext('2d');
+  addEventListener('resize', () => { this.resize(); this.dirty = true; });
+  this.bindPointer();
+  $('#exSet').addEventListener('change', e => { const v = e.target.value; $('#customBox').style.display = v === 'custom' ? '' : 'none'; if (v !== 'custom') this.load(v); });
+  $('#customLoad').addEventListener('click', () => this.loadCustom(false));
+  $('#customSym').addEventListener('click', () => this.loadCustom(true));
+  $('#vCox').addEventListener('click', () => this.preset('cox'));
+  $('#vCoord').addEventListener('click', () => this.preset('coord'));
+  $('#vRand').addEventListener('click', () => this.preset('rand'));
+  $('#vFold').addEventListener('click', () => this.preset('fold'));
+  $('#vFlat').addEventListener('change', e => { this.flat = e.target.checked; this.dirty = true; });
+  $('#vP4').addEventListener('change', e => { this.p4 = e.target.checked; this.dirty = true; });
+  $('#vPs').addEventListener('input', e => { this.ps = +e.target.value; $('#psVal').textContent = this.ps; this.dirty = true; });
+  $('#vEo').addEventListener('input', e => { this.eo = +e.target.value; this.dirty = true; });
+  $('#vEdges').addEventListener('change', e => { this.edgeMode = e.target.value; $('#starBox').style.display = this.edgeMode === 'starA' ? '' : 'none'; this.computeEdges(); });
+  $('#starVal').addEventListener('change', e => { this.starVal = e.target.value; this.computeEdges(); });
+  $('#vColor').addEventListener('change', e => { this.colorMode = e.target.value; this.hidden.clear(); this.computeCats(); });
+  $('#rPlay').addEventListener('click', () => this.setPlaying(!this.playing));
+  $('#rStep').addEventListener('click', () => { this.advance(0.25); this.dirty = true; });
+  $('#rClear').addEventListener('click', () => { this.rots = []; this.renderRots(); });
+  $('#rAdd').addEventListener('click', () => { const a = +$('#rA').value, b = +$('#rB').value; if (a !== b) { this.rots.push({ i: Math.min(a, b), j: Math.max(a, b), speed: .3 }); this.renderRots(); } });
+  $('#xPng').addEventListener('click', () => this.exportPng());
+  $('#xCsv').addEventListener('click', () => this.exportCsv());
+  $('#xView').addEventListener('click', () => saveFile('freehahn-view-' + stamp() + '.json', JSON.stringify(this.snapshot().state, null, 1)));
+  $('#xIp').addEventListener('click', () => this.exportIp());
+  $('#selClear').addEventListener('click', () => { this.A = this.B = -1; this.afterSelect(); });
+  $('#selToOct').addEventListener('click', () => this.sendToOct());
+  $('#selToLeech').addEventListener('click', () => this.sendToLeech());
+  $('#psVal').textContent = this.ps;
+  this.resize();
+  requestAnimationFrame(t => this.frame(t));
+};
+EX.resize = function () { const r = this.canvas.getBoundingClientRect(); if (!r.width) return; this.dpr = Math.min(devicePixelRatio || 1, 2); this.W = r.width; this.H = r.height; this.canvas.width = Math.round(r.width * this.dpr); this.canvas.height = Math.round(r.height * this.dpr); this.img = null; };
+EX.load = function (id, keepView) {
+  let S;
+  if (id === 'leechO' || id === 'leechP') { S = LEECH.toSet(id === 'leechO' ? 'LO' : 'LP'); if (!S) { toast('Enumerate that lattice in the Leech tab first'); return; } }
+  else if (id === 'custom') S = this.customSet; else S = SETS[id]();
+  if (!S) return;
+  this.S = S; this.d = S.d; this.A = this.B = -1; if (!this.R || this.R.length !== S.d * S.d) this.R = this.identityR(); this.hidden.clear(); this.keyMap = null; this.ipCache = null;
+  $('#exSet').value = id;
+  let rmax = 0; for (let i = 0; i < S.n; i++) { let s = 0; for (let k = 0; k < S.d; k++) s += S.pts[i * S.d + k] ** 2; rmax = Math.max(rmax, Math.sqrt(s)); }
+  this.rmax = rmax || 1;
+  this.proj = new Float32Array(S.n * 3); this.depth = new Float32Array(S.n);
+  $('#exSetNote').textContent = S.note || '';
+  $('#vFold').style.display = S.fold ? '' : 'none';
+  $('#vColorFlag').disabled = !S.flag; if (S.flag) $('#vColorFlag').textContent = S.flagName; else $('#vColorFlag').textContent = 'Lattice flag';
+  if (this.colorMode === 'flag' && !S.flag) { this.colorMode = 'class'; $('#vColor').value = 'class'; }
+  $('#vP4').disabled = S.d < 4;
+  const axes = [...Array(S.d).keys()].map(k => `<option value="${k}">${this.axisName(k)}</option>`).join('');
+  $('#rA').innerHTML = axes; $('#rB').innerHTML = axes; $('#rB').value = Math.min(3, S.d - 1);
+  if (!keepView) {
+    this.rots = S.d >= 4 ? [{ i: 0, j: 3, speed: .25 }, { i: 1, j: 2, speed: .12 }] : [{ i: 0, j: 1, speed: .2 }];
+    if (S.d === 8) this.rots = [{ i: 0, j: 3, speed: .2 }, { i: 1, j: 4, speed: .15 }, { i: 2, j: 5, speed: .1 }];
+    if (S.d > 8) this.rots = [{ i: 0, j: 3, speed: .15 }, { i: 1, j: 4, speed: .1 }];
+    if (S.n > 20000) { this.edgeMode = 'none'; $('#vEdges').value = 'none'; this.ps = 1; $('#vPs').value = 1; $('#psVal').textContent = 1; }
+    else if (this.edgeMode === 'none' && this.ps === 1) { this.ps = 3; $('#vPs').value = 3; $('#psVal').textContent = 3; }
+    this.preset(rootsFor(S) ? 'cox' : 'rand', true);
+  }
+  this.renderRots(); this.computeEdges(); this.computeCats(); this.afterSelect();
+  $('#selToOct').disabled = true; $('#selToLeech').disabled = true;
+};
+EX.identityR = function () { const d = this.d, R = new Float64Array(d * d); for (let i = 0; i < d; i++) R[i * d + i] = 1; return R; };
+EX.completeBasis = function (rows) { // Gram-Schmidt completion with random vectors
+  const d = this.d, out = [];
+  const push = v => { for (const w of out) { const p = v.reduce((s, x, k) => s + x * w[k], 0); for (let k = 0; k < d; k++) v[k] -= p * w[k]; } const nn = Math.hypot(...v); if (nn > 1e-8) { out.push(v.map(x => x / nn)); return true; } return false; };
+  rows.forEach(r => push(r.slice()));
+  for (let k = 0; k < d && out.length < d; k++) { const e = new Array(d).fill(0); e[k] = 1; push(e); }
+  while (out.length < d) push(Array.from({ length: d }, gauss));
+  const R = new Float64Array(d * d); out.forEach((r, i) => r.forEach((x, k) => R[i * d + k] = x)); return R;
+};
+EX.preset = function (kind, silent) {
+  const S = this.S; if (!S) return;
+  const d = this.d;
+  if (kind === 'coord') { this.R = this.identityR(); this.yaw = .5; this.pitch = .35; this.flat = false; }
+  if (kind === 'rand') { const rows = Array.from({ length: Math.min(4, d) }, () => Array.from({ length: d }, gauss)); this.R = this.completeBasis(rows); this.yaw = .3; this.pitch = .2; this.flat = false; }
+  if (kind === 'fold') { this.R = this.identityR(); this.yaw = .4; this.pitch = .3; this.flat = false; if (!this.playing) this.rots = [{ i: 0, j: 3, speed: .25 }, { i: 1, j: 2, speed: .1 }]; this.renderRots(); }
+  if (kind === 'cox') {
+    const RS = rootsFor(S); const cp = RS ? coxeterPlane(RS) : null;
+    if (!cp) { if (!silent) toast('No Coxeter plane: this set is not a reflection-closed root system'); if (!this.R || this.R.length !== d * d) { this.preset('rand', true); } return; }
+    this.R = this.completeBasis([cp.u, cp.v]); this.yaw = 0; this.pitch = 0; this.flat = true; this.coxH = cp.h;
+    if (!silent) toast('Coxeter plane: h = ' + cp.h + ', from ' + cp.simple + ' simple roots');
+  }
+  $('#vFlat').checked = this.flat;
+  if (this.colorMode === 'ring') this.computeCats();
+  this.dirty = true;
+};
+EX.loadCustom = function (symm) {
+  try {
+    const lines = $('#customText').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) throw new Error('enter at least one vector');
+    let vecs = lines.map(l => parseVec(l));
+    const d = vecs[0].length; if (d < 2) throw new Error('vectors need at least 2 entries');
+    if (vecs.some(v => v.length !== d)) throw new Error('all vectors need ' + d + ' entries');
+    if (symm) {
+      if (d > 6) throw new Error('closure is limited to dimension ≤ 6');
+      const out = []; const seen = new Set();
+      const permsD = permsOf([...Array(d).keys()]);
+      for (const v of vecs) for (const p of permsD) for (let m = 0; m < 1 << d; m++) { const w = p.map((i, k) => (m >> k & 1) ? v[i].neg() : v[i]); const key = w.join(','); if (!seen.has(key)) { seen.add(key); out.push(w); if (out.length > 60000) throw new Error('more than 60000 points'); } }
+      vecs = out;
+    }
+    if (vecs.length > 60000) throw new Error('at most 60000 points');
+    const ex = vecs.map(v => v.map(c => zp(c.val())));
+    const S = makeZSet('custom', 'Custom set', ex, ex.map(v => { const s = v.reduce((a, c) => a + c[0] * c[0], 0); return 'norm ' + fmtRat(s); }), { rootsFor: 'self', note: vecs.length + ' points in dimension ' + d + '. Coxeter plane works when the set is a reflection-closed root system.' });
+    this.customSet = S; this.load('custom'); toast('Loaded ' + vecs.length + ' points');
+  } catch (e) { toast('Custom set: ' + e.message); }
+};
+EX.renderRots = function () {
+  const box = $('#rotList'); box.innerHTML = '';
+  this.rots.forEach((r, k) => {
+    const s = el('input', { type: 'range', min: '-1', max: '1', step: '0.01', value: String(r.speed) });
+    s.addEventListener('input', () => r.speed = +s.value);
+    box.append(el('div', { class: 'rotrow' }, el('span', { class: 'mono', text: this.axisName(r.i) + this.axisName(r.j) }), s, el('button', { class: 'small ghost', text: '×', onclick: () => { this.rots.splice(k, 1); this.renderRots(); } })));
+  });
+  if (!this.rots.length) box.append(el('p', { class: 'sub', text: 'No planes. Add one below.' }));
+};
+EX.setPlaying = function (p) { this.playing = p; $('#rPlay').textContent = p ? '❚❚ Pause' : '▶ Play'; this.lastT = 0; };
+EX.rotRows = function (i, j, th) { const d = this.d, R = this.R, c = Math.cos(th), s = Math.sin(th); for (let k = 0; k < d; k++) { const a = R[i * d + k], b = R[j * d + k]; R[i * d + k] = c * a - s * b; R[j * d + k] = s * a + c * b; } };
+EX.advance = function (dt) { for (const r of this.rots) if (r.i < this.d && r.j < this.d) this.rotRows(r.i, r.j, r.speed * dt); if (this.rots.length) this.reortho(); };
+EX.reortho = function () { const d = this.d, R = this.R; for (let i = 0; i < d; i++) { for (let j = 0; j < i; j++) { let p = 0; for (let k = 0; k < d; k++) p += R[i * d + k] * R[j * d + k]; for (let k = 0; k < d; k++) R[i * d + k] -= p * R[j * d + k]; } let n = 0; for (let k = 0; k < d; k++) n += R[i * d + k] ** 2; n = Math.sqrt(n); for (let k = 0; k < d; k++) R[i * d + k] /= n; } };
+EX.bindPointer = function () {
+  const c = this.canvas, pts = new Map(); let moved = 0, pinch0 = 0, zoom0 = 1;
+  c.addEventListener('pointerdown', e => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, shift: e.shiftKey }); moved = 0; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.zoom; } c.style.cursor = 'grabbing'; });
+  c.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; const dd = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) this.zoom = Math.max(.2, Math.min(12, zoom0 * dd / pinch0)); this.dirty = true; return; }
+    if ((e.shiftKey || $('#drag4').checked) && this.d >= 4) { this.rotRows(0, 3, dx * .01); this.rotRows(1, 3, -dy * .01); this.reortho(); }
+    else if (this.flat && this.d >= 3) { this.rotRows(0, 2, dx * .01); this.rotRows(1, 2, -dy * .01); this.reortho(); }
+    else { this.yaw += dx * .01; this.pitch = Math.max(-1.5, Math.min(1.5, this.pitch + dy * .01)); }
+    this.dirty = true;
+  });
+  const up = e => { const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; c.style.cursor = 'grab'; if (p && moved < 6 && pts.size === 0) this.pick(e, p.shift || e.shiftKey); };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', e => { pts.delete(e.pointerId); });
+  c.addEventListener('wheel', e => { e.preventDefault(); this.zoom = Math.max(.2, Math.min(12, this.zoom * Math.exp(-e.deltaY * .0015))); this.dirty = true; }, { passive: false });
+};
+EX.project = function () {
+  const S = this.S, d = this.d, R = this.R, P = S.pts, n = S.n, out = this.proj, dep = this.depth;
+  const rm = this.rmax, cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+  const scale = Math.min(this.W, this.H) * .42 * this.zoom / rm, cx = this.W / 2, cyy = this.H / 2;
+  const r0 = 0, r1 = d, r2 = 2 * d, r3 = 3 * d, use4 = d >= 4 && this.p4 && !this.flat, use3 = d >= 3;
+  for (let i = 0; i < n; i++) {
+    const o = i * d; let X = 0, Y = 0, Z = 0, W = 0;
+    for (let k = 0; k < d; k++) { const v = P[o + k]; if (v === 0) continue; X += R[r0 + k] * v; Y += R[r1 + k] * v; if (use3) Z += R[r2 + k] * v; if (use4) W += R[r3 + k] * v; }
+    if (use4) { const f = 2 / (2.4 - W / rm); X *= f; Y *= f; Z *= f; }
+    let x1, y1, z2;
+    if (this.flat) { x1 = X; y1 = Y; z2 = Z; }
+    else { x1 = X * cy + Z * sy; const z1 = -X * sy + Z * cy; y1 = Y * cp - z1 * sp; z2 = Y * sp + z1 * cp; const g = 1 / (1 + z2 / (rm * 5)); x1 *= g; y1 *= g; }
+    out[i * 3] = cx + x1 * scale; out[i * 3 + 1] = cyy - y1 * scale; out[i * 3 + 2] = z2; dep[i] = z2;
+  }
+};
+EX.frame = function (t) {
+  requestAnimationFrame(tt => this.frame(tt));
+  if (CUR_TAB !== 'explorer' || !this.S || !this.R) return;
+  if (this.playing) { const dt = this.lastT ? Math.min(.05, (t - this.lastT) / 1000) : 0; this.lastT = t; if (dt) { this.advance(dt); this.dirty = true; } }
+  if (!this.dirty) return;
+  this.dirty = false;
+  const t0 = performance.now();
+  this.draw();
+  const ms = performance.now() - t0; this.fps = this.fps * .9 + ms * .1;
+};
+EX.draw = function () {
+  const S = this.S, ctx = this.ctx, n = S.n, dpr = this.dpr;
+  if (!this.W) this.resize();
+  this.project();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = cssVar('--stage'); ctx.fillRect(0, 0, this.W, this.H);
+  const P = this.proj, dep = this.depth, rm = this.rmax;
+  const vis = new Uint8Array(n); for (let i = 0; i < n; i++) vis[i] = this.hidden.has(this.catIdx[i]) ? 0 : 1;
+  // edges, bucketed by depth for alpha
+  if (this.edges && this.eo > 0) {
+    const E = this.edges, ink = hexToRgb(isDark() ? '#c9d1e0' : '#3a4150');
+    const buckets = [[], [], [], []];
+    for (let k = 0; k < E.length; k += 2) { const a = E[k], b = E[k + 1]; if (!vis[a] || !vis[b]) continue; const z = (dep[a] + dep[b]) / 2 / rm; const bi = Math.max(0, Math.min(3, Math.floor((z + 1) * 2))); buckets[bi].push(a, b); }
+    ctx.lineWidth = 1;
+    buckets.forEach((B, bi) => { if (!B.length) return; ctx.strokeStyle = `rgba(${ink[0]},${ink[1]},${ink[2]},${this.eo * (0.25 + 0.25 * (this.flat ? 2 : (3 - bi)))})`; ctx.beginPath(); for (let k = 0; k < B.length; k += 2) { ctx.moveTo(P[B[k] * 3], P[B[k] * 3 + 1]); ctx.lineTo(P[B[k + 1] * 3], P[B[k + 1] * 3 + 1]); } ctx.stroke(); });
+  }
+  const cols = this.cats.map(c => c.color);
+  if (n > 6000) {
+    if (!this.img || this.img.width !== this.canvas.width || this.img.height !== this.canvas.height) this.img = ctx.createImageData(this.canvas.width, this.canvas.height);
+    const img = this.img, data = img.data, Wp = img.width, Hp = img.height; data.fill(0);
+    const rgb = cols.map(hexToRgb); const sz = Math.max(1, Math.round(this.ps * dpr * .6));
+    for (let i = 0; i < n; i++) { if (!vis[i]) continue; const x = Math.round(P[i * 3] * dpr), y = Math.round(P[i * 3 + 1] * dpr); const c = rgb[this.catIdx[i]];
+      for (let yy = y; yy < y + sz; yy++) { if (yy < 0 || yy >= Hp) continue; for (let xx = x; xx < x + sz; xx++) { if (xx < 0 || xx >= Wp) continue; const o = (yy * Wp + xx) * 4; data[o] = c[0]; data[o + 1] = c[1]; data[o + 2] = c[2]; data[o + 3] = 230; } } }
+    const tmp = this.tmpCanvas || (this.tmpCanvas = document.createElement('canvas')); tmp.width = Wp; tmp.height = Hp; tmp.getContext('2d').putImageData(img, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(tmp, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  } else {
+    const order = Array.from({ length: n }, (_, i) => i); if (!this.flat) order.sort((a, b) => dep[a] - dep[b]);
+    for (const i of order) {
+      if (!vis[i]) continue;
+      const z = dep[i] / rm, sz = this.ps * (this.flat ? 1 : (1 + .35 * z));
+      ctx.globalAlpha = this.flat ? .92 : Math.max(.35, Math.min(1, .7 + .3 * z));
+      ctx.fillStyle = cols[this.catIdx[i]];
+      ctx.beginPath(); ctx.arc(P[i * 3], P[i * 3 + 1], Math.max(.6, sz), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  for (const [idx, lab] of [[this.A, 'A'], [this.B, 'B']]) {
+    if (idx < 0) continue; const x = P[idx * 3], y = P[idx * 3 + 1];
+    ctx.strokeStyle = cssVar('--ink'); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, this.ps + 6, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle = cssVar('--ink'); ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.fillText(lab, x + this.ps + 8, y - this.ps - 4);
+  }
+  const ne = this.edges ? this.edges.length / 2 : 0;
+  $('#exOverlay').innerHTML = `<b>${esc(S.name)}</b> · ${S.n.toLocaleString()} points · dim ${S.d}${ne ? ' · ' + ne.toLocaleString() + ' edges' : ''}${this.flat && this.coxH ? '' : ''}<br>${this.flat ? 'flat X–Y projection' : '3D camera' + (this.d >= 4 && this.p4 ? ' + 4D perspective' : '')} · ${this.fps.toFixed(1)} ms/frame`;
+  $('#exHint').textContent = this.playing ? 'rotating ' + this.rots.map(r => this.axisName(r.i) + this.axisName(r.j)).join(' ') : '';
+};
+EX.computeEdges = function () {
+  const S = this.S; if (!S) return; this.edges = null;
+  const d = S.d, n = S.n, P = S.pts;
+  if (this.edgeMode === 'none') { this.dirty = true; return; }
+  if (this.edgeMode === 'starA') {
+    this.fillStarVals();
+    if (this.A < 0 || this.starVal == null) { this.dirty = true; return; }
+    const tv = +this.starVal, out = [];
+    for (let j = 0; j < n; j++) { if (j === this.A) continue; let s = 0; for (let k = 0; k < d; k++) s += P[this.A * d + k] * P[j * d + k]; if (Math.abs(this.fdotToEx(s) - tv) < 1e-6) out.push(this.A, j); }
+    this.edges = Uint32Array.from(out); this.dirty = true; return;
+  }
+  if (n > 6000) { this.dirty = true; return; }
+  let m2 = Infinity;
+  for (let i = 0; i < Math.min(n, 60); i++) for (let j = 0; j < n; j++) { if (i === j) continue; let s = 0; for (let k = 0; k < d; k++) { const t = P[i * d + k] - P[j * d + k]; s += t * t; } if (s > 1e-9 && s < m2) m2 = s; }
+  const out = [], tol = m2 * 1e-4 + 1e-7;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { let s = 0; for (let k = 0; k < d; k++) { const t = P[i * d + k] - P[j * d + k]; s += t * t; if (s > m2 + tol) break; } if (Math.abs(s - m2) <= tol) out.push(i, j); if (out.length > 600000) break; }
+  this.edges = Uint32Array.from(out); this.edgeLen2 = m2; this.dirty = true;
+};
+EX.fdotToEx = function (f) { return Math.round(f * 1e5); };
+EX.ipTable = function () { // exact inner products of A with every point, grouped
+  const S = this.S, A = this.A; if (A < 0) return null;
+  if (this.ipCache && this.ipCache.A === A && this.ipCache.S === S) return this.ipCache;
+  const d = S.d, P = S.pts, groups = new Map(), val = new Float64Array(S.n);
+  for (let j = 0; j < S.n; j++) { let s = 0; for (let k = 0; k < d; k++) s += P[A * d + k] * P[j * d + k]; const key = Math.round(s * 1e5); let g = groups.get(key); if (!g) { g = { rep: j, count: 0 }; groups.set(key, g); } g.count++; val[j] = key; }
+  const rows = [...groups.entries()].map(([key, g]) => { const e = S.dotEx(A, g.rep); return { key, str: e.str, val: e.val, count: g.count }; }).sort((a, b) => b.val - a.val);
+  return this.ipCache = { A, S, rows, val };
+};
+EX.fillStarVals = function () {
+  const sel = $('#starVal'); const T = this.ipTable();
+  if (!T) { sel.innerHTML = '<option>pick A first</option>'; this.starVal = null; return; }
+  const prev = this.starVal;
+  sel.innerHTML = T.rows.filter(r => r.count && Math.abs(r.val - this.S.dotEx(this.A, this.A).val) > 1e-9).map(r => `<option value="${r.key}">${esc(r.str)} (${r.count})</option>`).join('');
+  if (prev != null && T.rows.some(r => String(r.key) === String(prev))) sel.value = prev; this.starVal = sel.value;
+};
+EX.computeCats = function () {
+  const S = this.S; if (!S) return;
+  const n = S.n, idx = new Int32Array(n); let labels = [];
+  const mapLabel = new Map(); const add = (lab, sortKey) => { if (!mapLabel.has(lab)) { mapLabel.set(lab, labels.length); labels.push({ label: lab, sortKey, count: 0 }); } return mapLabel.get(lab); };
+  const mode = this.colorMode;
+  if (mode === 'class') { for (let i = 0; i < n; i++) idx[i] = add(S.cls[i], 0); }
+  else if (mode === 'flag' && S.flag) { for (let i = 0; i < n; i++) idx[i] = add(S.flag[i] ? S.flagName : 'not ' + S.flagName, S.flag[i] ? 0 : 1); }
+  else if (mode === 'ring' || mode === 'depth') {
+    if (!this.R) return; this.project();
+    if (mode === 'ring') { const cx = this.W / 2, cy = this.H / 2, sc = Math.min(this.W, this.H) * .42 * this.zoom / this.rmax; const saveFlat = this.flat; this.flat = true; this.project(); this.flat = saveFlat;
+      const rad = new Float64Array(n); for (let i = 0; i < n; i++) rad[i] = Math.hypot(this.proj[i * 3] - cx, this.proj[i * 3 + 1] - cy) / sc;
+      const sorted = [...rad].sort((a, b) => a - b); const levels = []; for (const r of sorted) if (!levels.length || r - levels[levels.length - 1] > 1e-3 * this.rmax) levels.push(r);
+      const lv = levels.length > 12 ? null : levels;
+      for (let i = 0; i < n; i++) { if (lv) { let b = 0; while (b + 1 < lv.length && rad[i] - lv[b + 1] > -1e-3 * this.rmax) b++; idx[i] = add('r ≈ ' + lv[b].toFixed(3), lv[b]); } else { const b = Math.min(11, Math.floor(rad[i] / this.rmax * 12)); idx[i] = add('r bin ' + (b + 1) + '/12', b); } }
+    } else { for (let i = 0; i < n; i++) { const b = Math.max(0, Math.min(5, Math.floor((this.depth[i] / this.rmax + 1) * 3))); idx[i] = add('depth ' + (b + 1) + '/6', b); } }
+  }
+  else if (mode === 'ipA') { const T = this.ipTable(); if (!T) { for (let i = 0; i < n; i++) idx[i] = add('pick A', 0); } else { const m = new Map(T.rows.map(r => [r.key, r])); for (let i = 0; i < n; i++) { const r = m.get(T.val[i]); idx[i] = add('⟨p,A⟩ = ' + r.str, -r.val); } } }
+  else if (mode === 'norm') { for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < S.d; k++) s += S.pts[i * S.d + k] ** 2; const r = Math.round(s * 1e5); idx[i] = add('|p|² ≈ ' + fmtRat(r / 1e5), r); } }
+  const order = labels.map((l, i) => i).sort((a, b) => labels[a].sortKey - labels[b].sortKey);
+  const remap = new Int32Array(labels.length); order.forEach((old, k) => remap[old] = k);
+  for (let i = 0; i < n; i++) idx[i] = remap[idx[i]];
+  labels = order.map(o => labels[o]); labels.forEach(l => l.count = 0); for (let i = 0; i < n; i++) labels[idx[i]].count++;
+  labels.forEach((l, k) => l.color = pal(k));
+  this.cats = labels; this.catIdx = idx; this.hidden = new Set([...this.hidden].filter(h => h < labels.length));
+  this.renderLegend(); this.dirty = true;
+};
+EX.renderLegend = function () {
+  const box = $('#exLegend'); box.innerHTML = '';
+  this.cats.forEach((c, k) => { const b = el('button', { class: this.hidden.has(k) ? 'off' : '' }, el('span', { class: 'sw', style: 'background:' + c.color }), document.createTextNode(c.label + ' · ' + c.count)); b.addEventListener('click', () => { this.hidden.has(k) ? this.hidden.delete(k) : this.hidden.add(k); this.renderLegend(); this.dirty = true; }); box.append(b); });
+  if (this.cats.length > 1) { box.append(el('button', { class: 'ghost', text: 'show all', onclick: () => { this.hidden.clear(); this.renderLegend(); this.dirty = true; } })); }
+};
+EX.pick = function (e, shift) {
+  const r = this.canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = -1, bd = 14 * 14;
+  for (let i = 0; i < this.S.n; i++) { if (this.hidden.has(this.catIdx[i])) continue; const dx = this.proj[i * 3] - x, dy = this.proj[i * 3 + 1] - y, dd = dx * dx + dy * dy; if (dd < bd || (dd === bd && best >= 0 && this.depth[i] > this.depth[best])) { bd = dd; best = i; } }
+  if (best < 0) return;
+  if (shift || $('#pickB').checked) { this.B = best; $('#pickB').checked = false; } else { this.A = best; }
+  this.afterSelect();
+};
+EX.keyOf = function (vals) { return vals.map(v => Math.round(v * 1e4)).join(','); };
+EX.findPoint = function (vals) {
+  const S = this.S; if (S.n > 20000) return -2;
+  if (!this.keyMap) { this.keyMap = new Map(); for (let i = 0; i < S.n; i++) this.keyMap.set(this.keyOf(Array.from(S.pts.subarray(i * S.d, (i + 1) * S.d))), i); }
+  const r = this.keyMap.get(this.keyOf(vals)); return r == null ? -1 : r;
+};
+EX.afterSelect = function () {
+  const S = this.S, box = $('#exSel'); box.innerHTML = ''; this.ipCache = null;
+  const kv = (k, v, cls) => { box.append(el('div', { text: k })); const d = el('div', { class: 'out' + (cls ? ' ' + cls : '') }); d.textContent = v; box.append(d); };
+  if (this.A < 0 && this.B < 0) { kv('A', 'tap a point'); }
+  for (const [lab, i] of [['A', this.A], ['B', this.B]]) { if (i < 0) continue; kv(lab, S.label(i)); kv('class', S.cls[i]); kv('norm ⟨' + lab + ',' + lab + '⟩', S.dotEx(i, i).str); }
+  if (this.A >= 0 && this.B >= 0) {
+    const e = S.dotEx(this.A, this.B), na = S.dotEx(this.A, this.A).val, nb = S.dotEx(this.B, this.B).val;
+    kv('⟨A,B⟩', e.str);
+    kv('angle', (Math.acos(Math.max(-1, Math.min(1, e.val / Math.sqrt(na * nb)))) * 180 / Math.PI).toFixed(3) + '°');
+    kv('⟨A±B, A±B⟩', fmtRat(na + nb + 2 * e.val) + ' / ' + fmtRat(na + nb - 2 * e.val));
+    const a = Array.from(S.pts.subarray(this.A * S.d, (this.A + 1) * S.d)), b = Array.from(S.pts.subarray(this.B * S.d, (this.B + 1) * S.d));
+    const ip = this.findPoint(a.map((x, k) => x + b[k])), im = this.findPoint(a.map((x, k) => x - b[k]));
+    if (ip !== -2) { kv('A+B in set?', ip >= 0 ? 'yes (' + S.label(ip) + ')' : 'no', ip >= 0 ? 'ok' : ''); kv('A−B in set?', im >= 0 ? 'yes (' + S.label(im) + ')' : 'no', im >= 0 ? 'ok' : ''); }
+  }
+  // inner product table
+  const T = this.ipTable(), tb = $('#exIp');
+  if (!T) tb.innerHTML = '<p class="sub">Pick a point.</p>';
+  else tb.innerHTML = '<table><tr><th>⟨p, A⟩</th><th class="num">count</th></tr>' + T.rows.map(r => `<tr><td class="mono">${esc(r.str)}</td><td class="num">${r.count.toLocaleString()}</td></tr>`).join('') + `<tr><td><b>total</b></td><td class="num"><b>${S.n.toLocaleString()}</b></td></tr></table>`;
+  $('#selToOct').disabled = !(S.octo && (this.A >= 0));
+  $('#selToLeech').disabled = !(S.id === 'e8w' && this.A >= 0);
+  if (this.edgeMode === 'starA') this.computeEdges();
+  if (this.colorMode === 'ipA') this.computeCats();
+  this.dirty = true;
+};
+EX.sendToOct = function () {
+  const S = this.S; const toStr = i => S.exact(i).map(c => fmtRat(c[0])).join(', ');
+  if (this.A >= 0) $('#oa').value = toStr(this.A); if (this.B >= 0) $('#ob').value = toStr(this.B);
+  OCT.update(); showTab('octonions');
+};
+EX.sendToLeech = function () {
+  const v = this.S.exact(this.A).map(c => fmtRat(2 * c[0])).join(', ');
+  $('#lx').value = v; $('#ly').value = '0,0,0,0,0,0,0,0'; $('#lz').value = '0,0,0,0,0,0,0,0'; LEECH.update(); showTab('leech');
+};
+EX.exportPng = function () { this.draw(); this.canvas.toBlob(b => { if (b) saveFile('freehahn-' + this.S.id + '-' + stamp() + '.png', b); }, 'image/png'); };
+EX.exportCsv = function () {
+  const S = this.S; this.project();
+  const head = ['index', 'class', 'exact', 'screen_x', 'screen_y', 'depth', ...[...Array(S.d).keys()].map(k => 'x' + (k + 1))];
+  const rows = [head];
+  const lim = Math.min(S.n, 200000);
+  for (let i = 0; i < lim; i++) rows.push([i, S.cls[i], S.label(i), this.proj[i * 3].toFixed(2), this.proj[i * 3 + 1].toFixed(2), this.depth[i].toFixed(4), ...Array.from(S.pts.subarray(i * S.d, (i + 1) * S.d)).map(v => +v.toFixed(6))]);
+  saveFile('freehahn-' + S.id + '-points-' + stamp() + '.csv', toCsv(rows));
+};
+EX.exportIp = function () { const T = this.ipTable(); if (!T) { toast('Pick A first'); return; } saveFile('freehahn-' + this.S.id + '-innerproducts-' + stamp() + '.csv', toCsv([['A', this.S.label(this.A)], ['inner_product', 'count'], ...T.rows.map(r => [r.str, r.count])])); };
+EX.snapshot = function () {
+  const S = this.S, T = this.A >= 0 ? this.ipTable() : null;
+  const state = { set: S.id, R: Array.from(this.R, x => +x.toFixed(9)), yaw: this.yaw, pitch: this.pitch, zoom: this.zoom, flat: this.flat, p4: this.p4, ps: this.ps, eo: this.eo, edgeMode: this.edgeMode, starVal: this.starVal, colorMode: this.colorMode, hidden: [...this.hidden], A: this.A, B: this.B, rots: this.rots, custom: S.id === 'custom' ? $('#customText').value.slice(0, 100000) : undefined };
+  const results = { set: S.name, points: S.n, dim: S.d, A: this.A >= 0 ? S.label(this.A) : null, B: this.B >= 0 ? S.label(this.B) : null, AB: this.A >= 0 && this.B >= 0 ? S.dotEx(this.A, this.B).str : null, innerProductsWithA: T ? T.rows.map(r => [r.str, r.count]) : null, legend: this.cats.map(c => [c.label, c.count]) };
+  let summary = S.name + (this.flat ? ', flat view' : ', 3D view');
+  if (results.A) summary += '; A = ' + results.A; if (results.AB) summary += '; ⟨A,B⟩ = ' + results.AB;
+  return { state, results, summary };
+};
+EX.restore = function (st) {
+  if (st.set === 'custom' && st.custom) { $('#customText').value = st.custom; $('#customBox').style.display = ''; this.loadCustom(false); }
+  else this.load(st.set, true);
+  if (!this.S || this.S.id !== st.set) return;
+  if (st.R && st.R.length === this.d * this.d) this.R = Float64Array.from(st.R); else this.preset('cox', true);
+  Object.assign(this, { yaw: st.yaw, pitch: st.pitch, zoom: st.zoom, flat: st.flat, p4: st.p4, ps: st.ps, eo: st.eo, edgeMode: st.edgeMode || 'auto', colorMode: st.colorMode || 'class', rots: st.rots || [] });
+  $('#vFlat').checked = this.flat; $('#vP4').checked = this.p4; $('#vPs').value = this.ps; $('#psVal').textContent = this.ps; $('#vEo').value = this.eo; $('#vEdges').value = this.edgeMode; $('#vColor').value = this.colorMode;
+  $('#starBox').style.display = this.edgeMode === 'starA' ? '' : 'none';
+  this.A = st.A ?? -1; this.B = st.B ?? -1; this.starVal = st.starVal ?? null;
+  this.renderRots(); this.afterSelect(); this.computeEdges(); this.computeCats(); this.hidden = new Set(st.hidden || []); this.renderLegend();
+  this.dirty = true;
+};
+
+/* =========================================================================
+   OCTONIONS LAB
+   ========================================================================= */
+const OCT = { sel: [] };
+const rootsW = () => OCT._roots || (OCT._roots = genE8(true).ex.map(v => v.map(c => c[0])));
+OCT.presets = { '1': '1,0,0,0,0,0,0,0', 's': '-1/2,1/2,1/2,1/2,1/2,1/2,1/2,1/2', 's̄': '-1/2,-1/2,-1/2,-1/2,-1/2,-1/2,-1/2,-1/2' };
+OCT.init = function () {
+  $$('.presets').forEach(box => {
+    const id = box.dataset.for;
+    const mk = (lab, fn) => box.append(el('button', { class: 'small ghost', text: lab, onclick: () => { $('#' + id).value = fn(); this.update(); } }));
+    mk('1', () => this.presets['1']); mk('s', () => this.presets.s); mk('s̄', () => this.presets['s̄']);
+    mk('i_k', () => { const k = Math.floor(rng() * 7); return [...Array(8)].map((_, j) => +(j === k + 1)).join(','); });
+    mk('root', () => rootsW()[Math.floor(rng() * 240)].map(fmtRat).join(','));
+  });
+  $('#oa').value = this.presets.s; $('#ob').value = '1,1,0,0,0,0,0,0'; $('#oc').value = '0,0,1,0,0,0,1,0';
+  ['#oa', '#ob', '#oc'].forEach(s => $(s).addEventListener('input', () => this.update()));
+  $('#oForm').addEventListener('change', () => this.update());
+  $('#oxRoots').addEventListener('click', () => this.expRoots());
+  $('#oxAssoc').addEventListener('click', () => this.expAssoc());
+  $('#oxSpow').addEventListener('click', () => this.expSpow());
+  $('#oxSact').addEventListener('click', () => this.expSact());
+  this.table(); this.fano(); this.update();
+};
+OCT.read = function () { const r = {}; for (const k of ['a', 'b', 'c']) { try { r[k] = parseVec($('#o' + k).value, 8); } catch (e) { r[k] = null; r[k + 'err'] = e.message; } } return r; };
+OCT.update = function () {
+  const v = this.read(), out = $('#oOut'); out.innerHTML = ''; const form = $('#oForm').checked;
+  const kv = (k, val, cls) => { out.append(el('div', { text: k })); out.append(el('div', { class: 'out ' + (cls || ''), text: val })); };
+  const mem = x => [inL(x) ? 'L' : null, inLs(x) ? 'Ls' : null, inLsb(x) ? 'Ls̄' : null, in2L(x) ? '2L' : null].filter(Boolean).join(', ') || 'none of L, Ls, Ls̄';
+  for (const k of ['a', 'b', 'c']) if (!v[k]) kv(k, v[k + 'err'], 'no');
+  const { a, b, c } = v;
+  if (a) { kv('N(a)', String(onorm(a))); kv('a in', mem(a)); }
+  if (a && b) {
+    const ab = omulQ(a, b), ba = omulQ(b, a);
+    kv('a·b', oFormat(ab, form)); kv('b·a', oFormat(ba, form));
+    const na = onorm(a), nb = onorm(b), nab = onorm(ab);
+    kv('N(ab) = N(a)N(b)', nab + ' = ' + na.mul(nb) + (nab.sub(na.mul(nb)).isZero() ? '  ✓' : '  ✗'), nab.sub(na.mul(nb)).isZero() ? 'ok' : 'no');
+    kv('[a,b] = ab − ba', oFormat(osub(ab, ba), form));
+    kv('a·b in', mem(ab));
+    kv('⟨a,b⟩ = Re(a b̄)', String(omulQ(a, oconj(b))[0]));
+  }
+  if (a && b && c) {
+    const l = omulQ(omulQ(a, b), c), r = omulQ(a, omulQ(b, c)), as = osub(l, r);
+    kv('(ab)c', oFormat(l, form)); kv('a(bc)', oFormat(r, form));
+    kv('associator [a,b,c]', oFormat(as, form), as.every(x => x.isZero()) ? 'ok' : 'warm'); kv('N([a,b,c])', String(onorm(as)));
+    const mo = osub(omulQ(omulQ(omulQ(a, b), c), b), omulQ(a, omulQ(b, omulQ(c, b)))).every(x => x.isZero());
+    kv('Moufang: ((ab)c)b = a(b(cb))', mo ? 'holds ✓' : 'fails ✗', mo ? 'ok' : 'no');
+  }
+  if (a) { kv('a·s', oFormat(omulQ(a, S_), form)); kv('a·s̄', oFormat(omulQ(a, SB_), form)); kv('s·a', oFormat(omulQ(S_, a), form)); }
+  const ss = omulQ(S_, S_); kv('check s² + s + 2', oFormat(oadd(oadd(ss, S_), [q(2), ...Array(7).fill(0).map(() => q0())]), false) + ' (should be 0)');
+  this.last = { a: a && vecStr(a), b: b && vecStr(b), c: c && vecStr(c) };
+};
+OCT.table = function () {
+  const t = $('#mtab'); t.innerHTML = '';
+  const hr = el('tr', {}, el('th', { text: '×' })); ONAMES.forEach(n => hr.append(el('th', { text: n }))); t.append(hr);
+  for (let i = 0; i < 8; i++) { const tr = el('tr', {}, el('th', { text: ONAMES[i] })); for (let j = 0; j < 8; j++) { const [sg, k] = OT[i][j]; const td = el('td', { class: sg < 0 ? 'neg' : '', text: (sg < 0 ? '−' : '') + ONAMES[k] }); td.dataset.r = i; td.dataset.c = j; tr.append(td); } t.append(tr); }
+  t.addEventListener('mouseover', e => { const td = e.target.closest('td'); $$('#mtab .hi').forEach(x => x.classList.remove('hi')); if (!td) return; const r = +td.dataset.r, c = +td.dataset.c; $$('#mtab td').forEach(x => { if (+x.dataset.r === r || +x.dataset.c === c) x.classList.add('hi'); }); });
+};
+OCT.fano = function () {
+  const svg = $('#fano'); svg.innerHTML = '';
+  const posXY = [[0, -100], [-87, 50], [87, 50], [-43.5, -25], [0, 50], [43.5, -25], [0, 0]];
+  const picLines = [[0, 3, 1], [1, 4, 2], [2, 5, 0], [0, 6, 4], [1, 6, 5], [2, 6, 3], [3, 4, 5]];
+  const fanoLines = [...Array(7)].map((_, t) => [t, (t + 1) % 7, (t + 3) % 7]);
+  if (!this.pos) {
+    const key = l => [...l].sort().join(','); const picSet = new Set(picLines.map(key));
+    for (const p of permsOf([0, 1, 2, 3, 4, 5, 6])) { if (fanoLines.every(L => picSet.has(key(L.map(t => p[t]))))) { this.pos = p; break; } }
+  }
+  const P = t => posXY[this.pos[t]], ink = cssVar('--ink'), mut = cssVar('--muted'), acc = cssVar('--accent');
+  const NS = 'http://www.w3.org/2000/svg', mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+  const selLine = this.sel.length === 2 ? fanoLines.find(L => L.includes(this.sel[0]) && L.includes(this.sel[1])) : null;
+  const arrow = (x1, y1, x2, y2, col) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, a = Math.atan2(y2 - y1, x2 - x1), s = 6; mk('path', { d: `M${mx + s * Math.cos(a)},${my + s * Math.sin(a)} L${mx + s * Math.cos(a + 2.5)},${my + s * Math.sin(a + 2.5)} L${mx + s * Math.cos(a - 2.5)},${my + s * Math.sin(a - 2.5)} Z`, fill: col }); };
+  fanoLines.forEach(L => {
+    const pl = L.map(t => this.pos[t]); const col = selLine === L ? acc : mut; const w = selLine === L ? 2.5 : 1.2;
+    const isCircle = pl.every(x => x >= 3 && x <= 5);
+    if (isCircle) {
+      mk('circle', { cx: 0, cy: 0, r: 50, fill: 'none', stroke: col, 'stroke-width': w });
+      for (let k = 0; k < 3; k++) { const [x1, y1] = P(L[k]), [x2, y2] = P(L[(k + 1) % 3]); const a1 = Math.atan2(y1, x1), a2 = Math.atan2(y2, x2); let da = a2 - a1; while (da <= -Math.PI) da += 2 * Math.PI; while (da > Math.PI) da -= 2 * Math.PI; const am = a1 + da / 2, dir = Math.sign(da); const x = 50 * Math.cos(am), y = 50 * Math.sin(am), tx = -Math.sin(am) * dir, ty = Math.cos(am) * dir; arrow(x - tx, y - ty, x + tx, y + ty, col); }
+    } else {
+      // middle point of the segment
+      const ids = L.slice(); const mid = ids.find(t => { const others = ids.filter(o => o !== t); const [a, b] = others.map(P), m = P(t); return Math.abs((a[0] + b[0]) / 2 - m[0]) < 1 && Math.abs((a[1] + b[1]) / 2 - m[1]) < 1 || (this.pos[t] === 6); });
+      const ends = ids.filter(t => t !== mid); const [ea, eb] = ends;
+      mk('line', { x1: P(ea)[0], y1: P(ea)[1], x2: P(eb)[0], y2: P(eb)[1], stroke: col, 'stroke-width': w });
+      const succ = t => L[(L.indexOf(t) + 1) % 3];
+      const [s1, s2] = succ(ea) === mid ? [ea, eb] : [eb, ea];
+      arrow(...P(s1), ...P(mid), col); arrow(...P(mid), ...P(s2), col);
+    }
+  });
+  for (let t = 0; t < 7; t++) {
+    const [x, y] = P(t), on = this.sel.includes(t);
+    const c = mk('circle', { cx: x, cy: y, r: 13, fill: on ? acc : cssVar('--panel'), stroke: on ? acc : ink, 'stroke-width': 1.5, style: 'cursor:pointer' });
+    const tx = mk('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': 11, fill: on ? cssVar('--accent-ink') : ink, style: 'cursor:pointer;pointer-events:none' }); tx.textContent = 'i' + t;
+    c.addEventListener('click', () => { if (this.sel.includes(t)) this.sel = this.sel.filter(x => x !== t); else { this.sel.push(t); if (this.sel.length > 2) this.sel.shift(); } this.fano(); });
+  }
+  const o = $('#fanoOut');
+  if (this.sel.length === 2) { const [a, b] = this.sel; const [sg, k] = OT[a + 1][b + 1]; o.textContent = `i${a} · i${b} = ${sg < 0 ? '−' : ''}${ONAMES[k]}   (line {${selLine.join(', ')}}: i${selLine[0]} i${selLine[1]} = i${selLine[2]})`; }
+  else o.textContent = 'Lines are {t, t+1, t+3}; arrows give the order in which i_a i_b = i_c.';
+};
+OCT.showExp = function (title, rows, head, extra) {
+  const box = $('#oxOut'); box.innerHTML = '';
+  box.append(el('p', { class: 'sub', text: title }));
+  if (extra) { const d = el('div', { class: 'out' }); d.textContent = extra; box.append(d); }
+  if (rows) { const t = el('table'); const tr = el('tr'); head.forEach((h, k) => tr.append(el('th', { class: k ? 'num' : '', text: h }))); t.append(tr); rows.forEach(r => { const tr = el('tr'); r.forEach((c, k) => tr.append(el('td', { class: k ? 'num mono' : 'mono', text: typeof c === 'number' ? c.toLocaleString() : c }))); t.append(tr); }); box.append(el('div', { class: 'tablewrap' }, t)); }
+  box.append(el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'small', text: 'CSV', onclick: () => saveFile('freehahn-octonions-' + stamp() + '.csv', toCsv([head, ...rows])) })));
+  this.lastExp = { title, head, rows, extra };
+};
+OCT.expRoots = function () {
+  const R = rootsW().map(v => v.map(x => x * 2)); // doubled to integers
+  const memInt4 = w => inLnum(w.map(x => x / 4));
+  const sbI = [-1, -1, -1, -1, -1, -1, -1, -1], sI = [-1, 1, 1, 1, 1, 1, 1, 1];
+  let cL = 0, cLs = 0, cLsb = 0, c2L = 0, comm = 0, assocZero = 0; const ipHist = new Map();
+  for (const a of R) for (const b of R) {
+    const p = omulI(a, b); // = 4ab
+    const inl = memInt4(p); cL += inl;
+    if (inLnum(omulI(p, sbI).map(x => x / 16))) cLs++;   // p·(2s̄) = 8·(ab·s̄); ab ∈ Ls iff (ab·s̄)/2 ∈ L
+    if (inLnum(omulI(p, sI).map(x => x / 16))) cLsb++;
+    c2L += inLnum(p.map(x => x / 8));
+    const q2 = omulI(b, a); if (p.every((x, k) => x === q2[k])) comm++;
+    const ip = a.reduce((s, x, k) => s + x * b[k], 0) / 4; ipHist.set(ip, (ipHist.get(ip) || 0) + 1);
+  }
+  const tot = 240 * 240;
+  this.showExp('All 57,600 ordered products ab of roots of L (exact).', [
+    ['ab ∈ L', cL, (100 * cL / tot).toFixed(2) + '%'], ['ab ∈ Ls', cLs, (100 * cLs / tot).toFixed(2) + '%'], ['ab ∈ Ls̄', cLsb, (100 * cLsb / tot).toFixed(2) + '%'], ['ab ∈ 2L', c2L, (100 * c2L / tot).toFixed(2) + '%'], ['ab = ba', comm, (100 * comm / tot).toFixed(2) + '%']], ['property', 'count', 'share']);
+};
+OCT.expAssoc = function () {
+  const R = rootsW(); const hist = new Map(); const N = 20000; let zero = 0;
+  for (let t = 0; t < N; t++) {
+    const a = R[Math.floor(rng() * 240)], b = R[Math.floor(rng() * 240)], c = R[Math.floor(rng() * 240)];
+    const l = omulI(omulI(a, b), c), r = omulI(a, omulI(b, c));
+    const nn = l.reduce((s, x, k) => s + (x - r[k]) ** 2, 0); hist.set(nn, (hist.get(nn) || 0) + 1); if (nn === 0) zero++;
+  }
+  const rows = [...hist.entries()].sort((x, y) => x[0] - y[0]).map(([k, v]) => ['N = ' + fmtRat(k), v, (100 * v / N).toFixed(2) + '%']);
+  this.showExp('Norm of the associator [a,b,c] = (ab)c − a(bc) on 20,000 random root triples.', rows, ['N([a,b,c])', 'count', 'share'], 'associative triples: ' + zero + ' of ' + N);
+};
+OCT.expSpow = function () {
+  let a; try { a = parseVec($('#oa').value, 8); } catch (e) { toast('a: ' + e.message); return; }
+  const rows = []; let x = a;
+  for (let k = 0; k <= 8; k++) { rows.push(['x·s^' + k, vecStr(x), String(onorm(x)), inL(x) ? 'yes' : 'no', inLs(x) ? 'yes' : 'no']); x = omulQ(x, S_); }
+  this.showExp('Repeated right multiplication by s (each step multiplies the norm by N(s) = 2).', rows, ['step', 'vector', 'norm', 'in L', 'in Ls']);
+};
+OCT.expSact = function () {
+  // R_s on L/2L via basis of roots: find matrix of x -> x s mod 2L restricted to the 240 roots; count fixed classes etc.
+  const R = rootsW(); const key = v => v.map(x => (((x * 2) % 4) + 4) % 4).join('');
+  const classes = new Map(); R.forEach(v => { const k = key(v); classes.set(k, (classes.get(k) || 0) + 1); });
+  let inLsCount = 0, inLsbCount = 0; R.forEach(v => { const vq = v.map(x => new Q(Math.round(x * 2), 2)); if (inLs(vq)) inLsCount++; if (inLsb(vq)) inLsbCount++; });
+  this.showExp('Right multiplication by s on the 240 roots of L.', [
+    ['roots in Ls', inLsCount, ''], ['roots in Ls̄', inLsbCount, ''], ['classes of roots mod 2L', classes.size, 'each holds ' + [...new Set(classes.values())].join('/') + ' roots']], ['statement', 'count', 'note'],
+    'Supplement 27.2: Ls/2L and Ls̄/2L are complementary 4-dimensional subspaces of L/2L = F2^8, so 2 = s·s̄ splits.');
+};
+OCT.snapshot = function () { return { state: { a: $('#oa').value, b: $('#ob').value, c: $('#oc').value, form: $('#oForm').checked }, results: { inputs: this.last, experiment: this.lastExp || null, outputs: [...$$('#oOut > div')].map(d => d.textContent).reduce((acc, x, i, arr) => (i % 2 ? acc : acc.concat([[x, arr[i + 1]]])), []) }, summary: 'Octonions: a = ' + $('#oa').value + (this.lastExp ? '; ' + this.lastExp.title : '') }; };
+OCT.restore = function (st) { $('#oa').value = st.a || ''; $('#ob').value = st.b || ''; $('#oc').value = st.c || ''; $('#oForm').checked = !!st.form; this.update(); };
+
+/* =========================================================================
+   LEECH LAB
+   ========================================================================= */
+const BASES = {"LO":[[-4,4,-4,-4,-4,-12,-4,4,-4,4,-4,-4,-4,-12,-4,4,0,0,0,0,0,0,0,0],[0,-8,8,0,0,8,0,-8,0,0,0,0,-8,8,0,0,0,0,0,0,8,-8,0,0],[12,-4,-4,-4,4,4,4,-4,4,-4,4,4,4,4,4,4,0,0,0,0,0,8,0,-8],[0,8,0,0,-8,0,-8,8,0,0,0,0,0,-8,0,8,0,0,0,0,0,8,0,-8],[-12,-4,4,4,-4,4,-4,4,4,4,-4,-4,-4,-4,-4,4,0,0,-8,0,8,0,0,0],[8,8,-8,-8,8,-8,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-12,-4,4,4,4,-4,4,-4,-4,4,-4,-4,-4,-12,-4,4,0,0,0,0,0,0,0,0],[8,0,0,8,0,8,0,-8,8,0,0,0,8,0,0,0,0,0,-8,0,0,8,0,0],[-8,-8,8,8,8,8,-8,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[4,-4,4,4,-4,-12,-4,4,4,4,-4,-4,-4,-4,-4,4,0,0,-8,0,8,0,0,0],[0,0,0,0,-8,-8,8,8,-8,0,0,0,0,-8,0,0,0,0,8,0,-8,0,0,0],[-4,4,-4,12,-4,4,-4,4,4,-4,4,4,4,12,4,-4,0,0,0,0,0,0,0,0],[4,4,-4,-4,4,-4,-4,-4,-8,0,0,0,8,-8,0,-8,-4,-4,4,4,-4,4,4,4],[-4,-4,4,4,4,12,-4,-4,-4,-4,-4,4,4,4,4,4,0,0,0,0,8,0,0,-8],[0,0,-8,0,0,-8,8,8,0,0,0,0,0,0,0,0,0,0,-8,0,0,8,8,-8],[0,-8,0,0,8,8,0,-8,4,4,4,4,-4,4,4,4,-4,4,4,4,4,4,-4,-4],[0,0,8,8,0,8,0,8,0,8,0,0,0,0,0,-8,0,0,-8,0,8,0,0,0],[0,8,0,0,0,-8,-8,8,0,0,0,0,-8,0,0,8,0,-8,8,0,0,0,0,0],[-4,4,-4,4,4,4,4,-4,8,0,0,0,8,8,0,-8,4,-4,4,-4,-4,-4,-4,4],[-4,12,-4,4,-4,4,-4,4,-4,-4,-4,-4,4,-4,-4,-4,0,0,-8,0,0,8,0,0],[-4,4,-4,-4,-4,-4,-12,4,0,0,0,0,0,-8,8,0,-4,-4,4,4,-4,4,4,4],[4,-4,-4,4,12,-4,4,-4,0,0,8,0,8,0,0,0,4,4,4,-4,-4,4,4,-4],[0,0,-8,-8,0,-8,8,0,-4,-4,-4,4,4,-4,4,-4,4,-4,4,4,-4,4,4,-4],[-4,12,-4,-4,-4,-4,-4,4,4,4,-4,4,4,-4,-4,4,0,0,-8,-8,0,0,0,0]],"LP":[[0,0,0,0,0,0,0,0,0,-8,0,0,-8,8,8,0,0,8,0,0,-8,8,-8,0],[0,0,0,0,0,0,0,0,-8,-8,-8,-8,-8,8,8,8,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,4,4,4,12,4,-4,-4,4,-4,-4,-4,4,-4,-12,4,-4],[0,-2,0,6,-4,0,-2,2,5,-1,1,3,-1,9,5,-7,5,1,1,-3,3,9,-9,7],[0,0,0,0,0,0,0,0,0,8,0,0,8,-8,-8,0,-8,0,-8,8,0,0,0,-8],[-1,3,7,3,-3,3,1,-3,0,6,-8,2,0,-4,-2,6,1,-5,-7,7,3,-7,5,-7],[1,-5,1,3,-1,-3,-3,-3,1,5,-3,-3,3,-7,-5,-1,-8,2,4,2,12,4,6,-6],[-1,5,7,5,1,3,3,3,7,3,3,3,5,-1,-3,-7,0,-10,4,-2,-4,-4,-6,6],[0,2,0,-6,4,8,2,6,7,-3,11,1,-3,3,-1,-5,-1,-5,3,-1,-7,3,-3,5],[0,-2,0,-2,-4,0,-2,-6,13,-1,1,3,-1,1,-3,1,-3,9,-7,5,3,9,-1,-1],[0,0,0,0,0,8,0,8,-4,-4,-4,-4,4,4,4,-4,4,-4,4,4,4,4,-12,4],[1,-3,1,5,3,-3,-1,3,-4,-10,-4,2,4,0,6,-2,-5,1,3,-3,1,11,-9,3],[1,3,1,-5,-1,5,5,-3,1,-11,5,5,-5,1,3,7,8,2,-4,2,-4,4,-2,-6],[-1,1,-1,-7,1,3,-1,-1,5,5,1,-3,-1,-3,3,-9,6,4,-6,4,-10,2,-4,-8],[-1,3,-1,-5,-3,3,1,-3,-4,-6,-4,6,-4,0,10,-6,5,7,-3,3,-9,-3,1,-3],[-1,1,-1,1,1,-5,-1,-1,-3,-11,-7,-3,-1,5,3,-1,-10,-4,2,4,6,2,-4,-8],[-1,7,7,-1,5,3,5,1,10,4,2,0,-2,6,0,-8,3,5,3,1,1,3,-5,7],[-3,5,-3,-3,-1,1,-1,3,2,0,2,4,6,-2,-4,4,-3,-13,5,-1,7,-3,-3,9],[1,1,-7,1,-5,-3,3,-1,2,8,2,4,6,-2,-4,-4,1,-1,1,11,11,1,1,-3],[0,0,0,8,0,0,8,0,4,4,-4,4,4,4,-4,-4,4,-4,-4,4,-4,-4,-12,-4],[2,-6,10,2,-2,-6,-2,-2,-4,0,-4,0,-4,-4,0,8,2,-2,2,-2,-2,-6,10,-6],[-3,-7,-3,1,-1,-7,-5,7,4,6,4,2,4,-8,-2,-2,-1,-3,7,1,-3,-9,3,-1],[1,3,1,3,-1,5,5,5,1,5,-3,-3,11,-7,-5,-9,0,2,4,-6,4,-4,-2,2],[-1,-1,-1,7,-3,-5,-3,1,-10,-8,-2,4,-6,2,4,4,-1,1,-9,5,5,-1,-1,-5]]};
+const LEECH = { lat: 'LO', data: {}, job: null };
+LEECH.prep = function (name) {
+  if (this.data[name]) return this.data[name];
+  const B = BASES[name], n = 24;
+  const G = B.map(x => B.map(y => x.reduce((s, v, k) => s + v * y[k], 0) / 128));
+  // exact inverse via fractions-free elimination in floats, then round and verify
+  const M = G.map((r, i) => [...r, ...r.map((_, j) => +(i === j))]);
+  for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]]; const pv = M[c][c]; for (let k = 0; k < 2 * n; k++) M[c][k] /= pv; for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let k = 0; k < 2 * n; k++) M[r][k] -= f * M[c][k]; } }
+  const Gi = M.map(r => r.slice(n).map(Math.round));
+  const okInv = G.every((r, i) => r.every((_, j) => r.reduce((s, v, k) => s + v * Gi[k][j], 0) === +(i === j)));
+  return this.data[name] = { B, G, Gi, okInv, minV: null, stats: null };
+};
+LEECH.memberBasis = function (name, x /* 24 Q */) { const { B } = this.prep(name); return B.map(b => x.reduce((s, c, k) => b[k] ? s.add(c.mul(q(b[k], 16))) : s, q0())); };
+LEECH.coeffs = function (name, x) { const { Gi } = this.prep(name); const ips = this.memberBasis(name, x); return Gi.map(r => r.reduce((s, g, k) => g ? s.add(ips[k].mul(q(g))) : s, q0())); };
+LEECH.Y = {
+  y1: ['-5/8,5/8,-5/8,5/8,-3/8,-1/8,-5/8,-5/8', '-3/8,-3/8,-7/8,5/8,7/8,-3/8,-5/8,7/8', '1/4,0,3/4,0,-3/4,3/4,0,1/2'],
+  y2: ['-1/4,0,-1/4,0,3/4,-1/4,1/2,0', '3/8,5/8,7/8,-7/8,-7/8,7/8,7/8,3/8', '-3/8,-3/8,-7/8,-7/8,3/8,1/8,-5/8,3/8'],
+};
+LEECH.init = function () {
+  $$('#lLat button').forEach(b => b.addEventListener('click', () => { this.lat = b.dataset.l; $$('#lLat button').forEach(x => x.classList.toggle('on', x === b)); this.update(); this.renderStats(); }));
+  $$('[data-lp]').forEach(b => b.addEventListener('click', () => this.preset(b.dataset.lp)));
+  ['#lx', '#ly', '#lz'].forEach(s => $(s).addEventListener('input', () => this.update()));
+  $('#lEnum').addEventListener('click', () => this.enumerate(4));
+  $('#lEnum6').addEventListener('click', () => this.enumerate(6));
+  $('#lStop').addEventListener('click', () => { if (this.job) this.job.stop = true; });
+  $('#lToEx').addEventListener('click', () => { EX.load(this.lat === 'LO' ? 'leechO' : 'leechP'); showTab('explorer'); });
+  $('#lCsv').addEventListener('click', () => this.exportShapes());
+  $('#lVec').addEventListener('click', () => this.exportVecs());
+  for (const nm of ['LO', 'LP']) { const D = this.prep(nm); const det1 = D.okInv; check((nm === 'LO' ? 'Λ_O' : 'Λ′') + ' basis: Gram integral, even, unimodular', det1 && D.G.every((r, i) => r.every(v => Number.isInteger(v)) && D.G[i][i] % 2 === 0)); }
+  const y1 = this.Y.y1.map(s => parseVec(s, 8)).flat(), y2 = this.Y.y2.map(s => parseVec(s, 8)).flat();
+  const intAll = v => v.every(c => c.isInt());
+  check('4·y1, 4·y2 ∈ Λ_O; y1, y2 ∉ Λ_O', intAll(this.memberBasis('LO', y1.map(c => c.mul(q(4))))) && intAll(this.memberBasis('LO', y2.map(c => c.mul(q(4))))) && !intAll(this.memberBasis('LO', y1)) && !intAll(this.memberBasis('LO', y2)));
+  check('y1, y2 ∈ Λ′', intAll(this.memberBasis('LP', y1)) && intAll(this.memberBasis('LP', y2)));
+  $('#lChecks').innerHTML = CHECKS.filter(c => /Λ|y1/.test(c.label)).map(c => `<div><span class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '✗'}</span> ${esc(c.label)}</div>`).join('');
+  this.preset('2r');
+};
+LEECH.read = function () { return ['#lx', '#ly', '#lz'].map(s => parseVec($(s).value, 8)).flat(); };
+LEECH.set = function (v) { const s = v.map(String); $('#lx').value = s.slice(0, 8).join(', '); $('#ly').value = s.slice(8, 16).join(', '); $('#lz').value = s.slice(16).join(', '); this.update(); };
+LEECH.preset = function (k) {
+  const Z8 = '0,0,0,0,0,0,0,0';
+  if (k === 'y1' || k === 'y2') { [$('#lx').value, $('#ly').value, $('#lz').value] = this.Y[k]; this.update(); return; }
+  if (k === '4y1') { this.set(this.Y.y1.map(s => parseVec(s, 8)).flat().map(c => c.mul(q(4)))); return; }
+  if (k === '2r') { const r = rootsW()[Math.floor(rng() * 240)]; const slot = Math.floor(rng() * 3); const v = Array(24).fill(0).map(() => q0()); r.forEach((x, i) => v[slot * 8 + i] = new Q(Math.round(2 * x))); this.set(v); return; }
+  if (k === 'basis') { const B = BASES[this.lat]; const i = Math.floor(rng() * 24); this.set(B[i].map(x => q(x, 8))); return; }
+  if (k === 'rand') {
+    const D = this.data[this.lat];
+    if (D && D.minV) { const i = Math.floor(rng() * D.minV.length / 24); this.set(Array.from(D.minV.subarray(i * 24, i * 24 + 24), x => q(x, 8))); return; }
+    // fallback: short random combination search
+    const B = BASES[this.lat]; for (let t = 0; t < 5000; t++) { const c = B.map(() => Math.floor(rng() * 3) - 1); const v = Array(24).fill(0); c.forEach((ci, i) => { if (ci) B[i].forEach((x, k) => v[k] += ci * x); }); const nn = v.reduce((s, x) => s + x * x, 0) / 128; if (nn === 4) { this.set(v.map(x => q(x, 8))); return; } }
+    toast('Run the enumeration for uniform random minimal vectors'); return;
+  }
+  let v; try { v = this.read(); } catch (e) { toast(e.message); return; }
+  if (k === 'xs') { const out = []; for (let s = 0; s < 3; s++) out.push(...omulQ(v.slice(s * 8, s * 8 + 8), S_)); this.set(out); return; }
+  if (k === 'neg1') { this.set(v.map((c, i) => i < 8 ? c.neg() : c)); return; }
+  if (k === 'zero') { $('#lx').value = Z8; $('#ly').value = Z8; $('#lz').value = Z8; this.update(); }
+};
+LEECH.update = function () {
+  const out = $('#lOut'); out.innerHTML = '';
+  const kv = (k, val, cls) => { out.append(el('div', { text: k })); out.append(el('div', { class: 'out ' + (cls || ''), text: val })); };
+  let v; try { v = this.read(); } catch (e) { kv('input', e.message, 'no'); this.cur = null; return; }
+  this.cur = v;
+  const x = v.slice(0, 8), y = v.slice(8, 16), z = v.slice(16);
+  const Qn = v.reduce((s, c) => s.add(c.mul(c)), q0()).mul(q(1, 2));
+  kv('Q(v) = ½ Σ v²', String(Qn) + (Qn.isInt() && Qn.n === 4 ? '  (minimal)' : ''));
+  kv('slot norms ½N(x), ½N(y), ½N(z)', [x, y, z].map(s => String(onorm(s).mul(q(1, 2)))).join(', '));
+  const w = [inL(x) && inL(y) && inL(z), inLs(oadd(x, y)), inLs(oadd(y, z)), inLs(oadd(z, x)), inLsb(oadd(oadd(x, y), z))];
+  const tick = b => b ? '✓' : '✗';
+  kv("Wilson's conditions for Λ_O", `x,y,z ∈ L ${tick(w[0])} · x+y ∈ Ls ${tick(w[1])} · y+z ∈ Ls ${tick(w[2])} · z+x ∈ Ls ${tick(w[3])} · x+y+z ∈ Ls̄ ${tick(w[4])}`, w.every(Boolean) ? 'ok' : '');
+  for (const nm of ['LO', 'LP']) {
+    const ips = this.memberBasis(nm, v), isM = ips.every(c => c.isInt());
+    kv((nm === 'LO' ? 'in Λ_O' : 'in Λ′') + ' (basis test)', isM ? 'yes' : 'no — ' + ips.filter(c => !c.isInt()).length + ' of 24 basis pairings are fractional', isM ? 'ok' : 'no');
+    if (isM && nm === this.lat) kv('coefficients in the ' + (nm === 'LO' ? 'Λ_O' : 'Λ′') + ' basis', '[' + this.coeffs(nm, v).map(String).join(' ') + ']');
+  }
+  const y1 = this.Y.y1.map(s => parseVec(s, 8)).flat(), y2 = this.Y.y2.map(s => parseVec(s, 8)).flat();
+  const ip = (a, b) => a.reduce((s, c, k) => s.add(c.mul(b[k])), q0()).mul(q(1, 2));
+  kv('⟨v, y1⟩, ⟨v, y2⟩', String(ip(v, y1)) + ', ' + String(ip(v, y2)));
+  const vs = []; for (let s = 0; s < 3; s++) vs.push(...omulQ(v.slice(s * 8, s * 8 + 8), S_));
+  kv('v·s in Λ_O / Λ′', (this.memberBasis('LO', vs).every(c => c.isInt()) ? 'yes' : 'no') + ' / ' + (this.memberBasis('LP', vs).every(c => c.isInt()) ? 'yes' : 'no'));
+};
+LEECH.enumerate = function (bound) {
+  if (this.job) { toast('Already running'); return; }
+  const name = this.lat, D = this.prep(name), G = D.G, B = D.B, n = 24;
+  const other = name === 'LO' ? 'LP' : 'LO', OB = BASES[other];
+  // probe: current vector if in lattice, else first basis vector
+  let probe = B[0].slice();
+  if (this.cur && this.memberBasis(name, this.cur).every(c => c.isInt())) probe = this.cur.map(c => Math.round(c.val() * 8));
+  const qm = G.map(r => Float64Array.from(r));
+  for (let i = 0; i < n; i++) { for (let j = i + 1; j < n; j++) { qm[j][i] = qm[i][j]; qm[i][j] = qm[i][j] / qm[i][i]; } for (let k = i + 1; k < n; k++) for (let l = k; l < n; l++) qm[k][l] -= qm[k][i] * qm[i][l]; }
+  const C = bound + 1e-6, x = new Int32Array(n), T = new Float64Array(n), U = new Float64Array(n), UB = new Int32Array(n);
+  let i = n - 1, state = 2; T[i] = C; U[i] = 0;
+  const store = bound === 4; const minV = store ? new Int8Array(196560 * 24) : null; let nStored = 0;
+  const shapes = new Map(), dens = new Map(), probeH = new Map(); let cnt4 = 0, cnt6 = 0, inOther = 0, inL3 = 0, startTop = null;
+  const flag = store ? new Uint8Array(196560) : null;
+  const v = new Int32Array(24);
+  const job = this.job = { stop: false };
+  $('#lEnum').disabled = true; $('#lEnum6').disabled = true; $('#lStop').disabled = false; $('#lEnumMsg').textContent = 'Running on ' + (name === 'LO' ? 'Λ_O' : 'Λ′') + '…';
+  const t0 = performance.now();
+  const process = () => {
+    let Qx = 0; for (let a = 0; a < n; a++) { if (!x[a]) continue; let s = 0; for (let b = 0; b < n; b++) if (x[b]) s += G[a][b] * x[b]; Qx += x[a] * s; }
+    if (Qx === 4) cnt4++; else if (Qx === 6) { cnt6++; return; } else return;
+    v.fill(0); for (let a = 0; a < n; a++) { const c = x[a]; if (c) { const Ba = B[a]; for (let k = 0; k < 24; k++) v[k] += c * Ba[k]; } }
+    const s0 = [0, 0, 0]; for (let k = 0; k < 24; k++) s0[k >> 3] += v[k] * v[k];
+    const key = s0.slice().sort((a, b) => b - a).map(s => fmtRat(s / 128)).join(', ');
+    shapes.set(key, (shapes.get(key) || 0) + 2);
+    let den = 1; for (let k = 0; k < 24; k++) { const g = v[k] % 8 === 0 ? 1 : v[k] % 4 === 0 ? 2 : v[k] % 2 === 0 ? 4 : 8; if (g > den) den = g; }
+    dens.set(den, (dens.get(den) || 0) + 2);
+    let isOther = true; for (const b of OB) { let s = 0; for (let k = 0; k < 24; k++) s += v[k] * b[k]; if (s % 128 !== 0) { isOther = false; break; } }
+    if (isOther) inOther += 2;
+    let l3 = true; for (let sl = 0; sl < 3 && l3; sl++) l3 = inLnum(Array.from(v.subarray(sl * 8, sl * 8 + 8), t => t / 8)); if (l3) inL3 += 2;
+    let pp = 0; for (let k = 0; k < 24; k++) pp += v[k] * probe[k]; const pk = pp / 128; probeH.set(pk, (probeH.get(pk) || 0) + 1); probeH.set(-pk, (probeH.get(-pk) || 0) + 1);
+    if (store && nStored < 196560 - 1) { for (let k = 0; k < 24; k++) { minV[nStored * 24 + k] = v[k]; minV[(nStored + 1) * 24 + k] = -v[k]; } flag[nStored] = flag[nStored + 1] = isOther ? 1 : 0; nStored += 2; }
+  };
+  const step = () => {
+    const tEnd = performance.now() + 30; let ops = 0;
+    while (true) {
+      if (state === 2) { const Z = Math.sqrt(Math.max(0, T[i] / qm[i][i])); UB[i] = Math.floor(Z - U[i]); x[i] = Math.ceil(-Z - U[i]) - 1; if (i === n - 1 && startTop === null) startTop = x[i] + 1; state = 3; }
+      x[i]++;
+      if (x[i] > UB[i]) { i++; if (i >= n) { finish(); return; } continue; }
+      if (i > 0) { let s = 0; for (let j = i; j < n; j++) s += qm[i - 1][j] * x[j]; U[i - 1] = s; T[i - 1] = T[i] - qm[i][i] * (x[i] + U[i]) ** 2; i--; state = 2; continue; }
+      let zero = true; for (let a = 0; a < n; a++) if (x[a]) { zero = false; break; }
+      if (zero) { finish(); return; }
+      process();
+      if ((++ops & 255) === 0 && performance.now() > tEnd) break;
+    }
+    if (job.stop) { finish(true); return; }
+    const top = x[n - 1], frac = startTop === null ? 0 : (top - startTop) / Math.max(1, -startTop);
+    $('#lProg').style.width = Math.max(1, Math.min(100, 100 * frac)) + '%';
+    $('#lEnumMsg').textContent = `${(cnt4 * 2).toLocaleString()} norm-4${bound === 6 ? ', ' + (cnt6 * 2).toLocaleString() + ' norm-6' : ''} so far · ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+    setTimeout(step, 0);
+  };
+  const finish = (stopped) => {
+    this.job = null; $('#lEnum').disabled = false; $('#lEnum6').disabled = false; $('#lStop').disabled = true; $('#lProg').style.width = stopped ? '0%' : '100%';
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    if (stopped) { $('#lEnumMsg').textContent = 'Stopped after ' + secs + ' s.'; return; }
+    const res = { lattice: name, bound, norm4: cnt4 * 2, norm6: bound === 6 ? cnt6 * 2 : null, seconds: +secs };
+    if (bound === 4) {
+      Object.assign(res, { shapes: [...shapes.entries()].sort((a, b) => b[1] - a[1]), denominators: [...dens.entries()].sort((a, b) => a[0] - b[0]), inOther, inL3, probe: probe.map(t => fmtRat(t / 8)), probeHist: [...probeH.entries()].sort((a, b) => b[0] - a[0]) });
+      D.minV = minV; D.flag = flag; D.stats = res; D.nStored = nStored;
+      $('#exSet option[value="' + (name === 'LO' ? 'leechO' : 'leechP') + '"]').disabled = false;
+      check((name === 'LO' ? 'Λ_O' : 'Λ′') + ' has 196560 minimal vectors (browser enumeration)', res.norm4 === 196560, secs + ' s');
+      renderChecks();
+    } else { D.stats6 = res; check((name === 'LO' ? 'Λ_O' : 'Λ′') + ' norm-6 count 16773120', res.norm6 === 16773120, secs + ' s'); renderChecks(); }
+    $('#lEnumMsg').textContent = `Done in ${secs} s: ${res.norm4.toLocaleString()} vectors of norm 4` + (res.norm6 != null ? `, ${res.norm6.toLocaleString()} of norm 6` : '') + '.';
+    this.renderStats();
+  };
+  setTimeout(step, 20);
+};
+LEECH.renderStats = function () {
+  const D = this.data[this.lat], S = D && D.stats, nm = this.lat === 'LO' ? 'Λ_O' : 'Λ′', on = nm === 'Λ_O' ? 'Λ′' : 'Λ_O';
+  const sum = $('#lSum'); sum.innerHTML = '';
+  const kv = (k, v) => { sum.append(el('div', { text: k })); sum.append(el('div', { class: 'out', text: v })); };
+  $('#lToEx').disabled = $('#lCsv').disabled = $('#lVec').disabled = !S;
+  if (!S) { kv('status', 'not run for ' + nm); $('#lShapes').innerHTML = '<p class="sub">Run the enumeration.</p>'; $('#lProbe').innerHTML = ''; return; }
+  kv('lattice', nm); kv('minimal vectors', S.norm4.toLocaleString() + (S.norm4 === 196560 ? '  ✓ kissing number of Leech' : ''));
+  if (D.stats6) kv('norm-6 vectors', D.stats6.norm6.toLocaleString());
+  kv('also in ' + on, S.inOther.toLocaleString() + ' (' + (100 * S.inOther / S.norm4).toFixed(2) + '%)');
+  kv('all three slots in L', S.inL3.toLocaleString());
+  kv('coordinate denominators', S.denominators.map(([d, c]) => '1/' + d + ': ' + c.toLocaleString()).join(' · '));
+  kv('time', S.seconds + ' s');
+  $('#lShapes').innerHTML = '<table><tr><th>slot norms (sorted)</th><th class="num">vectors</th></tr>' + S.shapes.map(([k, c]) => `<tr><td class="mono">(${esc(k)})</td><td class="num">${c.toLocaleString()}</td></tr>`).join('') + '</table>';
+  $('#lProbe').innerHTML = '<p class="sub mono" style="overflow-wrap:anywhere">probe = (' + esc(S.probe.join(', ')) + ')</p><table><tr><th>⟨v, probe⟩</th><th class="num">count</th></tr>' + S.probeHist.map(([k, c]) => `<tr><td class="mono">${fmtRat(k)}</td><td class="num">${c.toLocaleString()}</td></tr>`).join('') + '</table>';
+};
+LEECH.toSet = function (name) {
+  const D = this.data[name]; if (!D || !D.minV) return null;
+  const n = D.nStored, V = D.minV, pts = new Float32Array(n * 24); for (let k = 0; k < n * 24; k++) pts[k] = V[k] / 8;
+  const shapeOf = i => { const s = [0, 0, 0]; for (let k = 0; k < 24; k++) s[k >> 3] += V[i * 24 + k] ** 2; return '(' + s.sort((a, b) => b - a).map(t => fmtRat(t / 128)).join(', ') + ')'; };
+  const cls = new Array(n); for (let i = 0; i < n; i++) cls[i] = shapeOf(i);
+  const nm = name === 'LO' ? 'Λ_O' : 'Λ′', on = name === 'LO' ? 'Λ′' : 'Λ_O';
+  return {
+    id: name === 'LO' ? 'leechO' : 'leechP', name: nm + ' minimal vectors', d: 24, n, pts, cls, flag: D.flag, flagName: 'in ' + on, rootsFor: null,
+    note: 'All 196560 minimal vectors in 24 dimensions (axes 1–8 = slot x, 9–16 = y, 17–24 = z). Classes are slot-norm shapes; the lattice flag marks vectors shared with ' + on + '.',
+    label: i => '(' + [0, 1, 2].map(s => Array.from(V.subarray(i * 24 + s * 8, i * 24 + s * 8 + 8), t => fmtRat(t / 8)).join(', ')).join(' | ') + ')',
+    dotEx: (i, j) => { let s = 0; for (let k = 0; k < 24; k++) s += V[i * 24 + k] * V[j * 24 + k]; return { val: s / 128, str: fmtRat(s / 128) }; },
+    exact: null,
+  };
+};
+LEECH.exportShapes = function () { const S = this.data[this.lat].stats; saveFile('freehahn-' + this.lat + '-shapes-' + stamp() + '.csv', toCsv([['lattice', this.lat], ['slot_norms_sorted', 'count'], ...S.shapes, [], ['denominator', 'count'], ...S.denominators.map(([d, c]) => ['1/' + d, c]), [], ['probe_inner_product', 'count'], ...S.probeHist])); };
+LEECH.exportVecs = function () {
+  const D = this.data[this.lat]; const rows = [['index', ...[...Array(24).keys()].map(k => 'c' + (k + 1) + '_times8'), 'in_other_lattice']];
+  for (let i = 0; i < D.nStored; i += 2) rows.push([i / 2, ...Array.from(D.minV.subarray(i * 24, i * 24 + 24)), D.flag[i]]);
+  saveFile('freehahn-' + this.lat + '-minimal-vectors-' + stamp() + '.csv', '# one vector from each ± pair; coordinates are 8x the octonion coordinates\n' + toCsv(rows));
+};
+LEECH.snapshot = function () {
+  const D = this.data[this.lat], S = D && D.stats;
+  return { state: { lat: this.lat, x: $('#lx').value, y: $('#ly').value, z: $('#lz').value }, results: { workbench: [...$$('#lOut > div')].map(d => d.textContent).reduce((acc, x, i, arr) => (i % 2 ? acc : acc.concat([[x, arr[i + 1]]])), []), enumeration: S ? { norm4: S.norm4, shapes: S.shapes, denominators: S.denominators, inOther: S.inOther, inL3: S.inL3, probe: S.probe, probeHist: S.probeHist, norm6: D.stats6 ? D.stats6.norm6 : null } : null }, summary: (this.lat === 'LO' ? 'Λ_O' : 'Λ′') + ' workbench: (' + $('#lx').value + ' | ' + $('#ly').value + ' | ' + $('#lz').value + ')' };
+};
+LEECH.restore = function (st) { this.lat = st.lat || 'LO'; $$('#lLat button').forEach(x => x.classList.toggle('on', x.dataset.l === this.lat)); $('#lx').value = st.x; $('#ly').value = st.y; $('#lz').value = st.z; this.update(); this.renderStats(); };
+
+/* =========================================================================
+   NUMBERS
+   ========================================================================= */
+function factorize(n) { const f = []; for (let p = 2; p * p <= n; p++) { if (n % p === 0) { let e = 0; while (n % p === 0) { n /= p; e++; } f.push([p, e]); } } if (n > 1) f.push([n, 1]); return f; }
+function phiN(n) { return factorize(n).reduce((s, [p, e]) => s * (p - 1) * p ** (e - 1), 1); }
+function lcm(a, b) { return a / gcd(a, b) * b; }
+function lambdaN(n) { return factorize(n).reduce((s, [p, e]) => { let l = (p - 1) * p ** (e - 1); if (p === 2 && e >= 3) l /= 2; return lcm(s, l); }, 1); }
+function mulmod(a, b, m) { return Number(BigInt(a) * BigInt(b) % BigInt(m)); }
+function ordMod(a, n) { if (gcd(a, n) !== 1) return 0; let x = a % n, k = 1; while (x !== 1 % n) { x = mulmod(x, a, n); k++; if (k > n) return 0; } return k; }
+function isPrimeSmall(n) { if (n < 2) return false; if (n % 2 === 0) return n === 2; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
+function modpowB(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+const MR_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
+function isPrimeBig(n) { n = BigInt(n); if (n < 2n) return false; for (const p of MR_BASES) { if (n % p === 0n) return n === p; } let d = n - 1n, r = 0; while (!(d & 1n)) { d >>= 1n; r++; } for (const a of MR_BASES) { let x = modpowB(a, d, n); if (x === 1n || x === n - 1n) continue; let ok = false; for (let i = 1; i < r; i++) { x = x * x % n; if (x === n - 1n) { ok = true; break; } } if (!ok) return false; } return true; }
+let SIEVE = null;
+function sieveTo(N) { if (SIEVE && SIEVE.length > N) return SIEVE; const b = new Uint8Array(N + 1).fill(1); b[0] = 0; b[1] = 0; for (let i = 2; i * i <= N; i++) if (b[i]) for (let j = i * i; j <= N; j += i) b[j] = 0; return SIEVE = b; }
+const primeAt = k => (SIEVE && k < SIEVE.length) ? SIEVE[k] === 1 : isPrimeBig(k);
+function lineChart(canvas, series, opts = {}) {
+  const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const W = r.width, H = r.height, L = 46, B = 24, T = 12, Rr = 10;
+  ctx.fillStyle = cssVar('--stage'); ctx.fillRect(0, 0, W, H);
+  const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1])).concat(opts.hlines ? opts.hlines.map(h => h.y) : []);
+  if (!xs.length) return; const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys) * 1.08 || 1;
+  const X = x => L + (opts.logx ? (Math.log10(x) - Math.log10(x0)) / (Math.log10(x1) - Math.log10(x0) || 1) : (x - x0) / (x1 - x0 || 1)) * (W - L - Rr), Y = y => H - B - (y - y0) / (y1 - y0) * (H - B - T);
+  ctx.strokeStyle = cssVar('--grid'); ctx.fillStyle = cssVar('--muted'); ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const y = y0 + (y1 - y0) * k / 4; ctx.beginPath(); ctx.moveTo(L, Y(y)); ctx.lineTo(W - Rr, Y(y)); ctx.stroke(); ctx.fillText(y.toFixed(2), 4, Y(y) + 4); }
+  if (opts.logx) for (let e = Math.ceil(Math.log10(x0)); e <= Math.floor(Math.log10(x1)); e++) ctx.fillText('10^' + e, X(10 ** e) - 10, H - 6);
+  (opts.hlines || []).forEach(h => { ctx.setLineDash([4, 4]); ctx.strokeStyle = h.color; ctx.beginPath(); ctx.moveTo(L, Y(h.y)); ctx.lineTo(W - Rr, Y(h.y)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = h.color; ctx.fillText(h.label, W - Rr - ctx.measureText(h.label).width, Y(h.y) - 4); });
+  series.forEach(s => { ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.beginPath(); s.pts.forEach((p, k) => k ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); });
+  let lx = L + 8; series.forEach(s => { ctx.fillStyle = s.color; ctx.fillRect(lx, T + 2, 10, 3); ctx.fillStyle = cssVar('--ink'); ctx.fillText(s.label, lx + 14, T + 8); lx += ctx.measureText(s.label).width + 30; });
+}
+
+const MODN = { drawn: false };
+MODN.init = function () { $('#mDraw').addEventListener('click', () => this.run()); $('#mCensus').addEventListener('click', () => this.census()); $('#mPng').addEventListener('click', () => $('#mCanvas').toBlob(b => b && saveFile('freehahn-mod' + this.n + '-x' + this.a + '-' + stamp() + '.png', b), 'image/png')); ['#mN', '#mA'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') this.run(); })); };
+MODN.run = function () {
+  const n = Math.max(2, Math.min(100000, Math.floor(+$('#mN').value || 5040))); const a = ((Math.floor(+$('#mA').value || 0) % n) + n) % n;
+  this.n = n; this.a = a; this.drawn = true; this.draw();
+  const out = $('#mOut'); out.innerHTML = ''; const kv = (k, v, c) => { out.append(el('div', { text: k })); out.append(el('div', { class: 'out ' + (c || ''), text: v })); };
+  const f = factorize(n), g = gcd(a, n);
+  kv('n', n + ' = ' + f.map(([p, e]) => e > 1 ? p + '^' + e : p).join(' · '));
+  kv('φ(n), λ(n)', phiN(n) + ', ' + lambdaN(n));
+  kv('gcd(a, n)', String(g));
+  const parts = f.map(([p, e]) => p ** e);
+  kv('a by CRT', parts.map(m => (a % m) + ' mod ' + m + (gcd(a, m) === 1 ? ' (ord ' + ordMod(a % m, m) + ')' : '')).join(' · '));
+  if (g === 1) {
+    const o = ordMod(a, n); kv('ord(a)', String(o) + (o === 2 ? '  (an involution)' : ''));
+    const pw = []; let x = a; for (let k = 1; k <= Math.min(o, 48); k++) { pw.push(x + (isPrimeSmall(x) ? '*' : '')); x = mulmod(x, a, n); }
+    kv('powers a, a², … (* = prime)', pw.join(', ') + (o > 48 ? ', …' : ''));
+  }
+  kv('fixed points of x ↦ ax', gcd(((a - 1) % n + n) % n, n) + ' residues (multiples of ' + n / gcd(((a - 1) % n + n) % n, n) + ')');
+  const inv = []; if (n <= 100000) { for (let x = 1; x < n; x++) if (gcd(x, n) === 1 && mulmod(x, x, n) === 1) inv.push(x); }
+  kv('involutions (x² = 1)', inv.length + (inv.length <= 32 ? ': ' + inv.join(', ') : ''));
+  this.lastRes = { n, a, readout: [...$$('#mOut > div')].map(d => d.textContent).reduce((acc, x, i, arr) => (i % 2 ? acc : acc.concat([[x, arr[i + 1]]])), []) };
+};
+MODN.draw = function () {
+  const c = $('#mCanvas'), r = c.getBoundingClientRect(); if (!r.width) return; const dpr = Math.min(devicePixelRatio || 1, 2); c.width = r.width * dpr; c.height = r.height * dpr;
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const W = r.width, H = r.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) * .44;
+  ctx.fillStyle = cssVar('--stage'); ctx.fillRect(0, 0, W, H);
+  const n = this.n, a = this.a, units = $('#mUnits').checked, pt = x => [cx + R * Math.sin(2 * Math.PI * x / n), cy - R * Math.cos(2 * Math.PI * x / n)];
+  const acc = hexToRgb(cssVar('--accent').length === 7 ? cssVar('--accent') : '#2f54d6'); const lim = Math.min(n, 20000);
+  const alpha = Math.min(.6, Math.max(.04, 60 / Math.sqrt(lim) / 4));
+  ctx.strokeStyle = `rgba(${acc[0]},${acc[1]},${acc[2]},${alpha})`; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = 0; x < lim; x++) { if (units && gcd(x, n) !== 1) continue; const y = mulmod(x, a, n); if (y === x) continue; const [x1, y1] = pt(x), [x2, y2] = pt(y); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+  ctx.stroke();
+  ctx.strokeStyle = cssVar('--line'); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+  ctx.fillStyle = cssVar('--muted'); ctx.font = '12px "IBM Plex Sans", sans-serif'; ctx.fillText('x ↦ ' + a + '·x mod ' + n + (units ? ' (units)' : ''), 10, 18);
+};
+MODN.census = function () {
+  const n = this.n || 5040; if (n > 100000) return; const counts = new Map(); let tot = 0;
+  for (let x = 1; x < n; x++) { if (gcd(x, n) !== 1) continue; const o = ordMod(x, n); counts.set(o, (counts.get(o) || 0) + 1); tot++; }
+  const rows = [...counts.entries()].sort((a, b) => a[0] - b[0]);
+  $('#mCen').innerHTML = '<table><tr><th>order</th><th class="num">units</th></tr>' + rows.map(([o, c]) => `<tr><td>${o}</td><td class="num">${c}</td></tr>`).join('') + `<tr><td><b>total</b></td><td class="num"><b>${tot}</b></td></tr></table><div class="row" style="margin-top:8px"><button class="small" id="mCenCsv">Census CSV</button></div>`;
+  $('#mCenCsv').addEventListener('click', () => saveFile('freehahn-orders-mod' + n + '-' + stamp() + '.csv', toCsv([['order', 'units'], ...rows])));
+  this.lastCensus = { n, rows };
+};
+
+const S210 = [13, 19, 37, 53, 67, 79, 97, 109, 127, 139, 157, 169, 187, 199];
+const U630 = [...Array(630).keys()].filter(r => gcd(r, 630) === 1);
+const GSset = U630.filter(r => S210.includes(r % 210) && [1, 4, 7, 8].includes(r % 9));
+const GSstar = GSset.map(r => (630 - r) % 630).sort((a, b) => a - b);
+const SGadm = new Set(U630.filter(r => gcd(2 * r + 1, 630) === 1));
+const GS = { last: null };
+GS.init = function () { $('#gRun').addEventListener('click', () => this.run()); $('#gBest').addEventListener('click', () => this.best()); $('#gCsv').addEventListener('click', () => this.csv()); check('|GS| = |GS*| = 40 classes mod 630', GSset.length === 40 && GSstar.length === 40); check('GS* holds 30 of the 45 SG-admissible classes; GS holds 1', GSstar.filter(r => SGadm.has(r)).length === 30 && GSset.filter(r => SGadm.has(r)).length === 1 && SGadm.size === 45); };
+GS.predict = set => { const k = set.filter(r => SGadm.has(r)).length; return { k, ratio: (k / set.length) / ((45 - k) / (144 - set.length)) }; };
+GS.run = async function () {
+  const N = +$('#gN').value; $('#gOut').innerHTML = '<p class="sub">Sieving to ' + (2 * N + 2).toLocaleString() + '…</p>'; await new Promise(r => setTimeout(r, 30));
+  const sv = sieveTo(2 * N + 2); const pr = new Uint32Array(630), sg = new Uint32Array(630), tw = new Uint32Array(630);
+  const inGSs = new Uint8Array(630); GSstar.forEach(r => inGSs[r] = 1); const inGS = new Uint8Array(630); GSset.forEach(r => inGS[r] = 1);
+  const chart = []; let next = 1000, cA = 0, sA = 0, cR = 0, sR = 0;
+  for (let p = 11; p < N; p++) { if (!sv[p]) continue; const r = p % 630; pr[r]++; const s = sv[2 * p + 1]; sg[r] += s; tw[r] += sv[p + 2]; if (inGSs[r]) { cA++; sA += s; } else { cR++; sR += s; } if (p >= next) { if (sR) chart.push([p, (sA / cA) / (sR / cR)]); next = Math.floor(next * 1.2); } }
+  if (sR) chart.push([N, (sA / cA) / (sR / cR)]);
+  const u = ((Math.floor(+$('#gU').value) % 630) + 630) % 630; const custom = gcd(u, 630) === 1 ? GSset.map(r => r * u % 630) : null;
+  const agg = set => { const S = new Set(set); let p = 0, s = 0, t = 0, P = 0, Ss = 0, Tt = 0; for (let r = 0; r < 630; r++) { if (S.has(r)) { p += pr[r]; s += sg[r]; t += tw[r]; } else { P += pr[r]; Ss += sg[r]; Tt += tw[r]; } } return { p, s, t, ratio: (s / p) / (Ss / P), tratio: (t / p) / (Tt / P) }; };
+  const rows = [['GS*', GSstar], ['GS', GSset]]; if (custom) rows.push([u + '·GS', custom]);
+  const tbl = rows.map(([name, set]) => { const a = agg(set), pd = GS.predict(set); return { name, ...a, k: pd.k, pred: pd.ratio }; });
+  this.last = { N, tbl, chart, pr: Array.from(pr), sg: Array.from(sg), tw: Array.from(tw), u };
+  $('#gOut').innerHTML = '<div class="tablewrap"><table><tr><th>set</th><th class="num">primes</th><th class="num">SG primes</th><th class="num">admissible</th><th class="num">SG ratio vs rest</th><th class="num">predicted</th><th class="num">twin ratio</th></tr>' + tbl.map(t => `<tr><td>${esc(t.name)}</td><td class="num">${t.p.toLocaleString()}</td><td class="num">${t.s.toLocaleString()}</td><td class="num">${t.k}/40</td><td class="num"><b>${t.ratio.toFixed(4)}</b></td><td class="num">${t.pred.toFixed(4)}</td><td class="num">${t.tratio.toFixed(3)}</td></tr>`).join('') + '</table></div>';
+  $('#gCsv').disabled = false; this.chart();
+};
+GS.chart = function () { if (!this.last) return; lineChart($('#gChart'), [{ label: 'GS* / rest, SG ratio', color: pal(0), pts: this.last.chart }], { logx: true, hlines: [{ y: 26 / 5, label: '26/5', color: pal(1) }] }); };
+GS.best = function () {
+  const rows = U630.map(u => { const set = GSset.map(r => r * u % 630); return [u, set.filter(r => SGadm.has(r)).length]; }).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const top = rows[0][1], nTop = rows.filter(r => r[1] === top).length, at30 = rows.filter(r => r[1] === 30).length;
+  const box = el('div'); box.append(el('h2', { text: 'All 144 unit multipliers' }), el('p', { class: 'sub', text: `Best captures ${top} admissible classes (${nTop} multipliers). ${at30} tie with −1 at 30. ×71 gives ${rows.find(r => r[0] === 71)[1]}.` }));
+  const t = el('table'); t.innerHTML = '<tr><th>u</th><th class="num">admissible classes in u·GS</th></tr>' + rows.map(r => `<tr><td>${r[0]}${r[0] === 629 ? ' (−1)' : ''}</td><td class="num">${r[1]}</td></tr>`).join('');
+  box.append(el('div', { class: 'tablewrap' }, t), el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { class: 'small', text: 'CSV', onclick: () => saveFile('freehahn-gs-multipliers-' + stamp() + '.csv', toCsv([['u', 'admissible'], ...rows])) }), el('button', { class: 'small', text: 'Close', onclick: closeModal })));
+  openModal(box); this.lastBest = { top, nTop, at30 };
+};
+GS.csv = function () { const L = this.last; const rows = [['r_mod_630', 'in_GS', 'in_GS_star', 'SG_admissible', 'primes', 'SG_primes', 'lower_twins']]; for (let r = 0; r < 630; r++) if (gcd(r, 630) === 1) rows.push([r, +GSset.includes(r), +GSstar.includes(r), +SGadm.has(r), L.pr[r], L.sg[r], L.tw[r]]); saveFile('freehahn-gs-classes-N' + L.N + '-' + stamp() + '.csv', toCsv(rows)); };
+
+const CH = { last: null };
+CH.init = function () { $('#cRun').addEventListener('click', () => this.run()); $('#cCsv').addEventListener('click', () => this.csv()); };
+CH.run = async function () {
+  const N = +$('#cN').value; $('#cOut').innerHTML = '<p class="sub">Working…</p>'; await new Promise(r => setTimeout(r, 30));
+  sieveTo(2 * N + 2);
+  const lanes = [89, 149, 179, 209], byLane = [0, 0, 0, 0]; let c4 = 0, offLane = 0; const L1 = new Map(), L2 = new Map();
+  const chainLen = (p, kind) => { let k = 0, x = p; while (primeAt(x) && k < 20) { k++; x = kind === 1 ? 2 * x + 1 : 2 * x - 1; } return k; };
+  for (let p = 11; p < N; p++) {
+    if (!SIEVE[p]) continue;
+    if (SIEVE[2 * p + 1] && primeAt(4 * p + 3) && primeAt(8 * p + 7)) { c4++; const li = lanes.indexOf(p % 210); if (li >= 0) byLane[li]++; else offLane++; }
+    if (!((p - 1) % 2 === 0 && primeAt((p - 1) / 2))) { const l = chainLen(p, 1); L1.set(l, (L1.get(l) || 0) + 1); }
+    if (!((p + 1) % 2 === 0 && primeAt((p + 1) / 2))) { const l = chainLen(p, 2); L2.set(l, (L2.get(l) || 0) + 1); }
+  }
+  const want = { 1000000: 157, 10000000: 890 }[N];
+  const lens = [...new Set([...L1.keys(), ...L2.keys()])].sort((a, b) => a - b);
+  this.last = { N, c4, byLane, offLane, L1: [...L1.entries()].sort((a, b) => a[0] - b[0]), L2: [...L2.entries()].sort((a, b) => a[0] - b[0]) };
+  $('#cOut').innerHTML = `<div class="kv"><div>p, 2p+1, 4p+3, 8p+7 prime</div><div class="out"><b>${c4.toLocaleString()}</b>${want ? (c4 === want ? ' <span class="ok">✓ matches ' + want + '</span>' : ' <span class="no">expected ' + want + '</span>') : ''}</div><div>by lane mod 210</div><div class="out">${lanes.map((l, k) => l + ': ' + byLane[k]).join(' · ')}${offLane ? ' · off-lane: ' + offLane : ' (all in lanes ✓)'}</div></div>` +
+    '<div class="tablewrap" style="margin-top:8px"><table><tr><th>chain length (from its start)</th><th class="num">first kind 2p+1</th><th class="num">second kind 2p−1</th></tr>' + lens.map(l => `<tr><td>${l}</td><td class="num">${(L1.get(l) || 0).toLocaleString()}</td><td class="num">${(L2.get(l) || 0).toLocaleString()}</td></tr>`).join('') + '</table></div>';
+  $('#cCsv').disabled = false;
+  if (want) { check('Cunningham count below ' + N.toLocaleString() + ' = ' + want, c4 === want); renderChecks(); }
+};
+CH.csv = function () { const L = this.last; saveFile('freehahn-chains-N' + L.N + '-' + stamp() + '.csv', toCsv([['N', L.N], ['count_p_2p1_4p3_8p7', L.c4], ['lane', 'count'], [89, L.byLane[0]], [149, L.byLane[1]], [179, L.byLane[2]], [209, L.byLane[3]], [], ['length', 'first_kind'], ...L.L1, [], ['length', 'second_kind'], ...L.L2])); };
+
+function isqrtB(n) { if (n < 2n) return n; let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2)); while (true) { const y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+const BR = { last: null };
+BR.init = function () { $('#bScan').addEventListener('click', () => this.scan()); $('#bCf').addEventListener('click', () => this.cf()); $('#bCsv').addEventListener('click', () => this.csv()); };
+BR.scan = async function () {
+  const M = Math.max(1, Math.min(3000, Math.floor(+$('#bMax').value || 300))); $('#bOut').innerHTML = '<p class="sub">Scanning…</p>'; await new Promise(r => setTimeout(r, 20));
+  const primes = []; { const sv = new Uint8Array(200001).fill(1); for (let i = 2; i <= 200000; i++) if (sv[i]) { primes.push(i); for (let j = i * i; j <= 200000; j += i) sv[j] = 0; } }
+  let f = 1n; const sols = [], certs = [];
+  for (let n = 1; n <= M; n++) {
+    f *= BigInt(n); const t = f + 1n;
+    let cert = null;
+    for (const p of primes) { if (p <= n) continue; let fm = 1; for (let k = 2; k <= n; k++) fm = fm * k % p; const v = (fm + 1) % p; if (v === 0) continue; const ls = Number(modpowB(BigInt(v), BigInt((p - 1) / 2), BigInt(p))); if (ls === p - 1) { cert = p; break; } if (p > 50000) break; }
+    if (cert === null) { const r = isqrtB(t); if (r * r === t) { sols.push([n, r.toString()]); certs.push([n, 'square', r.toString()]); } else certs.push([n, 'not square (no small certificate)', '']); }
+    else certs.push([n, 'non-residue mod ' + cert, '']);
+  }
+  this.last = { M, sols, certs };
+  $('#bOut').innerHTML = `<div class="kv"><div>solutions n ≤ ${M}</div><div class="out"><b>${sols.map(s => s[0] + '! + 1 = ' + s[1] + '²').join(' · ') || 'none'}</b></div><div>method</div><div class="out">for each n, the smallest prime p &gt; n with n!+1 a quadratic non-residue mod p proves it is not a square; only squares lack a certificate.</div></div>` +
+    '<div class="tablewrap" style="margin-top:8px;max-height:240px"><table><tr><th>n</th><th>n! + 1</th></tr>' + certs.slice(0, 400).map(c => `<tr><td>${c[0]}</td><td class="mono">${esc(c[1])}${c[2] ? ' = ' + esc(c[2]) + '²' : ''}</td></tr>`).join('') + '</table></div>';
+  $('#bCsv').disabled = false;
+};
+BR.cf = async function () {
+  const n = Math.max(2, Math.min(40, Math.floor(+$('#bN').value || 10))); let N = 1n; for (let k = 2; k <= n; k++) N *= BigInt(k);
+  const a0 = isqrtB(N); if (a0 * a0 === N) { $('#bOut').innerHTML = '<p class="sub">n! is a square.</p>'; return; }
+  $('#bOut').innerHTML = '<p class="sub">Expanding √(' + n + '!)…</p>'; await new Promise(r => setTimeout(r, 20));
+  const CAP = 200000; const terms = []; let m = 0n, d = 1n, a = a0, period = null; const t0 = performance.now();
+  for (let k = 0; k < CAP; k++) { m = d * a - m; d = (N - m * m) / d; a = (a0 + m) / d; terms.push(a); if (a === 2n * a0) { period = k + 1; break; } }
+  const html = [`<div class="kv"><div>n! </div><div class="out">${N.toString()}</div><div>a0</div><div class="out">${a0}</div><div>period</div><div class="out">${period == null ? '> ' + CAP.toLocaleString() + ' (stopped)' : period.toLocaleString()}</div><div>first terms</div><div class="out">[${a0}; ${terms.slice(0, 30).join(', ')}${terms.length > 30 ? ', …' : ''}]</div>`];
+  let pell = null;
+  if (period != null && period <= 20000) {
+    const len = period % 2 === 0 ? period : 2 * period; let p0 = 1n, p1 = a0, q0b = 0n, q1 = 1n; // convergents
+    for (let k = 0; k < len - 1; k++) { const ak = terms[k % period]; [p0, p1] = [p1, ak * p1 + p0]; [q0b, q1] = [q1, ak * q1 + q0b]; }
+    const okP = p1 * p1 - N * q1 * q1 === 1n; pell = { x: p1.toString(), y: q1.toString(), ok: okP };
+    html.push(`<div>fundamental Pell solution</div><div class="out">x has ${pell.x.length} digits, y has ${pell.y.length} digits ${okP ? '✓ x² − n!·y² = 1' : '✗'}${pell.y === '1' ? ' · <b>y = 1, so n!+1 = x²</b>' : ''}</div><div>x</div><div class="out">${pell.x.length > 300 ? pell.x.slice(0, 150) + '…' + pell.x.slice(-60) : pell.x}</div><div>y</div><div class="out">${pell.y.length > 300 ? pell.y.slice(0, 150) + '…' + pell.y.slice(-60) : pell.y}</div>`);
+  }
+  html.push(`<div>Brocard test</div><div class="out">${period === 2 && terms[0] === 1n ? 'CF = [a0; 1, 2a0]: n!+1 is a square' : 'CF is not [a0; 1, 2a0]: n!+1 is not a square'}</div><div>time</div><div class="out">${((performance.now() - t0) / 1000).toFixed(2)} s</div></div>`);
+  $('#bOut').innerHTML = html.join('');
+  this.lastCf = { n, period, a0: a0.toString(), first: terms.slice(0, 60).map(String), pell };
+};
+BR.csv = function () { const L = this.last; saveFile('freehahn-brocard-certificates-' + stamp() + '.csv', toCsv([['n', 'status', 'root'], ...L.certs])); };
+const NUM = {
+  snapshot() { return { state: { mN: $('#mN').value, mA: $('#mA').value, gN: $('#gN').value, gU: $('#gU').value, cN: $('#cN').value, bMax: $('#bMax').value, bN: $('#bN').value }, results: { modn: MODN.lastRes || null, census: MODN.lastCensus || null, gs: GS.last ? { N: GS.last.N, table: GS.last.tbl.map(t => ({ set: t.name, primes: t.p, sg: t.s, admissible: t.k, ratio: +t.ratio.toFixed(5), predicted: +t.pred.toFixed(5), twinRatio: +t.tratio.toFixed(4) })) } : null, gsBest: GS.lastBest || null, chains: CH.last || null, brocard: BR.last ? { M: BR.last.M, solutions: BR.last.sols } : null, cf: BR.lastCf || null }, summary: 'Numbers: Z/' + $('#mN').value + ' with a = ' + $('#mA').value + (GS.last ? '; GS race to ' + GS.last.N.toLocaleString() : '') + (CH.last ? '; chains to ' + CH.last.N.toLocaleString() + ' = ' + CH.last.c4 : '') }; },
+  restore(st) { for (const k of ['mN', 'mA', 'gN', 'gU', 'cN', 'bMax', 'bN']) if (st[k] != null) $('#' + k).value = st[k]; MODN.run(); },
+};
+
+/* =========================================================================
+   NOTEBOOK
+   ========================================================================= */
+const TABS = { explorer: EX, octonions: OCT, leech: LEECH, numbers: NUM };
+const TAB_NAMES = { explorer: 'Explorer', octonions: 'Octonions', leech: 'Leech', numbers: 'Numbers' };
+function currentSnapshot() { const t = CUR_TAB === 'notebook' ? 'explorer' : CUR_TAB; const s = TABS[t].snapshot(); return Object.assign({ tab: t }, s); }
+$('#saveFindingBtn').addEventListener('click', () => {
+  const snap = currentSnapshot();
+  const box = el('div');
+  box.append(el('h2', { text: 'Save finding' }), el('p', { class: 'sub', text: 'From the ' + TAB_NAMES[snap.tab] + ' tab. The view and its results are stored so you can reopen them later.' }));
+  const ti = el('input', { type: 'text' }); ti.value = snap.summary.slice(0, 140);
+  const no = el('textarea', { rows: '5', placeholder: 'What did you notice? What should be checked next?' });
+  const inc = el('input', { type: 'checkbox' }); inc.checked = true;
+  box.append(el('label', { class: 'f', text: 'Title' }), ti, el('label', { class: 'f', text: 'Note' }), no, el('label', { class: 'chk' }, inc, document.createTextNode(' Attach results (tables and counts)')));
+  const msg = el('p', { class: 'sub', style: 'margin-top:8px' });
+  const saveB = el('button', { class: 'primary', text: DB ? 'Save to notebook' : 'Save for this visit' });
+  saveB.addEventListener('click', async () => {
+    saveB.disabled = true;
+    let results = inc.checked ? JSON.stringify(snap.results) : ''; if (results.length > 180000) results = results.slice(0, 180000) + '…(truncated)';
+    let state = JSON.stringify(snap.state); if (state.length > 60000) state = JSON.stringify(Object.assign({}, snap.state, { custom: undefined, R: undefined }));
+    const doc = { title: ti.value.trim() || snap.summary.slice(0, 80), note: no.value, tab: snap.tab, summary: snap.summary, state, results, createdAt: Date.now(), by: ME || null };
+    try { await addFinding(doc); closeModal(); toast('Finding saved'); }
+    catch (e) { saveB.disabled = false; msg.textContent = 'Could not save (' + (e && e.code || e && e.message || 'error') + ').' + (e && e.code === 'not_granted' ? ' Saving needs edit access to this page.' : ''); }
+  });
+  box.append(msg, el('div', { class: 'row', style: 'margin-top:10px' }, saveB, el('button', { text: 'Download JSON instead', onclick: () => saveFile('freehahn-finding-' + stamp() + '.json', JSON.stringify(Object.assign({ title: ti.value, note: no.value }, snap), null, 1)) }), el('button', { class: 'ghost', text: 'Cancel', onclick: closeModal })));
+  openModal(box); setTimeout(() => no.focus(), 50);
+});
+async function addFinding(doc) { if (DB) await DB.collection('findings').add(doc); else { LOCAL_FINDINGS.unshift(Object.assign({ id: 'local-' + Date.now() }, doc)); renderNotebook(); } }
+function allFindings() { return DB ? FINDINGS : LOCAL_FINDINGS; }
+function renderNotebook() {
+  const list = $('#nbList'), F = allFindings(); $('#nbCount').textContent = F.length;
+  $('#nbStatus').textContent = !capsReady ? 'Connecting…' : DB ? 'Saved to this page’s private database. ' + F.length + ' finding' + (F.length === 1 ? '' : 's') + '.' : 'The page database is not available in this view, so findings are kept for this visit only. Export them to keep a copy.';
+  list.innerHTML = '';
+  if (!F.length) { list.append(el('p', { class: 'sub', text: 'Nothing saved yet. Set something up in any tab and press Save finding.' })); return; }
+  for (const f of F) {
+    const card = el('div', { class: 'find' });
+    card.append(el('div', { class: 't', text: f.title || '(untitled)' }), el('div', { class: 'm', text: (TAB_NAMES[f.tab] || f.tab) + ' · ' + new Date(f.createdAt || 0).toLocaleString() }));
+    if (f.note) card.append(el('div', { class: 'n', text: f.note }));
+    if (f.summary && f.summary !== f.title) card.append(el('div', { class: 'm', style: 'margin-top:4px', text: f.summary }));
+    const del = el('button', { class: 'small ghost', text: 'Delete' });
+    del.addEventListener('click', async () => { if (del.dataset.arm !== '1') { del.dataset.arm = '1'; del.textContent = 'Confirm delete'; setTimeout(() => { del.dataset.arm = ''; del.textContent = 'Delete'; }, 3000); return; } try { if (DB) await DB.collection('findings').doc(f.id).delete(); else { LOCAL_FINDINGS = LOCAL_FINDINGS.filter(x => x.id !== f.id); renderNotebook(); } toast('Deleted'); } catch (e) { toast('Could not delete (' + (e && e.code || 'error') + ')'); } });
+    card.append(el('div', { class: 'row' },
+      el('button', { class: 'small primary', text: 'Open', onclick: () => openFinding(f) }),
+      el('button', { class: 'small', text: 'Results', onclick: () => showResults(f) }),
+      el('button', { class: 'small', text: 'JSON', onclick: () => saveFile('freehahn-finding-' + (f.title || 'untitled').replace(/[^\w-]+/g, '-').slice(0, 50) + '.json', JSON.stringify(expandFinding(f), null, 1)) }),
+      del));
+    list.append(card);
+  }
+}
+function expandFinding(f) { const o = Object.assign({}, f); try { o.state = JSON.parse(f.state); } catch (e) { } try { o.results = f.results ? JSON.parse(f.results) : null; } catch (e) { } return o; }
+function openFinding(f) { let st; try { st = JSON.parse(f.state); } catch (e) { toast('This finding has no readable state'); return; } showTab(f.tab); try { TABS[f.tab].restore(st); toast('Opened: ' + (f.title || '')); } catch (e) { toast('Could not restore: ' + e.message); } }
+function showResults(f) { const o = expandFinding(f); const box = el('div'); box.append(el('h2', { text: f.title || 'Results' })); const ta = el('textarea', { class: 'mono', rows: '16', readonly: '' }); ta.value = JSON.stringify(o.results, null, 1) || '(no results attached)'; box.append(ta, el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { text: 'Close', onclick: closeModal }))); openModal(box); }
+$('#nbJson').addEventListener('click', () => saveFile('freehahn-findings-' + stamp() + '.json', JSON.stringify(allFindings().map(expandFinding), null, 1)));
+$('#nbCsv').addEventListener('click', () => saveFile('freehahn-findings-' + stamp() + '.csv', toCsv([['created', 'tab', 'title', 'note', 'summary'], ...allFindings().map(f => [new Date(f.createdAt || 0).toISOString(), f.tab, f.title, f.note, f.summary])])));
+$('#nbMd').addEventListener('click', () => {
+  const md = ['# Freehahn Lab findings', '', 'Exported ' + new Date().toLocaleString(), ''];
+  for (const f of allFindings()) { const o = expandFinding(f); md.push('## ' + (f.title || '(untitled)'), '', '*' + (TAB_NAMES[f.tab] || f.tab) + ' · ' + new Date(f.createdAt || 0).toLocaleString() + '*', ''); if (f.note) md.push(f.note, ''); if (f.summary) md.push('Setup: ' + f.summary, ''); if (o.results) md.push('```json', JSON.stringify(o.results, null, 1).slice(0, 20000), '```', ''); }
+  saveFile('freehahn-findings-' + stamp() + '.md', md.join('\n'));
+});
+
+/* =========================================================================
+   Boot
+   ========================================================================= */
+function boot() {
+  buildSets();
+  const counts = { c600: 120, c120: 600, c24: 24, f4: 48, e8: 240, e8w: 240, e8i: 240, e8w4: 2160, tess: 16, c16: 8 };
+  for (const [id, n] of Object.entries(counts)) { const S = SETS[id](); check(S.name + ': ' + n + ' points', S.n === n); }
+  { const S = SETS.e8i(); let ok = true; for (let i = 0; i < S.n && ok; i++) { let s = 0; for (let k = 0; k < 8; k++) s += S.pts[i * 8 + k] ** 2; if (Math.abs(s - 2) > 1e-5) ok = false; } const ex = new Set(); for (let j = 0; j < S.n; j++) ex.add(S.dotEx(0, j).str); check('icosian E8: all roots have norm 2 and inner products are integers', ok && [...ex].every(x => /^-?\d+$/.test(x)), 'values ' + [...ex].sort().join(' ')); }
+  { const S = SETS.e8w(); check("Wilson's E8 roots lie in L", S.exact(0) && [...Array(S.n).keys()].every(i => inLnum(S.exact(i).map(c => c[0])))); }
+  { const ss = omulQ(S_, S_); check('s² + s + 2 = 0 in Wilson\'s octonions', oadd(oadd(ss, S_), [q(2), ...Array(7).fill(0).map(() => q0())]).every(c => c.isZero())); }
+  { const cp = coxeterPlane(SETS.e8()); check('E8 Coxeter plane found (h = 30)', !!cp && cp.h === 30); }
+  { const cp = coxeterPlane(SETS.c600()); check('H4 Coxeter plane found (h = 30)', !!cp && cp.h === 30); }
+  EX.init(); OCT.init(); LEECH.init(); MODN.init(); GS.init(); CH.init(); BR.init();
+  EX.load('c600');
+  renderChecks(); renderNotebook();
+  let t = null; try { t = localStorage.getItem('flab.tab'); } catch (e) { } if (t && t !== 'notebook' && TABS[t]) showTab(t);
+  initCaps();
+}
+boot();
+</script>
+
+</body></html>

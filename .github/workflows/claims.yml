@@ -1,0 +1,21 @@
+name: Claims index
+
+# The certificate workflow skips text-only changes to save Actions minutes. This check is cheap (standard library,
+# under a second), so it runs on every change, text included: it fails if the documents cite a program that does not
+# exist or that CI does not run (scripts/claims_index.py).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Documents and certificates in step
+        run: python3 scripts/claims_index.py
