@@ -1,106 +1,33 @@
 # Freehahn Research Portfolio
 
 **David Freehahn** · Perception Research Group · New Philadelphia, Ohio
-Computational number theory · exact-arithmetic verification · AI tooling · full-stack software
-
-**Open to career opportunities, work with schools and universities, and professional collaboration.** [Work with me ↓](#work-with-me)
+Computational number theory · lattices and codes · exact-arithmetic verification · AI tooling
 
 [![Verify certificates](https://github.com/DavidFreehahn/freehahn-research-portfolio/actions/workflows/verify.yml/badge.svg)](https://github.com/DavidFreehahn/freehahn-research-portfolio/actions/workflows/verify.yml)
 
-This repository is the curated record of the Freehahn Framework: the current statements, the master documents, the certified programs and the tools, in their finished form. Active development (drafts, experiments, revision history and earlier master iterations) continues in the working repository [DavidFreehahn/freehahn-portfolio](https://github.com/DavidFreehahn/freehahn-portfolio). The repository is currently private.
+$$4!+1=5^2,\qquad 5!+1=11^2,\qquad 7!+1=71^2.$$
 
----
+**Only three factorials are known to sit one below a perfect square.** Whether a fourth exists is **Brocard's problem**, open since 1876. This program starts from the last of the three, $71^2=5041=7!+1$, and follows it. Brocard's equation becomes a statement about a single unit of a quadratic field; 71 turns out to be the smallest of the 31 units of order 2 in $\mathbb{Z}/5040\mathbb{Z}$; and the octonionic arithmetic around $7!$ builds the Leech lattice, Nebe's extremal lattice in dimension 72 and a K3 surface.
 
-## Atlas: AI that reads and edits without losing anything
+Every statement is graded (Theorem, Identity, Census, Logged, Open). Every number is regenerated from integer arithmetic by thirty-three standard-library programs that run on every change. Claims that failed are withdrawn in public, [below](#corrections-on-record). Brocard's problem itself is **still open**: nothing here rules out a fourth solution.
 
-**Atlas keeps an exact record of your document or picture, so an AI can read all of it and change only what you ask, with nothing else lost, ever.**
+## Highlights
 
-| | without Atlas | with Atlas |
-|---|---|---|
-| **Long document** (81,000 tokens, 16 questions) | cut off at the budget: **2 / 16** answered | **16 / 16**, at a fifth of the reading of the next-best method |
-| **Picture edited 40 times** | redrawn each time: picture destroyed | everything not asked about stays **exact**; undo returns the original |
-| **Large floor plan** (7200×5100, small print) | **5 / 12**, with 7 wrong part numbers | **12 / 12** |
+**1. Brocard's equation is one Pell unit** ([Theorems 2.1, 4.1](#1-brocards-equation-is-a-statement-about-one-pell-unit-theorems-21-41)). For every $n\ge2$, $n!+1$ is a square exactly when the fundamental solution of $x^2-n!\,y^2=1$ has $y=1$. At $n=7$ that unit is a square:
+$$71+\sqrt{5040}=(6+\sqrt{35})^2 .$$
+Proved for every $n$, then audited line by line (Supplement 43).
 
-![40 real edits: original, whole-picture redraw, Atlas, ideal](./tools/atlas/qa/images/results/real_edits_montage.png)
+**2. A fourth solution is cornered** ([where it stands](#brocards-problem-where-it-stands-supplements-4448-1316-october)). None exists below $n=10^{15}+10^8$, with the first $10^8$ values past the published bound searched here by two independent routes. For every $n\ge2\cdot10^6$, a solution would have to come from one of four exponents, $j\in\lbrace1,2,3,6\rbrace$ (Theorem 46.3, computer-assisted in certified interval arithmetic; an independent human check is pending). The single inequality that would finish the problem is stated as Open 45.8.
 
-**[`tools/atlas/`](./tools/atlas/)** · v0.4.0 · runs locally, uploads nothing itself · plugs into Claude Desktop and Claude Code · 61 automated tests, passing on Linux and Windows · [how it was tested](./tools/atlas/qa/README.md)
+**3. Nebe's extremal 72-dimensional lattice, from octonions** ([the lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions)). Wilson builds the Leech lattice from $E_8$ with one octonionic rule. Applied a second time, with the same element, to an explicit Leech lattice of octonion triples, the rule gives Nebe's extremal lattice of rank 72 (Theorem 29.4). Along the way: all nine of Nebe's Hermitian Leech structures reached from octonions, exactly eight twisted ones, and the maximal subgroup $(A_7\times L_2(7)){:}2$ of $\mathrm{Co}_1$ built from one octonion.
 
-### How it works
+**4. A K3 surface inside the Leech lattice** ([Supplements 50–52](#a-k3-surface-inside-wilsons-lattice-supplements-5051-1824-october)). A rank-18 piece of Wilson's octonionic Leech lattice is the lattice moved by an order-7 symmetry of a K3 surface, and the octonion index shift $i_t\mapsto i_{t+1}$ is that symmetry, by explicit isometry (Theorems 50.2, 51.1).
 
-Long working documents decay when an AI reads them. The app truncates them, pulls out fragments, or compacts the conversation, and the model works from the gist. Corrections, open items and late supplements go first, because they are short and scattered. Over two years this repeatedly cost this research record material.
+**Also built from this work:** [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything), a tool that lets an AI read a long document in full and edit only what you ask, losslessly. It answered 16 of 16 questions on this 81,000-token record, where truncation answered 2.
 
-Atlas reorganizes the document before the model sees it, on the prime/composite idea behind this program:
+[Latest results](#latest-results-12-october--29-november-2026) · [Lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions) · [Headline findings](#headline-findings) · [Open problems](#open-problems) · [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything) · [Programs](#programs) · [Corrections on record](#corrections-on-record) · [Work with me](#work-with-me)
 
-| layer | contents | role |
-|---|---|---|
-| **core** (primes) | the heading map, every key statement (Theorem, Correction, Open, Decision:, Update: …), a pointer to every other block | read completely, first, within a token budget |
-| **detail** (composites) | every other block verbatim, each with an ID and SHA-256 | fetched by ID when needed |
-| **filler** | exact repeats, stored once | never re-read |
-
-- **Lossless.** A manifest rebuilds the source byte for byte, including encoding and line endings, and `verify` proves it.
-- **Edit by block ID.** Every earlier version is logged, and the original is always recoverable.
-- **Connects to AI apps.** It ships as an MCP connector with 17 tools (9 for documents, 8 for pictures) that runs locally (Claude Desktop, Claude Code); the connector itself uploads nothing.
-
-### The tests
-
-**On the Master 12 record** (81,247 tokens), 16 plain-language questions at a 20,000-token budget, each method read by a fresh model that had never seen the document:
-
-| method | correct | what was read |
-|---|---|---|
-| truncate at the budget | 2 / 16 | the first quarter of the file |
-| per-question retrieval | 16 / 16 | 20,000 tokens for every question |
-| **Atlas** | **16 / 16** | the 19,645-token core once, plus 3 block fetches (about a fifth of retrieval's reading) |
-
-**Images, too.** The same idea works for pictures: a coordinate profile logged once, an overview read first, full-detail tiles by ID, and edits locked to the exact area they change. A real AI image model redrew the picture after every edit ([results](./tools/atlas/qa/images/RESULTS.md), [QA summary](./tools/atlas/qa/README.md)).
-
-- **40 real edits** (badge and helmet recoloured, alternating). Redrawing the whole picture destroyed it and made the name tag unreadable. Under Atlas, everything but the two objects stayed exact, and undo returned the exact original.
-- **100 and 1000 edits.** Not one never-edited pixel changed under Atlas, at 384 and at 1024 pixels.
-- **Large images.** On a 7200×5100 floor plan with small annotations, a reader given the image as the app delivers it got 5 of 12, with 7 wrong part numbers; with the Atlas overview and tiles, 12 of 12.
-
-
-At a 40,000-token budget the core holds all 252 key statements in full. 61 automated tests (40 for documents, 21 for pictures) cover round trips (including 4,000 fuzzed documents, CRLF, Windows-1252 and BOM), edit semantics and history, budget behaviour, label packs, logic-safe filler trimming, masks, tamper detection, patch storage, and the connector end to end over MCP. They pass on Linux and on Windows 11.
-
-```
-python3 tools/atlas/atlas_layers.py split docs/FREEHAHN-MASTER-12.md out   # core.md, detail.md, filler.md, manifest.json
-python3 tools/atlas/atlas_layers.py verify docs/FREEHAHN-MASTER-12.md out  # byte-exact proof
-```
-
-**Status.** Working prototype, installed and tested on Windows with Claude Code as well as on Linux.
-
-- **Done:** the question test with fresh AI readers (16/16 on Master 12, above).
-- **Next:** the same questions through the API kit ([`qa/run_qa.py`](./tools/atlas/qa/run_qa.py)) with several models, and tests on real documents and large images.
-
-See the [Atlas README](./tools/atlas/README.md), the [quality-assurance summary](./tools/atlas/qa/README.md), the [test report](./tools/atlas/TEST_REPORT.md) and the [comparison with 14 related tools](./tools/atlas/COMPARISON.md).
-
----
-
-## Work with me
-
-I build careful, verifiable tools and research, and I'm looking for the right place to put them to work.
-
-- **Career opportunities.** I'm interested in roles in AI tooling and evaluation, research engineering, data and verification work, and retail or loss-prevention analytics. I bring 15 years in corporate loss prevention and retail operations.
-- **Schools and universities.** Guest talks, student projects and research mentoring, collaboration with faculty, and formal study.
-- **Professional collaboration.** Research partnerships, consulting, and licensing or piloting Atlas.
-
-Every result here is graded, regenerated from exact arithmetic or tested, and retracted in public when it fails. That is the standard I bring to shared work.
-
-**Contact:** davidfreehahn@gmail.com · New Philadelphia, Ohio
-
----
-
-**Also on this page:** the research program behind Atlas, on the number 5040 and the prime 71: [About](#about) · [Latest results](#latest-results-12-october--29-november-2026) · [The lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions) · [Headline findings](#headline-findings) · [Open problems](#open-problems) · [Programs](#programs) · [Corrections on record](#corrections-on-record)
-
----
-
-## About
-
-This is a research program about the number $7! = 5040$ and the prime that sits next to it:
-
-$$71^2 = 5041 = 7! + 1.$$
-
-That one equation is the third and largest known solution of **Brocard's problem**, $n!+1=m^2$, an open question since 1876. Most of what this program has found is about why 71 and 5040 are attached to each other this way, and what that attachment reaches: a theorem that turns Brocard's equation into a statement about continued fractions and Pell units, the structure of the ring $\mathbb{Z}/5040\mathbb{Z}$ with its $1152$ units, and from there the Golay code, the Leech lattice and its octonionic form.
-
-The standard is strict. Every statement is graded (Theorem, Identity, Census, Logged, Open …), every number is regenerated from integer arithmetic, and claims that failed that test have been retracted in public, below. Brocard's problem itself is **still open**: nothing here rules out a fourth solution.
+**Open to career opportunities, work with schools and universities, and professional collaboration.** davidfreehahn@gmail.com
 
 ---
 
@@ -170,7 +97,7 @@ All the open problems, side by side, in case one crosses over to another.
 
 ### Reviews and audits
 
-- **An external review (Supplement 42, 12 October).** An adversarial review by another AI system reproduced the 5040/71 arithmetic, the Brocard range and the Geometric Sorting counts. It also found two real defects in a machine-learning experiment kept in the working repository; both are corrected and tested there, and the corrections are listed [below](#corrections-on-record). The claims index ([`scripts/claims_index.py`](./scripts/claims_index.py)) now runs on every change, text included.
+- **An external review (Supplement 42, 12 October).** An adversarial review by another AI system reproduced the 5040/71 arithmetic, the Brocard range and the Geometric Sorting counts. It also found two real defects in a machine-learning experiment (kept privately, outside this repository); both are corrected and tested, and the corrections are listed [below](#corrections-on-record). The claims index ([`scripts/claims_index.py`](./scripts/claims_index.py)) now runs on every change, text included.
 - **The Brocard–Pell audit (Supplement 43, 12 October).** Every implication of §§1–7 rechecked by hand, every table recomputed ([`scripts/brocard_audit.py`](./scripts/brocard_audit.py)). The dictionary stands, now fully proved for $n\ge3$. Lemma 5.1 is corrected, and the claim that Brocard is "reduced to Type C" is withdrawn: all three types are Brocard solutions, so none is excluded above $10^{15}$. New: $71$ divides the Pell $y$ of $13!$ because its rank, 12, divides the conductor index 48.
 - **An audit of Supplements 44–48 (Review 48.6, 17 October).** Every program rerun; Theorem 46.3 and the ledger recomputed by a second program that shares no routine with the first ([`research/brocard/audit_46_48.py`](./research/brocard/audit_46_48.py), mpmath and NumPy); the proofs read line by line. Nothing stated as proved or computed was false. Four printed bounds had been rounded the wrong way in the last digit, one step lacked its proof, and a list missed one prime; all are corrected. The parity scan to $10^7$ is now decided in exact integer arithmetic.
 - **An external gap review (Review 49.6, 17 October).** Another AI system's review of Masters 11 and 12 proposed seven forward paths. Each was checked against the record, and none is both new and workable. Two of the checks are recorded: a reduction of $\mathbb Z[\sqrt{n!}]$ modulo 5040 sees every $n\ge7$ as $n=7$ (Proposition 49.7), and Dirichlet characters cannot produce the character degrees of $W(F_4)$ (Remark 49.8).
@@ -222,9 +149,9 @@ $$\Lambda'=\lbrace x\in\Lambda_{\mathbb O}:\enspace\langle x,y_1\rangle,\enspace
 - **Continued in Supplement 50 (18 October).** The rank-18 part of $\Lambda_{\mathbb O}$ where nos. 7 and 8 differ is a K3 lattice, and the twists of no. 7 all invert a symmetry of order 7, which Supplement 51 identifies with the K3 automorphism itself: see [Latest results](#latest-results-12-october--29-november-2026).
 - **What the Lab showed (Supplement 30, 3 October).** $\Lambda_{\mathbb O}$ and $\Lambda'$ share exactly 12240 minimal vectors, and the other 184320 minimal vectors of $\Lambda_{\mathbb O}$ split evenly, 12288 to each nonzero class of $(\mathbb{Z}/4)^2$. Right multiplication by $s$ is $-2$ on $\Lambda_{\mathbb O}/M$ and $1$ on $\Lambda'/M$ (Correction 29.4.1 fixes the gloss). Wilson's slot and index symmetries carry $\Lambda'$ to 168 distinct type-no.-1 Leech lattices, each giving Nebe's lattice. Certified by [`scripts/lab_observations.py`](./scripts/lab_observations.py).
 - **The $[72,36,16]$ question (Supplement 31).** Certified: the quadratic-residue codes are extremal at lengths 8, 24, 32, 48 and give only $[72,36,12]$ at $p=71$, with exactly 2982 words of weight 12. A $[72,36,16]$ code would have $A_{16}=249849$. Its existence is open (Sloane 1973); its automorphism group would have order at most 5, so the framework's high-symmetry objects cannot produce it. We record it as open. Certified by [`scripts/code72.py`](./scripts/code72.py).
-- **A use-case test (Supplement 33).** The octonionic structure gives an exact Leech-lattice quantizer: 8.3% lower error than E8 (the QuIP# lattice) on Gaussian data, but about 280× slower than E8 on CPU. Leech quantization of language models is already published (2026, Golay-based decoders). The experiment code remains in the working repository.
-- **A market-gap test (Supplement 34).** Exact checksums for INT8 GEMM: 100% detection of injected bit flips, no false alarms, exact repair of up to 20 faults, 0.29% extra arithmetic at N=4096, against the 30% throughput cost reported by SProbe (2026). The method is classical (Huang–Abraham 1984), so nothing proprietary. The experiment code remains in the working repository.
-- **Atlas.** The long-document tool born from this record is now the [featured project](#atlas-ai-that-reads-and-edits-without-losing-anything) at the top of this page.
+- **A use-case test (Supplement 33).** The octonionic structure gives an exact Leech-lattice quantizer: 8.3% lower error than E8 (the QuIP# lattice) on Gaussian data, but about 280× slower than E8 on CPU. Leech quantization of language models is already published (2026, Golay-based decoders). The experiment code is kept privately.
+- **A market-gap test (Supplement 34).** Exact checksums for INT8 GEMM: 100% detection of injected bit flips, no false alarms, exact repair of up to 20 faults, 0.29% extra arithmetic at N=4096, against the 30% throughput cost reported by SProbe (2026). The method is classical (Huang–Abraham 1984), so nothing proprietary. The experiment code is kept privately.
+- **Atlas.** The long-document tool born from this record is described [below](#atlas-ai-that-reads-and-edits-without-losing-anything).
 - **Our next targets (Open 29.5).** A more symmetric $\Lambda'$ in which the $\mathrm{SL}_2(25)$ symmetry is visible; a description of $\Lambda'$ as a code over $\mathbb{Z}[\alpha]/\bar\alpha^4$; and $W$ applied once more, in rank 216.
 
 Behind this sits **Supplement 27**: in $\mathbb{Z}[\alpha]$, $\alpha=\tfrac12(-1+\sqrt{-7})$, the bars of Wilson's rule are the two primes above 2, and binary codes give lattices ([`scripts/octoleech_tensor.py`](./scripts/octoleech_tensor.py)). Supplement 28 certifies the two structures on Wilson's lattice ([`scripts/nebe72_counts.py`](./scripts/nebe72_counts.py)).
@@ -422,6 +349,83 @@ Supplement 49 lists them all by cluster. The main ones:
 
 ---
 
+## Atlas: AI that reads and edits without losing anything
+
+**Atlas keeps an exact record of your document or picture, so an AI can read all of it and change only what you ask, with nothing else lost, ever.**
+
+| | without Atlas | with Atlas |
+|---|---|---|
+| **Long document** (81,000 tokens, 16 questions) | cut off at the budget: **2 / 16** answered | **16 / 16**, at a fifth of the reading of the next-best method |
+| **Picture edited 40 times** | redrawn each time: picture destroyed | everything not asked about stays **exact**; undo returns the original |
+| **Large floor plan** (7200×5100, small print) | **5 / 12**, with 7 wrong part numbers | **12 / 12** |
+
+![40 real edits: original, whole-picture redraw, Atlas, ideal](./tools/atlas/qa/images/results/real_edits_montage.png)
+
+**[`tools/atlas/`](./tools/atlas/)** · v0.4.0 · runs locally, uploads nothing itself · plugs into Claude Desktop and Claude Code · 61 automated tests, passing on Linux and Windows · [how it was tested](./tools/atlas/qa/README.md)
+
+### How it works
+
+Long working documents decay when an AI reads them. The app truncates them, pulls out fragments, or compacts the conversation, and the model works from the gist. Corrections, open items and late supplements go first, because they are short and scattered. Over two years this repeatedly cost this research record material.
+
+Atlas reorganizes the document before the model sees it, on the prime/composite idea behind this program:
+
+| layer | contents | role |
+|---|---|---|
+| **core** (primes) | the heading map, every key statement (Theorem, Correction, Open, Decision:, Update: …), a pointer to every other block | read completely, first, within a token budget |
+| **detail** (composites) | every other block verbatim, each with an ID and SHA-256 | fetched by ID when needed |
+| **filler** | exact repeats, stored once | never re-read |
+
+- **Lossless.** A manifest rebuilds the source byte for byte, including encoding and line endings, and `verify` proves it.
+- **Edit by block ID.** Every earlier version is logged, and the original is always recoverable.
+- **Connects to AI apps.** It ships as an MCP connector with 17 tools (9 for documents, 8 for pictures) that runs locally (Claude Desktop, Claude Code); the connector itself uploads nothing.
+
+### The tests
+
+**On the Master 12 record** (81,247 tokens), 16 plain-language questions at a 20,000-token budget, each method read by a fresh model that had never seen the document:
+
+| method | correct | what was read |
+|---|---|---|
+| truncate at the budget | 2 / 16 | the first quarter of the file |
+| per-question retrieval | 16 / 16 | 20,000 tokens for every question |
+| **Atlas** | **16 / 16** | the 19,645-token core once, plus 3 block fetches (about a fifth of retrieval's reading) |
+
+**Images, too.** The same idea works for pictures: a coordinate profile logged once, an overview read first, full-detail tiles by ID, and edits locked to the exact area they change. A real AI image model redrew the picture after every edit ([results](./tools/atlas/qa/images/RESULTS.md), [QA summary](./tools/atlas/qa/README.md)).
+
+- **40 real edits** (badge and helmet recoloured, alternating). Redrawing the whole picture destroyed it and made the name tag unreadable. Under Atlas, everything but the two objects stayed exact, and undo returned the exact original.
+- **100 and 1000 edits.** Not one never-edited pixel changed under Atlas, at 384 and at 1024 pixels.
+- **Large images.** On a 7200×5100 floor plan with small annotations, a reader given the image as the app delivers it got 5 of 12, with 7 wrong part numbers; with the Atlas overview and tiles, 12 of 12.
+
+
+At a 40,000-token budget the core holds all 252 key statements in full. 61 automated tests (40 for documents, 21 for pictures) cover round trips (including 4,000 fuzzed documents, CRLF, Windows-1252 and BOM), edit semantics and history, budget behaviour, label packs, logic-safe filler trimming, masks, tamper detection, patch storage, and the connector end to end over MCP. They pass on Linux and on Windows 11.
+
+```
+python3 tools/atlas/atlas_layers.py split docs/FREEHAHN-MASTER-12.md out   # core.md, detail.md, filler.md, manifest.json
+python3 tools/atlas/atlas_layers.py verify docs/FREEHAHN-MASTER-12.md out  # byte-exact proof
+```
+
+**Status.** Working prototype, installed and tested on Windows with Claude Code as well as on Linux.
+
+- **Done:** the question test with fresh AI readers (16/16 on Master 12, above).
+- **Next:** the same questions through the API kit ([`qa/run_qa.py`](./tools/atlas/qa/run_qa.py)) with several models, and tests on real documents and large images.
+
+See the [Atlas README](./tools/atlas/README.md), the [quality-assurance summary](./tools/atlas/qa/README.md), the [test report](./tools/atlas/TEST_REPORT.md) and the [comparison with 14 related tools](./tools/atlas/COMPARISON.md).
+
+---
+
+## Work with me
+
+I build careful, verifiable tools and research, and I'm looking for the right place to put them to work.
+
+- **Career opportunities.** I'm interested in roles in AI tooling and evaluation, research engineering, data and verification work, and retail or loss-prevention analytics. I bring 15 years in corporate loss prevention and retail operations.
+- **Schools and universities.** Guest talks, student projects and research mentoring, collaboration with faculty, and formal study.
+- **Professional collaboration.** Research partnerships, consulting, and licensing or piloting Atlas.
+
+Every result here is graded, regenerated from exact arithmetic or tested, and retracted in public when it fails. That is the standard I bring to shared work.
+
+**Contact:** davidfreehahn@gmail.com · New Philadelphia, Ohio
+
+---
+
 ## Programs
 
 Each program is a standalone Python 3 file using only the standard library and exact integer or rational arithmetic. Each prints its checks and exits 0 only if all of them pass. CI ([`verify.yml`](./.github/workflows/verify.yml)) reruns every one of them on every change to code, together with the Atlas tests and two independent cross-checks in [`research/brocard/`](./research/brocard/) (SymPy for Supplement 43; mpmath and NumPy for Supplements 46 and 48). Changes to text alone skip that run to save Actions minutes, but always run the claims index ([`claims.yml`](./.github/workflows/claims.yml)), which fails if a document cites a program that does not exist or that CI does not run.
@@ -571,7 +575,7 @@ Earlier exploratory projects, the pre-Master-12 framework papers, the machine-le
 
 ## Corrections on record
 
-The archive audit (Master 12, Supplement 24 Part B), the external review (Supplement 42), the Brocard–Pell audit (Supplement 43) and the later audits (47.5, Review 48.6) regraded headline numbers that earlier versions of this repository presented as validated. They stay listed so the old statements are traceable. The signal-decay and lattice-drift rows refer to experiments kept in the working repository. In this table "GS" means the earlier residue list, now the companion set GS$_-$.
+The archive audit (Master 12, Supplement 24 Part B), the external review (Supplement 42), the Brocard–Pell audit (Supplement 43) and the later audits (47.5, Review 48.6) regraded headline numbers that earlier versions of this repository presented as validated. They stay listed so the old statements are traceable. The signal-decay and lattice-drift rows refer to experiments kept privately. In this table "GS" means the earlier residue list, now the companion set GS$_-$.
 
 | Old claim | Now | Ref. |
 |---|---|---|

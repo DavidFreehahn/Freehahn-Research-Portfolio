@@ -3,7 +3,7 @@
 Current to **2 October 2026**. Two layers:
 
 - **Baseline** — [FREEHAHN-FRAMEWORK.md](FREEHAHN-FRAMEWORK.md): the framework as it stands, with the definitions in force and no revision history. Start here, and return here when continuing any line of work.
-- **Working record** — Master Supplement 12 and its companions: full proofs, every revision, the registry and the audits. The pre-Master-12 archive (`archive/framework-paper/`) stays in the working repository [DavidFreehahn/freehahn-portfolio](https://github.com/DavidFreehahn/freehahn-portfolio) and is superseded where these files say so.
+- **Working record** — Master Supplement 12 and its companions: full proofs, every revision, the registry and the audits. The pre-Master-12 papers are kept privately and are superseded where these files say so.
 
 | File | Contents |
 |---|---|
@@ -35,7 +35,7 @@ The certified standard-library programs are in [`../scripts/`](../scripts/).
 
 ## Naming
 
-From 1 October 2026, **GS** means the set of baseline Definition 3.1 (residues \(T_{210}\), digital roots \(\{1,2,5,8\}\) mod 630). Records dated before Supplement 25, and everything under `archive/` in the working repository, use "GS" for the earlier residue list \(S_{210}\), which is now the companion set GS\(_-\).
+From 1 October 2026, **GS** means the set of baseline Definition 3.1 (residues \(T_{210}\), digital roots \(\{1,2,5,8\}\) mod 630). Records dated before Supplement 25, and the pre-Master-12 papers, use "GS" for the earlier residue list \(S_{210}\), which is now the companion set GS\(_-\).
 
 ## Note on notation
 
