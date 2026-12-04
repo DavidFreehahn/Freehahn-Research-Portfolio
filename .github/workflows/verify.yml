@@ -71,6 +71,12 @@ jobs:
         run: python3 scripts/registry_logged_sweep.py
       - name: The 71/127 lock on the Brocard-Pell unit, 4 <= n <= 55 (Supplement 55)
         run: python3 scripts/brocard_lock127.py
+      - name: Wilson's quaternionic Leech lattice, W as a scalar, the Hurwitz orders in 2.A7 (Supplements 56-57)
+        run: python3 scripts/quaternionic_leech.py
+      - name: The prime word in PSL(2,Z), prime constellations and the twin-admissible box (Supplement 58)
+        run: python3 scripts/prime_word_psl2z.py
+      - name: Reduction theorem, xi irrational, twin variance law from Hardy-Littlewood (Supplement 59)
+        run: python3 scripts/twin_box_variance.py
       - name: Lab observations, Correction 29.4.1 (Supplement 30)
         run: python3 scripts/lab_observations.py
       - name: QR family and the [72,36,16] question (Supplement 31)
