@@ -106,6 +106,10 @@ The Adinkra topologies of Gates and collaborators are Cayley graphs of $\mathbb 
 - **Added 12 November.** $Q\rtimes S_4\cong$ the order-192 stabiliser of a complementary pair in $\mathrm{Aut}(\mathrm{Hamming})$; the octavian right multiplications generate exactly $W(E_8)^+$ (order 348,364,800); the 3 completions per $2A_2$ anchor derived (3 bijections commuting with a 3-cycle); an order-7 element's cycle types; $\chi(T^4/W(F_4))=1$; the $71\times71$ grid ($71^2=7!+1$, 1152 lanes numbered from 0, multiplication by 71 is the transpose, what remains after the lanes); $720720=\mathrm{lcm}(1..16)=7!\cdot143$; a prime-generator test and the half-turn bridge pairing recorded as null results, order 7 in $\mathrm{PSL}(2,71)$ ($1^2 7^{10}$ on 72 points) and Pisano periods (standard).
 - **Not a link:** $\varphi(5040)=|W(F_4)|$ is explained by 3-smoothness (Correction 20.2 stands), and $W(F_4)\not\cong\mathrm{Aut}(K_{4,4})$.
 
+![Spectrum and distance profile of the two N = 16 Adinkra graphs](./figures/latest/adinkra16.png)
+
+*The two $N=16$ Adinkra graphs, Cayley graphs of $\mathbb F_2^{16}/C$ for the doubly-even self-dual codes $C=e_8\oplus e_8$ and $d_{16}^+$, recomputed here. (a) The eigenvalues are $16-2\thinspace\mathrm{wt}(c)$ over $c\in C$, so the equal weight enumerators give equal spectra. (b) The number of vertices at each distance differs (78 against 57 at distance 2), so the graphs are not isomorphic.*
+
 ### The Logged registry entries, regenerated (Supplement 54, 15 November)
 
 The certificate [`scripts/registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) (31 checks, about 2 seconds) regenerates the 14 Logged entries of Master 11 with base-rate controls. Every recorded number reproduces. Three statements are corrected (the "$m\equiv5\bmod6$" inference for Brown numbers, the explanation of $73^2-5040=17^2$, and the base rate of 561 among divisors of 5040). The remainder 24 in Registry 123 is explained by $744=24+720$ and a cubic residue modulo 7. The rest are ordinary at their base rates; none is promoted.
@@ -114,9 +118,19 @@ The certificate [`scripts/registry_logged_sweep.py`](./scripts/registry_logged_s
 
 The certificate [`scripts/brocard_lock127.py`](./scripts/brocard_lock127.py) (260 checks, about 5 seconds) runs Proposition 43.7 for $p=71$ and $p=127$ on $4\le n\le55$. It reproduces Computation 2.9, passes the three Brown numbers, and excludes 40 of the 48 values of $n$ in $8\le n\le55$, because the ranks divide $p\mp1\in\lbrace70,72,126,128\rbrace$ (lcm $8!$) and the conductor is usually divisible by them. **It adds no new exclusion**: Proposition 45.2 is stronger on every $n$ tested. The 32 residues of Cerdá's table mod 5040 (a withdrawn paper) are exactly $\lbrace m-71 : m^2\equiv1\bmod 5040\rbrace$.
 
+![How many of the 48 values of n from 8 to 55 each test excludes](./figures/latest/lock127.png)
+
+*How many of the 48 values $8\le n\le55$ each test excludes: the quadratic-residue sieve at 71 and 127, the lock (Proposition 43.7) at each prime and at either, as the recorded run of `brocard_lock127.py` reports them, and Proposition 45.2, which excludes every one (Computation 45.4.1).*
+
 ### The quaternionic side: Wilson's Hurwitz Leech lattice and the Hurwitz orders in $2{\cdot}A_7$ (Supplements 56–57, 2–3 December)
 
 The framework's $W$, right multiplication by $q_H=\tfrac12(1+i+j+k)$, was a statement about one copy of the Hurwitz order. Supplements 56–57 lift it to Wilson's quaternionic Leech lattice $\Lambda_{\mathbb H}\subset\mathcal H^6$ and match it to the octonionic one.
+
+![The 24 Hurwitz units in three frames, and how W moves each frame onto the next](./figures/latest/hurwitz_frames.png)
+
+<p align="center"><img src="./figures/latest/hurwitz_frames.gif" width="340" alt="The 24-cell turning under right multiplication by a power of (1+i+j+k)/2; every third of the loop the colours move one frame on"></p>
+
+*(a) The 24 Hurwitz units, the vertices of the 24-cell, projected from four dimensions: three frames of 8, each four orthogonal pairs $\pm u$. Construction A of the code $\lbrace1111\rbrace$ gives the same 24 vectors. (b) $W$ has order 6 and carries each frame onto the next; the 48 reflections of $F_4$ generate a group of order $1152=\lvert W(F_4)\rvert$. All recomputed here. The animation applies $W$ continuously, $x\mapsto x\thinspace q_H^{\thinspace t}$ for $0\le t\le3$, a rotation of 4-space: after each third the vertices are back in place and the colours have moved one frame on.*
 
 - **$\Lambda_{\mathbb H}$ certified, and $W$ is a scalar on it (56.1–56.3).** Built from the congruences printed by Basak (after Wilson 1982), $\Lambda_{\mathbb H}$ is even unimodular with 196560 vectors of norm 4. Reduced modulo powers of $(1+i)$ it gives the repetition code, the hexacode and the sum-zero code over $\mathbb F_4$. $W$ in every slot is an automorphism with frame shape $1^{12}6^{12}/2^{12}3^{12}$, and its square fixes no vector.
 - **Monomial automorphisms (Computation 57.1, Correction 57.1.1).** With a sign pattern and a permutation of the six slots, all 1152 elements of $W(F_4)$ act; the slot permutations are $\mathrm{PSL}_2(5)$ or $\mathrm{PGL}_2(5)\setminus\mathrm{PSL}_2(5)$ on $\mathbb P^1(\mathbb F_5)$. The earlier count of 288 was a count in one coordinate system and is withdrawn as new.
@@ -129,6 +143,10 @@ The framework's $W$, right multiplication by $q_H=\tfrac12(1+i+j+k)$, was a stat
 
 A visualizer that walks $n=1,2,\dots$ and treats prime steps differently, read in $\mathrm{PSL}_2(\mathbb Z)$: a prime step is $S:x\mapsto-1/x$, any other step is $T:x\mapsto x+1$, so a prime gap $g$ contributes $ST^{g-1}$. Gap 2 gives $ST$, of order 3, and each twin is absorbed into its neighbours by $(ST)^3=1$. Below $10^7$ there are 60178 absorptions, which is the twin count plus the quadruplets, quintuplets and sextuplets, counted exactly. With the twin-admissible box constants, the constellation counts match Hardy–Littlewood to $10^8$. **The claim that 71, 5040 and 24 came out of the walk is refuted**: they were inputs. Certified by [`scripts/prime_word_psl2z.py`](./scripts/prime_word_psl2z.py): 22 checks, about 30 seconds.
 
+![The 1,200 absorptions beyond the twins below ten million, and constellation counts against Hardy–Littlewood](./figures/latest/prime_word.png)
+
+*(a) Below $10^7$ the walk has 58,978 twin gaps and 60,178 absorptions; the 1,200 extra are the quadruplets and quintuplets less the sextuplets (Theorem 59.2.1), each pattern counted here from a fresh sieve. (b) Each constellation for $10^7<p\le10^8$ against Hardy–Littlewood, with the singular series and the integral computed here; bars are two Poisson standard errors. The sextuplets, 64 against 52.3 predicted, are 1.6 standard errors out.*
+
 ### The twin-admissible box and the twin variance law (Supplement 59, 3 December)
 
 - **Three opens of Supplement 58 closed.** The absorption identity holds for every $x$ (Theorem 59.2.1): modulo 3 and 5 only nine short runs of gaps from $\lbrace2,4\rbrace$ are admissible, and every gap $\ge6$ is a wall. The boundary point $\xi$ of the walk is irrational (Theorem 59.3.1). The constellation counts agree with Hardy–Littlewood to $10^9$ (59.4).
@@ -136,6 +154,10 @@ A visualizer that walks $n=1,2,\dots$ and treats prime steps differently, read i
 - **The box sets the spread, not the mean (Correction 59.5.4).** Twins fill the classes of the box evenly on average, as Remark 4.2 of the box note says, but they are spread more evenly than random placement, and more so when $q$ is smooth.
 - **The twin variance law (59.6).** The variance of twin counts over the $\varphi_2(q)$ admissible classes mod $q$ is written exactly as a sum of 4-tuple Hardy–Littlewood constants over $h\equiv0\pmod q$. At each $p\mid q$ those constants collapse onto the box's own axes. With no free parameters the prediction matches all ten moduli tested, at $10^8$ and $10^9$ (20 cases, mean $z=+0.07$, spread 0.95). Conditional on Hardy–Littlewood, the leading term gives a ratio tending to $1-\tfrac12(1-\log q/\log x)^2$, the residue-class counterpart of the short-interval law $1-\theta^2/2$ of Jiang–Jackson–Rios and Merdy. The method is Friedlander–Goldston's; the twin form for residue classes is new as far as we know.
 - Certified by [`scripts/twin_box_variance.py`](./scripts/twin_box_variance.py): 18 checks, about 20 seconds (`FULL=1` adds the $10^9$ counts: 19 checks, about 75 seconds). Three planted copies each fail.
+
+![For ten moduli, the observed spread of twin counts over the admissible classes against the Hardy–Littlewood prediction](./figures/latest/twin_variance.png)
+
+*For each of the ten moduli, the spread of weighted twin counts over the admissible classes mod $q$ (1 for random placement): observed below $10^8$, recomputed here, and the Hardy–Littlewood prediction with no free parameters, from the recorded run of `twin_box_variance.py`; $z$ at right.*
 
 ### Brocard's problem: where it stands (Supplements 44–48, 13–16 October)
 
