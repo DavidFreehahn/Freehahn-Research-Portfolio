@@ -85,6 +85,30 @@ for p in scope:
             if phrase in line and not any(mk in line for mk in MARKERS):
                 unmarked.append((p.relative_to(ROOT).as_posix(), i, phrase, ref))
 check("5. withdrawn statements appear only where they are marked as corrected or quoted", unmarked, [])
+
+# 6. math on the pages GitHub renders uses only what GitHub's renderer accepts: no refused macro
+#    (GitHub shows "The following macros are not allowed"), no backslash before punctuation inside $...$
+#    (Markdown removes it first, so \{ \} lose their braces, \, prints a comma, \# is an error), and no \( \)
+#    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace. Master 12 is exempt.
+pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md', ROOT / 'docs' / 'README.md'] + sorted(ROOT.glob('research/*/README.md'))
+REFUSED = ('operatorname', 'rm', 'hbox')
+math_bad = []
+for p in pages:
+    body = re.sub(r'```.*?```', lambda m: '\n' * m.group(0).count('\n'), p.read_text(encoding='utf-8'), flags=re.S)
+    spans = [(m.start(), m.group(1)) for m in re.finditer(r'\$\$(.+?)\$\$', body, re.S)]
+    rest = re.sub(r'\$\$(.+?)\$\$', lambda m: ' ' * len(m.group(0)), body, flags=re.S)
+    rest = re.sub(r'`[^`\n]*`', lambda m: ' ' * len(m.group(0)), rest)
+    spans += [(m.start(), m.group(1)) for m in re.finditer(r'(?<![\\$])\$(?!\$)([^$\n]+?)\$', rest)]
+    spans += [(m.start(), '\\(') for m in re.finditer(r'\\\(.+?\\\)', rest)]
+    for pos, s in spans:
+        line = body.count('\n', 0, pos) + 1
+        problems = [f'\\{m}' for m in re.findall(r'\\([A-Za-z]+)', s) if m in REFUSED]
+        problems += sorted(set(re.findall(r'\\[{}#,;!|]', s)))
+        if s == '\\(':
+            problems = ['\\( \\) delimiters']
+        if problems:
+            math_bad.append((p.relative_to(ROOT).as_posix(), line, ' '.join(problems)))
+check("6. math on GitHub-rendered pages uses only macros and escapes GitHub accepts", math_bad, [])
 print("\nSupplement -> programs cited (all run in CI):")
 for num, certs in index:
     print(f"  {num:3d}  {', '.join(certs)}")
