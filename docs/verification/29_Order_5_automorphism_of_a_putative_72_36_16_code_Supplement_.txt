@@ -1,0 +1,28 @@
+$ python3 scripts/code72_order5.py
+
+[PASS] Hamming [7,4,3]: 16 words, weights 0,3,4,7: (16, [0, 3, 4, 7])
+[PASS] 32.1 e8: 14 weight-4 words; every pair of points lies in exactly 3: (14, 28, {3})
+[PASS] 32.1 d16+: every pair of coordinates lies in a weight-4 word (so d16+ is excluded): True
+[PASS] 32.1 a weight-4 word of pi(F) through both fixed points would give a weight-12 word (5*2 + 2): 12
+[PASS] 32.2 all sigma-fixed words have weight >= 16 and = 0 mod 4: True
+[PASS] 32.2 fixed words by weight: {16: 14, 20: 14, 24: 0, 28: 0, 32: 49, 36: 100}
+[PASS] 32.2 Burnside: A_w = #fixed (mod 5) for every weight: True
+[PASS] 32.3 order 5, T = a 5-cycle: True
+[PASS] 32.3 order 5, T = {p, q}: True
+[PASS] 32.3 order 5, T = {p}: True
+[PASS] 32.3 order 3, T = a 3-cycle (fixed code Golay (x) (1,1,1)): True
+[PASS] 32.4 all 16^14 - 1 nonzero vectors accounted for: 72057594037927935
+[PASS] 32.4 no admissible vector has fewer than 4 nonzero coordinates: [0, 0, 0]
+[PASS] 32.4 admissible share at Hamming weight 4 (exact): 7/1287
+       admissible share by Hamming weight: 4: 0.0054, 5: 0.1064, 6: 0.3189, 7: 0.4706, 8: 0.4961, 9: 0.4995, 10: 0.5000, 11: 0.5000, 12: 0.5000, 13: 0.5000, 14: 0.5000
+[PASS] 32.4 share is 1/2 to within 1e-3 from Hamming weight 9 on: True
+[PASS] 32.5 Hermitian self-dual [14,7] codes over F16 (mass formula), and classes >= total/|group|: (402749632331680654432389453125, 292244631170380)
+       total = 4.027e+29; |group| <= 1.378e+15; classes >= 2.92e+14
+[PASS] 32.7 MacWilliams on the split enumerator: consistent, rank 41, free = u2, u3, u4 at weight 56: (True, 41, [(56, 1), (56, 2), (56, 3)])
+[PASS] 32.7 all congruence denominators divide 25: True
+[PASS] 32.7 the free values lie in a finite box (single-variable constraints): ([51909, 51909, 39325], [52371, 52371, 39675])
+[PASS] 32.7 residue classes mod 25 allowed, and integer solutions surviving everything: (125, 815)
+
+CERTIFIED: Supplement 32 (order 5: structure, congruences, search size)
+
+--- exit 0, 38.6 s ---

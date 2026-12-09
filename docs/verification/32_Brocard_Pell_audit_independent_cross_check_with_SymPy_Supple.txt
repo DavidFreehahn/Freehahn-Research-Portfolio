@@ -1,0 +1,20 @@
+$ python3 research/brocard/crosscheck_sympy.py
+
+crosscheck_sympy.py  python 3.13.18  sympy 1.14.0
+
+[PASS] Table 1.1: (S_n, K_n), 4 <= n <= 14, from sympy core(n!)
+[PASS] periods of sqrt(n!), 2 <= n <= 20 (OEIS A064025), from continued_fraction_periodic
+[PASS] Pell units of n!, from diop_DN: the small ones, and the digit counts of y at n = 9, 12, 13, 14
+[PASS] Table 3.1: eps_K, its norm and the conductor index k, 4 <= n <= 14 (fundamental units from diop_DN)
+[PASS] Proposition 3.1 / 43.2 on n!, 4 <= n <= 14: eps_K^k equals the Pell unit of n! from diop_DN
+[PASS] Proposition 43.2 on 720 orders Z[S sqrt K], K square-free <= 60, S <= 20: orders that differ
+[PASS] Theorem 4.1 fails at n = 2: the fundamental unit 1 + sqrt 2 has norm -1, and the Pell unit of 2 is (3, 2)
+[PASS] Computation 2.9, 13 <= n <= 20, from diop_DN
+[PASS] Correction 43.6: the rank of 71 at n = 13 is 12, and (D/71) = -1 for D = 4 * 3003 * 5^2
+[PASS] Correction 43.4: the Brocard solutions n = 4, 5 have k = 1 and n = 7 has k = 2 (all norm +1)
+[PASS] Proposition 6.1 with exact valuations (sympy multiplicity), square-free K <= 500, k <= 32 (7136 cases): failures
+[PASS] Proposition 43.9 for every odd m < 2000 (units and squares from SymPy): m that differ
+
+CROSS-CHECK AGREES (SymPy)
+
+--- exit 0, 87.3 s ---

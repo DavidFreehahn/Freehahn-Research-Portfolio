@@ -1,0 +1,71 @@
+$ python3 scripts/k3_order7.py
+
+50.1 the order-7 symmetry on the octonions
+[PASS] g (i_t -> i_{t+1}) and d (i_t -> i_{2t}) are algebra automorphisms that fix s and map L onto L
+[PASS] g^7 = 1, d^3 = 1, d^-1 g d = g^2: <g, d> = 7:3
+[PASS] on V_- (the A6): R_s = g^3 + g^5 + g^6 and L_s = g + g^2 + g^4 (the two Gauss periods of g)
+[PASS] tau^2 = 1, tau g tau = g^-1, tau d tau = d
+[PASS] tau turns L_s into L_s-bar and R_s into R_s-bar; L_s-bar commutes with R_s
+
+50.1 the order-7 symmetry on Lambda_O
+[PASS] every half dot product of the basis is an integer, so the integer Gram matrix GO is exact (Review 51.5)
+[PASS] the basis is in Lambda_O, and its Gram matrix (half the dot product) has determinant 1
+[PASS] g and d map Lambda_O onto itself, isometrically (slotwise)
+[PASS] g and d commute with L_s and with R_s on Lambda_O
+[PASS] g has order 7 on Lambda_O, and tr g^k = 3 for k = 1..6: characteristic polynomial (x-1)^6 Phi_7^3, frame shape 1^3 7^3
+[PASS] fixed lattice of g: rank 6, det 7^3 (Lambda_+); lattice moved by g (kernel of 1 + g + ... + g^6): rank 18, det 7^3 (Lambda_-)
+[PASS] Lambda_- lies in V_-^3 (zero real part and zero coordinate sum in every slot), Lambda_+ in V_+^3
+
+50.2 Lambda_- is Omega_7(-1)
+[PASS] M_GS is symmetric with determinant 7^3 and negative definite (leading minors alternate in sign)
+[PASS] the 18 vectors lie in Lambda_O and are moved by g: (1 + g + ... + g^6) v = 0
+[PASS] their Gram matrix is -M_GS; since det M_GS = 343 = det Lambda_-, they are a basis of Lambda_-, and Lambda_- = Omega_7(-1)
+
+50.3 the twists of no. 7
+[PASS] the two Barnes-side generators (orders 7 and 6) generate +-PSL2(7): 336 elements, -1 among them
+[PASS] sigma = kappa (x) tau (38.3) preserves Lambda_O with sigma^2 = 1, and sigma L_s sigma = L_s-bar, sigma R_s sigma = R_s-bar
+[PASS] sigma g sigma = g^-1 and sigma d sigma = d on Lambda_O
+[PASS] the Barnes side acts faithfully (336 distinct matrices); its generators commute with L_s, R_s, g and d
+[PASS] so A = +-PSL2(7) x <g, d> has 336 x 21 = 7056 elements, the order of Aut(no. 7) in Nebe's table (Cited): A = Aut(no. 7)
+[PASS] Barnes side: 56 elements p with (sigma p)^2 = 1; octonion side: exactly the 7 powers of g
+[PASS] the 392 twists sigma p f are involutions, all distinct (41.4 counts 196 + 196 = 392 by codes)
+[PASS] every twist inverts g: c g c = g^-1 (all 392)
+[PASS] every twist of no. 7 is also a twist of no. 8 (it turns R_s into R_s-bar)
+[PASS] the twists fall into two conjugacy classes of 196 under Aut(no. 7); sigma is in one of them
+[PASS] each twist fixes a rank-12 lattice of det 2^12 (sqrt2 D12+, 40.1(5)); the part also fixed by g has rank 3, det 392 in sigma's class and det 56 in the other: the two classes differ on Lambda_+ only
+[PASS] the common fixed lattice a second way, as the part of Lambda_+ = Lambda^g fixed by the twist: both bases consist of vectors fixed by c and by g, and the second has the same rank and det; the first is all integer vectors of that subspace (a kernel), so the second has index 1 in it: the same lattice
+[PASS] and with no integer-kernel routine: the space fixed by <c, g> (dihedral of order 14) has dimension (1/14) sum of traces = 3, and the three basis vectors span a primitive sublattice (gcd of 3 x 3 minors 1); being fixed by c and g, they span all of Lambda^c cap Lambda^g
+
+50.4 the order-7 elements on the Barnes side
+[PASS] an element of order 7 of PSL2(7) (Barnes side) has trace -4 on Lambda_O: frame shape 1^-4 7^4, no fixed vectors
+
+50.5 the Klein quartic K3 surface x^3 y + y^3 z + z^3 x + w^4 = 0
+[PASS] phi preserves each monomial (weights 0 mod 7) and has determinant z^7 = 1: a symplectic automorphism of order 7
+[PASS] psi = cyclic permutation of x, y, z permutes the monomials (determinant +1), and psi phi psi^-1 = phi^2 or phi^4
+[PASS] complex conjugation c preserves the surface and c phi c = phi^6 = phi^-1 (exponents negated mod 7)
+[PASS] e: w -> iw preserves the surface (i^4 = 1) and has determinant i (non-symplectic of order 4)
+[PASS] (c e)^2 = 1: on w it is w -> i conj(w) -> i conj(i conj(w)) = i (-i) w = w; on x, y, z it is conj twice
+      (c e)(x, y, z, w) = (conj x, conj y, conj z, i conj w): its real points are those of x^3y + y^3z + z^3x - t^4 = 0,
+      against x^3y + y^3z + z^3x + t^4 = 0 for c.  Both invert phi and commute with psi.
+
+51.0 Garbagnati-Sarti's automorphism, rebuilt from their elliptic K3 surface
+[PASS] each I_7 fibre's components add up to F (same intersection with every curve); each torsion section t_k has height 4 + 2 t_k.s - sum a(7-a)/7 = 0 with t_k.s = 0, so the sections are pairwise disjoint (translation)
+[PASS] b_1..b_6 = s-t_1, ..., t_5-t_6; b_7 = F - 7C(2)_6; b_8..b_12 = C(1)_i - C(1)_i+1; b_13 = C(1)_6 - C(2)_1; b_14..b_18 = C(2)_i - C(2)_i+1 are orthogonal to F and s + t_1 + ... + t_6, with Gram matrix M_GS (note 51.4)
+[PASS] sigma* (translation by t_1) has an integral matrix, is an isometry of Omega_7 of order 7 with 1 + sigma* + ... + sigma*^6 = 0, and has trace -3
+[PASS] sigma* acts trivially on the discriminant group Omega_7^# / Omega_7 (as Garbagnati-Sarti state)
+
+51.1 an isometry of Lambda_- carrying g to sigma*
+[PASS] g on Lambda_- in the basis W has an integral matrix of trace -3 and acts trivially on the discriminant group
+[PASS] X is an isometry of Lambda_- (X Q X^t = Q, det -1), and g X = X sigma* as matrices, i.e. X o g = sigma* o X; so b_i -> W_i composed with X is an isometry Lambda_- -> Omega_7(-1) carrying g to sigma*
+
+51.2 the discriminant group of Lambda_- (the parts that need no group computation)
+[PASS] d acts trivially on the discriminant group and has trace 0 on Lambda_- (an element of order 3 fixing rank 6 there)
+[PASS] the twist sigma, -1, and the Barnes-side generator p of order 7 do not act trivially; p has trace -3 on Lambda_- and order 7, so it too fixes no vector of Lambda_-
+
+52 the two twist classes of no. 7 are the two glues of 41.4 (Open 50.6(3))
+[PASS] 52 sigma's class: the frame of its fixed lattice F gives F (b/2) = D12+ (glue (1/2)^12); its code is self-dual and an ODD signed permutation carries it onto C_39; the explicit map v = f + alpha g -> 14 (y(f), y(g)) is an isometry of Lambda_O onto Lambda(D12-, C_39) with L_s -> alpha and sigma -> complex conjugation; det of Lambda^c cap Lambda^g is 392
+[PASS] 52 the other class: the same with an EVEN signed permutation, onto Lambda(D12+, C_39); det 56
+
+CERTIFIED: Supplements 50, 51 and 52 (structure no. 7 and the K3 order-7 symmetry)
+
+--- exit 0, 24.5 s ---

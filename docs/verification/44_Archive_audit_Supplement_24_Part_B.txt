@@ -1,0 +1,27 @@
+$ python3 scripts/archive_checks.py --full
+
+[PASS] 24.1 GS classes mod 630: 40
+[PASS] 24.1 S210 residues = 1 mod 3: 13
+       GS density among primes 11..10000000: 0.27770 (5/18 = 0.27778)
+       twin ratio GS/non-GS = 0.656; SG ratio = 0.060
+[PASS] 24.2 twin depleted (<1): True
+[PASS] 24.2 SG depleted (<0.1): True
+[PASS] 24.3 71 in GS: False
+[PASS] 24.3 83 in GS: False
+[PASS] 24.3 71 Sophie Germain: False
+[PASS] 24.4 71+5040k prime, k=0..3: [True, False, True, False]
+[PASS] 24.4 83+5040k prime, k=0..3: [True, False, True, False]
+[PASS] 24.5 (84+ln2)*phi (6 dp): 137.036391
+       offset from CODATA 2022 137.035999177: 2.86 ppm
+[PASS] 24.6 ln2/4 / (5/(18 phi)) - 1 (4 dp): 0.0094
+[PASS] 24.7 5040 mod 71, 83: (70, 60)
+[PASS] 24.7 853 mod 71; 71*83-5040: (1, 853)
+[PASS] 24.7 m - phi(m) = 186 has no solution (m <= 186^2): []
+[PASS] 24.8 p,p+16,p+40,p+56 all prime, p<10^5: [3]
+[PASS] 24.8 starts of 12-step 3-prime runs below 100: [5, 7, 17, 19, 29, 47, 59, 89]
+[PASS] 24.9 chi^2 over 6 classes (3 dp): 4.412
+       df = 5: p = 0.49 (no signal)
+
+ALL CHECKS PASS
+
+--- exit 0, 1.1 s ---

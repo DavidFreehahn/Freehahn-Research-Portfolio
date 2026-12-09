@@ -1,0 +1,30 @@
+$ python3 scripts/twist_codes.py
+
+40.4 the three codes
+[PASS] 40.4 all three are self-dual [12,6] codes with the same weight distribution, minimum distance 6: (True, 1, [(0, 1), (6, 432), (7, 2160)])
+[PASS] 40.4 weight-6 supports: 72 blocks each; pair counts (a monomial invariant) differ, so the codes are pairwise inequivalent: [[(16, 60), (20, 6)], [(16, 54), (18, 12)], [(14, 30), (18, 30), (20, 6)]]
+[PASS] 40.4 C1: the six pairs covered 20 times (coordinates 0-5 = A_inf, A_0..A_4; 6-11 = B_inf, B_0..B_4) are A_inf B_inf and A_i B_(i+1): the antipodal pairs of the icosahedron: [(0, 6), (1, 8), (2, 9), (3, 10), (4, 11), (5, 7)]
+[PASS] 40.4 C1 is invariant under a group of signed permutations (even sign changes) of order 120 whose only involution is -1; its permutation image has order 60 and acts transitively with point stabilizer of order 5: (120, True, True, (1, True), 60, 12, 5)
+[PASS] 40.4 C8 is invariant under a group of even signed permutations of order 144 (permutation image 72): (144, True, True, 72)
+[PASS] 40.4 C9 is invariant under a group of even signed permutations of order 480 (permutation image 240): (480, True, True, 240)
+
+40.2-40.3 Lambda(E, C) = E (x) Z[alpha] + w^{-1} E_C,  w = 1 + 2 alpha = sqrt(-7);  coordinates x = a + b alpha in Q^12 + Q^12 (times 14)
+  C1 on D12 with glue (1,...,1,+1)/2:
+[PASS] 40.2 C1: the embedded basis spans Lambda(E, C); Gram even, det 1; alpha and conjugation preserve it, conj alpha conj = alpha-bar: (True, True, 1, True, True)
+[PASS]    C1: no roots, 196560 minimal vectors (a Leech lattice); norm-6 count of the Barnes product 0 -> Nebe no. 1 (extremal, SL2(25)): (0, 196560, 0)
+  C8 on D12 with glue (1,...,1,-1)/2:
+[PASS] 40.3 C8: the embedded basis spans Lambda(E, C); Gram even, det 1; alpha and conjugation preserve it, conj alpha conj = alpha-bar: (True, True, 1, True, True)
+[PASS]    C8: no roots, 196560 minimal vectors (a Leech lattice); norm-6 count of the Barnes product 1008000 -> Nebe no. 8 (PSL2(7) x 2.A7): (0, 196560, 1008000)
+  C9 on D12 with glue (1,...,1,+1)/2:
+[PASS] 40.4 C9: the embedded basis spans Lambda(E, C); Gram even, det 1; alpha and conjugation preserve it, conj alpha conj = alpha-bar: (True, True, 1, True, True)
+[PASS]    C9: no roots, 196560 minimal vectors (a Leech lattice); norm-6 count of the Barnes product 2419200 -> Nebe no. 9 (2.J2.2): (0, 196560, 2419200)
+
+40.2-40.3 the octonionic lattices with their twists
+[PASS] sigma (38.3) on Wilson's lattice: an involution in its basis: True
+[PASS] 40.3 Lambda_O -> Lambda(D12-, C8): onto, isometric, R_s -> alpha, sigma -> complex conjugation: (True, True, True, True)
+[PASS] sigma' (39.4) on Lambda': an involution in its basis: True
+[PASS] 40.2 Lambda' -> Lambda(D12+, C1): onto, isometric, R_s -> alpha, sigma' -> complex conjugation: (True, True, True, True)
+
+CERTIFIED: Supplement 40 (twist_codes)
+
+--- exit 0, 44.1 s ---

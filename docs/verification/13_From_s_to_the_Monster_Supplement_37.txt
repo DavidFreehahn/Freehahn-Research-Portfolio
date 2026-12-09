@@ -1,0 +1,101 @@
+$ python3 scripts/s_to_monster.py
+
+[PASS] a Z-basis of L (rows in L): True
+
+37.1 the octonion i inside s
+[PASS] 37.1 w = i_0 + ... + i_6 = 2s + 1, and w^2 = -7: (True, True)
+[PASS] 37.1 L_w^2 = R_w^2 = -7 on a basis of L: True
+[PASS] 37.1 on V+: w x = x w;  on V-: w x = -x w: (True, True)
+[PASS] 37.1 Re s = -1/2 and |Im s|^2 = 7/4, so tan^2(arg s) = 7 with Re s < 0: tan(arg s) = -sqrt 7: (Fraction(-1, 2), Fraction(7, 4), Fraction(7, 1))
+
+37.2 the step x -> s x s^{-1}
+[PASS] 37.2 well defined: s (x s-bar) = (s x) s-bar on a basis (flexible law): True
+[PASS] 37.2 fixes V+: True
+[PASS] 37.2 on V-: maps V- to V-, keeps length, and <x, step x> = -3/4 |x|^2 (basis and pair sums, so for all x): True
+[PASS] 37.2 on V-: step = (left multiplication by s/sqrt 2) twice, i.e. s(s x)/2: True
+[PASS] 37.2 s^2 = -s - 2, so s^2/2 = -1 - s/2 is not in Z[s] (not an algebraic integer); cos = -3/4 is not in {0, +-1/2, +-1}: (True, False)
+[PASS] 37.2 the orbit of i_0 - i_1 does not return within 60 steps: None
+
+37.3 PSL2(7) x 2.A7 inside Aut(Lambda_O)
+[PASS] 37.3 the Barnes lattice M(rep) has 42 vectors of norm 4 (its minimum): 42
+[PASS] 37.3 Z[a]-isometries of M(rep): 336, with the element orders of +-PSL2(7): (336, [(1, 1), (2, 43), (3, 56), (4, 84), (6, 56), (7, 48), (14, 48)])
+[PASS] 37.3 the two generators are isometries of L commuting with R_s: True
+[PASS] 37.3 they generate 5040 elements with the element orders of 2.A7 (as in 27.8): (5040, [(1, 1), (2, 1), (3, 350), (4, 210), (5, 504), (6, 350), (7, 720), (8, 1260), (10, 504), (12, 420), (14, 720)])
+[PASS] 37.3 B_O spans Lambda_O (rows satisfy Wilson's rule; Gram even, integral, det 1): (True, True, True, Fraction(1, 1))
+[PASS] 37.3 generators of the PSL2(7) side map Lambda_O onto itself isometrically: True
+[PASS] 37.3 generators of the 2.A7 side map Lambda_O onto itself isometrically: True
+[PASS] 37.3 the two sides commute (on the basis of Lambda_O): True
+
+37.4 frame shapes on the Leech lattice, and the Monster
+[PASS] 37.4 conjugacy classes: 12 in +-PSL2(7), 16 in 2.A7: (12, 16)
+[PASS] 37.4 240 roots of L: 240
+[PASS] 37.4 Q(a)-trace check: Tr_{Q(a)/Q} of the 4x4 trace equals the trace on L (all 16 class representatives): True
+[PASS] 37.4 the 24-dimensional trace equals Tr(tr(p) tr(g)) on sampled class pairs: True
+[PASS] 37.4 the elements of PSL2(7) x 2.A7: 846720 in all, with 54 distinct frame shapes: (Fraction(846720, 1), 54)
+[PASS] 37.4 transcribed Table 1: 160 entries, each of degree 24; fixed-point-free entries are exactly those in Table 2: (160, True, True)
+[PASS] 37.4 every one of the 54 frame shapes is a Co0 frame shape: []
+       order   1  1^24                                               1  Co0 1A    
+       order   2  1^-24 2^24                                         1  Co0 2A      -> Monster 2B
+       order   2  1^-8 2^16                                         21  Co0 2C    
+       order   2  1^8 2^8                                           21  Co0 2B    
+       order   3  1^-12 3^12                                        70  Co0 3A      -> Monster 3B
+       order   3  1^6 3^6                                          280  Co0 3B    
+       order   3  3^8                                            19656  Co0 3D    
+       order   4  1^-8 4^8                                          42  Co0 4C      -> Monster 4C
+       order   4  1^8 2^-8 4^8                                      42  Co0 4B    
+       order   4  2^-12 4^12                                      4620  Co0 4A      -> Monster 4D
+       order   4  2^4 4^4                                         8820  Co0 4G    
+       order   5  1^-6 5^6                                         504  Co0 5A      -> Monster 5B
+       order   6  1^-2 2^4 3^-2 6^4                               5880  Co0 6L    
+       order   6  1^-4 2^-4 3^4 6^4                               1470  Co0 6E      -> Monster 6D
+       order   6  1^-6 2^6 3^-6 6^6                                280  Co0 6B      -> Monster 6C
+       order   6  1^12 2^-12 3^-12 6^12                             70  Co0 6A      -> Monster 6B
+       order   6  1^2 2^2 3^2 6^2                                 5880  Co0 6K    
+       order   6  1^4 2^-8 3^-4 6^8                               1470  Co0 6F      -> Monster 6E
+       order   6  3^-8 6^8                                       19656  Co0 6D      -> Monster 6F
+       order   7  1^-4 7^4                                       17328  Co0 7A      -> Monster 7B
+       order   7  1^3 7^3                                        18000  Co0 7B    
+       order   8  4^-6 8^6                                       80640  Co0 8A      -> Monster 8F
+       order  10  1^-2 2^-2 5^2 10^2                             10584  Co0 10D     -> Monster 10C
+       order  10  1^2 2^-4 5^-2 10^4                             10584  Co0 10E     -> Monster 10E
+       order  10  1^6 2^-6 5^-6 10^6                               504  Co0 10A     -> Monster 10D
+       order  12  1^-2 3^-2 4^2 12^2                             11760  Co0 12J     -> Monster 12E
+       order  12  1^-4 2^4 3^4 4^-4 6^-4 12^4                     2940  Co0 12C     -> Monster 12B
+       order  12  1^2 2^-2 3^2 4^2 6^-2 12^2                     11760  Co0 12I   
+       order  12  1^4 3^-4 4^-4 12^4                              2940  Co0 12D     -> Monster 12H
+       order  12  2^-2 4^-2 6^2 12^2                             17640  Co0 12F     -> Monster 12G
+       order  12  2^6 4^-6 6^-6 12^6                              9240  Co0 12A     -> Monster 12F
+       order  12  6^-4 12^4                                      35280  Co0 12B     -> Monster 12J
+       order  14  1^-1 2^2 7^-1 14^2                             15120  Co0 14D   
+       order  14  1^-3 2^3 7^-3 14^3                             18000  Co0 14B     -> Monster 14B
+       order  14  1^1 2^1 7^1 14^1                               15120  Co0 14C   
+       order  14  1^4 2^-4 7^-4 14^4                             17328  Co0 14A     -> Monster 14C
+       order  15  3^-2 15^2                                      28224  Co0 15C     -> Monster 15D
+       order  20  1^-2 2^2 4^-2 5^2 10^-2 20^2                   21168  Co0 20C     -> Monster 20C
+       order  20  1^2 4^-2 5^-2 20^2                             21168  Co0 20D     -> Monster 20F
+       order  21  1^-1 3^-1 7^1 21^1                             13440  Co0 21B     -> Monster 21B
+       order  21  1^2 3^-2 7^-2 21^2                              3360  Co0 21A     -> Monster 21D
+       order  21  3^1 21^1                                       40320  Co0 21C   
+       order  24  12^-2 24^2                                     70560  Co0 24B     -> Monster 24J
+       order  28  1^-1 4^1 7^-1 28^1                             30240  Co0 28C     -> Monster 28C
+       order  28  1^1 2^-1 4^1 7^1 14^-1 28^1                    30240  Co0 28B   
+       order  28  2^2 4^-2 14^-2 28^2                            10080  Co0 28A     -> Monster 28D
+       order  30  3^2 6^-2 15^-2 30^2                            28224  Co0 30C     -> Monster 30E
+       order  35  1^1 5^-1 7^-1 35^1                             24192  Co0 35A     -> Monster 35B
+       order  42  1^-2 2^2 3^2 6^-2 7^2 14^-2 21^-2 42^2          3360  Co0 42A     -> Monster 42B
+       order  42  1^1 2^-1 3^1 6^-1 7^-1 14^1 21^-1 42^1         13440  Co0 42B     -> Monster 42D
+       order  42  3^-1 6^1 21^-1 42^1                            40320  Co0 42C     -> Monster 42C
+       order  56  4^1 8^-1 28^-1 56^1                            60480  Co0 56AB    -> Monster 56BC
+       order  70  1^-1 2^1 5^1 7^1 10^-1 14^-1 35^-1 70^1        24192  Co0 70A     -> Monster 70B
+       order  84  2^-1 4^1 6^1 12^-1 14^1 28^-1 42^-1 84^1       20160  Co0 84A     -> Monster 84B
+[PASS] 37.4 fixed-point-free shapes: 39, giving 39 distinct Monster classes, 675559 elements: (39, 39, 675559)
+[PASS] 37.4 Monster classes reached: ['2B', '3B', '4C', '4D', '5B', '6B', '6C', '6D', '6E', '6F', '7B', '8F', '10C', '10D', '10E', '12B', '12E', '12F', '12G', '12H', '12J', '14B', '14C', '15D', '20C', '20F', '21B', '21D', '24J', '28C', '28D', '30E', '35B', '42B', '42C', '42D', '56BC', '70B', '84B']
+
+37.5 cited arithmetic
+[PASS] 37.5 196883 = 47 * 59 * 71 and 196884 = 300 + 196560 + 24 (300 = 24*25/2): (196883, 196884, 300)
+[PASS] 37.5 shells of L with |x|^2 = 2n, n = 1..4, equal 240 sigma_3(n): [240, 2160, 6720, 17520]
+[PASS] 37.5 Leech counts 65520/691 (sigma_11(n) - tau(n)), n = 1, 2, 3: [Fraction(0, 1), Fraction(196560, 1), Fraction(16773120, 1)]
+
+CERTIFIED: Supplement 37
+
+--- exit 0, 12.2 s ---

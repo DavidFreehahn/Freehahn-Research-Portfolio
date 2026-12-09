@@ -1,0 +1,19 @@
+$ python3 scripts/nebe72_extremal.py
+
+[PASS] E8: 240 roots: 240
+[PASS] Z-basis of L, covolume 1: 1
+[PASS] 28.1 Lambda_O: rank 24, Gram integral with even diagonal, det 1: (24, True, True, Fraction(1, 1))
+[PASS] 29.1 4*y1, 4*y2 lie in Lambda_O; y1, y2 do not: (True, False, False)
+[PASS] 29.1 Lambda': rank 24, Gram integral, even, det 1: (24, True, True, Fraction(1, 1))
+[PASS] 29.1 index of Lambda_O meet Lambda' in Lambda_O: 16
+[PASS] 29.1 Lambda' is stable under x -> x s: True
+[PASS] 29.1 Lambda' s-bar^2 lies in Lambda_O: True
+[PASS] LLL transform is unimodular and preserves the form: (Fraction(1, 1), True)
+[PASS] 29.1 Lambda': vectors of norm 2 and 4 (Leech: none and 196560): (0, 196560)
+[PASS] 29.2 Lambda'/Lambda's and Lambda'/Lambda's-bar have 2^12 classes; 4095 classes of 48 minimal vectors, zero class empty: (12, 12, False, 4095, [48])
+[PASS] 29.2 norm-6 vectors of W(Lambda') = Barnes (x) (Lambda', s): 0
+[PASS] 29.3 negating one slot preserves Lambda_O, but not Lambda': (True, False)
+
+CERTIFIED: Supplement 29 (Nebe's extremal 72-dimensional lattice as Wilson's rule applied to Lambda')
+
+--- exit 0, 69.1 s ---

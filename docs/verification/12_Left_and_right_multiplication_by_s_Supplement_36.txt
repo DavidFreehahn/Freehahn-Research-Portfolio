@@ -1,0 +1,44 @@
+$ python3 scripts/left_right_split.py
+
+[PASS] E8: 240 roots: 240
+[PASS] Z-basis of L, covolume 1: 1
+[PASS] 28.1 Lambda_O: rank 24, Gram integral with even diagonal, det 1: (24, True, True, Fraction(1, 1))
+[PASS] 29.1 4*y1, 4*y2 lie in Lambda_O; y1, y2 do not: (True, False, False)
+[PASS] 29.1 Lambda': rank 24, Gram integral, even, det 1: (24, True, True, Fraction(1, 1))
+[PASS] 29.1 index of Lambda_O meet Lambda' in Lambda_O: 16
+[PASS] 29.1 Lambda' is stable under x -> x s: True
+[PASS] 29.1 Lambda' s-bar^2 lies in Lambda_O: True
+
+36.1 left and right multiplication preserve L (hand proof ingredients)
+[PASS] 36.1 4(s r) is integral for every root r: True
+[PASS] 36.1 2Z^8 lies in L (even integers, even sum): True
+[PASS] 36.1 i_a s and s i_a (a = 0..6): all coordinates +-1/2, five minus signs, in L: {(True, 5, True)}
+[PASS] 36.1 for every basis vector x of L: 7x = y + z with y in Z.2 + Z.s and z in A6: True
+[PASS] 36.1 the split is z = -D^2 x, with D x = s x - x s (so y = 7x + D^2 x): True
+[PASS] 36.1 s.y, y.s in L for y in {2, s}; s.z, z.s in L for z in A6 roots: True
+[PASS] 36.1 hence sL and Ls lie in L (direct check on the basis): True
+[PASS] 36.1 all 128 elements (-1 +- i_0 ... +- i_6)/2 multiply L into L on both sides: {(True, True)}
+
+36.2 left and right multiplication: agreement and Galois twist
+[PASS] 36.2 L_s R_s = R_s L_s on L (integer matrices): True
+[PASS] 36.2 flexible law s(r s) = (s r)s on all roots: True
+[PASS] 36.2 roots of L in V- form A6 (42 roots): 42
+[PASS] 36.2 on V+: s y = y s for y in {2, s};  on A6: s z = z s-bar: (True, True)
+[PASS] 36.2 det of Z.s + Z.2 and of A6: (Fraction(7, 1), Fraction(7, 1))
+[PASS] 36.2 D = L_s - R_s satisfies D^3 = -7 D: True
+[PASS] 36.2 mod 2L: sL, s-bar L, Ls, L s-bar each have dimension 4: (4, 4, 4, 4)
+[PASS] 36.2 mod 2L: dim(sL), dim(sL meet Ls), dim(sL meet L s-bar): (4, 1, 3)
+
+36.3 splitting Lambda_O
+[PASS] 36.3 Lambda_O meet V+^3 and V-^3: ranks and determinants: (6, Fraction(343, 1), 18, Fraction(343, 1))
+[PASS] 36.3 index of their sum in Lambda_O: 343
+[PASS] 36.3 L_s and R_s preserve Lambda_O and commute there: True
+[PASS] 36.3 L_s = R_s on the V+ part; L_s = R_{s-bar} on the V- part: (True, True)
+[PASS] 36.3 vectors of norm 4: 42 in the V+ part, 5418 in the V- part: (42, 5418)
+
+36.4 left multiplication and Lambda'
+[PASS] 36.4 L_s preserves Lambda' (29.4): False
+
+CERTIFIED: Supplement 36
+
+--- exit 0, 20.6 s ---

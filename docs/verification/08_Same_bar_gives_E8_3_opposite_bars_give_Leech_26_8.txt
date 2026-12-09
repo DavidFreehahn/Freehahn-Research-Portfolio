@@ -1,0 +1,12 @@
+$ python3 scripts/octoleech_bars.py
+
+[PASS] L has 240 vectors of |x|^2 = 2 and 2160 of |x|^2 = 4: (240, 2160)
+[PASS] opposite bars (Ls, L s-bar): vectors of norm 2: 0
+[PASS] same bar (Ls, Ls): vectors of norm 2: 720
+[PASS] same bar: support of each root: [((False, False, True), 240), ((False, True, False), 240), ((True, False, False), 240)]
+[PASS] same bar: roots in different slots are orthogonal: 0
+[PASS] same bar: every root slot lies in Ls (so Lambda = Ls x Ls x Ls): True
+
+CERTIFIED: same bar gives E8+E8+E8, opposite bars give Leech (no roots)
+
+--- exit 0, 48.9 s ---

@@ -1,0 +1,42 @@
+$ python3 scripts/brocard_hunter.py --selftest
+
+brocard_hunter.py 44.2  python 3.13.18  Linux  sha256 d29e13e7df2260dc
+
+44.0 the tools
+[PASS] is_prime and _is_prime_b agree with trial division for every n < 200000
+[PASS] strong pseudoprimes to the first 1..12 prime bases and Carmichael numbers are rejected by both routes
+[PASS] known primes accepted: 2^31-1, 2^61-1, 10^15+37, 10^20+39, 10^24+7
+[PASS] is_prime refuses n >= psi_13 = 3317044064679887385961981 (a strong pseudoprime to all 13 bases)
+[PASS] primes_between agrees with is_prime on [10^12, 10^12+20000] and [10^15, 10^15+5000]
+[PASS] Jacobi symbol equals Euler's criterion on 25,000+ random residues, primes 3 .. 2^61-1 and 10^20+39
+[PASS] Jacobi symbol at composite moduli: (2|15) = 1 though 2 is not a square mod 15; (7|15) = -1
+[PASS] Wilson reflection n! = (-1)^(n+1) / (p-1-n)! (mod p) for every odd prime p < 1500 and every 0 <= n < p
+[PASS] Remark 44.6.2: ((n!+1) | p) = (A_m | p) with m = p-1-n and A_m = m!(m! - (-1)^m), for every odd prime p < 3000 and m < 60 (n! computed directly)
+
+44.1 the engine against three independent routes
+[PASS] route W on [1, 20000]: survivors after 48 primes are exactly 4, 5, 7, and each is an exact solution
+[PASS] route F (forward product, 40 primes above 20000, as Berndt-Galway): kills exactly the same n
+[PASS] route D: every witness for n <= 3000 re-checked from n! itself (no Wilson, no primality test needed)
+[PASS] route N reproduces every witness and every count of primes tried, windows at 1, 10^6, 10^9, 10^12, 10^15, 10^18, 10^20, 10^24
+[PASS] with K = 6 the survivors appear (2^-6 of the window) and both routes agree on them
+[PASS] first_witness (one n at a time) is consistent at random n near 10^15 and at 10^20, 2^64, 10^24
+
+44.2 certificates, digests, and the failure path
+[PASS] certificate for [1, 5000] verifies (every witness re-checked; 4, 5, 7 exact)
+[PASS] a certificate with one altered witness (n = 1000) is rejected, naming n = 1000
+[PASS] certificate for [10^15 - 2000, 10^15 + 2000] verifies
+[PASS] a removed witness at n near 10^15 is rejected (too large for an exact check)
+[PASS] block digest of route W equals the digest of route N, [10^15, 10^15 + 3000]
+
+44.3 the Pell layer: a witness p gives Y != +-1 (mod p) for the Pell unit X + Y sqrt(n!)
+[PASS] 3 <= n <= 20: eps_K^k equals the continued-fraction unit of n!; Brocard exactly at 4, 5, 7; Lemma 44.3 holds at every other n
+[PASS] the Brocard n have no witness among 64 primes; every other n has one
+
+input handling (44.2)
+[PASS] numbers can be written 10**15, 10^15, 1e15, 1,000,000,000,000,000 or 10**15+10**8
+[PASS] a range from 10**8 to 10**99 is refused with an explanation (it is far above 3 x 10^24), and so is a menu range longer than 10^7; a sensible range is accepted
+[PASS] the record's frontier is 10^15 + 10^8 (Computation 44.5 ends at 10^15 + 10^8 - 1)
+
+CERTIFIED: brocard_hunter self-test
+
+--- exit 0, 10.2 s ---

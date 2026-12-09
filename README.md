@@ -19,9 +19,23 @@ Proved for every $n$, then audited line by line (Supplement 43).
 
 **2. A fourth solution is cornered** ([where it stands](#brocards-problem-where-it-stands-supplements-4448-1316-october)). None exists below $n=10^{15}+10^8$, with the first $10^8$ values past the published bound searched here by two independent routes. For every $n\ge2\cdot10^6$, a solution would have to come from one of four exponents, $j\in\lbrace1,2,3,6\rbrace$ (Theorem 46.3, computer-assisted in certified interval arithmetic; an independent human check is pending). The single inequality that would finish the problem is stated as Open 45.8.
 
+![Period of the continued fraction of the square root of n! for n up to 16, and the range of n searched with no fourth solution](./figures/highlights/brocard.png)
+
+*(a) The period of the continued fraction of $\sqrt{n!}$, $2\le n\le16$, computed here in integers: it is 2 with the form $[a_0;1,2a_0]$ exactly at $n=4,5,7$, where $n!+1$ is a square (Theorem 2.1); $n=3$ has period 2 as $[2;2,4]$. (b) The range of $n$ searched with no fourth solution: [Berndt–Galway 2000](https://doi.org/10.1023/A:1009873805276) ($n\le10^9$) and T. Peters 2006 ($n\le4\cdot10^9$, a comment in OEIS A085692); Gupta 1935 ($n\le63$), Matson 2017 ($n\le10^{12}$) and Epstein–Glickman 2020 ($n\le10^{15}$) as the record and later papers report them, not checked against their own texts here. Supplement 44 adds $10^{15}-10^6\le n<10^{15}+10^8$, too narrow to show on this axis.*
+
 **3. Nebe's extremal 72-dimensional lattice, from octonions** ([the lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions)). Wilson builds the Leech lattice from $E_8$ with one octonionic rule. Applied a second time, with the same element, to an explicit Leech lattice of octonion triples, the rule gives Nebe's extremal lattice of rank 72 (Theorem 29.4). Along the way: all nine of Nebe's Hermitian Leech structures reached from octonions, exactly eight twisted ones, and the maximal subgroup $(A_7\times L_2(7)){:}2$ of $\mathrm{Co}_1$ built from one octonion.
 
+![The 240 roots of E8 in 3D, layered by the order of the octavian unit each represents, and the norm-6 counts of three rank-72 lattices](./figures/highlights/e8_octavians.png)
+
+<p align="center"><img src="./figures/highlights/e8_octavians.gif" width="340" alt="The 240 roots of E8 turning through a second plane of their own; each root keeps its height"></p>
+
+*(a) The 240 roots of $E_8$, built here from coordinates, are the 240 octavian units. Height is a unit's real part, which fixes its order, since every unit $u$ satisfies $u^2-2\mathrm{Re}(u)\thinspace u+1=0$: the layers hold 1, 56, 126, 56 and 1 units, of orders 1, 6, 4, 3 and 2, as in 19.4. Across is the Coxeter plane of the $E_7$ at height 0; the animation turns the roots through a second Coxeter plane, each keeping its height. (b) Vectors of norm 6 in the rank-72 Barnes products of Nebe's structures no. 8 and no. 7 (Supplement 28) and in the extremal lattice, structure no. 1 (Supplement 29), as the recorded runs of the certificates report them. A 3D picture of an 8-dimensional set shows its structure, not the theorem.*
+
 **4. A K3 surface inside the Leech lattice** ([Supplements 50–52](#a-k3-surface-inside-wilsons-lattice-supplements-5051-1824-october)). A rank-18 piece of Wilson's octonionic Leech lattice is the lattice moved by an order-7 symmetry of a K3 surface, and the octonion index shift $i_t\mapsto i_{t+1}$ is that symmetry, by explicit isometry (Theorems 50.2, 51.1).
+
+![Eigenvalues of the octonion index shift on the 24 dimensions of the Leech lattice, and the ranks of its fixed and moved parts](./figures/highlights/k3_order7.png)
+
+*(a) The index shift $i_t\mapsto i_{t+1}$ preserves Wilson's octonion multiplication; on the 24 coordinates of $\Lambda_{\mathbb O}$ its characteristic polynomial is $((x-1)(x^7-1))^3$, frame shape $1^37^3$: eigenvalue 1 six times and each primitive 7th root three times (computed here). (b) So it fixes a part of rank 6 and moves a part of rank 18. That the moved part is $\Omega_7(-1)$, the lattice moved by a symplectic automorphism of order 7 of a K3 surface, is Theorem 50.2, certified by [`scripts/k3_order7.py`](./scripts/k3_order7.py).*
 
 **Also new:** [base-free Kaprekar maps](#base-free-kaprekar-maps-on-prime-factors-supplements-6061-79-december), with prime factors as digits. An exact criterion says when every orbit collapses to 0, the growth set has density 0, and below $2^{24}$ two cycles hold a steady 3.2% of starts (Supplements 60–61, with figures).
 
@@ -477,7 +491,7 @@ Every result here is graded, regenerated from exact arithmetic or tested, and re
 
 ## Programs
 
-Each program is a standalone Python 3 file using only the standard library and exact integer or rational arithmetic. Each prints its checks and exits 0 only if all of them pass. CI ([`verify.yml`](./.github/workflows/verify.yml)) reruns every one of them on every change to code, together with the Atlas tests and two independent cross-checks in [`research/brocard/`](./research/brocard/) (SymPy for Supplement 43; mpmath and NumPy for Supplements 46 and 48). Changes to text alone skip that run to save Actions minutes, but always run the claims index ([`claims.yml`](./.github/workflows/claims.yml)), which fails if a document cites a program that does not exist or that CI does not run.
+Each program is a standalone Python 3 file using only the standard library and exact integer or rational arithmetic. Each prints its checks and exits 0 only if all of them pass. CI ([`verify.yml`](./.github/workflows/verify.yml)) reruns every one of them on every change to code, together with the Atlas tests and two independent cross-checks in [`research/brocard/`](./research/brocard/) (SymPy for Supplement 43; mpmath and NumPy for Supplements 46 and 48). Changes to text alone skip that run to save Actions minutes, but always run the claims index ([`claims.yml`](./.github/workflows/claims.yml)), which fails if a document cites a program that does not exist or that CI does not run. A recorded re-run of all 44 workflow steps outside CI, with each step's full output, is in [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) (9 December 2026: 44 of 44 pass).
 
 | Program | What it certifies | Runtime |
 |---|---|---|

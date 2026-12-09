@@ -1,0 +1,60 @@
+$ python3 scripts/quaternionic_leech.py
+
+
+=== Part A: the quaternionic Leech lattice ===
+PASS A1 [right] rank 24, form (1/2)Re sum xbar y integral, even, det 1   [det 1]
+PASS A2 [right] vectors by sum N(v_i) up to 8: only 0 and 8, with 196560 at 8 (lattice norm 4)   [{0: 1, 8: 196560}]
+PASS A2 [right] residue-state test agrees with direct membership (1500 vectors)   [1500]
+PASS A1 [left] rank 24, form (1/2)Re sum xbar y integral, even, det 1   [det 1]
+PASS A2 [left] vectors by sum N(v_i) up to 8: only 0 and 8, with 196560 at 8 (lattice norm 4)   [{0: 1, 8: 196560}]
+PASS A2 [left] residue-state test agrees with direct membership (1500 vectors)   [1500]
+PASS A3 all 24 left and all 24 right unit multiplications preserve Lambda_H   [(24, 24)]
+PASS A3 slotwise conjugation x -> xbar does NOT preserve Lambda_H   [False]
+PASS A4 W = R_{q_H} slotwise: W^3 = -I, W^6 = I, isometry of the Gram matrix
+PASS A4 traces of W^n, n = 1..6   [[12, -12, -24, -12, 12, 24]]
+PASS A4 frame shape of W is 1^12 6^12 / 2^12 3^12   [{1: 12, 2: -12, 3: -12, 6: 12}]
+PASS A4 W^2 (= R_omega) has no nonzero fixed vector: det(W^2 - I) != 0
+PASS A5 |Aut(Hurwitz order)| = 1152; slotwise stabilizer = {x -> a x b : a,b units}, order 288   [(1152, 288)]
+PASS A6 layers of Lambda_H mod p: [6,1,6] repetition, [6,3,4], [6,5,2] sum-zero codes over F4   [[{0: 1, 6: 3}, {0: 1, 4: 45, 6: 18}, {0: 1, 2: 45, 3: 120, 4: 315, 5: 360, 6: 183}]]
+PASS A6 layer 1 = Registry-45 hexacode under (swap coords 5,6; scale by 1,wb,1,wb,wb,1)
+
+=== Part B: the octonionic Leech lattice (record convention) ===
+PASS B1 s in L; Ls in L; 2L in Ls and in Lsbar (on a basis)
+PASS B1 Lambda_O: rank 24, form (1/2)sum N even, det 1
+PASS B1 Lambda_O has no vectors of norm 2 (so it is the Leech lattice)   [(240, 2160, 0)]
+PASS B2 reproduces Supplement 36: R_s and L_s preserve Lambda_O
+PASS B3 |Aut_{Z[s]}(L)| = 5040 (= |2.A7|, Bachoc-Nebe), order/trace census   [{(1, 8): 1, (2, -8): 1, (3, -4): 70, (3, 2): 280, (4, 0): 210, (5, -2): 504, (6, -2): 280, (6, 4): 70, (7, 1): 720, (8, 0): 1260, (10, 2): 504, (12, 0): 420, (14, -1): 720}]
+PASS B4 the 70 elements with min. poly Phi_6 (W's polynomial) all act diagonally on Lambda_O   [70]
+PASS B4 traces of the diagonal action, n=1..6, equal those of W on Lambda_H   [[12, -12, -24, -12, 12, 24]]
+PASS B4 each preserves exactly one subalgebra <1,i_a,i_b,i_c> (Fano line) and acts on it as u*x (56) or x*u (14), u = image of 1, Re u = 1/2; none is a single product on all of O   [{(1, True, False, False, Fraction(1, 2)): 56, (1, False, True, False, Fraction(1, 2)): 14}]
+
+=== Part C: the line/triangle rule, Hurwitz order in 2.A7, and the dictionary ===
+PASS C1 35 W-type cyclic groups; commuting graph 4-regular; exactly 7 non-commuting families of 15, each group in 3   [(35, 7)]
+PASS C1 letters = i_0..i_6 (g: t->t+1, d: t->2t); commute iff disjoint; meet in 1 letter -> order 5, in 2 -> order 2 or 3   [{(0, 3): 70, (1, 5): 315, (2, 2): 134, (2, 3): 76}]
+PASS C1 rule: a Fano line acts on its own subalgebra as x*u (7 groups); a triangle acts as u*x on the line disjoint from it (28)   [{('left', 'triangle', True): 28, ('right', 'line', True): 7}]
+PASS C2 |C(tau)| = 72 for tau on the line {0,1,3}; the 3-cycles on the oval {2,4,5,6} generate a group of order 24   [(72, 24)]
+PASS C2 its integral span is the Hurwitz order: basis 1, I, J, (1+I+J+K)/2 with I^2=J^2=-1, IJ=-JI=K; units = the group
+PASS C2 that Hurwitz order commutes with R_s
+PASS C2 L is free of rank 1 over H (x) Z[s]: 144 of the 240 roots generate it   [144]
+PASS C2 L is free of rank 2 over Z[tau, R_s] (= integers of Q(sqrt-3, sqrt-7)), generators v0, w0
+PASS C3 phi (defined by v_m b -> w_m rho(b)) maps Lambda_H isometrically onto Lambda_O
+PASS C3 phi(x h) = phi(x) rho(h) for h = i, j; phi o W = rho(q_H) o phi; rho(q_H) is the W-type element of the triangle {4,5,6}   [[4, 5, 6]]
+
+=== Part D: monomial automorphisms, the 56/14 theorem, E8 over H (x) Z[alpha], the bi-equivariant dictionary ===
+PASS D1 for each theta in {id, conj, sigma, sigma.conj}: exactly 1920 signed slot permutations P make v -> P(theta(v)) an automorphism   [{'id': 1920, 'conj': 1920, 'sigma': 1920, 'sigma.conj': 1920}]
+PASS D1 slots = P^1(F_5): the permutations are PSL_2(5) for id and conj, PGL_2(5) minus PSL_2(5) for sigma and sigma.conj
+PASS D1 (v_inf,..,v_4) -> (vb_inf, vb_0, vb_1, vb_2, vb_3, -vb_4) is an automorphism of Lambda_H
+PASS D1 g(v) = (s v_inf, s v_0, s v_3, s v_1, s v_4, -s v_2), s(x) = (1+i)x(1+i)^-1, is an automorphism with g(xh) = g(x)s(h)
+PASS D2 exactly 35 SL_2(3) subgroups of 2.A7 have fixed-point-free elements of order 3; they are the 35 groups G_C of the 4-sets C, one orbit   [(35, 35)]
+PASS D2 ovals (7): 1.H_C is the subalgebra Q_l of the complementary line, h -> h(1) is an anti-isomorphism, h acts by left multiplication; line-plus-point sets (28): the span is 4-dimensional but not a subalgebra, and the action is not left multiplication   [{(False, True, False, False, False): 28, (True, True, True, True, True): 7}]
+PASS D2 each line 3-cycle commutes with the Hurwitz order of its oval, maps 1 into Q_l and acts on Q_l as x -> x tau(1)
+PASS D3 at the free generator v = (-1,0,0,-1,0,0,0,0): b(v x, v y) = Tr_K/Q trd(c x y*) with c = 1/2 + sqrt(-7) w, w = -(2 rho(j) + rho(k))/14   [('1/2', ['0', '0', '-1/7', '-1/14'])]
+PASS D3 c is Hermitian, not central, T(c) = 2, nrd(c) = 1/14; det of T(x y*) on A is 4^2 7^4 = 38416 and of T(c x y*) is 1
+PASS D3 the Hermitian group: the centralizer of that 2.A4 in Aut_Z[s](L) is {+-1, +-tau, +-tau^2}, cyclic of order 6   [6]
+PASS D4 phi^-1 tau phi is diag(i w i^-1, i w i^-1, w, j w j^-1, j w j^-1, w) as left multiplication (w = omega)
+PASS D4 D = diag(L_i, L_i, 1, L_j, L_j, 1) is an automorphism (96 diagonal choices); phi' = phi o D: phi'(w x) = tau phi'(x), phi'(x h) = phi'(x) rho(h)   [96]
+PASS D4 phi'^-1 R_s phi' is left multiplication by the Eisenstein block matrix on slot pairs (inf,0), (1,3), (2,4); S^2 + S + 2 = 0
+
+46 passed, 0 failed, 289 s
+
+--- exit 0, 289.3 s ---

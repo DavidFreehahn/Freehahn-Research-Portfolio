@@ -1,0 +1,114 @@
+$ python3 scripts/adinkra_codes.py
+
+53.1  kappa(N)
+[PASS] a doubly-even code of dimension kappa(N) of Eq. (13) is reached for every N = 1..24, never exceeded in the search: True
+[PASS] kappa(N) = N/2 exactly for N = 8, 16, 24 (self-dual codes) and below N/2 for the other N <= 24: ([True, True, True], True)
+[PASS] negative control: a code with a weight-2 word fails the doubly-even test: False
+[PASS] Hamming [8,4], e8+e8, d16+ and d24+ pass it (dimensions 4, 8, 8, 12): [True, True, True, True]
+53.2  doubly-even self-dual codes: counts
+[PASS] n=8: 8!/|Aut(Hamming)| = 30 = prod (2^i+1): (30, 30)
+[PASS] n=16: 16!/(2*1344^2) + 16!/(2^7 8!) = prod (2^i+1) = 9845550 (so the classes e8+e8, d16+ exhaust the codes): (9845550, 9845550)
+[PASS] n=8: one class (A4 = 14): [(14, (14,))]
+[PASS] n=16: exactly two classes (A4=28; weight-4 words in 2 components or 1): [(28, (14, 14)), (28, (28,))]
+[PASS] n=16: share of e8+e8 is 0.613, predicted 0.5882 (within 0.04): True
+[PASS] n=24: d24+ built explicitly has A4 = 66 in one component: (66, (66,))
+      classes found: [(0, ()), (6, (1, 1, 1, 1, 1, 1)), (12, (3, 3, 3, 3)), (18, (6, 6, 6)), (24, (7, 7, 10)), (30, (15, 15)), (42, (14, 28)), (66, (66,))]  Golay A4 = 0  size 4096  e8^3: (42, (14, 14, 14))
+[PASS] n=24: explicit extended Golay (2^12 words, A4 = 0) and d24+ (A4 = 66) added to the sampled classes: nine in all with e8^3 built explicitly (Pless-Sloane, cited): (4096, 0, (42, (14, 14, 14)), 9)
+53.3  Construction A
+[PASS] roots 2n + 16*A4: E8 (n=8, A4=14) 240; E8+E8 and D16+ (n=16, A4=28) 480 each: (240, 480, 480, 480)
+[PASS] length 24: the nine root counts 48 + 16*A4 are 24h of the Niemeier root systems A1^24, D4^6, D6^4, D8^3, D10E7^2, D12^2, D16E8 / E8^3, D24: [48, 144, 240, 336, 432, 528, 720, 720, 1104]
+[PASS] e8+e8 and d16+: the same weight enumerator, hence the same Construction A theta series: True
+[PASS] but not the same code: weight-4 words form 2 components for e8+e8, 1 for d16+: ((14, 14), (28,))
+      (Niemeier: 24 even unimodular lattices of rank 24; Construction A reaches 9 of them. Cited.)
+53.4  N = 16 Adinkra graphs
+[PASS] e8+e8: 256 vertices, 16-regular, 128 bosons + 128 fermions: (256, {16}, 128)
+[PASS] e8+e8: all 256 characters are exact eigenvectors, eigenvalue 16 - 2 wt(c) (the full spectrum): True
+      e8+e8: distance layers [1, 16, 78, 112, 49]
+[PASS] d16+: 256 vertices, 16-regular, 128 bosons + 128 fermions: (256, {16}, 128)
+[PASS] d16+: all 256 characters are exact eigenvectors, eigenvalue 16 - 2 wt(c) (the full spectrum): True
+      d16+: distance layers [1, 16, 57, 112, 70]
+[PASS] cospectral: the two multisets {16 - 2 wt(c)} agree (same weight enumerator): True
+[PASS] not isomorphic: layers from a vertex (graphs are vertex-transitive) differ: True
+[PASS] N = 8 (Hamming): 16 vertices, layers 1, 8, 7 (K_{8,8}): (16, [1, 8, 7])
+53.5  N = 4: the Hurwitz order, W(F4) = 1152, three frames, W
+[PASS] Construction A of {0000,1111} = {x in Z^4 : all coordinates of one parity} = 2H (H the Hurwitz order): 24 roots (the 24 Hurwitz units, doubled): 24
+[PASS] |Aut(2H)| = 1152 (Gram-preserving images of a basis, all distinct): (1152, 1152)
+[PASS] order census of Aut(D4) = W(F4): orders 1,2,3,4,6,8,12 with counts 1,139,80,228,464,144,96 (agrees with Logged 1.8); centre of order 2: ([1, 139, 80, 228, 464, 144, 96], 2)
+[PASS] the 4-cube frame {+-2e_i} (code {0}) has 3 images under W(F4); its stabiliser has order 384 = W(B4): (3, 384)
+[PASS] W = right multiplication by q_H = (1+i+j+k)/2: in Aut(2H); 4 six-cycles on the 24 roots; W^3 = -1: (True, [6, 6, 6, 6], True)
+[PASS] W permutes the three frames as a 3-cycle; W is not in W(B4), W^3 is: (True, True, True, True, False, True)
+[PASS] tesseract (code {0}): graph automorphisms, colour-permuting automorphisms: (384, 384)
+[PASS] chiral Adinkra (code {0,1111}): graph automorphisms, colour-permuting automorphisms: (1152, 192)
+[PASS] Aut(K_{4,4}) and W(F4) have the same order 1152 and are not isomorphic: centres 1 and 2, element censuses differ: (1, 2, True)
+53.6  the dual-module twist on the 192-element groups
+[PASS] |Aut(Hamming [8,4])| = 1344 = 7 * 192 = 8 * 168; 14 weight-4 words in 7 complementary pairs; stabiliser of one pair has order 192: (1344, 14, 192)
+      W(D4):   orders [(1, 1), (2, 43), (3, 32), (4, 84), (6, 32)]  centre 2  classes 13
+      Q x| S4: orders [(1, 1), (2, 43), (3, 32), (4, 84), (6, 32)]  centre 1  classes 14
+      Ham.stab:orders [(1, 1), (2, 43), (3, 32), (4, 84), (6, 32)]  centre 1  classes 14
+[PASS] W(D4) and Q x| S4 (the colour-permuting Adinkra group) have the same order census, different centre (2 versus 1) and class structure: (True, 2, 1, False)
+[PASS] Q x| S4 and the Hamming stabiliser agree in census, centre and conjugacy-class sizes (isomorphism not proved): (True, True, True)
+[PASS] centre = fixed module vectors (S4 faithful and centreless): E^{S4} = {0,1111}, Q^{S4} = {0}  ->  centres 2 and 1: (2, 1)
+53.7  N = 8: the frames of E8
+[PASS] Construction A of the Hamming code: 240 roots, all inner products even: (240, True)
+[PASS] E8 has 2025 frames (8 mutually orthogonal root pairs); 2025 = 3^4 5^2 = 45^2 = 135 * 15: (2025, 2025, 2025, 2025)
+[PASS] W(E8) is transitive on the frames; stabiliser order |W(E8)|/2025 = 344064 = 2^8 * 1344: (True, 0, 344064, 344064)
+[PASS] |W(E8)| = phi(7!) * 5! * 7!  (the factor 1152 is |W(F4)|): 696729600
+53.8  octavian right multiplication (replication of the W-analogue note)
+[PASS] the octonion table is a composition algebra and alternative (200 random pairs): True
+[PASS] negative control: flipping one sign of the table breaks the composition property: False
+[PASS] 30 labelled Hamming codes; those whose E8 root set is closed under this octonion product (an octavian ring): 7: (30, 7)
+[PASS] 56 units of real part 1/2; right multiplication by each is an isometry of the 240 roots of trace 4; every one has frame orbits {3: 675}: (56, {((3, 675),): 56}, {4})
+53.9  the control: the four order-3 classes of W(E8)
+      1A2: order 3, trace 5, fixed frames 0, orbits of <u> on frames 675
+      2A2: order 3, trace 2, fixed frames 27, orbits of <u> on frames 693
+      3A2: order 3, trace -1, fixed frames 0, orbits of <u> on frames 675
+      4A2: order 3, trace -4, fixed frames 0, orbits of <u> on frames 675
+[PASS] classes A2, 2A2, 3A2, 4A2: order 3, traces 5, 2, -1, -4; fixed frames 0, 27, 0, 0: [(3, 5, 0), (3, 2, 27), (3, -1, 0), (3, -4, 0)]
+[PASS] so 675 = 2025/3 orbits whenever u fixes no frame (three of the four classes), and 693 = 27 + 666 for 2A2: [675, 693, 675, 675]
+[PASS] 2A2: 12 fixed roots forming two A2 (6 + 6); no orthogonal pair inside an A2; each of the 27 fixed frames has exactly 2 pairs in the fixed sublattice: (12, [6, 6], 0, {2: 27})
+[PASS] the 2 is forced: a + 3b = 8 with a <= 2 (one pair from each fixed A2 at most) gives a = 2, b = 2: [(2, 2)]
+[PASS] 27 = 9 anchors (a pair from each A2: 3 x 3) x 3 completions each (computed): (9, Counter({3: 9}))
+53.10 phi(5040) = 1152 = |W(F4)|, and phi(m!)
+[PASS] phi(n) = 1152 has 54 solutions n (all below 12000); 5040 is the only factorial among them: (54, True, [5040])
+[PASS] every 2^a 3^b (a >= 1) up to 12000 is a totient: phi(2^x 3^(y+1)) = 2^x 3^y: True
+[PASS] phi(m!) = 1, 2, 8, 32, 192, 1152, 9216, 82944 for m = 2..9; 3-smooth exactly for m <= 9 (p-1 is 3-smooth for p = 2,3,5,7, but 5 enters 10! squared, giving a factor 5; 11-1 = 10 for m >= 11): ([1, 2, 8, 32, 192, 1152, 9216, 82944], [True, True, True, True, True, True, True, True, False, False, False, False])
+[PASS] phi(m!) equals the order of an irreducible Weyl group (rank <= 8) at m = 3, 4, 6, 7 only: A1, B2, D4, F4; not at m = 5, 8, 9, 10: [(3, ['A1']), (4, ['B2']), (6, ['D4']), (7, ['F4'])]
+[PASS] 9216 = |W(F4)| * 8 is the Weyl order of 13 reducible systems of rank <= 8 (for example F4 + 3A1), none irreducible: (13, True)
+[PASS] base rate: 53 of the 101 numbers 2^a 3^b <= 10^5 are the order of some Weyl group of rank <= 8, reducible allowed: (53, 101)
+53.11 Q x| S4 is isomorphic to the stabiliser of a complementary pair in Aut(Hamming)
+[PASS] |Q x| S4| = |stabiliser| = 192; two generators of Q x| S4 (orders 4,4) are sent to elements of the stabiliser by a map consistent on the whole Cayley graph: (192, 192, True)
+[PASS] that map is a bijection and respects the group law on all 192 x 192 products: True
+53.12 right multiplications by the octavian units generate the rotation subgroup of W(E8)
+[PASS] all 240 right multiplications R_q (q a unit of the ring) permute the 240 roots: 240
+[PASS] det R_q = +1 for every q (each column set is orthogonal of norm 4, so det = +-1; computed exactly): {Fraction(1, 1)}
+[PASS] randomised Schreier-Sims (every sifted element is in the group): the chain order reaches |W(E8)|/2 = 348364800, the proved upper bound, so <R_q> = W(E8)^+: 348364800
+[PASS] W(E8) contains reflections (det -1), so the det +1 subgroup has index exactly 2: (348364800, 0)
+53.13 the 3 completions per 2A2 anchor; an order-7 element of Aut(Hamming)
+[PASS] every one of the 9 anchors: the roots orthogonal to it form D6 (30 root pairs), 15 frames pass through it, u moves the 30 pairs in ten 3-cycles, 3 of the 15 frames are u-invariant: {(30, 15, 3, ((3, 10),)): 9}
+[PASS] the count 3: matchings of 6 points invariant under (123)(456) are the bijections between the triples that commute with the 3-cycle: 3
+[PASS] order 7 on the 8 coordinates: 1 + 7; on the 14 weight-4 words: two 7-cycles: ({1: 1, 7: 1}, {7: 2})
+[PASS] on the 240 roots: 2 fixed + 34 seven-cycles; fixes exactly 2 of the 2025 frames (2025 = 2 mod 7): ({1: 2, 7: 34}, 2, 2)
+53.14 the quotient of the 4-torus by W(F4) has Euler characteristic 1
+[PASS] the group generated by those four reflections has order 1152 (W(F4)): 1152
+[PASS] every element permutes the 24 Hurwitz units (so it acts on the torus R^4/Hurwitz order): True
+[PASS] chi(T^4/W) = (1/|W|) sum_g |det(1 - g)| (a fixed set of positive dimension has chi 0): sum = 1152, so chi = 1; the quotient is the 4-simplex alcove, not a sphere: (Fraction(1152, 1), Fraction(1, 1))
+53.15 the 71 x 71 grid of 5041 squares
+[PASS] numbered from 0: exactly 1152 lane squares, 1153 numbered from 1: (1152, 1153)
+[PASS] lane set (from 0) is invariant under transpose, half-turn, anti-diagonal; not under quarter-turn, left-right, up-down: {'transpose': True, 'half-turn': True, 'anti-diagonal': True, 'quarter-turn': False, 'left-right': False, 'up-down': False}
+[PASS] numbered from 1 the lane set is not transpose-symmetric: False
+[PASS] 71 x n mod 5040 sends square 71r + c to the transposed square 71c + r, for all squares 0..5039; the centre square is 2520 = 5040/2; 71^2 = 7! + 1: (True, 2520, 5040)
+[PASS] |PSL(2,71)| = 71 * 5040 / 2 = 178920: 178920
+[PASS] 3889 squares remain after removing the lanes: 2208, 1344, 312, 25 with 1, 2, 3, 4 of the gear primes 2, 3, 5, 7 dividing the number (the 25 are the multiples of 210, 0 and 210..5040): (3889, {1: 2208, 2: 1344, 3: 312, 4: 25})
+[PASS] the 5041st prime is 49037 and the 5041st composite is 5803; the primes not coprime to 5040 are exactly 2, 3, 5, 7: (49037, 5803, [2, 3, 5, 7])
+[PASS] 568 composites are coprime to 5040; 4473 are not (smallest factor 2, 3, 5, 7: 2900, 966, 386, 221); identity 1326 = 1 + (761 - 4) + 568 numbers up to 5803 coprime to 5040: (568, 4473, {2: 2900, 3: 966, 5: 386, 7: 221}, 1326, 1326)
+[PASS] lcm(1..n) first becomes a multiple of 7! at n = 16, where it is 720720 = 7! * 143 = 7! * 11 * 13; 720720 = -1 mod 71; phi(143) = 120: ((16, 720720), 143, 70, 120)
+[PASS] generator test (aligned grids): an odd composite never gives a prime p*c +- 1 (0 of 2141); even composites give a prime at 23.0% of 2900 squares: (0, 2141, 2900)
+53.16 order 7 in PSL(2,71), Pisano periods, the half-turn of the grid
+[PASS] z -> a z (a of order 7, a a square since 7 | (71-1)/2 = 35) lies in PSL(2,71) and has cycle type 1^2 7^10 on the 72 points of the projective line (Hamming's order 7 is 1+7 on 8 points: 7 divides p-1 here and equals p there): (True, {1: 2, 7: 10})
+[PASS] Pisano periods: p = 11, 31, 71 (p = +-1 mod 5) divide p-1; p = 13 (+-2 mod 5) divides 2(p+1); pi(143) = lcm(10, 28) = 140; pi(5040) = 240; pi(720720) = 1680 = lcm(24, 20, 16, 10, 28): all standard, no new link: ({11: 10, 13: 28, 31: 30, 71: 70, 143: 140, 5040: 240, 720720: 1680}, True, True)
+[PASS] half-turn: the lane set is closed under r -> -r mod 5040 (gcd is unchanged); p_k + p_(5042-k) is a lane number only when the pair contains the prime 2 (2 of 5041), because two odd primes sum to an even number: the pairing test carries no information: (True, 2)
+[PASS] primes in residue r against -r (first 5041 primes): chi^2 = 319.5 on 576 pairs, below the Poisson value ~576 because each residue has at most 10 chances (binomial, variance ~0.57 of the mean); no imbalance: (576, True, True)
+
+ALL PASSED
+
+--- exit 0, 12.7 s ---

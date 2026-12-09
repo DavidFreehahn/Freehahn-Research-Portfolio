@@ -1,0 +1,27 @@
+$ python3 scripts/brocard_ledger.py --selftest
+
+brocard_ledger.py  sha256 bb98f82794e21ace
+48.1 the ledger agrees with Computation 46.6
+[PASS] refined ratios A*/R for j = 2, 3, 6 at n = 10^3, 3*10^3, 10^4 equal the table of Computation 46.6
+[PASS] (K_n/p) from K_n mod p equals the digit-factorial formula of 46.6, every kept p, n = 10^3, 3*10^3
+[PASS] the four parity pieces add up to the pool, j = 2, 3, 6 at n = 10^4 (relative error < 1e-12)
+[PASS] j = 2: the pool is ln S_n - floor(nu_2(n!)/2) ln 2 (the square part of n!, odd primes)
+
+48.2 every n, incrementally
+[PASS] the incremental scan equals the direct ledger at n = 200000 (parity ratios, relative 1e-9)
+[PASS] parity alone excludes j = 3 and j = 6 at every n in [10^3, 2*10^5]: worst 0.948 at n = 4128 (j = 3), 0.814 at n = 10058 (j = 6)
+[PASS] parity alone does not exclude j = 2: it fails at most n in [10^3, 2*10^5] (worst 1.627 at n = 1040)
+[PASS] the worst cases are Berend points: at n = 4128 every p <= 59 except 31 has nu_p(n!) even; n = 1040 is the first n >= 1000 with nu_p even for p = 3, 5, 7, 11, 13
+[PASS] with the sign, the refined test excludes j = 3 and 6 at every n in [10^3, 4000], but fails for j = 2 at exactly 11 of them
+[PASS] n = 1920 (direct ledger): refined ratio 1.095 for j = 2, so the refined test does not exclude j = 2 there
+[PASS] Proposition 48.1 at n = 1040, 1041, 1920, 4128, 10^4, 31416, 10^5: kept mass = (ln n! - nu_2 ln 2 - F)/2, and parity excludes j = 2 iff F > ln(n!)/2 - (1 + nu_2 mod 2) ln 2
+
+48.3 what an explicit prime number theorem certifies
+[PASS] below n = 4*10^6 it certifies nothing (the third interval needs n/4 >= 10^6)
+[PASS] j = 3: certified share of the leading-order pool is below 0.12 at n = 10^8, 10^20, 10^100 and falls, against a needed share of 1/3
+
+(2.6 s)
+
+CERTIFIED: Supplement 48 (the ledger)
+
+--- exit 0, 2.6 s ---

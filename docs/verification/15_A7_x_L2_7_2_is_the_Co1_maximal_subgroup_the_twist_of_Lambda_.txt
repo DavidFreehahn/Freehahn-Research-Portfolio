@@ -1,0 +1,32 @@
+$ python3 scripts/co1_maximal.py
+
+39.1-39.2 the two elements of order 7
+[PASS] x and z are automorphisms of Lambda_O (Gram preserved) of order 7: (True, True, True, True)
+[PASS] frame shapes: x is 7^4/1^4 (Co0 7A, fixed-point-free), z is 1^3 7^3 (Co0 7B): (((1, -4), (7, 4)), ((1, 3), (7, 3)))
+[PASS] 2.A7 (the generators of 37.3, 8x8): 5040 elements; the centralizer of z in it has 14: (5040, 14)
+[PASS] the 2.A7 generators in Lambda_O coordinates match the embedded ones, are automorphisms, and commute with x: (True, True, True)
+[PASS] z is the diagonal image of z8, an element of 2.A7: (True, True)
+[PASS] x is not in 2.A7: elements of 2.A7 act diagonally, so their traces lie in 3Z, but tr x = -4: -4
+[PASS] the PSL2(7) generators: automorphisms commuting with z; they generate 336 elements (+-PSL2(7)): (True, 336)
+[PASS] +-PSL2(7) meets 2.A7 (diagonal maps) only in +-1: 2
+[PASS] x lies in +-PSL2(7), and the PSL2(7) generators commute with the 2.A7 generators: (True, True)
+[PASS] the embedded generators of C_{2.A7}(z) are diagonal (in 2.A7), automorphisms, and commute with z; z is the first: (True, True)
+[PASS] |K_x| = 7 * |2.A7| and |K_z| = 336 * |C_{2.A7}(z)| / 2: (35280, 2352)
+[PASS] Lambda_O has 196560 minimal vectors: 196560
+       x: spanning set of 4 minimal vectors, 6720 candidates for the first, 2 orbits of K on them
+[PASS] 39.1 spanning set, candidates for its first vector, K-orbits on them: (4, 6720, 2)
+[PASS] 39.1 admissible tuples for x: exactly 35280 = |<x> x 2.A7|, so C_Co0(x) = <x> x 2.A7: 35280
+       z: spanning set of 6 minimal vectors, 588 candidates for the first, 2 orbits of K on them
+[PASS] 39.2 spanning set, candidates for its first vector, K-orbits on them: (6, 588, 2)
+[PASS] 39.2 admissible tuples for z: exactly 2352, so |C_Co1(z)| = 1176 < |A7| = 2520: 2352
+
+39.4 Lambda' and its Galois twist
+[PASS] R_s and R_{s-bar} on Lambda' in its own coordinates (integer: both preserve Lambda'): (True, True)
+[PASS] the two generators: automorphisms of Lambda' commuting with R_s: True
+[PASS] sigma' is an automorphism of Lambda' with sigma'^2 = 1 and R_s sigma' = sigma' R_{s-bar}: (True, True, True)
+[PASS] 39.4 the group generated has 15600 elements (= |SL2(25)|), and contains -1: (15600, True)
+[PASS] 39.4 sigma' normalizes it: sigma' g sigma' lies in the group for both generators: True
+
+CERTIFIED: Supplement 39 (co1_maximal)
+
+--- exit 0, 71.3 s ---

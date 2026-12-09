@@ -1,0 +1,49 @@
+$ python3 scripts/registry_logged_sweep.py
+
+54.1 Registry 36: the 53 tell
+[PASS] the 15 supersingular primes are among the 20 primes up to 71 (Cited list; every prime above 71 is not supersingular): (20, 15, [37, 43, 53, 61, 67])
+[PASS] anchors {11,17,29,41,53,71,83}: five of the six at most 71 are supersingular (53 is not; 83 is above 71): [True, True, True, True, False, True, False]
+[PASS] base rate: six primes drawn from the 20 primes up to 71 give at least five supersingular with probability 1001/1938 = 0.517; expected 4.5, so the 53 tell does not discriminate: 1001/1938
+54.2 Registry 58: the 911 -> 1823 -> 196884 chain
+[PASS] 196884 = 4 * 27 * 1823 = 108 * 1823; 1823 = 2*911 + 1 with both prime; 911 = 71 mod 210 and 1823 = 143 mod 210: ({2: 2, 3: 3, 1823: 1}, True, True, 71, 143)
+[PASS] Sophie Germain primes below 4000 that are 71 mod 210: 281, 491, 911, 3851; only 911 has its safe prime dividing 196884: ([281, 491, 911, 3851], [911])
+[PASS] control, N = 190000..200000: a safe-prime factor with Germain prime = 71 mod 210 occurs for 47 of 10001 numbers (0.47%); any safe-prime factor for 3644 (36.4%). The rule that picks 911 is chosen after seeing 196884, as Master 11 said: the chain is retrodictive: (47, 3644)
+54.3 Registry 80: the lanes race
+[PASS] primes below 10^7: 664579 in all, 664575 in the 1152 lanes (the other four are 2, 3, 5, 7); mean 576.9 per lane, range 537..616, standard deviation 12.2 (a Poisson count would give 24: each lane has only about ten candidates per prime, so the counts are under-dispersed): (664579, 664575, 576.9, 537, 616, 12.2)
+[PASS] anchor lanes 11, 17, 29, 41, 53, 71, 83: counts, and rank among 1152 (11, 71, 83 above the mean, 17, 29, 41, 53 below, as recorded; 17 and 53 sit near the bottom): ([603, 552, 567, 572, 556, 590, 584], [21, 1130, 890, 736, 1098, 162, 310])
+[PASS] direction of the Chebyshev bias, exactly computed: the 36 lanes with 32 square roots mod 5040 average 569.8 primes, the other 1116 (non-squares) average 577.1; every anchor is a non-square lane, so the anchors are not singled out: (36, 569.8, 1116, 577.1, [0, 0, 0, 0, 0, 0, 0])
+[PASS] estimate (seeded, 20000 draws): seven random lanes average at least the anchors' 574.9 with probability 0.67, so the anchors are an ordinary sample of the lanes: True
+[PASS] first prime in each lane: the anchors open at themselves; the latest lane to open does so at 75539 (about 75,000, as recorded): ([11, 17, 29, 41, 53, 71, 83], 75539)
+54.4 Registry 87: the 7! +- 1 sandwich
+[PASS] 7!-1 = 5039 and 4!-1 = 23 are prime; 5!-1 = 119 = 7*17 is not, because 11^2 = 2 mod 7 (so 7 divides 11^2 - 2); 7!+1 = 71^2, 4!+1 = 5^2, 5!+1 = 11^2: (1, 1, True, 2, True, True, True)
+[PASS] Brown numbers m = 5, 11, 71 are all 5 mod 6. What is forced is m = +-1 mod 6 (m odd, 3 not dividing m): both 1 and 5 are allowed. Three of three on 5 has probability 1/8 if the two classes were equally likely, so 'lands on 5 mod 6' is an observation, not a consequence: ([5, 5, 5], [0, 0, 0, 0, 0], Fraction(1, 8))
+[PASS] Erdos heuristic: the sum of 1/sqrt(n!) over n >= 8 is 7.4e-3 (as recorded): 0.0074
+54.5 Registry 97: 73^2 - 5040 = 17^2
+[PASS] n^2 - 5040 is a square for n = 71, 72, 73, 81, 83, 88 (six of the 18 values n = 71..88), exactly as recorded: [71, 72, 73, 81, 83, 88]
+[PASS] control, all N in 4000..6000: the same count for the 18 values from the integer part of sqrt(N) is 0, 1, 2, 3, 4, 5, 6 for 1487, 381, 89, 33, 6, 4, 1 of them; 5040 is the single N with six. So '6 of 18 is not rare' is wrong for a random N: [(0, 1487), (1, 381), (2, 89), (3, 33), (4, 6), (5, 4), (6, 1)]
+[PASS] among the 12 numbers N in 4000..6000 with at least 48 divisors the counts are 3, 5, 2, 3, 6, 5, 3, 2, 3, 5, 3, 2 (4200 to 5940): 5040 is the extreme of a divisor-rich family, so the cause is the many divisor pairs near sqrt(5040), not the nearness of 71^2 (Master 11's explanation): [(4200, 3), (4320, 5), (4620, 2), (4680, 3), (5040, 6), (5280, 5), (5400, 3), (5460, 2), (5544, 3), (5760, 5), (5880, 3), (5940, 2)]
+54.6 Registry 98 and 54.7 Registry 99: Carmichael numbers
+[PASS] Carmichael numbers below 5041 are 561, 1105, 1729, 2465, 2821; of the 60 divisors of 5040 only 560 has d+1 Carmichael: ([561, 1105, 1729, 2465, 2821], [560], 60)
+[PASS] control: of the 33 numbers N in 3000..8000 with at least 48 divisors, 5 have a divisor d with d+1 Carmichael (3360, 5040, 6600, 6720, 7392); over 1000..100000 it is 316 of 2652 (11.9%). The Poisson 5.8% in Master 11 ignored that C-1 is divisible by lcm(p-1) and so is rich in small divisors; 5040 is not unusual: (33, [3360, 5040, 6600, 6720, 7392], 2652, 316)
+[PASS] Carmichael numbers below 10^6: there are 43; the prime 13 divides 22 (51.2%), 7 divides 17, 17 and 19 divide 10 each: 13 leads, as recorded; 31 divides 7: (43, 22, 17, 10, 10, 7, 13)
+54.8 Registry 100: Coxeter-number overlap
+[PASS] the gap set {12,18,30,42} shares {12,18,30} with the exceptional Coxeter numbers {6,12,18,30}; both lie among the 7 multiples of 6 up to 42; the probability of exactly 3 shared is 12/35 = 34% and of at least 3 is 13/35 = 37%; not significant (the gap set itself is taken from Master 11, not regenerated here): ([12, 18, 30], Fraction(12, 35), Fraction(13, 35))
+54.9 Registry 101: 17, 53, 71 = 8 mod 9
+[PASS] anchor primes mod 9: 11, 29, 83 are 2; 17, 53, 71 are 8; 41 is 5: [2, 8, 2, 5, 8, 8, 2]
+[PASS] base rate: seven primes spread over the six unit classes mod 9 put at least three in one class with probability 701/1296 = 54%, so three of seven in class 8 is ordinary (classes 2 and 8 both hold three): 701/1296
+54.10 Registry 122 and 123: 640320 and the remainder 24
+[PASS] 640320 = 960 * 23 * 29 = 2^6 * 3 * 5 * 23 * 29; 23 = 2*11 + 1: (True, {2: 6, 3: 1, 5: 1, 23: 1, 29: 1}, True)
+[PASS] c^3 + 744 mod 5040 is 24 for d = -43, -67, -163 and for no other of the nine Heegner values; the nonzero c divisible by 240 are exactly these three (960 = 240*4, 5280 = 240*22, 640320 = 240*2668): ([-43, -67, -163], [-43, -67, -163], [4, 22, 2668])
+[PASS] explanation: 744 = 24 + 720, and if 240 divides c then c^3 is divisible by 16, 9 and 5, so c^3 + 744 = 24 mod 720 for every such c; only the factor 7 is left, where c = 240k gives c^3 = k^3 mod 7 and k^3 = 1 for k = 4, 22, 2668 (k = 4, 1, 1 mod 7). Given k not 0 mod 7 the chance that all three have k^3 = 1 is 1/8, and why 240 divides c for these three is not explained here: (True, True, [4, 1, 1], [1, 1, 1], Fraction(1, 8))
+54.11 Registry 124: Mills primes and w
+[PASS] Mills primes P_1..P_4 = 2, 11, 1361, 2521008887 (each the least prime above the cube of the one before): [2, 11, 1361, 2521008887]
+[PASS] w = 1361 is the CRT solution of w = 1 mod 16, 2 mod 9, 1 mod 5, 3 mod 7 (unique mod 5040), and 1361 = 80*17 + 1; the arithmetic is exact and there is no mechanism in either direction: ([1361], 1361)
+54.12 Registry 125: 41 -> 83 -> 167 and Wagstaff exponents
+[PASS] 41, 83, 167 are prime and each is twice the last plus 1; the Wagstaff exponents below 200 (probable primes, 12 bases, matching the published list) are 3, 5, 7, 11, 13, 17, 19, 23, 31, 43, 61, 79, 101, 127, 167, 191, 199: (True, True, True, [3, 5, 7, 11, 13, 17, 19, 23, 31, 43, 61, 79, 101, 127, 167, 191, 199])
+[PASS] base rate: 17 of the 45 odd primes below 200 (37.8%) are Wagstaff exponents, so a prime near 167 being one is ordinary: (17, 45)
+54.13 Registry 135: Chaitin and Liouville
+[PASS] nothing to test: the Chaitin entry is refuted as a geometric map, and Liouville's L has a 1 at every position n! by definition (1, 2, 6, 24, 120, 720, 5040, 40320): [1, 2, 6, 24, 120, 720, 5040, 40320]
+
+ALL PASSED
+
+--- exit 0, 2.1 s ---

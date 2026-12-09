@@ -1,0 +1,16 @@
+$ python3 scripts/framework_defs.py
+
+[PASS] |GS| = |GS_MINUS| = 40 of 144: (40, 40, 144)
+[PASS] GS and GS_MINUS share exactly {53, 577} (a +/- pair): [53, 577]
+[PASS] T210 = -S210 (pre-25 residue list): [11, 23, 41, 53, 71, 83, 101, 113, 131, 143, 157, 173, 191, 197]
+[PASS] GS holds 30 of 45 first-kind classes: (30, 45)
+[PASS] GS_MINUS holds 30 of 45 second-kind classes: (30, 45)
+[PASS] primes < 100 in GS: [11, 23, 41, 53, 71, 83]
+[PASS] chain lanes mod 210: (89, 149, 179, 209)
+[PASS] no lane class in GS or GS_MINUS: 0
+[PASS] Euler cells all prime, offsets 0,12,30,42: True
+[PASS] 31-cell all prime: True
+
+DEFINITIONS CONSISTENT
+
+--- exit 0, 0.0 s ---

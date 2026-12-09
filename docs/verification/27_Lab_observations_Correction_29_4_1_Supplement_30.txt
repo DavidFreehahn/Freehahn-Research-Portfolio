@@ -1,0 +1,42 @@
+$ python3 scripts/lab_observations.py
+
+[PASS] L has 240 roots: 240
+[PASS] spanning sets lie in their lattices: True
+[PASS] 30.1 L.L in L (Wilson's L is closed under multiplication; 1 is not in L): (True, False)
+[PASS] 30.1 L.(L s-bar) in L s-bar and L.D8 in L s-bar: (True, True)
+[PASS] 30.1 (L s-bar).L in 2L and D8.L in D8: (True, True)
+[PASS] 30.1 L.L is not inside L s or L s-bar; L.(L s) is not inside L s: (False, False, False)
+[PASS] 30.2 all 57600 products ab of roots lie in L: True
+[PASS] 30.2 ab in L s-bar  <=>  b in D8 (every pair): True
+[PASS] 30.2 per root a: #b with ab in L s-bar, #b with ab in L s: ([112], [16])
+[PASS] 30.2 totals (L s-bar, L s) = (7/15, 1/15) of 57600: (26880, 3840, Fraction(7, 15), Fraction(1, 15))
+[PASS] 30.3 basis B_O: rows satisfy Wilson's conditions; Gram even, integral, det 1 (so B_O spans Lambda_O): (True, True, True, Fraction(1, 1))
+[PASS] 30.3 basis B_P: every row lies in Lambda' (built from Lambda_O, y1, y2); Gram even, integral, det 1 (so B_P spans Lambda'): (True, True, True, Fraction(1, 1))
+[PASS] 30.3 minimal vectors (Lambda_O, Lambda'), counted with sign: (196560, 196560)
+[PASS] 30.3 all have norm 4: True
+[PASS] 30.3 minimal vectors shared by Lambda_O and Lambda' (from either side): (12240, 12240)
+[PASS] 30.3 Lambda_O slot shapes: {'(2, 1, 1)': 184320, '(2, 2, 0)': 11520, '(4, 0, 0)': 720}
+[PASS] 30.3 Lambda' has 23 slot shapes; (4,0,0) occurs 36 times, (2,2,0) 748 times: (23, 36, 748)
+       Lambda' shapes: (2, 1, 1): 29536; (3/2, 3/2, 1): 29096; (7/4, 5/4, 1): 24624; (7/4, 3/2, 3/4): 18904; (2, 3/2, 1/2): 16296; (2, 5/4, 3/4): 16040; (3/2, 5/4, 5/4): 15856; (9/4, 1, 3/4): 12276; (5/2, 1, 1/2): 9180; (9/4, 5/4, 1/2): 6632; (7/4, 7/4, 1/2): 4376; (5/2, 3/4, 3/4): 3732; (11/4, 3/4, 1/2): 2716; (2, 7/4, 1/4): 1584; (9/4, 3/2, 1/4): 1496; (5/2, 5/4, 1/4): 1080; (3, 1/2, 1/2): 1076; (2, 2, 0): 748; (11/4, 1, 1/4): 680; (3, 3/4, 1/4): 412; (13/4, 1/2, 1/4): 176; (4, 0, 0): 36; (7/2, 1/4, 1/4): 8
+[PASS] 30.3 coordinate denominators of minimal vectors (Lambda_O; Lambda'): ({1: 49104, 2: 147456}, {1: 3004, 2: 9236, 4: 36864, 8: 147456})
+[PASS] 30.4 <Lambda_O, y_i> lies in (1/4)Z: True
+[PASS] 30.4 the character map Lambda_O -> (Z/4)^2 is onto: 16
+[PASS] 30.4 class 0 (= Lambda_O meet Lambda') holds 12240 minimal vectors: 12240
+       minimal vectors of Lambda_O by (4<x,y1>, 4<x,y2>) mod 4:
+          12240   12288   12288   12288
+          12288   12288   12288   12288
+          12288   12288   12288   12288
+          12288   12288   12288   12288
+[PASS] 30.4 each of the 15 nonzero classes holds exactly 12288 = (196560 - 12240)/15 minimal vectors: [12288, 16]
+[PASS] 30.5 on Lambda_O/M: x s = -2x and x s-bar = x (so Lambda_O s^2 lies in M): (True, True)
+[PASS] 30.5 Lambda_O s^2 in M, Lambda_O s-bar^2 not in M: (True, False)
+[PASS] 30.5 on Lambda'/M: x s = x and x s-bar = -2x: (True, True)
+[PASS] 30.5 Lambda' s-bar^2 in M, Lambda' s^2 not in Lambda_O: (True, False)
+[PASS] 30.6 the 336 maps preserve Lambda_O: True
+[PASS] 30.6 the 336 maps commute with x -> xs (on the basis of Lambda_O): True
+[PASS] 30.6 stabiliser of Lambda' in the 336 maps, and the number of distinct images: (2, 168)
+[PASS] 30.6 the stabiliser is {+1, -1}: [(-1, -1, -1), (1, 1, 1)]
+
+CERTIFIED: Supplement 30 (lab observations)
+
+--- exit 0, 57.6 s ---

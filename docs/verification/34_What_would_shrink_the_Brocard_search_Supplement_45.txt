@@ -1,0 +1,72 @@
+$ python3 scripts/brocard_bounds.py --selftest
+
+brocard_bounds.py  python 3.13.18  Linux  sha256 261d25877b22be8a
+
+45.1 local blindness
+[PASS] 4 <= n <= 300: n!+1 = 1 (mod 8) and n!+1 = 1 (mod p^nu_p(n!)) for every odd p <= n, so n!+1 is a square in Z_p for every p <= n (Hensel)
+[PASS] fixed moduli: n!+1 = 1 (mod M) for every n >= n0(M), the least n with M | n!: (M, n0) = (5040, 7), (71^2, 142), (630, 7), (210, 7), (720720, 13)
+
+45.2 the conductor bound: j in {1, 2} or 3 <= j <= (n+2)/4
+[PASS] rank halving: for Q = 1 the rank r(p) divides (p - (K/p))/2; n = 7..20, odd primes p < 3000 not dividing 2Kv (5952 pairs)
+[PASS] U_k(2u, 1), 2 <= u <= 300, 3 <= k <= 40 (11362 cases): the primitive part is > 1 and is +-1 mod 2k (every primitive prime is +-1 mod 2k)
+[PASS] k = 3, 4, 5, 6 (the cases proved by hand in 45.2): U_k(2u, 1) has a primitive prime for every 2 <= u <= 10^4
+[PASS] n = 13 example: the rank of 71 is 12 (Correction 43.6), and 71 = -1 (mod 24), as rank halving requires
+[PASS] conductor k by prime-power ranks equals Table 3.1 / Computation 7.12 / 2.8 for 4 <= n <= 21
+[PASS] conductor k by prime-power ranks equals k by iteration modulo S_n for 4 <= n <= 20
+[PASS] minimality, 4 <= n <= 28: S_n | V_k and S_n does not divide V_(k/q) for any prime q | k (fast powers mod S_n)
+[PASS] Type C windows on 8 <= n <= 28 with v | S_n: under 7.13 (3 <= k <= n+1) they are n = 10, 14; under 45.2 (3 <= k <= (n+2)/4) none
+[PASS] k in {1, 2} on 8 <= n <= 28 only at n = 11 (k = 2, and 2uv != S_11: Census 5.3)
+[PASS] norm -1 kernels on 4 <= n <= 28: only n = 6 (Remark 7.10)
+  n : k  (bound (n+2)/4)  v|S
+   4:       1  ( 1.50)  v|S
+   5:       1  ( 1.75)  v|S
+   6:       4  ( 2.00)  v|S  norm -1
+   7:       2  ( 2.25)  v|S
+   8:       4  ( 2.50)  v∤S
+   9:      12  ( 2.75)  v∤S
+  10:       6  ( 3.00)  v|S
+  11:       2  ( 3.25)  v|S
+  12:      24  ( 3.50)  v|S
+  13:      48  ( 3.75)  v|S
+  14:      12  ( 4.00)  v|S
+  15:      30  ( 4.25)  v∤S
+  16:      60  ( 4.50)  v∤S
+  17:    1440  ( 4.75)  v|S
+  18:    2880  ( 5.00)  v|S
+  19:    1080  ( 5.25)  v∤S
+  20:     144  ( 5.50)  v∤S
+  21:  362880  ( 5.75)  v∤S
+  22:  362880  ( 6.00)  v|S
+  23:  241920  ( 6.25)  v∤S
+  24:  290304  ( 6.50)  v∤S
+  25: 1451520  ( 6.75)  v∤S
+  26: 14515200  ( 7.00)  v|S
+  27: 43545600  ( 7.25)  v|S
+  28: 87091200  ( 7.50)  v∤S
+
+45.4 the kernel-unit test, 4 <= n <= 600 (exact)
+[PASS] solutions: exactly n = 4, 5, 7, with m + sqrt(n!) = eps, eps, eps^2
+[PASS] the period ends before 2 sqrt(n!) + 2 (exact powers needed) exactly at n = 4..19, 22, 23, 26, 27, 28
+[PASS] every other n in [4, 600] has a convergent of sqrt(K_n) above 2 sqrt(n!) + 2 before the period ends: 20, 21, 24, 25 and all 29 <= n <= 600
+  (0.3s)
+
+45.5 explicit abc (Baker 2004; Laishram-Shorey 2012: c < N^(7/4))
+[PASS] thresholds: e 4^14 = 7.297e8 (primorial < 4^n) and e^(1 + 14 * 1.01624) = 4.104e6 (Rosser-Schoenfeld)
+[PASS] both thresholds are below 10^9, the end of Computation 44.4
+[PASS] primorial(n) < 4^n for 2 <= n <= 5000 (exact integers; the lemma is classical)
+[PASS] ln n! >= n ln n - n + 1 for 1 <= n <= 10^5 (lgamma)
+[PASS] largest n <= 4.3e6 with ln n! < 14 theta(n) (floating point, informational): between 3.2e6 and 3.3e6
+  largest such n: 3252070
+[PASS] quality of the known solutions (1, n!, m^2): 0.946, 0.827, 0.887 (all below 1)
+
+45.6 what each search bound buys in abc terms
+[PASS] eps_B = (r-2)/(r+2), r = (ln B - 1)/1.01624: 10^9 -> 0.8132, 10^15 -> 0.8857, 10^16 -> 0.8927, 10^18 -> 0.9043
+[PASS] Reyssat's triple 2 + 3^10 * 109 = 23^5 has quality 1.6299 (the largest known)
+
+45.7 heuristic expected number of solutions with n >= N: sum of 2^pi(n) / sqrt(n!)
+[PASS] log10 of the expected count: N = 8 -> -0.9, N = 15 -> -4.1, N = 21 -> -7.3, N = 30 -> -13.0
+[PASS] at N = 10^9 the first term alone is 10^(-4.27e9) (pi(10^9) = 50847534)
+
+CERTIFIED: Supplement 45 (bounds)
+
+--- exit 0, 8.7 s ---
