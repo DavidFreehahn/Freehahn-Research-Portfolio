@@ -465,7 +465,7 @@ See the [Atlas README](./tools/atlas/README.md), the [quality-assurance summary]
 
 I build careful, verifiable tools and research, and I'm looking for the right place to put them to work.
 
-- **Career opportunities.** I'm interested in roles in AI tooling and evaluation, research engineering, data and verification work, and retail or loss-prevention analytics. I bring 15 years in corporate loss prevention and retail operations.
+- **Career opportunities.** Roles in AI tooling and evaluation, research engineering, and data and verification work: anywhere a result has to be checked before it is trusted.
 - **Schools and universities.** Guest talks, student projects and research mentoring, collaboration with faculty, and formal study.
 - **Professional collaboration.** Research partnerships, consulting, and licensing or piloting Atlas.
 
