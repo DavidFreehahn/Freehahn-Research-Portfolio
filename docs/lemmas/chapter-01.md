@@ -1,0 +1,371 @@
+**[Research record](../README.md) › [Lemmas](README.md) › Chapter 1 of 4** · [Chapter 2 →](chapter-02.md)
+
+---
+
+# Lemmas and identities
+
+**Perception Research Group.** Strict record of what the Freehahn Prime Explorer computes and proves. No metaphor. Status of each statement is marked Theorem, Proposition, Lemma, Identity, Census, or Open.
+
+Range of all factorial censuses unless stated otherwise: $`4 \le n \le 14`$. Arithmetic is exact (integers and BigInt). Class numbers of real quadratic fields are taken from OEIS A003649, not computed in-app.
+
+**Literature (Brocard–Ramanujan).** Known solutions $`(n,m)=(4,5),(5,11),(7,71)`$. No further $`n\le 10^{15}`$ (Berndt–Galway 2000 to $`10^9`$; Matson 2017 to $`10^{12}`$; Epstein–Glickman 2020 to $`10^{15}`$). Overholt 1993: abc $`\Rightarrow`$ finitely many. This document’s census is $`n\le 14`$ only. Citations: [Program, §6](#doc:briefing).
+
+**Audit (October 2026).** References of the form 43.x are to Master 12, Supplement 43, the line-by-line audit of §§1–7. Its corrections are marked in place below.
+
+---
+
+## 0. Notation
+
+- $`n! = S_n^2 K_n`$ with $`K_n`$ square-free and $`S_n \ge 1`$. Call $`S_n`$ the conductor and $`K_n`$ the kernel.
+- $`\mathbb{Z}[\sqrt{K_n}]`$ is an order in $`\mathbb{Q}(\sqrt{K_n})`$. $`\mathbb{Z}[\sqrt{n!}] = \mathbb{Z}[S_n\sqrt{K_n}]`$ is the suborder of conductor $`S_n`$.
+- $`\varepsilon_K = u + v\sqrt{K_n}`$ denotes a fundamental unit of $`\mathbb{Z}[\sqrt{K_n}]`$, i.e. a generator of the norm-$`\pm 1`$ solutions of $`x^2 - K_n y^2 = \pm 1`$ of least $`x>1`$. (If $`K_n \equiv 1 \pmod{4}`$, the maximal order may be strictly larger; the explorer uses $`\mathbb{Z}[\sqrt{K_n}]`$.)
+- $`\varepsilon_K^k = U_k + V_k \sqrt{K_n}`$. Then $`V_k=v\,L_k`$, where $`(L_k)`$ is the Lucas sequence with $`P=2u`$, $`Q=N(\varepsilon_K)`$. (Correction 43.8(5): Remark 7.4 used to call it $`U_k`$, the letter already used here for the rational part.)
+- Pell unit of a positive non-square $`D`$: the least convergent $`x/y`$ of $`\sqrt{D}`$ with $`x^2 - D y^2 = \pm 1`$.
+- $`\tau(2)`$: least positive $`k`$ with $`V_k`$ even.
+- $`\nu_2`$: 2-adic valuation. $`s_2(n)`$: sum of binary digits of $`n`$.
+- Brocard–Ramanujan: integer solutions of $`n! + 1 = m^2`$. Known solutions $`(n,m) = (4,5),\ (5,11),\ (7,71)`$.
+
+---
+
+## 1. Kernel decomposition
+
+**Identity 1.1.** For $`n \ge 1`$, writing $`n! = \prod_p p^{e_p}`$,
+
+```math
+S_n = \prod_p p^{\lfloor e_p/2 \rfloor},\qquad
+K_n = \prod_{e_p\ \mathrm{odd}} p.
+```
+
+Census:
+
+| n | $`S_n`$ | $`K_n`$ | $`n!`$ |
+|--:|--:|--:|--:|
+| 4 | 2 | 6 | 24 |
+| 5 | 2 | 30 | 120 |
+| 6 | 12 | 5 | 720 |
+| 7 | 12 | 35 | 5040 |
+| 8 | 24 | 70 | 40320 |
+| 9 | 72 | 70 | 362880 |
+| 10 | 720 | 7 | 3628800 |
+| 11 | 720 | 77 | 39916800 |
+| 12 | 1440 | 231 | 479001600 |
+| 13 | 1440 | 3003 | 6227020800 |
+| 14 | 10080 | 858 | 87178291200 |
+
+**Identity 1.2 (Legendre / de Polignac).** For a prime $`p`$,
+
+```math
+\nu_p(n!)=\sum_{k\ge 1}\Bigl\lfloor\frac{n}{p^k}\Bigr\rfloor=\frac{n-s_p(n)}{p-1},
+```
+
+where $`s_p(n)`$ is the sum of the base-$`p`$ digits of $`n`$. In particular $`\nu_2(n!)=n-s_2(n)`$, and $`\nu_2(S_n)=\lfloor\nu_2(n!)/2\rfloor`$. Verified for $`4\le n\le 19`$ at $`p=2`$, and for all $`p\le n`$ at $`n=7,10,12,13,16`$.
+
+A prime $`p\le n`$ divides $`K_n`$ if and only if $`\nu_p(n!)`$ is odd (Proposition 1.8). Hence the kernel step is Legendre parity, not a separate mechanism.
+
+Instances: $`\nu_*(7!)=(4,2,1,1)`$ for $`p=2,3,5,7`$, so $`7!=2^4\cdot3^2\cdot5\cdot7=5040`$. $`\nu_3(13!)=5`$ (odd), $`\nu_2(13!)=10`$ (even), so $`3\mid K_{13}`$ and $`2\nmid K_{13}`$. Trailing zeros of $`n!`$ in base $`10`$ equal $`\nu_5(n!)=\min(\nu_2,\nu_5)`$. The exponent $`\lambda(n!)`$ jumps at $`n=8`$ because $`\nu_2(8!)=7\ge 5`$, so $`\lambda(2^7)=32`$ enters the lcm (Computation 9.1.2).
+
+**Proposition 1.7 (kernel step).** Write $`n! = S_n^2 K_n`$ with $`K_n`$ square-free. For the next integer, write $`n+1 = u^2 v`$ with $`v`$ square-free, and set $`g=\gcd(K_n,v)`$. Then
+
+```math
+S_{n+1} = S_n\cdot u\cdot g,\qquad
+K_{n+1} = \frac{K_n}{g}\cdot\frac{v}{g}.
+```
+
+Primes in $`v`$ that already sit in $`K_n`$ complete to squares and move into $`S`$. Primes in $`v`$ that do not sit in $`K_n`$ adjoin to the square-free pool. Verified for $`4\le n\le 14`$.
+
+*Proof* (43.1). $`(n+1)!=(S_nu)^2K_nv=(S_nug)^2\,(K_n/g)(v/g)`$. The factors $`K_n/g`$ and $`v/g`$ are square-free and coprime: a prime dividing both divides $`g`$, so its square would divide $`K_n`$. □
+
+**Identity 1.3.** Instances of 1.7:
+
+- $`9\to10`$: $`10=2\cdot5`$, $`K_9=70=2\cdot5\cdot7`$, $`g=10`$, so $`S_{10}=72\cdot10=720`$ and $`K_{10}=7`$. Also $`10!=7\cdot(6!)^2`$.
+- $`11\to12`$: $`12=2^2\cdot3`$, $`u=2`$, $`v=3`$, $`g=1`$, so $`S_{12}=720\cdot2=1440`$ and $`K_{12}=7\cdot11\cdot3=231`$.
+- $`12\to13`$: $`13`$ prime, $`g=1`$, so $`S_{13}=1440`$ and $`K_{13}=231\cdot13=3003=3\cdot7\cdot11\cdot13=3\cdot1001`$.
+
+Thus $`1001=7\cdot11\cdot13`$ is the product of the three primes remaining to the first power in $`13!`$, not a base-$`10`$ pattern. The leftover $`3`$ is the square-free part of $`12`$. Also $`6!\cdot1001=7!\cdot11\cdot13=720720`$.
+
+**Proposition 1.8 (square-free part of $`n!`$).** $`K_n`$ is the square-free part of $`n!`$, OEIS [A055204](https://oeis.org/A055204): $`K_n = \mathrm{core}(n!) = n!/S_n^2`$. It is not the radical $`\mathrm{rad}(n!)`$, which is the primorial of primes $`\le n`$ ([A007947](https://oeis.org/A007947)$`(n!)`$, [A034386](https://oeis.org/A034386)). A prime $`p\le n`$ divides $`K_n`$ if and only if $`\nu_p(n!)`$ is odd.
+
+Primes in $`(n/2,n]`$ have $`\nu_p=1`$, so they always divide $`K_n`$. Their product is [A055773](https://oeis.org/A055773). Write $`K_n = F_n\cdot L_n`$ with $`F_n=`$ A055773$`(n)`$ and leftover $`L_n=K_n/F_n`$ (the small primes with odd valuation). At $`n=13`$: $`F_{13}=7\cdot11\cdot13=1001`$, $`L_{13}=3`$.
+
+By 1.7, $`K_{m^2}=K_{m^2-1}`$ (the step $`m^2=u^2\cdot 1`$ does not change $`K`$). Direct: $`K_8=K_9=70`$, $`K_{15}=K_{16}=1430`$, $`K_{24}=K_{25}`$.
+
+Asymptotic: $`\log K_n \sim n\log 2`$ (Greathouse on A055204; Broughan, *Integers* 2 (2002), A.10). The Chebyshev expansion $`\log K_n \approx \sum_{k\ge 1}(-1)^{k+1}\theta(n/k)`$ (Jagy) is exact on the primes $`p>\sqrt n`$ (smaller primes have $`\nu_p(n!)\ne\lfloor n/p\rfloor`$). Its leading term is $`\theta(n)-\theta(n/2)\sim n/2`$, and the alternating series sums toward $`n\log 2`$. (Correction 43.8(4): the leading term was given as $`(n/2)\log 2`$.)
+
+**Identity 1.4.** Twin-admissible residues modulo $`5040`$ number $`360=8\cdot 3\cdot 3\cdot 5`$ (master, product formula). Integer multiples, not a rotation group:
+
+```math
+720 = 2\cdot 360 = 6! = S_{10},\qquad
+1440 = 4\cdot 360 = S_{12},\qquad
+180 = 360/2.
+```
+
+$`180`$ is also $`\mathrm{period}(\sqrt{13!})`$ and $`180\mid 5040`$ ($`5040=180\cdot 28`$). $`1440\nmid 5040`$. Writing $`720^\circ`$ or $`1440^\circ`$ as skateboard turns uses a circle of $`360`$ degrees; the $`360`$ in the master is a residue count. There is no substitution $`S_n \mapsto e^{2\pi i S_n/360}`$ that enters the Pell equation.
+
+**Identity 1.5.** $`72=S_9=8\cdot 9`$. The covering $`72\times 70=5040`$. Hex torus $`1008=5040/5=T(24,12)=14\cdot 72`$. Then $`1008+72=15\cdot 72=1080`$. Factorizations: $`1008=2^4\cdot 3^2\cdot 7`$, $`1080=2^3\cdot 3^3\cdot 5`$. $`\gcd(1080,5040)=360`$, and $`1080\nmid 5040`$. Replacing $`1008`$ by $`1080`$ leaves $`\mathbb{Z}/5040\mathbb{Z}`$. Digit permutation $`1008\leftrightarrow 1080`$ is base $`10`$.
+
+**Identity 1.9 (radians).** Interpreting an integer $`k`$ as degrees gives $`\theta=k\pi/180`$. Then $`e^{i\theta}=1`$ for $`k\in\{360,720,1440,1080\}`$ and $`e^{i\pi}=-1`$ for $`k=180`$. The only cyclotomic hit in this list is $`72^\circ=2\pi/5`$, landing in $`\mathbb{Q}(\zeta_5)=\mathbb{Q}(\sqrt{5})`$, which is already $`K_6=5`$. $`1008^\circ`$ reduces to the same field because $`1008=14\cdot 72`$. Multiplying a conductor by $`\pi/180`$ adjoins a transcendental and does not enter $`x^2-n!\,y^2=1`$. The map $`k\mapsto e^{ik\pi/180}`$ factors through $`\mathbb{Z}/360\mathbb{Z}`$ and sends every multiple of $`360`$ to $`1`$, so it cannot distinguish $`S_{10}=720`$ from $`0`$.
+
+**Remark 1.6.** See Proposition 1.8. $`K_n`$ is $`n`$-smooth and unbounded: $`\log K_n\sim n\log 2`$.
+
+---
+
+## 2. Continued fractions and Pell units
+
+Let $`D > 0`$ be non-square, $`a_0=\lfloor\sqrt{D}\rfloor`$, $`\delta=D-a_0^2`$. Then $`1\le\delta\le 2a_0`$. Write $`\sqrt{D}=[a_0;\overline{a_1,\ldots,a_\ell}]`$. The last partial quotient is always $`a_\ell=2a_0`$. The convergent $`p_{\ell-1}/q_{\ell-1}`$ (indexing $`p_{-2}=0,p_{-1}=1`$) satisfies $`p^2-D q^2=(-1)^\ell`$; if $`\ell`$ is even this is $`+1`$, if odd the $`+1`$ solution is at $`2\ell-1`$.
+
+**Proposition 2.0 (period 2).** $`\mathrm{period}(\sqrt{D})=2`$ if and only if $`\delta\ge 2`$ and $`\delta\mid 2a_0`$. (If $`\delta=1`$, that is $`D=a_0^2+1`$, then $`\sqrt{D}=[a_0;\overline{2a_0}]`$ has period $`1`$; Correction 22.2.) In that case
+```math
+\sqrt{D}=\bigl[a_0;\overline{2a_0/\delta,\ 2a_0}\bigr].
+```
+In particular $`\delta=2a_0`$ if and only if $`D=a_0(a_0+2)`$ if and only if $`D+1=(a_0+1)^2`$ if and only if the repeating block is $`\overline{1,\ 2a_0}`$.
+
+*Proof.* The first complete quotient has $`d_1=\delta`$ and $`a_1=\lfloor 2a_0/\delta\rfloor`$. If $`\delta\mid 2a_0`$ and $`\delta\ge 2`$, set $`t=2a_0/\delta\le a_0<2a_0`$. Then $`a_1=t`$, the next state is $`m=a_0`$, $`d=1`$, $`a=2a_0`$, and the following state returns to $`(a_0,\delta,t)`$. Conversely, period 2 forces the palindromic last term $`2a_0`$ at $`d=1`$, which is exactly $`\delta\mid 2a_0`$; and $`a_1\neq 2a_0`$ forces $`\delta\ge 2`$. □
+
+Counterexamples to “period 2 $`\Rightarrow`$ $`D=a_0(a_0+2)`$”: $`\sqrt{39}=[6;\overline{4,12}]`$ ($`\delta=3\mid 12`$); $`\sqrt{6}=[2;\overline{2,4}]`$ ($`3!=6`$, $`\delta=2\mid 4`$).
+
+**Proposition 2.0.1 (classical, $`\sqrt{D}`$).** Let $`D>0`$ not a square, $`a_0=\lfloor\sqrt{D}\rfloor`$, $`\ell=\mathrm{period}(\sqrt{D})`$. Then:
+
+1. (Lagrange.) The CF is eventually periodic; quadratic irrationals are exactly the eventually periodic CFs.
+2. (Galois.) $`a_0+\sqrt{D}`$ is reduced ($`-1<\overline{a_0+\sqrt{D}}<0`$) and purely periodic. Hence $`\sqrt{D}=[a_0;\overline{a_1,\ldots,a_{\ell-1},2a_0}]`$ with a preperiod of length 1.
+3. (Palindrome.) $`(a_1,\ldots,a_{\ell-1})`$ is a palindrome, and $`a_\ell=2a_0`$. Intermediate partial quotients satisfy $`a_i\le a_0`$.
+4. (Pell via the period.) The convergent $`p_{\ell-1}/q_{\ell-1}`$ solves $`x^2-Dy^2=(-1)^\ell`$. If $`\ell`$ is odd this is the negative Pell unit; the $`+1`$ unit is then $`p_{2\ell-1}/q_{2\ell-1}`$ (Correction 43.8(2): this said "at $`2\ell`$"). If $`\ell`$ is even, $`x^2-Dy^2=-1`$ has no solution, and $`p_{\ell-1}/q_{\ell-1}`$ is the $`+1`$ unit.
+5. Complete quotients are $`(\sqrt{D}+P_i)/Q_i`$ with $`Q_i\mid(D-P_i^2)`$ and $`0<Q_i\le 2a_0`$. The term $`2a_0`$ occurs exactly when $`Q_i=1`$ and $`P_i=a_0`$.
+
+These are standard (e.g. Waldschmidt, *Diophantine approximation on linear algebraic groups*, course notes; Rockett–Szűsz). They are the engine of Theorem 2.1 and Census 2.2, not a new test.
+
+**Proposition 2.0.2.** For every $`n\ge 4`$, $`\mathrm{period}(\sqrt{n!})`$ is even, and $`x^2-n!\,y^2=-1`$ has no integer solution.
+
+*Proof.* If $`y`$ is even then $`x^2\equiv-1\pmod 4`$, impossible. If $`y`$ is odd and $`n\ge 4`$ then $`n!\equiv 0\pmod 4`$, so $`x^2\equiv-1\pmod 4`$, again impossible. Thus there is no negative Pell unit. Proposition 2.0.1(4) forces $`\ell`$ even. □
+
+(The same obstruction is $`n!\equiv 0\pmod 8`$ for $`n\ge 6`$, still only $`-1\pmod 4`$ is needed.) At $`n=2`$, period 1 is odd and $`1^2-2\cdot 1^2=-1`$. At $`n=3`$, period 2 is even; $`x^2-6y^2=-1`$ fails separately mod 8.
+
+**Identity 2.0.3.** $`\sqrt{D}=[a_0;\overline{1,2a_0}]`$ if and only if $`D=(a_0+1)^2-1`$. Equivalently, the Brocard-form CF is exactly the CF of $`\sqrt{m^2-1}`$. In particular $`\sqrt{35}=[5;\overline{1,10}]`$ and $`\sqrt{5040}=[70;\overline{1,140}]`$ are the same *shape* because $`35=6^2-1`$ and $`5040=71^2-1`$, which is Correction 2.1.2.
+
+**Theorem 2.1.** The following are equivalent for $`n \ge 2`$ (Correction 43.8(1): at $`n=1`$, $`1!=1`$ is a square, so (2) and (3) are undefined):
+
+1. $`n! + 1 = m^2`$ for some integer $`m > 1`$.
+2. $`\sqrt{n!} = [a_0;\overline{1,\ 2a_0}]`$ with $`m = a_0+1`$.
+3. The $`+1`$ Pell unit of $`\mathbb{Z}[\sqrt{n!}]`$ has $`y=1`$.
+
+Bare period length 2 is **not** in the list.
+
+*Proof.* (1)$`\Rightarrow`$(3): $`m^2-n!\cdot 1^2=1`$. Any smaller positive $`y`$ is impossible, so $`(m,1)`$ is the $`+1`$ unit. (3)$`\Rightarrow`$(1): immediate. (1)$`\Rightarrow`$(2): $`m-1<\sqrt{n!}<m`$, so $`a_0=m-1`$ and $`\delta=n!-a_0^2=2a_0`$. Proposition 2.0 gives the block $`\overline{1,2a_0}`$. (2)$`\Rightarrow`$(1): $`p_1/q_1=(a_0+1)/1`$ and $`p_1^2-n!=1`$. □
+
+**Correction 2.1.1.** An earlier wording of Theorem 2.1 listed $`\mathrm{period}(\sqrt{n!})=2`$ as a fourth equivalent. That is the case $`\delta\mid 2a_0`$ of Proposition 2.0, strictly weaker than $`\delta=2a_0`$. Factorial instance: $`n=3`$, period 2, $`3!+1=7`$ not square. The code path `isPeriodTwoBrocardForm` already required the block $`\overline{1,2a_0}`$; the theorem statement did not.
+
+On $`4\le n\le 20`$, period 2 occurs only at the three Brocard rows (those have $`\delta=2a_0`$). That is a census, not a proof that $`n!`$ never again hits $`\delta\mid 2a_0`$ with $`\delta\neq 2a_0`$.
+
+**Census 2.2.** Period of $`\sqrt{n!}`$:
+
+| n | $`a_0`$ | period | Pell $`(x,y)`$ | Brocard |
+|--:|--:|--:|---|:--:|
+| 4 | 4 | 2 | (5, 1) | yes |
+| 5 | 10 | 2 | (11, 1) | yes |
+| 6 | 26 | 4 | (161, 6) | no |
+| 7 | 70 | 2 | (71, 1) | yes |
+| 8 | 200 | 16 | (31752504001, 158131255) | no |
+| 9 | 602 | 48 | 30-digit $`y`$ | no |
+| 10 | 1904 | 8 | (8193151, 4301) | no |
+| 11 | 6317 | 4 | (246401, 39) | no |
+| 12 | 21886 | 56 | 48-digit $`y`$ | no |
+| 13 | 78911 | 180 | 127-digit $`y`$ | no |
+| 14 | 295259 | 44 | $`y = 1.0106\times 10^{32}`$ | no |
+
+Period is not monotone.
+
+**Computation 2.7 (three continued fractions attached to $`n!`$).** They are not the same object.
+
+1. $`\mathrm{period}(\sqrt{n!})`$ is OEIS A064025 (Labos 2001): $`n=2,3,\ldots`$ gives $`1,2,2,2,4,2,16,48,8,4,56,180,44,156,300,7936,\ldots`$. Census 2.2 is the slice $`n=4..14`$. The last partial quotient is always $`2a_0`$ (palindrome theorem for $`\sqrt{D}`$); OEIS A218088 is therefore $`2\lfloor\sqrt{n!}\rfloor`$, not an independent sequence. The first partial quotient is $`a_1=\lfloor 2a_0/\delta\rfloor`$ with $`\delta=n!-a_0^2`$. Brocard is $`\delta=2a_0`$, equivalently $`a_1=1`$ and period 2 (Proposition 2.0). At $`n=3`$, $`\delta=2`$, $`a_1=2`$, period 2, not Brocard.
+
+2. $`\mathrm{period}(\sqrt{n!+1})`$ is A078145, and $`\mathrm{period}(\sqrt{n!-1})`$ is A078146. At a Brocard $`n`$, $`n!+1`$ is square, so A078145 vanishes (period 0). Dual of Theorem 2.1(1): Brocard iff A078145$`(n)=0`$. At $`n=3`$, A078145$`(3)=4`$ ($`\sqrt7=[2;\overline{1,1,1,4}]`$).
+
+3. Stieltjes’ continued fraction for $`\log\Gamma(z)`$ (and Luschny’s variants) approximates $`n!`$. It is a Padé/QD expansion of the Stirling series, not a CF of the quadratic irrational $`\sqrt{n!}`$, and it does not enter the Pell equation.
+
+The field of $`\sqrt{n!}`$ is $`\mathbb{Q}(\sqrt{K_n})`$, but the CF of $`\sqrt{n!}=S_n\sqrt{K_n}`$ is not in general the CF of $`\sqrt{K_n}`$. The pair that shows it is $`\mathrm{period}(\sqrt{231})=2`$, $`\mathrm{period}(\sqrt{12!})=56`$. Also $`\mathrm{period}(\sqrt7)=4`$, $`\mathrm{period}(\sqrt{10!})=8`$; $`\mathrm{period}(\sqrt5)=1`$, $`\mathrm{period}(\sqrt{6!})=4`$.
+
+**Correction 2.1.2.** $`\mathrm{period}(\sqrt{35})=2`$, not 4. $`\sqrt{35}=[5;\overline{1,10}]`$, the same period-2 Brocard form as $`\sqrt{5040}=[70;\overline{1,140}]`$, because $`6^2-35\cdot 1^2=1`$. At $`n=7`$ the field and order CFs *coincide*. The field/order distinction there is the unit identity $`71+\sqrt{5040}=(6+\sqrt{35})^2`$, not the period. The $`\sqrt{35}`$ vs $`\sqrt{5040}`$ period pair is withdrawn.
+
+Euler’s expansion $`e=[2;\overline{1,2k,1}]`$ uses even integers $`2k`$, not $`n!`$.
+
+The ratio $`\delta/(2a_0)`$ on $`2\le n\le 20`$ is 1 exactly at the three Brocard rows and at no other. The upward gap $`(a_0+1)^2-n!`$ is 1 at those rows, 9 at $`n=6`$, 81 at $`n=8`$, and then grows. That gap is $`2a_0+1-\delta`$.
+
+**Computation 2.8 ($`n=21=F_8`$).** Not Brocard ($`\mathrm{issquare}(21!+1)=\mathrm{false}`$; already inside the $`10^{15}`$ search). Independent of the 13-million period:
+
+```math
+21!=51090942171709440000,\quad a_0=7147792818,\quad \delta=2657058876,\quad \delta\nmid 2a_0,\quad a_1=5.
+```
+
+Kernel (Legendre): $`K_{21}=969969=3\cdot7\cdot11\cdot13\cdot17\cdot19`$, leftover $`21=3\cdot7`$, forced $`11\cdot13\cdot17\cdot19=46189`$, $`S_{21}=7257600=2^9\cdot3^4\cdot5^2\cdot7=7!\,S_{13}`$. Period of $`\sqrt{K_{21}}`$ is 36. Field unit $`N=+1`$, $`v`$ 17 digits. Conductor $`k=\mathrm{lcm}(128,81,10,7)=362880=9!`$ (verified $`V_k\equiv 0\pmod{S_{21}}`$; no proper listed divisor works). Adic 2-index $`128`$. Then $`k>n+1=22`$ and $`k>30`$, so Proposition 7.1 applies: this row is automatic Zsigmondy, not Type C undershoot. Period of $`\sqrt{21!}`$ is A064025$`(21)=13469268`$ (not recomputed). Pell $`y`$ of $`21!`$ was not computed. $`n=21`$ is not a Fibonacci copy of $`n=13`$.
+
+**Computation 2.4.** At $`n=13`$, $`a_0=\lfloor\sqrt{13!}\rfloor=78911=7\cdot 11273`$, period $`180`$, and $`|y|`$ has $`127`$ decimal digits ($`\log_{10} y \approx 126.263`$). $`127 \nmid y`$ and $`127 \nmid x`$. Digit length is a base-$`10`$ function of $`y`$. Separately, $`71 \mid y`$ with valuation $`1`$, and $`x\equiv 1\pmod{71}`$. Also $`x\equiv 1\pmod{1440}`$ with $`1440=S_{13}`$, and the leftover of $`Y`$ after primes $`\le 13`$ equals $`y`$ (no prime $`\le 13`$ divides $`y`$). The congruence $`71\mid y`$ occurs at no other $`n`$ in $`4\le n\le 14`$.
+
+**Computation 2.9 ($`71\mid y`$ past $`n=14`$; $`n=21`$).** Pell unit of $`\mathbb{Z}[\sqrt{n!}]`$ at the convergent $`p_{\ell-1}`$ (even period). $`71>n`$ on this range, so $`71\mid y\Leftrightarrow x\equiv\pm 1\pmod{71}`$ (Prop 2.5).
+
+| n | period | $`71\mid y`$ | $`x\bmod 71`$ | $`127\mid y`$ | $`x\bmod 127`$ |
+|--:|--:|:--:|--:|:--:|--:|
+| 13 | 180 | yes | $`1`$ | no | 63 |
+| 14 | 44 | no | 26 | no | 119 |
+| 15 | 156 | no | 26 | no | 8 |
+| 16 | 300 | no | 2 | no | 0 |
+| 17 | 7936 | yes | $`1`$ | yes | $`-1`$ |
+| 18 | 10388 | yes | $`1`$ | yes | $`1`$ |
+| 19 | 11516 | yes | $`1`$ | no | 21 |
+| 20 | 9104 | yes | $`1`$ | no | 33 |
+| 21 | 13469268 | yes | $`1`$ | yes | $`1`$ |
+| 22 | 2684084 | yes | $`1`$ | yes | $`1`$ |
+| 23 | 2418800 | yes | $`1`$ | yes | $`1`$ |
+
+On every yes-row for 71, also $`x\equiv 1\pmod{71^2}`$ (checked mod 5041). At $`n=21`$, $`v_{71}(y)=1`$. So $`71\mid y`$ is not a Fibonacci marker and not unique to $`n=13`$; it is the first occurrence, then a gap $`n=14,15,16`$, then all of $`17\le n\le 23`$. $`127\mid y`$ is irregular (off at 19, 20). Neither is computed for $`n\ge 24`$ here (A064025 periods jump).
+
+Kernel at $`n=21`$: rank of 71 in $`V_k(\varepsilon_K)`$ is 35, of 127 is 63; both divide $`k=362880`$, so $`71\mid Y`$ and $`127\mid Y`$. Rank 35 is not the Pell period 180 of $`n=13`$.
+
+The $`k>n+1`$ column at $`n=21`$ is 2-adic: $`\tau(2)=1`$, $`\nu_2(S_{21})=9`$, adic index 128 already exceeds $`22`$; conductor $`\mathrm{lcm}(128,81,10,7)=362880`$. Same clause as $`n=13`$ (adic $`16>14`$, cond $`48`$), larger because $`\nu_2(S)`$ grew.
+
+**Computation 2.10 ($`n=17`$, emirp of 71 tagged base 10).** Digit reversal $`17\leftrightarrow 71`$ is a base-$`10`$ relation. It is not used below. The row is computed because Computation 2.9 first hits $`71\mid y`$ at $`n=13`$, gaps $`14`$–$`16`$, then $`n=17`$.
+
+```math
+17!=355687428096000,\quad a_0=18859677,\quad \delta=11551671,\quad \delta\nmid 2a_0,\quad a_1=3.
+```
+Period of $`\sqrt{17!}`$ is $`7936`$ (A064025; last term $`2a_0=37719354`$). Not Brocard.
+
+Kernel: $`\nu_2(17!)=15`$ odd, so $`2\mid K_{17}`$.
+```math
+K_{17}=24310=2\cdot5\cdot11\cdot13\cdot17,\quad
+\text{leftover }=10,\quad
+\text{forced }=11\cdot13\cdot17=2431,
+```
+```math
+S_{17}=120960=2^7\cdot 3^3\cdot 5\cdot 7=84\cdot 1440.
+```
+Field: $`\sqrt{K_{17}}=[155;\overline{1,10,1,310}]`$, period 4, unit $`1871+12\sqrt{24310}`$ ($`N=+1`$, $`v=12=S_7`$).
+
+Conductor: valuation ranks $`2^{7}\mapsto 32`$, $`3^{3}\mapsto 9`$, $`5\mapsto 5`$, $`7\mapsto 4`$,
+```math
+k=\mathrm{lcm}(32,9,5,4)=1440=S_{13}.
+```
+Verified $`V_{1440}\equiv 0\pmod{S_{17}}`$, and $`k=720`$ fails. Then $`k=1440>18=n+1`$, so Proposition 7.1 applies (same clause as $`n=13`$ and $`n=21`$, not Type C). Adic 2-index $`32>18`$ already.
+
+Pell of $`\mathbb{Z}[\sqrt{17!}]`$: $`71\mid y`$ with $`x\equiv 1\pmod{71}`$ and $`x\equiv 1\pmod{71^2}`$; $`127\mid y`$ with $`x\equiv -1\pmod{127}`$ (Computation 2.9). Kernel ranks: $`71\mapsto 36\mid 1440`$, $`127\mapsto 32\mid 1440`$, so both divide $`Y`$. Rank of 17 is 17, which does not divide $`1440`$, so $`17\nmid Y`$ (17 already sits in $`K`$).
+
+Primes $`p\le 5000`$ dividing $`Y`$ and not dividing $`S_{17}`$ include $`19,23,29,31,37,43,47,59,71,73,79,89,101,107,127,\ldots,1871,\ldots`$. Automatic extra primes, as required by $`k>n+1`$.
+
+$`\mathrm{ord}_{71}(17)=10`$, $`71\equiv 3\pmod{17}`$. Neither is an emirp identity in $`\mathbb{Z}`$. The content of the row is $`k=1440=S_{13}`$ and $`v=12=S_7`$, both kernel constants from smaller $`n`$, not a digit reversal.
+
+**Proposition 2.5.** Let $`x^2 - n!\, y^2 = 1`$ with $`y>0`$, and let $`p`$ be an odd prime. Then $`\gcd(x-1,x+1)\mid 2`$. Hence:
+
+1. If $`p > n`$, then $`p\nmid n!`$, so $`p\mid y`$ if and only if $`x\equiv \pm 1\pmod p`$.
+2. If $`x\equiv 1\pmod p`$ and $`p>n`$, then $`v_p(x+1)=0`$ and $`v_p(x-1)=2v_p(y)\ge 2`$, so $`x\equiv 1\pmod{p^2}`$.
+3. If $`x\equiv -1\pmod p`$ and $`p>n`$, then $`x\equiv -1\pmod{p^2}`$.
+
+*Proof.* $`(x-1)(x+1)=n!\, y^2`$. For odd $`p`$, $`p`$ cannot divide both $`x-1`$ and $`x+1`$. If $`p>n`$ then $`p\nmid n!`$, so the full even valuation of $`p`$ on the right sits on $`y^2`$ and therefore on exactly one of $`x\pm 1`$. □
+
+At $`n=13`$, $`71>13`$, so $`71\mid y`$ is equivalent to $`x\equiv \pm1\pmod{71}`$, and then to $`x\equiv \pm1\pmod{71^2}`$. Here the sign is $`+`$: $`x\equiv 1\pmod{71^2}`$ (valuation $`v_{71}(y)=1`$, $`v_{71}(x-1)=2`$). The reason is Proposition 43.7: the rank of 71 is 12, it divides the conductor index $`k=48`$, and $`48/12=4`$ is even. (Correction 43.8(3): this paragraph gave the equivalence with $`x\equiv1`$ alone; the sign $`-`$ occurs at $`n=17`$, $`p=127`$.)
+
+Census of Brocard $`m\in\{5,11,71\}`$ dividing later $`y`$, $`n\le 14`$: $`5\mid y`$ at $`n=8,9`$ (here $`5<n`$, so (1) does not apply); $`11\mid y`$ at $`n=10`$ with $`x\equiv -1\pmod{11}`$; $`71\mid y`$ at $`n=13`$ with $`x\equiv 1\pmod{71}`$. Three points, no closed pattern.
+
+**Identity 2.6.** $`71\equiv 3\pmod 4`$, so the circle $`u^2+v^2=1`$ over $`\mathbb{F}_{71}`$ has $`72`$ points. Reducing $`x^2-13!\,y^2=1`$ modulo $`71`$ uses $`7!\equiv -1\pmod{71}`$, hence $`x^2+(7y)^2\equiv 1\pmod{71}`$. The condition $`71\mid y`$ is the pair of points $`(\pm 1,0)`$ on that circle. Count $`72`$ is $`p+1`$, also equal to $`S_9`$ and to the width of the $`72\times 70`$ covering of $`5040`$. Equality of counts is not a map of units.
+
+**Identity 2.3.** The three Brocard units and their minimal polynomials:
+
+| n | m | $`\sqrt{n!}`$ | polynomial |
+|--:|--:|---|---|
+| 4 | 5 | $`[4;\overline{1,8}]`$ | $`x^2-10x+1`$ |
+| 5 | 11 | $`[10;\overline{1,20}]`$ | $`x^2-22x+1`$ |
+| 7 | 71 | $`[70;\overline{1,140}]`$ | $`x^2-142x+1`$ |
+
+---
+
+## 3. Field unit versus order unit
+
+**Proposition 3.1.** For every $`n\ge3`$, the $`+1`$ Pell unit $`X + Y\sqrt{n!}`$ of $`\mathbb{Z}[\sqrt{n!}]`$ equals $`\varepsilon_K^k`$, where $`k`$ is the least positive integer with $`S_n \mid V_k`$. Equivalently $`X = U_k`$ and $`Y S_n = V_k`$.
+
+*Proof:* Proposition 43.2 (units of an order). It fails at $`n=2`$, where $`1+\sqrt2`$ has norm $`-1`$. (Correction 43.3: this was recorded as a census only, "for each $`n`$ in the census", although Theorem 4.1 used it for every $`n`$.) Also verified on the census by matching $`(U_k, V_k)`$ against the independently computed Pell unit of $`n!`$.
+
+Census of $`k`$, $`\varepsilon_K`$, class number $`h(\mathbb{Q}(\sqrt{K_n}))`$ (OEIS A003649):
+
+| n | $`\varepsilon_K`$ | $`N(\varepsilon_K)`$ | k | $`h`$ |
+|--:|---|--:|--:|--:|
+| 4 | $`5+2\sqrt{6}`$ | +1 | 1 | 1 |
+| 5 | $`11+2\sqrt{30}`$ | +1 | 1 | 2 |
+| 6 | $`2+\sqrt{5}`$ | −1 | 4 | 1 |
+| 7 | $`6+\sqrt{35}`$ | +1 | 2 | 2 |
+| 8 | $`251+30\sqrt{70}`$ | +1 | 4 | 2 |
+| 9 | $`251+30\sqrt{70}`$ | +1 | 12 | 2 |
+| 10 | $`8+3\sqrt{7}`$ | +1 | 6 | 1 |
+| 11 | $`351+40\sqrt{77}`$ | +1 | 2 | 1 |
+| 12 | $`76+5\sqrt{231}`$ | +1 | 24 | — |
+| 13 | $`274+5\sqrt{3003}`$ | +1 | 48 | — |
+| 14 | $`703+24\sqrt{858}`$ | +1 | 12 | — |
+
+**Identity 3.2.** $`71 + \sqrt{5040} = (6+\sqrt{35})^2`$. Direct: $`(6+\sqrt{35})^2 = 36+12\sqrt{35}+35 = 71+12\sqrt{35}`$ and $`12\sqrt{35}=\sqrt{5040}`$.
+
+**Remark 3.3.** For $`n=6`$, the maximal-order unit of $`\mathbb{Q}(\sqrt{5})`$ is $`\varphi=(1+\sqrt{5})/2`$. The explorer uses the unit of $`\mathbb{Z}[\sqrt{5}]`$, namely $`2+\sqrt{5}=\varphi^3`$, norm $`-1`$. The exponent $`k=4`$ is measured against $`\mathbb{Z}[\sqrt{5}]`$, consistent with the order $`\mathbb{Z}[\sqrt{720}]`$.
+
+**Remark 3.4.** Class number does not detect Brocard: $`h(\mathbb{Q}(\sqrt{5}))=1`$ and $`6!`$ fails; $`h(\mathbb{Q}(\sqrt{35}))=2`$ and $`7!`$ hits; $`h(\mathbb{Q}(\sqrt{70}))=2`$ and both $`8!`$ and $`9!`$ fail. Dirichlet’s formula $`h\log\varepsilon = \sqrt{\Delta}\, L(1,\chi)/2`$ governs the *field* unit. $`8!`$ and $`9!`$ share $`\mathbb{Q}(\sqrt{70})`$; the field unit is constant while $`k`$ goes from 4 to 12.
+
+---
+
+## 4. The reduction $`V_k = S_n`$
+
+**Theorem 4.1.** For $`n\ge3`$, Brocard holds at $`n`$ if and only if $`V_k = S_n`$, where $`k`$ is the least integer with $`S_n \mid V_k`$.
+
+*Proof.* By Proposition 3.1 (proved for every $`n\ge3`$ in 43.2), $`V_k = Y S_n`$. Brocard is $`Y=1`$ (Theorem 2.1(3)). □ At $`n=2`$ the statement is false: $`V_1=1=S_2`$, but $`2!+1=3`$ is not a square (Correction 43.3).
+
+Write $`Y = V_k / S_n`$. If a prime $`p > n`$ divides $`Y`$, then $`p`$ divides $`V_k`$ and cannot divide $`S_n`$ ($`S_n`$ is $`n`$-smooth), so $`V_k \ne S_n`$.
+
+**Census 4.2.** After dividing every integer $`2,\ldots,n`$ out of $`Y`$, leftover $`R_n`$:
+
+| n | k | $`V_k = S_n`$? | $`Y`$ | $`R_n`$ | obstruction |
+|--:|--:|:--:|---|---|---|
+| 4 | 1 | yes | 1 | 1 | Brocard |
+| 5 | 1 | yes | 1 | 1 | Brocard |
+| 6 | 4 | no | 6 | 1 | $`Y>1`$, $`n`$-smooth |
+| 7 | 2 | yes | 1 | 1 | Brocard |
+| 8 | 4 | no | 158131255 | $`>1`$ | prime $`>8`$ in $`Y`$ |
+| 9 | 12 | no | 30-digit | $`>1`$ | prime $`>9`$ in $`Y`$ |
+| 10 | 6 | no | 4301 | $`>1`$ | 11, 17, 23 divide $`Y`$ |
+| 11 | 2 | no | 39 | 13 | $`13>11`$ |
+| 12 | 24 | no | 48-digit | $`>1`$ | prime $`>12`$ in $`Y`$ |
+| 13 | 48 | no | 127-digit | $`>1`$ | prime $`>13`$ in $`Y`$ |
+| 14 | 12 | no | 33-digit | $`>1`$ | prime $`>14`$ in $`Y`$ |
+
+**Corollary 4.3.** There is no Brocard solution for $`8 \le n \le 14`$.
+
+This is a finite verification, not a proof for all $`n \ge 8`$.
+
+---
+
+## 5. The case $`k=2`$
+
+Assume $`N(\varepsilon_K)=+1`$. Then $`V_2 = 2uv`$.
+
+**Lemma 5.1** (corrected, 43.4). The following are equivalent:
+
+1. $`k=2`$ and $`V_2 = S_n`$.
+2. $`2uv = S_n`$ and $`u^2 - K_n v^2 = 1`$.
+3. $`Z^2 + 2Z - n! = 0`$ for $`Z = 2 K_n v^2`$, with $`Z`$ a positive integer.
+4. $`n! + 1`$ is a perfect square, and $`k=2`$.
+
+Brocard alone does not imply (1)–(3): at $`n=4`$ and $`n=5`$, $`N(\varepsilon_K)=+1`$ and Brocard holds, but $`k=1`$. (Correction 43.4: item (4) used to read "$`n!+1`$ is a perfect square".)
+
+*Proof.* (1) $`\Rightarrow`$ (2) is the definition of $`V_2`$. (2) $`\Rightarrow`$ (1): $`S_n\mid V_2`$, so $`k\le2`$; if $`k=1`$, then $`S_n\mid v\mid 2uv=S_n`$, so $`v=S_n`$ and $`2u=1`$, which is impossible. From (2): $`u = S_n/(2v)`$ (so $`2v \mid S_n`$). Substitute into the Pell equation:
+
+```math
+\frac{S_n^2}{4v^2} - K_n v^2 = 1 \implies S_n^2 - 4 K_n v^4 = 4v^2.
+```
+
+Multiply by $`K_n`$: $`n! - 4(K_n v^2)^2 = 4 K_n v^2`$. Set $`Z = 2 K_n v^2`$. Then $`n! - Z^2 = 2Z`$, i.e. $`Z^2 + 2Z - n! = 0`$. Conversely, (3) gives $`S_n^2=4v^2(K_nv^2+1)=4u^2v^2`$, which is (2). Finally (1) $`\Leftrightarrow`$ (4) is Theorem 4.1 at $`k=2`$. □
+
+(The old proof ended "an integer $`Z`$ exists iff $`1+n!`$ is square; the converse retraces the same algebra". An integer exists, $`Z=m-1`$, but (3) asks for $`Z=2K_nv^2`$ with $`v`$ from $`\varepsilon_K`$, and at $`n=4,5`$ that fails.)
+
+**Corollary 5.2.** Lemma 5.1 does not eliminate the case $`k=2`$ for $`n \ge 8`$. It restates Theorem 4.1 when $`k=2`$; it does not identify the case $`k=2`$ with Brocard (43.4). Independently of Brocard one may still have $`k=2`$ and $`V_2 \ne S_n`$ ($`n=11`$).
+
+**Census 5.3.** $`k=2`$ occurs at $`n=7`$ ($`V_2=S_7=12`$) and at $`n=11`$ ($`V_2=28080 \ne 720 = S_{11}`$). No other $`k=2`$ in $`4\le n \le 14`$.
+
+**Identity 5.4.** For $`n=7`$: $`v=1`$, $`u=6`$, $`2uv=12=S_7`$.
+
+---
+
+---
+
+**[Research record](../README.md) › [Lemmas](README.md) › Chapter 1 of 4** · [Chapter 2 →](chapter-02.md)

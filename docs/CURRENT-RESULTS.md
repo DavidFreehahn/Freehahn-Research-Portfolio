@@ -2,7 +2,7 @@
 
 **Current definitions and results, 2 October 2026.** Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
-This is the baseline: what the framework says now, with the definitions in force. It carries no correction history. The working record behind it (proofs in full, every revision, the registry, the audits) is [RECORD-PART-2-BROCARD-AND-LATTICES.md](RECORD-PART-2-BROCARD-AND-LATTICES.md). References in brackets point there. Canonical residue lists live in code in [`scripts/framework_defs.py`](../scripts/framework_defs.py), which checks itself.
+This is the baseline: what the framework says now, with the definitions in force. It carries no correction history. The working record behind it (proofs in full, every revision, the registry, the audits) is [Part 2 of the record](part-2/README.md). References in brackets point there. Canonical residue lists live in code in [`scripts/framework_defs.py`](../scripts/framework_defs.py), which checks itself.
 
 Grades: **Theorem / Proposition / Lemma** (proved), **Identity** (integer equality), **Computation** (exact arithmetic on a stated range), **Prediction** (conditional on a named conjecture), **Logged** (coincidence of integers, no map), **Open**.
 
@@ -195,7 +195,7 @@ Part 1 (11 September 2026) graded $`20`$ of its $`159`$ registry entries as Theo
 
 **Status 8.11 (R13, the central dichotomy).** Part 1 states that "under the action of $`W(F_4)`$ on the reduced residue system" the 96 cells and the 96 edges are inequivalent $`W(F_4)`$-sets. There is no such action: $`W(F_4)`$ and $`(\mathbb Z/5040)^\times`$ are not isomorphic (Part 2 §20.2), and the 5 September status already lists the strong form as Refuted. What survives is a comparison of two separate actions: $`(\mathbb Z/5040)^\times`$ acts on itself with trivial stabilizers, and $`W(F_4)`$ acts on the $`96`$ edges of the 24-cell with stabilizers of order $`1152/96=12`$. Graded as an observation, not a theorem.
 
-The full statements and proofs of all 159 Part 1 entries are in [RECORD-PART-1-FOUNDATIONS.md](RECORD-PART-1-FOUNDATIONS.md) (rendered from [the TeX source](RECORD-PART-1-FOUNDATIONS.tex)).
+The full statements and proofs of all 159 Part 1 entries are in [Part 1 of the record](part-1/README.md) (rendered from [the TeX source](part-1/foundations.tex)).
 
 ---
 

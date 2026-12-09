@@ -13,9 +13,9 @@ on:
 permissions:                      # read-only token: a run can check the code, never change the repository
   contents: read
 
-concurrency:                      # a newer push cancels an older run still in progress
-  group: verify-${{ github.ref }}
-  cancel-in-progress: true
+concurrency:                      # on main every push gets its own run, to the end; on a pull request a newer push replaces an older run
+  group: verify-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   certify:

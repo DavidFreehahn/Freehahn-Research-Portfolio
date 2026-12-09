@@ -10,8 +10,8 @@ One record in two parts, with a summary to start from. Every statement is graded
 
 | Part | What it covers | Dates |
 |---|---|---|
-| [**Part 1: Foundations**](RECORD-PART-1-FOUNDATIONS.md) | The reduced residue system modulo $5040=7!$, its exceptional-group structure, the 5041 geometry, and the registry of 159 entries with statements and proofs ([TeX source](RECORD-PART-1-FOUNDATIONS.tex)) | to 11 September 2026 |
-| [**Part 2: Brocard, Pell and the lattices**](RECORD-PART-2-BROCARD-AND-LATTICES.md) | Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–61 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps), and the current status of all 159 registry entries (§R) | 18 September – 9 December 2026 |
+| [**Part 1: Foundations**](part-1/README.md) | The reduced residue system modulo $5040=7!$, its exceptional-group structure, the 5041 geometry, and the registry of 159 entries with statements and proofs ([TeX source](part-1/foundations.tex)) | to 11 September 2026 |
+| [**Part 2: Brocard, Pell and the lattices**](part-2/README.md) | Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–61 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps), and the current status of all 159 registry entries (§R) | 18 September – 9 December 2026 |
 
 **Earlier names.** Part 1 was called *Master Reference 11* and Part 2 *Master Supplement 12*. Inside the record, "Master 11" means Part 1 and "Master 12" means Part 2.
 
@@ -21,7 +21,7 @@ One record in two parts, with a summary to start from. Every statement is graded
 |---|---|
 | [Research program](PROGRAM.md) | Premise, the Brocard–Ramanujan literature, what is proved, reproducibility |
 | [Proofs: the Brocard–Pell dictionary](PROOFS-BROCARD-PELL.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1 and Proposition 2.5 in full, with the repaired statements |
-| [Lemmas](LEMMAS.md) | The lemma record for the $n!$ machine, with the Supplement 24 record table |
+| [Lemmas](lemmas/README.md) | The lemma record for the $n!$ machine, with the Supplement 24 record table |
 | [How GS was derived](GS-DERIVATION.md) | Companion to Supplement 25: the half-turn that gives the current GS, with full checks |
 | [Verification record](VERIFICATION.md) | All 42 workflow steps re-run outside CI on 9 December 2026, with each step's output |
 
@@ -38,7 +38,7 @@ From 1 October 2026, **GS** means the set of Definition 3.1 in Current results (
 
 ## Notation
 
-Every document writes its mathematics in forms GitHub renders: $`…`$ inline and `math` blocks for displays. New text written with `\( … \)` or `$…$` is converted by [`tools/github-math`](../tools/github-math/), and CI fails if a formula GitHub cannot render gets in.
+Every document writes its mathematics in forms GitHub renders: $`…`$ inline and `math` blocks for displays. GitHub draws at most about 1,500 formulas on one page, so the two parts and the lemmas are split into chapters of at most 800, each with a contents page. New text written with `\( … \)` or `$…$` is converted by [`tools/github-math`](../tools/github-math/), and CI fails if a formula GitHub cannot render gets in.
 
 ## Not in this repository
 

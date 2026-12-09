@@ -145,4 +145,4 @@ If a statement in a laboratory disagrees with a lemma, the lemma and the test fi
 
 React laboratory, Zustand store, Canvas 2D, no accounts, no database. Kernel: `src/lib/framework/`. Views: `src/components/explorer/`. Constants from the Freehahn master reference are wired in `catalog.ts` as integers, not as narrative.
 
-The master (`RECORD-PART-1-FOUNDATIONS.tex`) remains the $`\mathbb{Z}/5040\mathbb{Z}`$ archive. The lemma file is the $`n!`$ supplement from 2026-09-17/18. They are not merged: reduce-mod-$`5040`$ only sees $`n=7`$. Registry 157’s claim $`\lambda(720720)=5!`$ is corrected in lemmas Correction 9.1.3 ($`\lambda=60`$).
+The master (`part-1/foundations.tex`) remains the $`\mathbb{Z}/5040\mathbb{Z}`$ archive. The lemma file is the $`n!`$ supplement from 2026-09-17/18. They are not merged: reduce-mod-$`5040`$ only sees $`n=7`$. Registry 157’s claim $`\lambda(720720)=5!`$ is corrected in lemmas Correction 9.1.3 ($`\lambda=60`$).

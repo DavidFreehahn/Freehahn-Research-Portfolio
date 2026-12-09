@@ -2,7 +2,7 @@
 """archive_checks.py -- regenerates every numeric claim in Supplement 24.
 
 Standard library only. Exit 0 iff every check reproduces the value recorded in
-Supplement 24 of RECORD-PART-2-BROCARD-AND-LATTICES.md. Runtime: a few seconds (sieve to 10^7
+Supplement 24 of the research record (docs/part-2). Runtime: a few seconds (sieve to 10^7
 with --full, 10^6 by default).
 """
 import math, sys

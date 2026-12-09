@@ -50,7 +50,7 @@ check("   listed as not in this repository, yet present (remove from the list)",
 check("2. every program the workflow runs exists", sorted(in_ci - present), [])
 check("3. every Python program in scripts/ is run by the workflow", sorted(n for n in present if n.endswith('.py') and n not in in_ci), [])
 
-master = (ROOT / 'docs' / 'RECORD-PART-2-BROCARD-AND-LATTICES.md').read_text(encoding='utf-8')
+master = '\n'.join(f.read_text(encoding='utf-8') for f in sorted((ROOT / 'docs' / 'part-2').glob('chapter-*.md')))  # Part 2, in chapters
 sections = re.split(r'\n(?=## )', master)
 index, not_run = [], []
 for sec in sections:
@@ -91,7 +91,7 @@ check("5. withdrawn statements appear only where they are marked as corrected or
 #    (Markdown removes it first, so \{ \} lose their braces, \, prints a comma, \# is an error), and no \( \)
 #    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace, or $`...`$ and ```math blocks, which GitHub
 #    passes to MathJax untouched (tools/github-math converts to those). The research record in docs/ is checked too.
-pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md'] + sorted((ROOT / 'docs').glob('*.md')) + sorted(ROOT.glob('research/*/README.md'))
+pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md'] + sorted((ROOT / 'docs').rglob('*.md')) + sorted(ROOT.glob('research/*/README.md'))
 REFUSED = ('operatorname', 'rm', 'hbox')
 math_bad = []
 for p in pages:

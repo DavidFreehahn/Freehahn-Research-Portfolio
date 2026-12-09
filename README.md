@@ -216,11 +216,11 @@ Gross–Zagier's formula, implemented as a predictor (`scripts/gross_zagier.py`,
 
 ### 10. The foundations theorems (Part 1)
 
-Part 1 of the research record graded 20 registry entries as Theorems, 2 as Lemmas and 81 as Computational Results. Beyond those restated above, the theorems now restated and certified ([`scripts/master11_checks.py`](./scripts/master11_checks.py); baseline §8) are: the core-cell corner $2\cdot41+1=83=41+42$; the cell family $11,29,41$ from $2p+1=p+k$; the mod-5 obstruction (a first-kind Cunningham chain from $p>5$, $p\not\equiv4 \bmod 5$, has at most 3 terms); the unique fixed point $-1$ of $r\mapsto2r+1$; the twin-admissible product $A(5040)=8\cdot3\cdot3\cdot5=360$ and its multiplicativity; the period spectrum (orders mod $p$ are the divisors of $p-1$); the twin splitting law in $\mathbb{Z}[\omega]$ and $\mathbb{Z}[i]$; the 71-walk; **multiplication by 71 is the transpose** of the $71\times71$ Brocard grid $r=a+71b$ (so $\lbrace1,71,-1,-71\rbrace$ is a Klein four-group and $71^2\equiv1$ is the transpose being an involution); and the **fiber involution** $t_0=4159$, unique given the $-1$ criterion. The Central Dichotomy is kept as an observation, not a theorem (baseline 8.11). Every statement and proof of the 159 entries: [RECORD-PART-1-FOUNDATIONS.md](./docs/RECORD-PART-1-FOUNDATIONS.md); current status of each: [Part 2 §R](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md).
+Part 1 of the research record graded 20 registry entries as Theorems, 2 as Lemmas and 81 as Computational Results. Beyond those restated above, the theorems now restated and certified ([`scripts/master11_checks.py`](./scripts/master11_checks.py); baseline §8) are: the core-cell corner $2\cdot41+1=83=41+42$; the cell family $11,29,41$ from $2p+1=p+k$; the mod-5 obstruction (a first-kind Cunningham chain from $p>5$, $p\not\equiv4 \bmod 5$, has at most 3 terms); the unique fixed point $-1$ of $r\mapsto2r+1$; the twin-admissible product $A(5040)=8\cdot3\cdot3\cdot5=360$ and its multiplicativity; the period spectrum (orders mod $p$ are the divisors of $p-1$); the twin splitting law in $\mathbb{Z}[\omega]$ and $\mathbb{Z}[i]$; the 71-walk; **multiplication by 71 is the transpose** of the $71\times71$ Brocard grid $r=a+71b$ (so $\lbrace1,71,-1,-71\rbrace$ is a Klein four-group and $71^2\equiv1$ is the transpose being an involution); and the **fiber involution** $t_0=4159$, unique given the $-1$ criterion. The Central Dichotomy is kept as an observation, not a theorem (baseline 8.11). Every statement and proof of the 159 entries: [Part 1 of the record](docs/part-1/README.md); current status of each: [Part 2 §R](docs/part-2/README.md).
 
 ### The full record
 
-Everything above is a selection. The complete record is [the research record](./docs/README.md), in two parts; the sections of [Part 2](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md) are:
+Everything above is a selection. The complete record is [the research record](./docs/README.md), in two parts; the sections of [Part 2](docs/part-2/README.md) are:
 
 | Part | What is in it |
 |---|---|
@@ -341,7 +341,7 @@ Behind this sits **Supplement 27**: in $\mathbb{Z}[\alpha]$, $\alpha=\tfrac12(-1
 
 ## Latest results (12 October – 9 December 2026)
 
-Supplements 42–61 of [the research record, Part 2](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
+Supplements 42–61 of [the research record, Part 2](docs/part-2/README.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
 
 ### Base-free Kaprekar maps on prime factors (Supplements 60–61, 7–9 December)
 
@@ -645,11 +645,11 @@ In [`docs/`](./docs/): **one research record, in two parts**, with a summary to 
 | Document | What it is |
 |---|---|
 | [**Current results**](./docs/CURRENT-RESULTS.md) | **Start here.** The definitions in force and the results as of 2 October 2026, with no revision history; later results are in Part 2's supplements and on this page |
-| [**Research record, Part 1: Foundations**](./docs/RECORD-PART-1-FOUNDATIONS.md) | The residue system mod $5040=7!$ and the registry of 159 entries with statements and proofs, to 11 September 2026 ([TeX source](./docs/RECORD-PART-1-FOUNDATIONS.tex)) |
-| [**Research record, Part 2: Brocard, Pell and the lattices**](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md) | §§0–14, the PARI/GP appendix, Supplements 15–61 and the status of every registry entry, 18 September – 9 December 2026 |
+| [**Research record, Part 1: Foundations**](docs/part-1/README.md) | The residue system mod $5040=7!$ and the registry of 159 entries with statements and proofs, to 11 September 2026 ([TeX source](docs/part-1/foundations.tex)) |
+| [**Research record, Part 2: Brocard, Pell and the lattices**](docs/part-2/README.md) | §§0–14, the PARI/GP appendix, Supplements 15–61 and the status of every registry entry, 18 September – 9 December 2026 |
 | [Research program](./docs/PROGRAM.md) | Premise, the Brocard–Ramanujan literature, what is proved, reproducibility |
 | [Proofs: the Brocard–Pell dictionary](./docs/PROOFS-BROCARD-PELL.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1, Proposition 2.5 |
-| [Lemmas](./docs/LEMMAS.md) · [How GS was derived](./docs/GS-DERIVATION.md) | The lemma record for the $n!$ machine; the Supplement 25 companion |
+| [Lemmas](docs/lemmas/README.md) · [How GS was derived](./docs/GS-DERIVATION.md) | The lemma record for the $n!$ machine; the Supplement 25 companion |
 
 Part 1 was earlier called *Master Reference 11* and Part 2 *Master Supplement 12*; inside the record, "Master 11" and "Master 12" mean those parts. Every formula in these documents renders on GitHub.
 

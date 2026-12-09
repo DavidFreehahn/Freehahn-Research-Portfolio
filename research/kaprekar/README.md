@@ -6,7 +6,7 @@ $$
 f_W(n)=\mathrm{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr| .
 $$
 
-The graded statements are Supplements 60 and 61 of [Part 2](../../docs/RECORD-PART-2-BROCARD-AND-LATTICES.md). This folder holds the standalone master record, its data files, the figures of the landing page and the program that draws them.
+The graded statements are Supplements 60 and 61 of [Part 2](../../docs/part-2/README.md). This folder holds the standalone master record, its data files, the figures of the landing page and the program that draws them.
 
 ## Results
 
