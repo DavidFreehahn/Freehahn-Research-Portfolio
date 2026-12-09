@@ -1,6 +1,6 @@
 # Prime-Triggered Flip Engine
 
-One page (`index.html`) for the side project filed in Master 12, Supplements 58–59. Open it in any browser. It loads Tailwind CSS from its CDN and sends nothing else anywhere. The hosted copy is a private claude.ai artifact.
+One page (`index.html`) for the side project filed in Part 2, Supplements 58–59. Open it in any browser. It loads Tailwind CSS from its CDN and sends nothing else anywhere. The hosted copy is a private claude.ai artifact.
 
 | View | What it does |
 |---|---|

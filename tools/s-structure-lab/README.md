@@ -1,6 +1,6 @@
 # s-Structure Lab
 
-One self-contained page (`index.html`) for the octonion and lattice work of Master 12, Supplements 26–36. Open it in any browser: nothing is installed and nothing is sent anywhere. The hosted copy is a private claude.ai artifact.
+One self-contained page (`index.html`) for the octonion and lattice work of Part 2, Supplements 26–36. Open it in any browser: nothing is installed and nothing is sent anywhere. The hosted copy is a private claude.ai artifact.
 
 All arithmetic is exact: BigInt rationals for typed octonions, and integers for lattice work. The heavy jobs run in a Web Worker.
 
@@ -16,4 +16,4 @@ The two 24 × 24 Leech bases are the ones certified in `scripts/lab_observations
 
 **Sources** are in `src/`. Rebuild with `python3 tools/s-structure-lab/src/build.py`. Test the arithmetic with `node tools/s-structure-lab/src/test_core.js` (about 40 s). It reproduces 196560, 1008000 / 612864 / 0, and the 1026 operators of 28.4 (2 → no. 8, 1024 → no. 7).
 
-**Status of what it shows.** The page recomputes certified results. Anything new it reveals is a lab observation until a `scripts/` certificate is written and the result is entered in Master 12.
+**Status of what it shows.** The page recomputes certified results. Anything new it reveals is a lab observation until a `scripts/` certificate is written and the result is entered in Part 2.

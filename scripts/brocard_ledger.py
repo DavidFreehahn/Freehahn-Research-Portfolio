@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement 48 of FREEHAHN-MASTER-12: the ledger for Open 46.6.
+"""Supplement 48 of the research record (Part 2): the ledger for Open 46.6.
 
 The refined test (Computation 46.6) excludes the exponent j in {2, 3, 6} at n when the weighted mass
     A*_j(n) = sum of floor(nu_p(n!)/2) ln p over primes p <= n/2, p not dividing 2 K_n, p = (K_n/p) mod 2j

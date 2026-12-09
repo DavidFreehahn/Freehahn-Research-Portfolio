@@ -1,6 +1,6 @@
 # Brocard–Pell: independent cross-check
 
-`crosscheck_sympy.py` recomputes the numbers of Master 12, Supplement 43 with SymPy (1.14.0), using none of the
+`crosscheck_sympy.py` recomputes the numbers of Part 2, Supplement 43 with SymPy (1.14.0), using none of the
 routines of `scripts/brocard_audit.py`: square-free parts from `core`, periods from `continued_fraction_periodic`,
 Pell units from `diop_DN`, valuations from `multiplicity`, Legendre symbols from `jacobi_symbol`. It compares them
 with the values printed in the record and exits 0 iff all agree. CI runs it after the certificate.

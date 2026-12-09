@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement 47 of FREEHAHN-MASTER-12: the class groups behind Open 45.8.
+"""Supplement 47 of the research record (Part 2): the class groups behind Open 45.8.
 
 For each n, K_n is the square-free part of n! (n! = S_n^2 K_n).  This program computes, exactly
 and with the standard library only, the narrow class group data of the order Z[sqrt K_n]

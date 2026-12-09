@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you refer to this work, please cite it as below."
-title: "The Freehahn Framework, Master Supplement 12: factorial kernels, the Brocard–Pell dictionary, and the Carmichael exponent of 7!"
+title: "Brocard's problem, Pell units and the lattices of 7!: a research record"
 authors:
   - family-names: Freehahn
     given-names: David

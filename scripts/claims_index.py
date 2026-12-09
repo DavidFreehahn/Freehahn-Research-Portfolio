@@ -8,10 +8,10 @@ every change, text included. It reads the documents and the workflow and fails i
      "Not in this repository");
   2. a program the workflow runs does not exist;
   3. a program in scripts/ is not run by the workflow;
-  4. a supplement of Master 12 cites a program that the workflow does not run;
+  4. a supplement of Part 2 of the research record cites a program that the workflow does not run;
   5. a withdrawn statement (Supplements 42-43) appears on a line that does not mark it as corrected or quoted.
 
-It prints, for each supplement of Master 12, the programs it cites: a claim-to-certificate index. Standard library
+It prints, for each supplement of Part 2 of the research record, the programs it cites: a claim-to-certificate index. Standard library
 only, under a second. Exit 0 iff every check passes.
 """
 import pathlib
@@ -50,7 +50,7 @@ check("   listed as not in this repository, yet present (remove from the list)",
 check("2. every program the workflow runs exists", sorted(in_ci - present), [])
 check("3. every Python program in scripts/ is run by the workflow", sorted(n for n in present if n.endswith('.py') and n not in in_ci), [])
 
-master = (ROOT / 'docs' / 'FREEHAHN-MASTER-12.md').read_text(encoding='utf-8')
+master = (ROOT / 'docs' / 'RECORD-PART-2-BROCARD-AND-LATTICES.md').read_text(encoding='utf-8')
 sections = re.split(r'\n(?=## )', master)
 index, not_run = [], []
 for sec in sections:
@@ -63,7 +63,7 @@ for sec in sections:
     if certs:
         index.append((int(sm.group(1)), certs))
         not_run += [(int(sm.group(1)), c) for c in certs if c not in in_ci]
-check("4. every program cited by a supplement of Master 12 is run by the workflow", not_run, [])
+check("4. every program cited by a supplement of Part 2 of the research record is run by the workflow", not_run, [])
 
 # 5. withdrawn statements stay withdrawn: each phrase may appear only on a line that also marks it as corrected,
 #    withdrawn or quoted from an earlier version (Supplements 42-43).
@@ -89,7 +89,7 @@ check("5. withdrawn statements appear only where they are marked as corrected or
 # 6. math on the pages GitHub renders uses only what GitHub's renderer accepts: no refused macro
 #    (GitHub shows "The following macros are not allowed"), no backslash before punctuation inside $...$
 #    (Markdown removes it first, so \{ \} lose their braces, \, prints a comma, \# is an error), and no \( \)
-#    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace. Master 12 is exempt.
+#    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace. Part 2 of the record is exempt.
 pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md', ROOT / 'docs' / 'README.md'] + sorted(ROOT.glob('research/*/README.md'))
 REFUSED = ('operatorname', 'rm', 'hbox')
 math_bad = []

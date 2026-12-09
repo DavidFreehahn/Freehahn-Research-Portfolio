@@ -6,7 +6,7 @@ definition against its defining property (standard library only, exit 0 on succe
 
     from framework_defs import is_gs, GS, GS_MINUS, CHAIN_LANES_210
 
-Definitions (docs/FREEHAHN-FRAMEWORK.md, section 3):
+Definitions (docs/CURRENT-RESULTS.md, section 3):
   GS        Geometric Sorting classes mod 630:  r mod 210 in T210 and r mod 9 in {1,2,5,8}.
             40 of the 144 unit classes. The first-kind (Sophie Germain, p -> 2p+1) set.
   GS_MINUS  -GS mod 630, the second-kind (p -> 2p-1) companion. (Before Supplement 25 this

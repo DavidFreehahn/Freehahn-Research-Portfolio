@@ -83,7 +83,7 @@ Writing $n!=S_n^2K_n$ ($K_n$ square-free), Brocard holds at $n$ exactly when the
 
 $$71+\sqrt{5040} = (6+\sqrt{35})^2,$$
 
-so the Brocard solution $(7,71)$ is the square of the fundamental unit of $\mathbb{Q}(\sqrt{35})$. No solution for $8\le n\le 14$ (this program's census). A fourth solution would need $n\ge10^{15}+10^8$ (Epstein–Glickman and the hunter, Supplement 44), conductor $k\le2$ or $3\le k\le(n+2)/4$ (Proposition 45.2), unit exponent $j\in\lbrace1,2,3,6\rbrace$ (Theorem 46.3) and $v\mid S_n$; the record does not exclude it. An earlier version said the problem was "reduced to Type C". The line-by-line audit (Supplement 43) withdrew that: all three types are Brocard solutions, so the $10^{15}$ search excludes each of them below $10^{15}$ and none above. The same audit found Lemma 5.1 false as stated (Brocard at $n=4,5$ has $k=1$), proved for every order the unit fact that Theorem 4.1 had rested on as a census, and explained why $x\equiv1\pmod{71}$ at $n=13$ (the rank of 71 is 12, which divides $k=48$). Proofs: [`docs/FREEHAHN-PROOFS-2.1-4.1-2.5.md`](./docs/FREEHAHN-PROOFS-2.1-4.1-2.5.md). Census: [`scripts/brocard_pell.py`](./scripts/brocard_pell.py).
+so the Brocard solution $(7,71)$ is the square of the fundamental unit of $\mathbb{Q}(\sqrt{35})$. No solution for $8\le n\le 14$ (this program's census). A fourth solution would need $n\ge10^{15}+10^8$ (Epstein–Glickman and the hunter, Supplement 44), conductor $k\le2$ or $3\le k\le(n+2)/4$ (Proposition 45.2), unit exponent $j\in\lbrace1,2,3,6\rbrace$ (Theorem 46.3) and $v\mid S_n$; the record does not exclude it. An earlier version said the problem was "reduced to Type C". The line-by-line audit (Supplement 43) withdrew that: all three types are Brocard solutions, so the $10^{15}$ search excludes each of them below $10^{15}$ and none above. The same audit found Lemma 5.1 false as stated (Brocard at $n=4,5$ has $k=1$), proved for every order the unit fact that Theorem 4.1 had rested on as a census, and explained why $x\equiv1\pmod{71}$ at $n=13$ (the rank of 71 is 12, which divides $k=48$). Proofs: [`docs/PROOFS-BROCARD-PELL.md`](./docs/PROOFS-BROCARD-PELL.md). Census: [`scripts/brocard_pell.py`](./scripts/brocard_pell.py).
 
 ### 2. 71 is the involution of $\mathbb{Z}/5040\mathbb{Z}$ (Identities 9.1–9.4, Computation 9.4.2)
 
@@ -110,7 +110,7 @@ Sections 2 and 3 are certified by [`scripts/ring5040.py`](./scripts/ring5040.py)
 
 *(a) The 32 solutions of $x^2\equiv1\pmod{5040}$, placed around the circle by residue; the least above 1 is 71, since $71^2=5041$. (b) Element orders in the two groups of order 1152, both recomputed here: the units mod 5040 (exponent 12, none of order 8) and $W(F_4)$, generated from its 48 reflections. The counts match the tables above; the groups differ (Correction 20.2).*
 
-### 4. Geometric Sorting and Sophie Germain primes (Baseline §3)
+### 4. Geometric Sorting and Sophie Germain primes (Current results §3)
 
 **GS** is a set of 40 of the 144 unit classes mod 630 (residues $\lbrace11,23,41,53,71,83,101,113,131,143,157,173,191,197\rbrace$ mod 210, digital root in $\lbrace1,2,5,8\rbrace$). GS primes have density $5/18$.
 
@@ -120,7 +120,7 @@ Sections 2 and 3 are certified by [`scripts/ring5040.py`](./scripts/ring5040.py)
 - Its mirror image $-$GS (the companion GS$_-$) plays the same role for Cunningham pairs of the second kind $(p,\thinspace2p-1)$: 30 of 45 classes, observed ratio 5.17.
 - Long Cunningham chains ($p,2p+1,4p+3,8p+7$ all prime) live in four lanes $\lbrace89,149,179,209\rbrace$ mod 210, outside both sets. Proved, and checked on all 890 cases below $10^7$ (Correction 25.9.1: an earlier sieve bound had counted 319).
 
-Graded honestly: the counts are lemmas, the 5.2 is a prediction conditional on Hardy–Littlewood, the agreement is a computation, and the effect is local (mod 3, 5, 7). Baseline: [`docs/FREEHAHN-FRAMEWORK.md`](./docs/FREEHAHN-FRAMEWORK.md) §3. Certificates: [`scripts/gs_rotation.py`](./scripts/gs_rotation.py), [`scripts/framework_defs.py`](./scripts/framework_defs.py).
+Graded honestly: the counts are lemmas, the 5.2 is a prediction conditional on Hardy–Littlewood, the agreement is a computation, and the effect is local (mod 3, 5, 7). Baseline: [`docs/CURRENT-RESULTS.md`](./docs/CURRENT-RESULTS.md) §3. Certificates: [`scripts/gs_rotation.py`](./scripts/gs_rotation.py), [`scripts/framework_defs.py`](./scripts/framework_defs.py).
 
 ![The share of Sophie Germain primes in GS approaching two thirds, and the per-class density ratio approaching 5.2](./figures/headline/gs_sophie.png)
 
@@ -160,7 +160,7 @@ All rebuilt from definitions in exact rational arithmetic.
 - **The Lab, and what it showed (Supplement 30).** Wilson's $L$ is closed under multiplication; for roots $a,b$, $ab\in L\bar s$ exactly when $b$ is an integer root (7/15 of all products). $\Lambda_{\mathbb O}$ and $\Lambda'$ share 12240 minimal vectors, equidistributed elsewhere; the $s$-action on the two quotients corrects the gloss of 29.4; 168 symmetric copies of $\Lambda'$. Explorer: [`tools/freehahn-lab/`](./tools/freehahn-lab/). Certified by [`scripts/lab_observations.py`](./scripts/lab_observations.py). [30.1–30.6]
 - **The $[72,36,16]$ question (Supplement 31).** The QR family certified with exact minimum distances; the length-72 enumerators by Gleason; the published restrictions on a putative code's symmetry; Construction A cannot link code and lattice. Recorded as open. Certified by [`scripts/code72.py`](./scripts/code72.py). [31.1–31.5]
 - **Order 5 (Supplement 32).** For an automorphism of order 5 the fixed code is $e_8\oplus e_8$; the design congruences hold; a direct search faces at least $2.9\times10^{14}$ classes, which is why past exclusions needed supercomputers. A seven-point Jacobi-polynomial test leaves 815 integer solutions, so no contradiction yet. Three non-search routes are recorded (Open 32.6). Certified by [`scripts/code72_order5.py`](./scripts/code72_order5.py). [32.1–32.6]
-- The two generators $G_1/2$, $G_2/2$ are printed in Master 12 §23 and in [`scripts/octoleech_symmetry.py`](./scripts/octoleech_symmetry.py).
+- The two generators $G_1/2$, $G_2/2$ are printed in Part 2 §23 and in [`scripts/octoleech_symmetry.py`](./scripts/octoleech_symmetry.py).
 
 ### 7. The Golay code, certified (Theorems 22.0, 22.1; Identity 24.A1)
 
@@ -181,7 +181,7 @@ The standard generator is $G=[\thinspace I_{12}\mid A\thinspace]$ with $A$ the b
 1 1 0 1 1 1 0 0 0 1 0 1
 ```
 
-- Four gates certify it: $AA^T=I \pmod 2$ (self-dual), rows of weight $0 \bmod 4$, exactly 759 octads, and an explicit coordinate map onto the cyclic Golay code (a second map onto the MOG construction is in Master 12 §22). [`scripts/golay_standard.py`](./scripts/golay_standard.py)
+- Four gates certify it: $AA^T=I \pmod 2$ (self-dual), rows of weight $0 \bmod 4$, exactly 759 octads, and an explicit coordinate map onto the cyclic Golay code (a second map onto the MOG construction is in Part 2 §22). [`scripts/golay_standard.py`](./scripts/golay_standard.py)
 - Theorem: every self-dual doubly-even $[24,12]$ code has $A_8 = 759-4A_4 \ge 495$. So the lost Registry 32 matrix (179 weight-8 words) was not self-dual, and 179 is exactly the random-matrix expectation (179.44).
 - The hexacode (64 words, weights $0^1 4^{45} 6^{18}$) and the MOG rule regenerate the same 4096 words, enumerator $1+759x^8+2576x^{12}+759x^{16}+x^{24}$. [19.8]
 - $M_{11}=2047=23\cdot 89$: of the 186 irreducible binary polynomials of degree 11, exactly two have order 23, and they are the two Golay generators. The Golay code lives where the first composite Mersenne number splits.
@@ -214,13 +214,13 @@ Gross–Zagier's formula, implemented as a predictor (`scripts/gross_zagier.py`,
 
 *The Goldberg polyhedron GP(12,6), built here as the dual of the geodesic sphere of class (12,6): $20(12^2+12\cdot6+6^2)=5040$ vertices, 7,560 edges and 2,522 faces, 12 of them pentagons (ringed); (12,6) is the only choice that gives 5,040. The animation turns it a fifth of a turn about a pentagon, which is a symmetry, so the loop is seamless.*
 
-### 10. The Master 11 theorems
+### 10. The foundations theorems (Part 1)
 
-Master 11 graded 20 registry entries as Theorems, 2 as Lemmas and 81 as Computational Results. Beyond those restated above, the theorems now restated and certified ([`scripts/master11_checks.py`](./scripts/master11_checks.py); baseline §8) are: the core-cell corner $2\cdot41+1=83=41+42$; the cell family $11,29,41$ from $2p+1=p+k$; the mod-5 obstruction (a first-kind Cunningham chain from $p>5$, $p\not\equiv4 \bmod 5$, has at most 3 terms); the unique fixed point $-1$ of $r\mapsto2r+1$; the twin-admissible product $A(5040)=8\cdot3\cdot3\cdot5=360$ and its multiplicativity; the period spectrum (orders mod $p$ are the divisors of $p-1$); the twin splitting law in $\mathbb{Z}[\omega]$ and $\mathbb{Z}[i]$; the 71-walk; **multiplication by 71 is the transpose** of the $71\times71$ Brocard grid $r=a+71b$ (so $\lbrace1,71,-1,-71\rbrace$ is a Klein four-group and $71^2\equiv1$ is the transpose being an involution); and the **fiber involution** $t_0=4159$, unique given the $-1$ criterion. The Central Dichotomy is kept as an observation, not a theorem (baseline 8.11). Every statement and proof of the 159 entries: [FREEHAHN-MASTER-11.md](./docs/FREEHAHN-MASTER-11.md); current status of each: [Master 12 §R](./docs/FREEHAHN-MASTER-12.md).
+Part 1 of the research record graded 20 registry entries as Theorems, 2 as Lemmas and 81 as Computational Results. Beyond those restated above, the theorems now restated and certified ([`scripts/master11_checks.py`](./scripts/master11_checks.py); baseline §8) are: the core-cell corner $2\cdot41+1=83=41+42$; the cell family $11,29,41$ from $2p+1=p+k$; the mod-5 obstruction (a first-kind Cunningham chain from $p>5$, $p\not\equiv4 \bmod 5$, has at most 3 terms); the unique fixed point $-1$ of $r\mapsto2r+1$; the twin-admissible product $A(5040)=8\cdot3\cdot3\cdot5=360$ and its multiplicativity; the period spectrum (orders mod $p$ are the divisors of $p-1$); the twin splitting law in $\mathbb{Z}[\omega]$ and $\mathbb{Z}[i]$; the 71-walk; **multiplication by 71 is the transpose** of the $71\times71$ Brocard grid $r=a+71b$ (so $\lbrace1,71,-1,-71\rbrace$ is a Klein four-group and $71^2\equiv1$ is the transpose being an involution); and the **fiber involution** $t_0=4159$, unique given the $-1$ criterion. The Central Dichotomy is kept as an observation, not a theorem (baseline 8.11). Every statement and proof of the 159 entries: [RECORD-PART-1-FOUNDATIONS.md](./docs/RECORD-PART-1-FOUNDATIONS.md); current status of each: [Part 2 §R](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md).
 
 ### The full record
 
-Everything above is a selection. The complete record is [Master 12](./docs/FREEHAHN-MASTER-12.md):
+Everything above is a selection. The complete record is [the research record](./docs/README.md), in two parts; the sections of [Part 2](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md) are:
 
 | Part | What is in it |
 |---|---|
@@ -234,7 +234,7 @@ Everything above is a selection. The complete record is [Master 12](./docs/FREEH
 | §23 | $H\cong2{\cdot}A_8$ on $\Lambda_{\mathbb O}$, with generators |
 | §24 | $M_{11}$ and Golay, QR codes, Gross–Zagier predictor, archive audit |
 | §25 | Geometric Sorting, the second kind, chain lanes |
-| §26 | Master 11 open items reconciled; $\log_2 3$ exactly; Rabinowitsch; the 1001 ladder; same bar gives $E_8^3$ |
+| §26 | Part 1 open items reconciled; $\log_2 3$ exactly; Rabinowitsch; the 1001 ladder; same bar gives $E_8^3$ |
 | §27 | $L$ as a $\mathbb{Z}[\tfrac12(-1+\sqrt{-7})]$-module; the bars are the primes above 2; the code-to-lattice map on all 16 codes of length 3; $\mathrm{Aut}=2{\cdot}A_7$; comparison with Quebbemann, Tits, Nebe |
 | §28 | Wilson's $s$ in the Hentschel–Nebe classification: structures no. 8 and no. 7, norm-6 counts certified; the extremal structure in octonions is open |
 | §29 | Nebe's extremal 72-dimensional lattice as Wilson's rule applied twice; the $\mathrm{SL}_2(25)$ obstruction; all nine rows of Nebe's table from octonions |
@@ -261,7 +261,7 @@ Everything above is a selection. The complete record is [Master 12](./docs/FREEH
 | §50 | Structure no. 7 and K3 surfaces: $\Lambda_-\cong\Omega_7(-1)$ explicitly (36.8, first half, closed); the octonion index shift and its Gauss periods; the 392 twists of no. 7 all invert it; the Klein quartic K3 surface |
 | §51 | The index shift is the K3 automorphism: Garbagnati–Sarti's $\sigma^*$ rebuilt from their elliptic surface (with a note on their printed basis), an explicit isometry carrying $g$ to it (50.6(4) closed); $\lvert O(\Omega_7)\rvert=14112$ and the discriminant kernel $\langle g,d\rangle=7{:}3$ (PARI); the symplectic $7{:}3$ on every K3 surface |
 | §53 | Adinkra codes and Construction A lattices; $N=4$ is the framework's $D_4$; 1152 is arithmetic (3-smoothness); 675 is generic to order-3 classes of $W(E_8)$ with no fixed frame; Proposition 53.9.1: each $2A_2$ anchor has exactly 3 completions, so $27=9\cdot 3$ is forced |
-| §R | Registry 1–159 from Master 11, each row with its status and where it was regenerated |
+| §R | Registry 1–159 from Part 1, each row with its status and where it was regenerated |
 
 ### Open problems
 
@@ -341,7 +341,7 @@ Behind this sits **Supplement 27**: in $\mathbb{Z}[\alpha]$, $\alpha=\tfrac12(-1
 
 ## Latest results (12 October – 9 December 2026)
 
-Supplements 42–61 of [Master 12](./docs/FREEHAHN-MASTER-12.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
+Supplements 42–61 of [the research record, Part 2](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
 
 ### Base-free Kaprekar maps on prime factors (Supplements 60–61, 7–9 December)
 
@@ -404,7 +404,7 @@ The Adinkra topologies of Gates and collaborators are Cayley graphs of $\mathbb 
 
 ### The Logged registry entries, regenerated (Supplement 54, 15 November)
 
-The certificate [`scripts/registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) (31 checks, about 2 seconds) regenerates the 14 Logged entries of Master 11 with base-rate controls. Every recorded number reproduces. Three statements are corrected (the "$m\equiv5\bmod6$" inference for Brown numbers, the explanation of $73^2-5040=17^2$, and the base rate of 561 among divisors of 5040). The remainder 24 in Registry 123 is explained by $744=24+720$ and a cubic residue modulo 7. The rest are ordinary at their base rates; none is promoted.
+The certificate [`scripts/registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) (31 checks, about 2 seconds) regenerates the 14 Logged entries of Part 1 with base-rate controls. Every recorded number reproduces. Three statements are corrected (the "$m\equiv5\bmod6$" inference for Brown numbers, the explanation of $73^2-5040=17^2$, and the base rate of 561 among divisors of 5040). The remainder 24 in Registry 123 is explained by $744=24+720$ and a cubic residue modulo 7. The rest are ordinary at their base rates; none is promoted.
 
 ### The 71/127 lock on the Brocard–Pell unit (Supplement 55, 29 November)
 
@@ -506,7 +506,7 @@ Atlas reorganizes the document before the model sees it, on the prime/composite 
 
 ### The tests
 
-**On the Master 12 record** (81,247 tokens), 16 plain-language questions at a 20,000-token budget, each method read by a fresh model that had never seen the document:
+**On Part 2 of the research record** (81,247 tokens), 16 plain-language questions at a 20,000-token budget, each method read by a fresh model that had never seen the document:
 
 | method | correct | what was read |
 |---|---|---|
@@ -526,7 +526,7 @@ At a 40,000-token budget the core holds all 252 key statements in full. 61 autom
 
 **Status.** Working prototype, installed and tested on Windows with Claude Code as well as on Linux.
 
-- **Done:** the question test with fresh AI readers (16/16 on Master 12, above).
+- **Done:** the question test with fresh AI readers (16/16 on Part 2 of the record, above).
 - **Next:** the same questions through the API kit with several models, and tests on real documents and large images.
 
 The Atlas source code, its test report, the quality-assurance record and a comparison with 14 related tools are not in this repository; they are available on request for licensing, pilots or evaluation.
@@ -554,7 +554,7 @@ Each program is a standalone Python 3 file using only the standard library and e
 | Program | What it certifies | Runtime |
 |---|---|---|
 | [`framework_defs.py`](./scripts/framework_defs.py) | Canonical definitions (GS, GS$_-$, Sophie Germain classes, chain lanes, cells), each checked against its defining property | < 1 s |
-| [`master11_checks.py`](./scripts/master11_checks.py) | The Master 11 theorems: R3, 5, 8, 9, 14, 15, 67, 75, 90, 92, 107 | < 1 s |
+| [`master11_checks.py`](./scripts/master11_checks.py) | The theorems of Part 1 (foundations): R3, 5, 8, 9, 14, 15, 67, 75, 90, 92, 107 | < 1 s |
 | [`supp26_checks.py`](./scripts/supp26_checks.py) | Exact continued fraction of $\log_2 3$ and $\log_7 2$; Rabinowitsch for every $A<5000$; the 720720 / 1001 ladder | ~1 s |
 | [`octoleech_bars.py`](./scripts/octoleech_bars.py) | Same bar gives $E_8^3$ (720 roots in three slot-blocks); opposite bars give Leech (0 roots) | ~1 min |
 | [`octoleech_tensor.py`](./scripts/octoleech_tensor.py) | $s^2+s+2=0$ and the $\mathbb{Z}[\alpha]$-module structure; $L/Ls\cong L/L\bar s\cong\mathbb{F}_2^4$; all 16 codes of length 3 give even unimodular lattices: 2 Leech, 14 $E_8^3$; $\mathrm{Aut}_{\mathbb{Z}[\alpha]}(E_8,s)=2{\cdot}A_7$ | ~80 s |
@@ -568,7 +568,7 @@ Each program is a standalone Python 3 file using only the standard library and e
 | [`twist_codes.py`](./scripts/twist_codes.py) | Supplement 40: three self-dual $[12,6,6]$ codes over $\mathbb F_7$ (bordered circulant, negacirculant, Paley); each $\Lambda(D_{12}^\pm,C)$ is a Leech lattice with norm-6 counts 0 / 1008000 / 2419200 (nos. 1, 8, 9); explicit isometries carry $\Lambda'$ and $\Lambda_{\mathbb O}$ onto them with $\sigma',\sigma\mapsto$ complex conjugation | ~40 s |
 | [`twisted_structures.py`](./scripts/twisted_structures.py) | Supplement 41: 64 self-dual $[12,6]$ codes over $\mathbb F_7$, with automorphism groups by backtracking and completeness by the mass formula; for each code and glue, an explicit root or a Leech lattice; the 8 Leech lattices identified by norm-6 counts as nos. 1, 2, 3, 6, 7, 7, 8, 9 | ~3 min |
 | [`k3_order7.py`](./scripts/k3_order7.py) | Supplements 50–52: the octonion index shift as a symplectic K3 automorphism of order 7; $\Lambda_-\cong\Omega_7(-1)$ explicitly; all 392 twists of no. 7 invert it; the Klein quartic K3; Garbagnati–Sarti's automorphism rebuilt and an explicit isometry carrying $g$ to it | ~30 s |
-| [`registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) | Supplement 54: the 14 Logged entries of Master 11 (Registry 36, 58, 80, 87, 97–101, 122–125, 135) regenerated with base-rate controls; 31 checks, ~2 s |
+| [`registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) | Supplement 54: the 14 Logged entries of Part 1 (Registry 36, 58, 80, 87, 97–101, 122–125, 135) regenerated with base-rate controls; 31 checks, ~2 s |
 | [`brocard_lock127.py`](./scripts/brocard_lock127.py) | Supplement 55: the 71/127 lock on the Brocard–Pell unit for $4\le n\le55$ (Proposition 43.7, ranks dividing $p\mp1$, comparison with Proposition 45.2 and the quadratic-residue sieve, the 32 classes mod 5040); 260 checks, ~5 s |
 | [`quaternionic_leech.py`](./scripts/quaternionic_leech.py) | Supplements 56–57: Wilson's quaternionic Leech lattice from Basak's congruences (rank 24, det 1, 196560 norm-4 vectors); $W$ as a scalar with frame shape $1^{12}6^{12}/2^{12}3^{12}$; the $\mathbb F_4$ layers and the hexacode; $\lvert\mathrm{Aut}_{\mathbb Z[s]}(L)\rvert=5040$ and the 56/14 theorem; the 35 Hurwitz orders in $2{\cdot}A_7$; $E_8$ over $\mathcal H\otimes\mathbb Z[s]$ with explicit $c$; the isometry $\Lambda_{\mathbb H}\to\Lambda_{\mathbb O}$; monomial automorphisms $\mathrm{PSL}_2(5)$, $\mathrm{PGL}_2(5)$; 46 checks | ~3–5 min |
 | [`prime_word_psl2z.py`](./scripts/prime_word_psl2z.py) | Supplement 58: the engine's closed form; the prime word in $\mathrm{PSL}_2(\mathbb Z)$; twin absorption from $(ST)^3=1$ and its exact constellation count below $10^7$; $\xi$ and its continued fraction; Hardy–Littlewood counts with the box constants; 22 checks | ~30 s |
@@ -640,20 +640,18 @@ No installation, no dependencies, Python ≥ 3.9. The two cross-checks in [`rese
 
 ## Documents
 
-In [`docs/`](./docs/). The **baseline** (2 October 2026) states the framework as it stands; Master Supplement 12, current to 24 October 2026, is the working record behind it.
+In [`docs/`](./docs/): **one research record, in two parts**, with a summary to start from ([the record's start page](./docs/README.md)).
 
 | Document | What it is |
 |---|---|
-| [FREEHAHN-FRAMEWORK.md](./docs/FREEHAHN-FRAMEWORK.md) | **Baseline. Start here.** Current definitions and results, graded, no revision history |
-| [FREEHAHN-MASTER-11.md](./docs/FREEHAHN-MASTER-11.md) | Master Reference 11: all 159 registry entries with statements and proofs (TeX source alongside) |
-| [FREEHAHN-PROGRAM.md](./docs/FREEHAHN-PROGRAM.md) | Research program: premise, Brocard–Ramanujan literature, what is proved, reproducibility |
-| [FREEHAHN-PROOFS-2.1-4.1-2.5.md](./docs/FREEHAHN-PROOFS-2.1-4.1-2.5.md) | Proofs of Proposition 2.0, Theorems 2.1, 4.1, Lemma 5.1, Proposition 2.5 |
-| [FREEHAHN-GS-ROTATION.md](./docs/FREEHAHN-GS-ROTATION.md) | Supplement 25 companion: how the current GS was derived |
-| [FREEHAHN-MASTER-12.md](./docs/FREEHAHN-MASTER-12.md) | Full master: §§0–14, Appendix P (PARI/GP), Supplements 15–55, Registry 1–159 |
-| [FREEHAHN-MASTER-12-front.md](./docs/FREEHAHN-MASTER-12-front.md) | Front matter only |
-| [FREEHAHN-LEMMAS.md](./docs/FREEHAHN-LEMMAS.md) | Lemma record for the $n!$ machine |
+| [**Current results**](./docs/CURRENT-RESULTS.md) | **Start here.** The definitions in force and the results as of 2 October 2026, with no revision history; later results are in Part 2's supplements and on this page |
+| [**Research record, Part 1: Foundations**](./docs/RECORD-PART-1-FOUNDATIONS.md) | The residue system mod $5040=7!$ and the registry of 159 entries with statements and proofs, to 11 September 2026 ([TeX source](./docs/RECORD-PART-1-FOUNDATIONS.tex)) |
+| [**Research record, Part 2: Brocard, Pell and the lattices**](./docs/RECORD-PART-2-BROCARD-AND-LATTICES.md) | §§0–14, the PARI/GP appendix, Supplements 15–61 and the status of every registry entry, 18 September – 9 December 2026 |
+| [Research program](./docs/PROGRAM.md) | Premise, the Brocard–Ramanujan literature, what is proved, reproducibility |
+| [Proofs: the Brocard–Pell dictionary](./docs/PROOFS-BROCARD-PELL.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1, Proposition 2.5 |
+| [Lemmas](./docs/LEMMAS.md) · [How GS was derived](./docs/GS-DERIVATION.md) | The lemma record for the $n!$ machine; the Supplement 25 companion |
 
-The documents in `docs/` write mathematics with `$ … $` delimiters, which GitHub's Markdown preview does not render; any MathJax/KaTeX viewer (VS Code, Obsidian, Typora, pandoc) does. This page uses `$…$`, which GitHub renders.
+Part 1 was earlier called *Master Reference 11* and Part 2 *Master Supplement 12*; inside the record, "Master 11" and "Master 12" mean those parts. Part 2 and the companions write mathematics with `\( … \)`, which GitHub shows as plain text; any LaTeX-aware viewer (VS Code, Obsidian, Typora, pandoc) renders it. This page uses `$…$`, which GitHub renders.
 
 ### Grading standard
 
@@ -693,19 +691,19 @@ Builds Wilson's octonionic Leech lattice with its 196560 minimal vectors, puts $
 ## Repository layout
 
 ```
-docs/           Master Supplement 12: the graded record, proofs, research program
+docs/           the research record (Part 1, foundations; Part 2, Brocard, Pell and the lattices), current results, proofs, program
 scripts/        thirty-nine certified programs and the claims index (standard library only)
 research/       pentagonal zero enrichment; kaprekar (master record, data and figures, Supplements 60–61); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
 tools/          the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
 ```
 
-Earlier exploratory projects, the pre-Master-12 framework papers, the machine-learning experiments and the revision history are kept privately, outside this repository. Nothing there is part of the graded record; the claims they made that the audits regraded or excluded are listed under [Corrections on record](#corrections-on-record) below and in Master 12, Supplement 24 and Note 24.13.
+Earlier exploratory projects, the earlier framework papers, the machine-learning experiments and the revision history are kept privately, outside this repository. Nothing there is part of the graded record; the claims they made that the audits regraded or excluded are listed under [Corrections on record](#corrections-on-record) below and in Part 2, Supplement 24 and Note 24.13.
 
 ---
 
 ## Corrections on record
 
-The archive audit (Master 12, Supplement 24 Part B), the external review (Supplement 42), the Brocard–Pell audit (Supplement 43) and the later audits (47.5, Review 48.6) regraded headline numbers that earlier versions of this repository presented as validated. They stay listed so the old statements are traceable. The signal-decay and lattice-drift rows refer to experiments kept privately. In this table "GS" means the earlier residue list, now the companion set GS$_-$.
+The archive audit (Part 2, Supplement 24 Part B), the external review (Supplement 42), the Brocard–Pell audit (Supplement 43) and the later audits (47.5, Review 48.6) regraded headline numbers that earlier versions of this repository presented as validated. They stay listed so the old statements are traceable. The signal-decay and lattice-drift rows refer to experiments kept privately. In this table "GS" means the earlier residue list, now the companion set GS$_-$.
 
 | Old claim | Now | Ref. |
 |---|---|---|

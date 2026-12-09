@@ -1,10 +1,12 @@
-# The Freehahn Framework — Master Reference 11
+# Research record, Part 1: Foundations
+
+*One record in two parts: [Part 1, Foundations](RECORD-PART-1-FOUNDATIONS.md) and [Part 2, Brocard, Pell and the lattices](RECORD-PART-2-BROCARD-AND-LATTICES.md); start from [the record's start page](README.md). Part 1 was earlier called Master Reference 11 and Part 2 Master Supplement 12: in the text below, "Master 11" means Part 1 and "Master 12" means Part 2.*
 
 **A Complete Reference: the Reduced Residue System modulo 5040, its Exceptional-Group Structure, the 5041 Geometry, and the Heegner–Wagstaff–NMC Census**
 
 Consolidated archival edition — Foundations 1–6 unified, August 19 audit (Entries 93–105), September 10 session (Entries 106–128). Freehahn Framework working record, 11 September 2026.
 
-> **Reading note (1 October 2026).** This is a Markdown rendering of [`freehahn_master-11.tex`](freehahn_master-11.tex), converted with pandoc so that every statement and proof is readable on GitHub. The TeX file is the source; theorem numbers here are pandoc's running numbers, and the registry numbers in each title are the stable references. Later work regrades some entries: Master 12 §R gives each registry row's current status in its last column, and the corrections that touch Master 11 are indexed in Master 12 §22.4 and §24.15 (notably Registry 10/158: φ(5040) = |W(F₄)| as integers only, the groups are not isomorphic; Registry 13: see baseline §8; Registry 22: five order-12 classes; Registry 32 and 66: resolved). The current statements are collected in the [baseline](FREEHAHN-FRAMEWORK.md).
+> **Reading note (1 October 2026).** This is a Markdown rendering of [`RECORD-PART-1-FOUNDATIONS.tex`](RECORD-PART-1-FOUNDATIONS.tex), converted with pandoc so that every statement and proof is readable on GitHub. The TeX file is the source; theorem numbers here are pandoc's running numbers, and the registry numbers in each title are the stable references. Later work regrades some entries: Master 12 §R gives each registry row's current status in its last column, and the corrections that touch Master 11 are indexed in Master 12 §22.4 and §24.15 (notably Registry 10/158: φ(5040) = |W(F₄)| as integers only, the groups are not isomorphic; Registry 13: see baseline §8; Registry 22: five order-12 classes; Registry 32 and 66: resolved). The current statements are collected in the [baseline](CURRENT-RESULTS.md).
 
 ## Abstract
 

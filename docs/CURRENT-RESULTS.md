@@ -1,8 +1,8 @@
-# The Freehahn Framework — baseline
+# Current results
 
 **Current definitions and results, 2 October 2026.** Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
-This is the baseline: what the framework says now, with the definitions in force. It carries no correction history. The working record behind it (proofs in full, every revision, the registry, the audits) is [FREEHAHN-MASTER-12.md](FREEHAHN-MASTER-12.md). References in brackets point there. Canonical residue lists live in code in [`scripts/framework_defs.py`](../scripts/framework_defs.py), which checks itself.
+This is the baseline: what the framework says now, with the definitions in force. It carries no correction history. The working record behind it (proofs in full, every revision, the registry, the audits) is [RECORD-PART-2-BROCARD-AND-LATTICES.md](RECORD-PART-2-BROCARD-AND-LATTICES.md). References in brackets point there. Canonical residue lists live in code in [`scripts/framework_defs.py`](../scripts/framework_defs.py), which checks itself.
 
 Grades: **Theorem / Proposition / Lemma** (proved), **Identity** (integer equality), **Computation** (exact arithmetic on a stated range), **Prediction** (conditional on a named conjecture), **Logged** (coincidence of integers, no map), **Open**.
 
@@ -169,9 +169,9 @@ Certificates: [`scripts/gs_rotation.py`](../scripts/gs_rotation.py), [`scripts/f
 
 ---
 
-## 8. The Master 11 theorems
+## 8. The foundations theorems (Part 1)
 
-Master 11 (11 September 2026) graded \(20\) of its \(159\) registry entries as Theorems and \(2\) as Lemmas, alongside \(81\) Computational Results. All \(159\) are indexed with their status in Master 12 §R. The ones already restated above are \(\varphi(5040)=1152\) (1.2, 1.8), the CRT decomposition (1.2), \(q_H\) of order \(6\) (5.6), the Heegner–Euler cells (4.1), the octavian order obstruction (5.5), \(R_h\) and \(\zeta_6\)-regularity (5.6), the octonionic Leech lattice (5.4), the Brocard relation (1.1) and the GS digital-root collapse (3.2). The rest, restated and checked by [`scripts/master11_checks.py`](../scripts/master11_checks.py):
+Part 1 (11 September 2026) graded \(20\) of its \(159\) registry entries as Theorems and \(2\) as Lemmas, alongside \(81\) Computational Results. All \(159\) are indexed with their status in Part 2 §R. The ones already restated above are \(\varphi(5040)=1152\) (1.2, 1.8), the CRT decomposition (1.2), \(q_H\) of order \(6\) (5.6), the Heegner–Euler cells (4.1), the octavian order obstruction (5.5), \(R_h\) and \(\zeta_6\)-regularity (5.6), the octonionic Leech lattice (5.4), the Brocard relation (1.1) and the GS digital-root collapse (3.2). The rest, restated and checked by [`scripts/master11_checks.py`](../scripts/master11_checks.py):
 
 **Theorem 8.1 (R3, core-cell corner).** \(2\cdot41+1=83=41+42\): the Sophie Germain step from \(41\) lands on the far corner of the \(41\)-cell.
 
@@ -189,13 +189,13 @@ Master 11 (11 September 2026) graded \(20\) of its \(159\) registry entries as T
 
 **Theorem 8.8 (R107, the 71-walk).** On any \(w\times h\) torus with \(wh=5040\), \(71\) steps of residue stride \(71\) move by \(71^2\equiv1\pmod{5040}\).
 
-**Theorem 8.9 (R75, multiplication by 71 is the transpose).** Write each residue mod \(5040\) as \(r=a+71b\) with \(0\le a,b\le70\) (the \(71\times71\) Brocard grid; \(0\) and \(5040\) are its two folded corners). Then \(71\,r\equiv b+71a\pmod{5040}\), so multiplication by \(71\) is the transpose \((a,b)\mapsto(b,a)\); \(-1\) is the half-turn \((a,b)\mapsto(70-a,70-b)\), and \(-71\) is the anti-transpose. \(\{1,71,-1,-71\}\) is a Klein four-group. \(71\) fixes exactly the multiples of \(72\) (the diagonal), \(-71\) exactly the multiples of \(70\), and none of the three fixes a unit. The mechanism is general (multiplication by \(m\) on \(\mathbb Z/(m^2-1)\) swaps base-\(m\) digits); that \(5040=71^2-1\) is the Brocard relation. [Master 11 §37]
+**Theorem 8.9 (R75, multiplication by 71 is the transpose).** Write each residue mod \(5040\) as \(r=a+71b\) with \(0\le a,b\le70\) (the \(71\times71\) Brocard grid; \(0\) and \(5040\) are its two folded corners). Then \(71\,r\equiv b+71a\pmod{5040}\), so multiplication by \(71\) is the transpose \((a,b)\mapsto(b,a)\); \(-1\) is the half-turn \((a,b)\mapsto(70-a,70-b)\), and \(-71\) is the anti-transpose. \(\{1,71,-1,-71\}\) is a Klein four-group. \(71\) fixes exactly the multiples of \(72\) (the diagonal), \(-71\) exactly the multiples of \(70\), and none of the three fixes a unit. The mechanism is general (multiplication by \(m\) on \(\mathbb Z/(m^2-1)\) swaps base-\(m\) digits); that \(5040=71^2-1\) is the Brocard relation. [Part 1 §37]
 
-**Lemma 8.10 (R92, the fiber involution).** Let \(N=63M\) with \(\gcd(M,63)=1\), \(M>2\), and \(w\equiv(g_9,g_7,1)\pmod{(9,7,M)}\) with \(g_9,g_7\) generators of the two order-6 factors. Among the involutions \(t\equiv(1,1,x)\), exactly one has \(-1\in\langle w,t\rangle\), namely \(t\equiv(1,1,-1)\). At \(M=80\) this is \(t_0=4159\), and \(\langle w,t_0\rangle\) is the order-12 group \(\{1,479,881,1361,1759,2399,2641,3281,3679,4159,4561,5039\}\). The criterion "the stabilizer contains \(-1\)" is a hypothesis; the uniqueness given it is proved. [Master 11 §40]
+**Lemma 8.10 (R92, the fiber involution).** Let \(N=63M\) with \(\gcd(M,63)=1\), \(M>2\), and \(w\equiv(g_9,g_7,1)\pmod{(9,7,M)}\) with \(g_9,g_7\) generators of the two order-6 factors. Among the involutions \(t\equiv(1,1,x)\), exactly one has \(-1\in\langle w,t\rangle\), namely \(t\equiv(1,1,-1)\). At \(M=80\) this is \(t_0=4159\), and \(\langle w,t_0\rangle\) is the order-12 group \(\{1,479,881,1361,1759,2399,2641,3281,3679,4159,4561,5039\}\). The criterion "the stabilizer contains \(-1\)" is a hypothesis; the uniqueness given it is proved. [Part 1 §40]
 
-**Status 8.11 (R13, the central dichotomy).** Master 11 states that "under the action of \(W(F_4)\) on the reduced residue system" the 96 cells and the 96 edges are inequivalent \(W(F_4)\)-sets. There is no such action: \(W(F_4)\) and \((\mathbb Z/5040)^\times\) are not isomorphic (Master 12 §20.2), and the 5 September status already lists the strong form as Refuted. What survives is a comparison of two separate actions: \((\mathbb Z/5040)^\times\) acts on itself with trivial stabilizers, and \(W(F_4)\) acts on the \(96\) edges of the 24-cell with stabilizers of order \(1152/96=12\). Graded as an observation, not a theorem.
+**Status 8.11 (R13, the central dichotomy).** Part 1 states that "under the action of \(W(F_4)\) on the reduced residue system" the 96 cells and the 96 edges are inequivalent \(W(F_4)\)-sets. There is no such action: \(W(F_4)\) and \((\mathbb Z/5040)^\times\) are not isomorphic (Part 2 §20.2), and the 5 September status already lists the strong form as Refuted. What survives is a comparison of two separate actions: \((\mathbb Z/5040)^\times\) acts on itself with trivial stabilizers, and \(W(F_4)\) acts on the \(96\) edges of the 24-cell with stabilizers of order \(1152/96=12\). Graded as an observation, not a theorem.
 
-The full statements and proofs of all 159 Master 11 entries are in [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md) (rendered from [the TeX source](freehahn_master-11.tex)).
+The full statements and proofs of all 159 Part 1 entries are in [RECORD-PART-1-FOUNDATIONS.md](RECORD-PART-1-FOUNDATIONS.md) (rendered from [the TeX source](RECORD-PART-1-FOUNDATIONS.tex)).
 
 ---
 

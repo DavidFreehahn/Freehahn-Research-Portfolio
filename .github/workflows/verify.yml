@@ -34,7 +34,7 @@ jobs:
         run: python3 scripts/verify_pari.py
       - name: Canonical definitions (baseline)
         run: python3 scripts/framework_defs.py
-      - name: Master 11 theorems
+      - name: Foundations theorems (Part 1)
         run: python3 scripts/master11_checks.py
       - name: Supplement 26 (log2 3 exact, Rabinowitsch, 1001)
         run: python3 scripts/supp26_checks.py

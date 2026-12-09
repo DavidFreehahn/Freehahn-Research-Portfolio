@@ -1,6 +1,6 @@
 # Freehahn Lab
 
-A single self-contained page (`index.html`) for exploring the objects of Master 12, Supplements 22–30. Open it in any browser; nothing is installed and nothing is sent anywhere.
+A single self-contained page (`index.html`) for exploring the objects of Part 2, Supplements 22–30. Open it in any browser; nothing is installed and nothing is sent anywhere.
 
 | Tab | What it does |
 |---|---|

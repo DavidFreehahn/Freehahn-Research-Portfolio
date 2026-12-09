@@ -3,7 +3,7 @@
 their registry titles (Master 12, section R). Standard library only, exit 0 on success.
 
 Registry rows checked: 3, 5, 8, 9, 14, 15, 67, 75, 90, 92, 107. Statements are given in
-docs/FREEHAHN-FRAMEWORK.md, section 8, and in full in docs/FREEHAHN-MASTER-11.md.
+docs/CURRENT-RESULTS.md, section 8, and in full in docs/RECORD-PART-1-FOUNDATIONS.md.
 """
 import sys
 from math import gcd
