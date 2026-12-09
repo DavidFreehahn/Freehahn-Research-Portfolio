@@ -9,7 +9,7 @@ $$4!+1=5^2,\qquad 5!+1=11^2,\qquad 7!+1=71^2.$$
 
 **Only three factorials are known to sit one below a perfect square.** Whether a fourth exists is **Brocard's problem**, open since 1876. This program starts from the last of the three, $71^2=5041=7!+1$, and follows it. Brocard's equation becomes a statement about a single unit of a quadratic field; 71 turns out to be the smallest of the 31 units of order 2 in $\mathbb{Z}/5040\mathbb{Z}$; and the octonionic arithmetic around $7!$ builds the Leech lattice, Nebe's extremal lattice in dimension 72 and a K3 surface.
 
-Every statement is graded (Theorem, Identity, Census, Logged, Open). Every number is regenerated from integer arithmetic by thirty-three standard-library programs that run on every change. Claims that failed are withdrawn in public, [below](#corrections-on-record). Brocard's problem itself is **still open**: nothing here rules out a fourth solution.
+Every statement is graded (Theorem, Identity, Census, Logged, Open). Every number is regenerated from integer arithmetic by thirty-nine standard-library programs that run on every change. Claims that failed are withdrawn in public, [below](#corrections-on-record). Brocard's problem itself is **still open**: nothing here rules out a fourth solution.
 
 ## Highlights
 
@@ -23,17 +23,40 @@ Proved for every $n$, then audited line by line (Supplement 43).
 
 **4. A K3 surface inside the Leech lattice** ([Supplements 50–52](#a-k3-surface-inside-wilsons-lattice-supplements-5051-1824-october)). A rank-18 piece of Wilson's octonionic Leech lattice is the lattice moved by an order-7 symmetry of a K3 surface, and the octonion index shift $i_t\mapsto i_{t+1}$ is that symmetry, by explicit isometry (Theorems 50.2, 51.1).
 
+**Also new:** [base-free Kaprekar maps](#base-free-kaprekar-maps-on-prime-factors-supplements-6061-79-december), with prime factors as digits. An exact criterion says when every orbit collapses to 0, the growth set has density 0, and below $2^{24}$ two cycles hold a steady 3.2% of starts (Supplements 60–61, with figures).
+
 **Also built from this work:** [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything), a tool that lets an AI read a long document in full and edit only what you ask, losslessly. It answered 16 of 16 questions on this 81,000-token record, where truncation answered 2.
 
-[Latest results](#latest-results-12-october--29-november-2026) · [Lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions) · [Headline findings](#headline-findings) · [Open problems](#open-problems) · [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything) · [Programs](#programs) · [Corrections on record](#corrections-on-record) · [Work with me](#work-with-me)
+[Latest results](#latest-results-12-october--9-december-2026) · [Lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions) · [Headline findings](#headline-findings) · [Open problems](#open-problems) · [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything) · [Programs](#programs) · [Corrections on record](#corrections-on-record) · [Work with me](#work-with-me)
 
 **Open to career opportunities, work with schools and universities, and professional collaboration.** davidfreehahn@gmail.com
 
 ---
 
-## Latest results (12 October – 29 November 2026)
+## Latest results (12 October – 9 December 2026)
 
-Supplements 42–55 of [Master 12](./docs/FREEHAHN-MASTER-12.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
+Supplements 42–61 of [Master 12](./docs/FREEHAHN-MASTER-12.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
+
+### Base-free Kaprekar maps on prime factors (Supplements 60–61, 7–9 December)
+
+Kaprekar's routine sorts a number's digits, subtracts the ascending arrangement from the descending one, and repeats. The answer depends on the base. Here the digits are the prime factors of $n$, which no base changes, and the places carry weights $W_0<W_1<\cdots$ in the role of a base's place values; a prime $p$ is read as $(1,p)$. Pairing the places gives a closed form (Theorem 60.2.1): for prime factors $a_1\le\dots\le a_k$,
+
+$$f_W(n)=\operatorname{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr| .$$
+
+- **When every orbit collapses to 0 (Theorem 60.4.1).** $f(n)<n$ for every $n\ge2$ exactly when $W_1-W_0\le1$ and $W_{m-1}-W_0\le2^{m-1}$ for every $m\ge3$: the weights grow no faster than doubling. Binary weights sit on the boundary. Primorial weights $1,2,6,30,\dots$ fail at three factors ($f(44)=45$) and at four ($f(24)=29$). Golden-ratio weights pass; $e$ and $\pi$ fail (Proposition 61.7.1, Computation 61.7.2).
+- **The growth set has density 0 (Theorems 61.2.5, 61.2.8, 61.2.9).** Under primorial weights capped at $29\#$, every $n$ with $f(n)\ge n$ has $n/P(n)<64{,}463{,}596{,}641$, where $P(n)$ is its largest prime factor, and at most 36 prime factors. For three to five factors the growth set is described exactly.
+- **Two cycles and a steady 3.2% (Computations 61.3.1–61.3.2).** Below $2^{24}$ the only cycles other than $\lbrace0\rbrace$ are $(80,627)$ and $(1900,3637,3636,20719,20718,33321)$, and 3.2033% of starts end in one of them. Block by block the rate holds steady while the growth set thins out (Figure 1). Sixteen values carry 94.7% of the survivors into the cycles; seven of them are three-factor numbers with outer gap 16, which map to $80=5\cdot16$ (Proposition 61.5.1, Figure 2a).
+- **Prime pairs (Theorem 61.8.1, Corollaries 61.8.3 and 61.8.5).** The image of $p^r(p+g)^s$ does not depend on $p$, so each gap has a fixed list of surviving patterns. For every twin pair, $p^4(p+2)^5$ and $p^5(p+2)^4$ never reach 0; for 16 gaps $g\le200$ every such power reaches 0. Whether a start contains a prime pair barely changes its survival: no gap $g\le63$ moves it by 3 standard errors (Computation 61.8.6, Figure 2b).
+
+![Survival by doubling block for five weight systems, and survival against growth-set share for capped primorial weights](./research/kaprekar/figures/fig1_survival_by_block.png)
+
+*Figure 1. Every start below $2^{22}$. (a) Share of each block $[2^b,2^{b+1})$ whose orbit ends in a cycle other than $\lbrace0\rbrace$, for five weight systems (geometric $c$: $W_i=c^i$; unit-gap $c$: $W_i=c^i/(c-1)$). (b) Capped primorial weights: survival against the share of the block in the growth set $f(n)\ge n$.*
+
+![The sixteen most frequent last values before the cycle, and survival of starts containing a prime pair by gap](./research/kaprekar/figures/fig2_feeders_and_gaps.png)
+
+*Figure 2. Capped primorial weights. (a) The sixteen most frequent last values before an orbit enters a cycle, as shares of the 134,403 surviving starts below $2^{22}$ that are not cycle members. (b) Survival of starts in $[2^{20},2^{22})$ whose prime factors include a pair with gap $g$, with 95% Wilson intervals; the dashed line is the rate for all starts in the range.*
+
+- Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](./scripts/kaprekar_collapse.py): 29 checks, about 15 seconds (`FULL=1` adds the recorded controls: 36 checks). Three planted copies each fail. Supplement 61 has no certificate yet (Open 61.12(6)). Its figures are recomputed from scratch, and checked against the record, by [`research/kaprekar/make_figures.py`](./research/kaprekar/make_figures.py). The standalone master record and the data files are in [`research/kaprekar/`](./research/kaprekar/).
 
 ### Adinkra codes and what 1152 does and does not do (Supplement 53, 8 November)
 
@@ -76,6 +99,29 @@ The certificate [`scripts/registry_logged_sweep.py`](./scripts/registry_logged_s
 ### The 71/127 lock on the Brocard–Pell unit (Supplement 55, 29 November)
 
 The certificate [`scripts/brocard_lock127.py`](./scripts/brocard_lock127.py) (260 checks, about 5 seconds) runs Proposition 43.7 for $p=71$ and $p=127$ on $4\le n\le55$. It reproduces Computation 2.9, passes the three Brown numbers, and excludes 40 of the 48 values of $n$ in $8\le n\le55$, because the ranks divide $p\mp1\in\{70,72,126,128\}$ (lcm $8!$) and the conductor is usually divisible by them. **It adds no new exclusion**: Proposition 45.2 is stronger on every $n$ tested. The 32 residues of Cerdá's table mod 5040 (a withdrawn paper) are exactly $\{m-71 : m^2\equiv1\bmod 5040\}$.
+
+### The quaternionic side: Wilson's Hurwitz Leech lattice and the Hurwitz orders in $2{\cdot}A_7$ (Supplements 56–57, 2–3 December)
+
+The framework's $W$, right multiplication by $q_H=\tfrac12(1+i+j+k)$, was a statement about one copy of the Hurwitz order. Supplements 56–57 lift it to Wilson's quaternionic Leech lattice $\Lambda_{\mathbb H}\subset\mathcal H^6$ and match it to the octonionic one.
+
+- **$\Lambda_{\mathbb H}$ certified, and $W$ is a scalar on it (56.1–56.3).** Built from the congruences printed by Basak (after Wilson 1982), $\Lambda_{\mathbb H}$ is even unimodular with 196560 vectors of norm 4. Reduced modulo powers of $(1+i)$ it gives the repetition code, the hexacode and the sum-zero code over $\mathbb F_4$. $W$ in every slot is an automorphism with frame shape $1^{12}6^{12}/2^{12}3^{12}$, and its square fixes no vector.
+- **Monomial automorphisms (Computation 57.1, Correction 57.1.1).** With a sign pattern and a permutation of the six slots, all 1152 elements of $W(F_4)$ act; the slot permutations are $\mathrm{PSL}_2(5)$ or $\mathrm{PGL}_2(5)\setminus\mathrm{PSL}_2(5)$ on $\mathbb P^1(\mathbb F_5)$. The earlier count of 288 was a count in one coordinate system and is withdrawn as new.
+- **The 56/14 theorem (Theorem 57.2).** $\mathrm{Aut}_{\mathbb Z[s]}(L)=2{\cdot}A_7$ has 70 elements of $W$'s type, the lifts of the 35 three-cycles on $i_0,\dots,i_6$. A Fano line acts on its own quaternion subalgebra by right multiplication (14); a triangle acts by left multiplication on the subalgebra of the line disjoint from it (56). The four letters off a line carry a Hurwitz order, which explains the split.
+- **$E_8$ over $\mathcal H\otimes\mathbb Z[s]$ (Proposition 57.3).** $L$ is free of rank 1, and its form is $\operatorname{Tr}_{K/\mathbb Q}\operatorname{trd}(c\,x\,y^*)$ for an explicit Hermitian $c$ with $\operatorname{nrd}(c)=1/14$. The Hermitian group is cyclic of order 6.
+- **An explicit dictionary (Computation 57.4).** An isometry $\Lambda_{\mathbb H}\to\Lambda_{\mathbb O}$ carries right multiplication by $\mathcal H$ to the diagonal Hurwitz order, $W$ to the lift of $(i_4\,i_5\,i_6)$, and the octonion $s$ to a block matrix of Eisenstein units with $S^2+S+2=0$.
+- Certified by [`scripts/quaternionic_leech.py`](./scripts/quaternionic_leech.py): 46 checks, exact, about 3 to 5 minutes. Seven planted copies each fail.
+
+### The prime word in the modular group (Supplement 58, 3 December)
+
+A visualizer that walks $n=1,2,\dots$ and treats prime steps differently, read in $\mathrm{PSL}_2(\mathbb Z)$: a prime step is $S:x\mapsto-1/x$, any other step is $T:x\mapsto x+1$, so a prime gap $g$ contributes $ST^{g-1}$. Gap 2 gives $ST$, of order 3, and each twin is absorbed into its neighbours by $(ST)^3=1$. Below $10^7$ there are 60178 absorptions, which is the twin count plus the quadruplets, quintuplets and sextuplets, counted exactly. With the twin-admissible box constants, the constellation counts match Hardy–Littlewood to $10^8$. **The claim that 71, 5040 and 24 came out of the walk is refuted**: they were inputs. Certified by [`scripts/prime_word_psl2z.py`](./scripts/prime_word_psl2z.py): 22 checks, about 30 seconds.
+
+### The twin-admissible box and the twin variance law (Supplement 59, 3 December)
+
+- **Three opens of Supplement 58 closed.** The absorption identity holds for every $x$ (Theorem 59.2.1): modulo 3 and 5 only nine short runs of gaps from $\{2,4\}$ are admissible, and every gap $\ge6$ is a wall. The boundary point $\xi$ of the walk is irrational (Theorem 59.3.1). The constellation counts agree with Hardy–Littlewood to $10^9$ (59.4).
+- **The walk adds nothing new (59.1).** Against shuffled and Markov null models, its residual tracks local constellations and the mod-5 constraint on quadruplets, which a direct count finds faster.
+- **The box sets the spread, not the mean (Correction 59.5.4).** Twins fill the classes of the box evenly on average, as Remark 4.2 of the box note says, but they are spread more evenly than random placement, and more so when $q$ is smooth.
+- **The twin variance law (59.6).** The variance of twin counts over the $\varphi_2(q)$ admissible classes mod $q$ is written exactly as a sum of 4-tuple Hardy–Littlewood constants over $h\equiv0\pmod q$. At each $p\mid q$ those constants collapse onto the box's own axes. With no free parameters the prediction matches all ten moduli tested, at $10^8$ and $10^9$ (20 cases, mean $z=+0.07$, spread 0.95). Conditional on Hardy–Littlewood, the leading term gives a ratio tending to $1-\tfrac12(1-\log q/\log x)^2$, the residue-class counterpart of the short-interval law $1-\theta^2/2$ of Jiang–Jackson–Rios and Merdy. The method is Friedlander–Goldston's; the twin form for residue classes is new as far as we know.
+- Certified by [`scripts/twin_box_variance.py`](./scripts/twin_box_variance.py): 18 checks, about 20 seconds (`FULL=1` adds the $10^9$ counts: 19 checks, about 75 seconds). Three planted copies each fail.
 
 ### Brocard's problem: where it stands (Supplements 44–48, 13–16 October)
 
@@ -146,7 +192,7 @@ $$\Lambda'=\lbrace x\in\Lambda_{\mathbb O}:\enspace\langle x,y_1\rangle,\enspace
 - **The maximal subgroup and the twist of $\Lambda'$ (Supplement 39, 9 October).** Exact counts show that an order-7 element of the $\mathrm{PSL}_2(7)$ factor has centralizer $7\times A_7$ in $\mathrm{Co}_1$, and one of $2{\cdot}A_7$ has centralizer $7\times L_2(7)$. With two cited facts this proves that the group of Supplement 38 is conjugate to the maximal subgroup $(A_7\times L_2(7)){:}2$ of $\mathrm{Co}_1$. The extremal model $\Lambda'$ has its own involution swapping $s$ and $\bar s$, normalizing Nebe's $\mathrm{SL}_2(25)$ (order 15600, generated and certified). Its frame shapes add Monster classes 10B, 13B and 26B, for 49 in all. Every Lab observation of Supplement 37 is now certified, and the code map $\Lambda(C)$ gets a root criterion at every length: at length 4, exactly 8 of the 67 codes give rootless (extremal) lattices of rank 32. Certified by [`scripts/co1_maximal.py`](./scripts/co1_maximal.py) and [`scripts/lab_certify.py`](./scripts/lab_certify.py).
 - **The twists are complex conjugation (Supplement 40, 9 October).** Every Hermitian $\mathbb Z[\alpha]$-lattice with an antilinear involution has the form $\Lambda(E,C)=E\otimes\mathbb Z[\alpha]+\tfrac{1}{\sqrt{-7}}E_C$. Here $E$ is the fixed lattice, which is $D_{12}^+$ for Leech, $C$ is a self-dual code of length 12 over $\mathbb F_7$, and the twist is complex conjugation. So $\sigma'(f+g\,s)=f+g\,\bar s$ over its fixed lattice, and the same holds for $\sigma$. Wilson's lattice, the extremal $\Lambda'$ and Nebe's no. 9 come from three explicit $[12,6,6]$ codes. The extremal one has the binary icosahedral group as symmetry, acting on the vertices of an icosahedron. The existence of these twists is Nebe's (2012, Remark 2.2); the codes make them explicit. Certified by [`scripts/twist_codes.py`](./scripts/twist_codes.py).
 - **All the twists (Supplement 41, 10 October).** The self-dual $[12,6]$ codes over $\mathbb F_7$ fall into exactly 64 classes, a list proved complete by the mass formula. Of the 128 lattices $\Lambda(D_{12}^\pm,C)$ they give, 120 contain an explicit root and 8 are Leech lattices. So there are exactly **eight** twisted Hermitian Leech lattices. Every Galois-invariant structure among Nebe's nine (nos. 1, 2, 3, 6, 7, 8, 9) has an involutive twist, no. 7 has two, and nos. 4 and 5 have none. In other words, the Galois extension splits for all seven. Certified by [`scripts/twisted_structures.py`](./scripts/twisted_structures.py).
-- **Continued in Supplement 50 (18 October).** The rank-18 part of $\Lambda_{\mathbb O}$ where nos. 7 and 8 differ is a K3 lattice, and the twists of no. 7 all invert a symmetry of order 7, which Supplement 51 identifies with the K3 automorphism itself: see [Latest results](#latest-results-12-october--29-november-2026).
+- **Continued in Supplement 50 (18 October).** The rank-18 part of $\Lambda_{\mathbb O}$ where nos. 7 and 8 differ is a K3 lattice, and the twists of no. 7 all invert a symmetry of order 7, which Supplement 51 identifies with the K3 automorphism itself: see [Latest results](#latest-results-12-october--9-december-2026).
 - **What the Lab showed (Supplement 30, 3 October).** $\Lambda_{\mathbb O}$ and $\Lambda'$ share exactly 12240 minimal vectors, and the other 184320 minimal vectors of $\Lambda_{\mathbb O}$ split evenly, 12288 to each nonzero class of $(\mathbb{Z}/4)^2$. Right multiplication by $s$ is $-2$ on $\Lambda_{\mathbb O}/M$ and $1$ on $\Lambda'/M$ (Correction 29.4.1 fixes the gloss). Wilson's slot and index symmetries carry $\Lambda'$ to 168 distinct type-no.-1 Leech lattices, each giving Nebe's lattice. Certified by [`scripts/lab_observations.py`](./scripts/lab_observations.py).
 - **The $[72,36,16]$ question (Supplement 31).** Certified: the quadratic-residue codes are extremal at lengths 8, 24, 32, 48 and give only $[72,36,12]$ at $p=71$, with exactly 2982 words of weight 12. A $[72,36,16]$ code would have $A_{16}=249849$. Its existence is open (Sloane 1973); its automorphism group would have order at most 5, so the framework's high-symmetry objects cannot produce it. We record it as open. Certified by [`scripts/code72.py`](./scripts/code72.py).
 - **A use-case test (Supplement 33).** The octonionic structure gives an exact Leech-lattice quantizer: 8.3% lower error than E8 (the QuIP# lattice) on Gaussian data, but about 280× slower than E8 on CPU. Leech quantization of language models is already published (2026, Golay-based decoders). The experiment code is kept privately.
@@ -345,6 +391,9 @@ Supplement 49 lists them all by cluster. The main ones:
   - A more symmetric $\Lambda'$, its description over $\mathbb Z[\alpha]$, and Wilson's rule once more, in rank 216 (Open 29.5).
   - Whether the split $\Lambda_+\perp\Lambda_-$ explains the norm-6 count of no. 7 from that of no. 8 (Open 36.8, second half).
   - Whether the two twist classes of no. 7 match two kinds of real structure on K3 surfaces with a symplectic $7{:}3$, and which of them is the $D_{12}^+$ row of Supplement 41 (Open 50.6(1), (3)).
+- **The twin variance law** (Open 59.7). Derive the second-order coefficient $b_q$ in closed form, the twin counterpart of Friedlander–Goldston's $\gamma+\log2\pi+\sum_{p\mid q}\log p/(p-1)$; prove the leading law for residue classes under a uniform Hardy–Littlewood hypothesis; compare the partial quotients of $\xi$ with Gauss–Kuzmin; test consecutive twins for class repulsion across the box.
+- **The quaternionic side** (Open 57.6). The structure of 57.4 over the integers of $\mathbb Q(\sqrt{-3},\sqrt{-7})$ on $\Lambda_{24}$ and its centralizer in $\mathrm{Co}_0$; the full monomial automorphism group of $\Lambda_{\mathbb H}$ with non-uniform units; a reading of Wilson (1982), Kirschmer and Elkies–Gross against 56–57.
+- **Base-free Kaprekar maps** (Opens 60.7, 61.12). Whether $(80,627)$ and $(1900,\dots,33321)$ are the only cycles under capped primorial weights (checked below $2^{24}$); whether the survival rate converges, and to what; which starts never reach 0; whether every weight system that breaks the collapse criterion has a cycle other than 0; a certificate for Supplement 61.
 - **Logged, not claimed.** A map from $\lambda(5040)=12$ to the cell offset 12, and from Leech rank 24 to the conductor $k$.
 
 ---
@@ -449,6 +498,10 @@ Each program is a standalone Python 3 file using only the standard library and e
 | [`k3_order7.py`](./scripts/k3_order7.py) | Supplements 50–52: the octonion index shift as a symplectic K3 automorphism of order 7; $\Lambda_-\cong\Omega_7(-1)$ explicitly; all 392 twists of no. 7 invert it; the Klein quartic K3; Garbagnati–Sarti's automorphism rebuilt and an explicit isometry carrying $g$ to it | ~30 s |
 | [`registry_logged_sweep.py`](./scripts/registry_logged_sweep.py) | Supplement 54: the 14 Logged entries of Master 11 (Registry 36, 58, 80, 87, 97–101, 122–125, 135) regenerated with base-rate controls; 31 checks, ~2 s |
 | [`brocard_lock127.py`](./scripts/brocard_lock127.py) | Supplement 55: the 71/127 lock on the Brocard–Pell unit for $4\le n\le55$ (Proposition 43.7, ranks dividing $p\mp1$, comparison with Proposition 45.2 and the quadratic-residue sieve, the 32 classes mod 5040); 260 checks, ~5 s |
+| [`quaternionic_leech.py`](./scripts/quaternionic_leech.py) | Supplements 56–57: Wilson's quaternionic Leech lattice from Basak's congruences (rank 24, det 1, 196560 norm-4 vectors); $W$ as a scalar with frame shape $1^{12}6^{12}/2^{12}3^{12}$; the $\mathbb F_4$ layers and the hexacode; $\lvert\mathrm{Aut}_{\mathbb Z[s]}(L)\rvert=5040$ and the 56/14 theorem; the 35 Hurwitz orders in $2{\cdot}A_7$; $E_8$ over $\mathcal H\otimes\mathbb Z[s]$ with explicit $c$; the isometry $\Lambda_{\mathbb H}\to\Lambda_{\mathbb O}$; monomial automorphisms $\mathrm{PSL}_2(5)$, $\mathrm{PGL}_2(5)$; 46 checks | ~3–5 min |
+| [`prime_word_psl2z.py`](./scripts/prime_word_psl2z.py) | Supplement 58: the engine's closed form; the prime word in $\mathrm{PSL}_2(\mathbb Z)$; twin absorption from $(ST)^3=1$ and its exact constellation count below $10^7$; $\xi$ and its continued fraction; Hardy–Littlewood counts with the box constants; 22 checks | ~30 s |
+| [`twin_box_variance.py`](./scripts/twin_box_variance.py) | Supplement 59: the walk against null models; the absorption identity for every $x$; $\xi$ irrational; the box's first and second moments; the twin variance identity and its Hardy–Littlewood prediction on ten moduli, no free parameters; 18 checks (19 with `FULL=1`) | ~20 s |
+| [`kaprekar_collapse.py`](./scripts/kaprekar_collapse.py) | Supplement 60: the base-free Kaprekar map on prime factors. The closed form against the Lab's definition on five weight systems to $10^5$; the zero set is the prime powers; the 0-traps of $x\mapsto f(x+c)$; the collapse criterion (binary weights, 20 exact weight sets, necessity witnesses); the census of $2\le n\le2000$; the audited shift report. 29 checks, about 15 s (`FULL=1`: 36); `PLANT=1..3` must fail |
 | [`adinkra_codes.py`](./scripts/adinkra_codes.py) | Supplement 53: Adinkra codes, Construction A lattices, cospectral $N=16$ graphs, $N=4$ Hurwitz order and its frames, $E_8$ frames and the 675/27 control, $\varphi(m!)$ against Weyl orders, the $Q\rtimes S_4$ isomorphism, $\langle R_q\rangle=W(E_8)^+$, $\chi(T^4/W(F_4))$, the 71×71 grid, order 7 in PSL(2,71), Pisano periods; 81 checks, ~12 s | Supplement 53 |
 | [`verify_pari.py`](./scripts/verify_pari.py) | Appendix P: the PARI census of [`verify.gp`](./scripts/verify.gp) (kernels, integer continued fractions, Pell units, Carmichael $\lambda$, CRT, Legendre) without PARI | < 1 s |
 | [`claims_index.py`](./scripts/claims_index.py) | Not a certificate: every cited program exists and runs in CI; withdrawn statements stay withdrawn; prints which programs each supplement cites (Supplements 42, 43) | < 1 s |
@@ -553,6 +606,11 @@ Every claim carries one grade. No floating-point value supports a promoted claim
 
 Tests whether zeta-zero anomaly indices sit near generalized pentagonal numbers. Monte Carlo null, Bonferroni correction, Wilson intervals; CLI, FastAPI service and notebook. The README states its limits: significance does not establish a structural connection.
 
+### [Base-free Kaprekar maps on prime factors](./research/kaprekar/)
+`number-theory` `dynamics` `python`
+
+The standalone master record of Supplements 60–61, its data files (prime-gap spectrum, entry values by weight system), and the program that recomputes and draws the two figures above. Supplement 60 is certified in [`scripts/`](./scripts/); Supplement 61 is not yet.
+
 ### [Wilson's Leech lattice and Nebe's 72-dimensional construction](./research/nebe72/)
 `lattices` `octonions` `python`
 
@@ -564,9 +622,9 @@ Builds Wilson's octonionic Leech lattice with its 196560 minimal vectors, puts $
 
 ```
 docs/           Master Supplement 12: the graded record, proofs, research program
-scripts/        thirty-three certified programs and the claims index (standard library only)
-research/       pentagonal zero enrichment; nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
-tools/          Atlas (long-document layering for AI, with MCP connector); the Freehahn Lab and s-Structure Lab explorers
+scripts/        thirty-nine certified programs and the claims index (standard library only)
+research/       pentagonal zero enrichment; kaprekar (master record, data and figures, Supplements 60–61); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
+tools/          Atlas (long-document layering for AI, with MCP connector); the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
 ```
 
 Earlier exploratory projects, the pre-Master-12 framework papers, the machine-learning experiments and the revision history are kept privately, outside this repository. Nothing there is part of the graded record; the claims they made that the audits regraded or excluded are listed under [Corrections on record](#corrections-on-record) below and in Master 12, Supplement 24 and Note 24.13.

@@ -9,7 +9,7 @@ Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
 This file is the document. It does not depend on the explorer, on a URL, or on `freehahn_master-11.tex`. Save it as Markdown (`.md`) or plain text. The explorer, when used, regenerates the finite censuses from integer arithmetic; the theorems are the statements below.
 
-The \(n!\) machine is **one chapter**. Master 11 remains the archive of \(\mathbb{Z}/5040\mathbb{Z}\). Its registry, entries 1–159 with the status of each, is §R of this file. The statements are in [freehahn_master-11.tex](freehahn_master-11.tex), in this same folder, and readable in [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md). Supplements 15 through 55, after §14 and Appendix P, are the 22 September – 29 November computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
+The \(n!\) machine is **one chapter**. Master 11 remains the archive of \(\mathbb{Z}/5040\mathbb{Z}\). Its registry, entries 1–159 with the status of each, is §R of this file. The statements are in [freehahn_master-11.tex](freehahn_master-11.tex), in this same folder, and readable in [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md). Supplements 15 through 61, after §14 and Appendix P, are the 22 September – 9 December computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
 
 ---
 
@@ -20,6 +20,32 @@ The \(n!\) machine is **one chapter**. Master 11 remains the archive of \(\mathb
 This supplement is the \(n!\) machine that Master 11 did not write: \(n!=S_n^2 K_n\), continued fractions of \(\sqrt{n!}\), units of \(\mathbb{Q}(\sqrt{K_n})\), Legendre parity, Carmichael \(\lambda(n!)\). Reducing modulo 5040 sees only the fibre \(n=7\). Until a generating map from \(\mathbb{Z}[\sqrt{n!}]\) to \(\mathbb{Z}/5040\mathbb{Z}\) is written, the two documents are not merged.
 
 **Correction to Master 11, Registry 157.** The registry states \(\lambda(720720)=5!=120\). Directly \(\lambda(55440)=\lambda(720720)=60=5!/2\). \(\lambda(9017)=630=7!/8\) is correct. Brocard search bound in Registry 87 is \(10^9\); the literature bound is \(n\le 10^{15}\).
+
+---
+
+## Highlights (9 December 2026)
+
+Graded headline results of Masters 11–12. Each row points to the statement; the grade is the record's, not a summary of it.
+
+| Result | Grade | Where |
+|---|---|---|
+| A solution of \(n!+1=m^2\) with \(n\ge2\cdot10^6\) has unit exponent \(j\in\{1,2,3,6\}\) | Theorem, computer-assisted; constants recomputed independently; human check pending | 46.3, 48.6 |
+| \(j\le(n+2)/4\); no solution for \(8\le n\le8000\) by the kernel unit alone, independent of the sieve | Proposition; Computation | 45.2, 45.4.1 |
+| Brocard–Ramanujan restated as a regulator lower bound for one family of real quadratic fields | Open, well-posed | 45.8, 47.2 |
+| An explicit octonionic model of Nebe's extremal 72-dimensional lattice | Theorem, certified (construction scheme Nebe's) | 29.4, 35.5 |
+| \(\Lambda_-\cong\Omega_7(-1)\); the octonion index shift is the symplectic automorphism of order 7 of a K3 surface | Theorem | 50.2, 51.1 |
+| Registry 12's \(W\) is a scalar of the Leech lattice in Hurwitz coordinates: it generates the centre of a \(6{\cdot}\mathrm{Suz}\) | Proposition (class Cited) | 56.3 |
+| \(E_8\) is a rank-1 Hermitian lattice over the maximal order \(\mathcal H\otimes\mathbb Z[\tfrac{1+\sqrt{-7}}2]\): form \(\operatorname{Tr}\operatorname{trd}(c\,x\,y^*)\) with an explicit \(c\), \(\operatorname{nrd}c=1/14\); Hermitian group of order 6 | Proposition (existence probably folklore) | 56.7, 57.3 |
+| An explicit two-sided isometry from Wilson's quaternionic to his octonionic Leech lattice: right \(\mathcal H\) to \(\rho(\mathcal H)\), left \(\omega\) to a three-cycle of \(2{\cdot}A_7\); the octonion \(s\) becomes a block matrix of Eisenstein units | Computation | 56.8, 57.4 |
+| The 70 elements of \(2{\cdot}A_7\) of \(W\)'s type split 56 left and 14 right: each oval carries a Hurwitz order acting on the quaternion algebra of its complementary line | Theorem | 56.6, 57.2 |
+| Every element of \(W(F_4)\) acts on Wilson's quaternionic Leech lattice through a monomial automorphism; the slot permutations are \(\mathrm{PGL}_2(5)\) on \(\mathbb P^1(\mathbb F_5)\) | Computation; corrects 56.4 | 57.1 |
+| In the prime word in \(\mathrm{PSL}_2(\mathbb Z)\), twin gaps are where the relation \((ST)^3=1\) fires; the reduction counts prime constellations at Hardy–Littlewood rates, with constants from the twin-admissible box | Theorem; Computation to \(10^8\) | 58.3, 58.6 |
+| The 1152 and 675 coincidences are counting and 3-smoothness; the Logged registry entries are ordinary at their base rates | Correction; Computation | 20.2, 53, 54 |
+| In the reduced prime word, absorptions equal twins plus quadruplets plus quintuplets minus sextuplets, and merges equal sextuplets, for every \(x\); the boundary point \(\xi\) is irrational | Theorem (uses only admissibility mod 3 and 5) | 59.2, 59.3 |
+| Twins fill the twin-admissible box more evenly than random placement; Hardy–Littlewood 4-tuple constants, whose local factors at \(p\mid q\) are the box's own axes, predict the spread with no free parameters for ten moduli to \(10^9\) | Identity; Proposition conditional on Hardy–Littlewood; Computation | 59.5, 59.6 |
+| For Kaprekar's routine on prime factors with weighted places (a base-free form), \(f(n)<n\) for every \(n\) exactly when the weights grow no faster than doubling; then every orbit collapses to 0. The primorial weights sit on that edge at primes and break at three and four factors | Theorem | 60.4 |
+| For the base-free Kaprekar map under the primorial weights (capped at \(29\#\)), the growth set \(\{n:f(n)\ge n\}\) has natural density 0: every member has \(n/P(n)<64{,}463{,}596{,}641\) and at most 36 prime factors; for three to five prime factors it is described exactly | Theorem; Theorem, computer-assisted | 61.2.5, 61.2.8, 61.2.9 |
+| The image of \(p^r(p+g)^s\) under the base-free Kaprekar map does not depend on \(p\); for every twin prime pair, \(p^4(p+2)^5\) and \(p^5(p+2)^4\) never reach 0, and for 16 gaps \(g\le200\) every such power reaches 0. For starts in \([2^{20},2^{22})\) containing a prime pair of gap \(g\le63\), no gap moves survival by 3 standard errors | Theorem; Theorem, computer-assisted; Computation | 61.8.1, 61.8.3, 61.8.5, 61.8.6 |
 
 ---
 
@@ -64,6 +90,8 @@ Period of \(\sqrt{n!}\) equals 2 at exactly those three \(n\) in the range. Kern
 
 PARI one-liners: `core(n!)` is \(K_n\); `quadunit(4*core(n!))` is the fundamental unit of the order \(\mathbb{Z}[\sqrt{K_n}]\) of discriminant \(4K_n\), which is the order this document uses (not the maximal order when \(K_n\equiv 1\pmod 4\); see Remark 3.3); the period comes from the integer \((m,d,a)\)-loop in `scripts/verify.gp`, not from `contfrac(sqrt(n!))`, which is floating (Appendix P). *Correction 19.1.*
 
+Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts: 19 checks, about 75 seconds). Base-free Kaprekar maps and the collapse criterion (Supplement 60): `python3 scripts/kaprekar_collapse.py` (standard library, 29 checks, about 10 seconds; `FULL=1` adds the recorded controls: 36 checks, about 10 seconds). Supplement 61 (the growth set, survival census, geometric weights and prime-gap rules) has no certificate yet (Open 61.12(6)); its data files are in [research/kaprekar/](../research/kaprekar/).
+
 ---
 
 ## Contents of the mathematics
@@ -84,7 +112,7 @@ PARI one-liners: `core(n!)` is \(K_n\); `quadunit(4*core(n!))` is the fundamenta
 13. Session record 17–18 September 2026  
 14. Archive map (Master 10 and 11)  
 P. PARI/GP verification (appendix)  
-15–48. Supplements, 22 September – 16 October 2026  
+15–61. Supplements, 22 September – 9 December 2026  
 R. Registry 1–159 (Master 11)  
 
 The sections that follow are the lemma record in full.
@@ -4963,7 +4991,7 @@ Their example (GS, §3.1 and §4.6, Cited) is an elliptic K3 surface with three 
   - the explicit isometry carrying the octonion index shift to the K3 automorphism;
   - \(|O(\Omega_7)|=14112\), and its generation by the symmetries of structure no. 7 and the twist;
   - the identification of the discriminant kernel with the octonion \(7{:}3\).
-- **Not checked against the literature.** Hashimoto (*Nagoya Math. J.* 206, 2012) classifies the symplectic actions of finite groups on the K3 lattice. We have not checked whether 51.2 or 51.3 is stated there.
+- **Not checked against the literature.** Hashimoto (*Nagoya Math. J.* 206, 2012) classifies the symplectic actions of finite groups on the K3 lattice. We have not checked whether 51.2 or 51.3 is stated there. *(Checked in Review 56.11: his tables imply \(O_0(\Omega_7)=7{:}3\) and \(|O(\Omega_7)|=21\cdot672=14112\), neither printed as such; 51.3(2) is implied by his Corollary 4.3.)*
 - **Not new.**
   - Nikulin's uniqueness theorem and his fixed-point counts.
   - Mukai's theorem and the Klein quartic example.
@@ -5229,6 +5257,1250 @@ For \(30\le n\le55\), both primes fire at every \(n\) (the table of the certific
 
 ---
 
+## 56. Supplement, 2 December 2026: the quaternionic side — Wilson's Hurwitz Leech lattice, \(W\) as a scalar, and the Hurwitz order inside \(2{\cdot}A_7\)
+
+D. F. asked to build out the quaternion side, then to run the open questions this raised before filing. Everything below is computed in exact arithmetic except where marked Cited. In short:
+- **\(\Lambda_{\mathbb H}\) certified.** Wilson's quaternionic Leech lattice, built from the congruences printed by Basak, is the Leech lattice (56.1). Reduced modulo powers of \(\mathfrak p=(1+i)\) it gives the repetition code, the hexacode and the sum-zero code over \(\mathbb F_4\); the middle one is Registry 45's hexacode under an explicit monomial map (56.2).
+- **\(W\) is a Hurwitz scalar.** \(W=R_{q_H}\) (Registry 12), applied in every slot, is an automorphism of \(\Lambda_{\mathbb H}\) with frame shape \(1^{12}6^{12}/2^{12}3^{12}\). Its square fixes no vector, so \(W\) generates the centre of a \(6{\cdot}\mathrm{Suz}\) (56.3, identification Cited). Exactly 288 of the 1152 elements of \(W(F_4)\) act slotwise: the maps \(x\mapsto axb\) (56.4). That is a count in Basak's coordinates; with signs and slot permutations all 1152 occur (Correction 57.1.1).
+- **The same class on \(\Lambda_{\mathbb O}\).** \(\mathrm{Aut}_{\mathbb Z[s]}(L)\) has 5040 elements. Its 70 elements with minimal polynomial \(\Phi_6\) all act diagonally on \(\Lambda_{\mathbb O}\) with the traces of \(W\) (56.5). They are the lifts of the 35 three-cycles of \(A_7\) on the letters \(i_0,\dots,i_6\). A Fano line gives a right multiplication on its own quaternion subalgebra; a triangle gives a left multiplication on the subalgebra of the one line disjoint from it (56.6).
+- **\(E_8\) over the Hurwitz order.** The three-cycles on the four letters off a line generate a \(2{\cdot}A_4\) whose integral span is the Hurwitz order \(\mathcal H\). It commutes with \(R_s\), and \(L\) is free of rank 1 over \(\mathcal H\otimes\mathbb Z[s]\) and free of rank 2 over the integers of \(\mathbb Q(\sqrt{-3},\sqrt{-7})\) (56.7).
+- **An explicit dictionary.** An isometry \(\varphi:\Lambda_{\mathbb H}\to\Lambda_{\mathbb O}\) carries right multiplication by \(\mathcal H\) to that Hurwitz order acting diagonally, and carries \(W\) to the lift of the three-cycle \((i_4\,i_5\,i_6)\) (56.8).
+- **Corrections.** The closing sentence of Registry 51 is reversed (56.9). A convention note fixes which \(2{\cdot}G_2(4)\) the \(6{\cdot}\mathrm{Suz}\) of \(W\) contains (56.10).
+- **Literature.** Review 56.11 records an external literature check. Two-sided closure, uniqueness of the Hurwitz structure, \(\Lambda_{24}\) as a trace of \(P_b\otimes P_c\), and one example each of the line and triangle cases are in print. The counts and 56.6–56.8 were not found. The check also closes the Hashimoto item left open in Supplement 51.
+
+Certificate: `scripts/quaternionic_leech.py` (standard library, exact, 33 checks, about 3 minutes). Four planted copies (`PLANT=1` a weakened congruence, `PLANT=2` a wrong kissing number, `PLANT=3` a wrong conjugation verdict, `PLANT=4` one dictionary vector moved) each exit 1.
+
+### Part A. The lattice
+
+**Setting.** \(\mathcal H\) is the Hurwitz order, \(\mathfrak p=(1+i)\mathcal H\) (two-sided), \(\omega=\tfrac12(-1+i+j+k)\), \(q_H=\tfrac12(1+i+j+k)=-\bar\omega\). Following Basak (arXiv:math/0511650, §2.3; after Wilson, *J. Algebra* 77, 1982), \(\Lambda_{\mathbb H}\) is the set of \((v_\infty,v_0,\dots,v_4)\in\mathcal H^6\) with
+- \(v_2\equiv v_3\equiv v_4\pmod{\mathfrak p}\);
+- \((v_1+v_4)\bar\omega+(v_2+v_3)\omega\equiv(v_0+v_1)\omega+(v_2+v_4)\bar\omega\equiv0\pmod 2\);
+- \(-v_\infty(i+j+k)+v_0+v_1+v_2+v_3+v_4\equiv0\pmod{2+2i}\),
+
+with the form \(\langle x,y\rangle=\tfrac12\operatorname{Re}\sum\bar x_ty_t\). (Cited: the definition.)
+
+**Computation 56.1 (\(\Lambda_{\mathbb H}\) is the Leech lattice).**
+- The solution lattice has rank 24 and its Gram matrix is integral, even, of determinant 1.
+- Its vectors with \(\sum N(v_t)\le8\) are \(0\) and exactly \(196560\) vectors with \(\sum N(v_t)=8\), that is, of norm 4. So it is even, unimodular and rootless: the Leech lattice (Conway 1969).
+- The same holds with the coefficients \(\omega,\bar\omega,i+j+k\) placed on the left.
+- **Method.** Each condition is additive across the six slots, so a vector's residue state is the sum of six slot states. The count is a meet-in-the-middle join over states. The state test agrees with direct membership on 1500 test vectors.
+
+**Computation 56.2 (the filtration by powers of \(\mathfrak p\)).** For \(k=0,1,2\), the image of \(\Lambda_{\mathbb H}\cap\mathfrak p^k\mathcal H^6\) in \((\mathfrak p^k/\mathfrak p^{k+1})^6\cong\mathbb F_4^6\) is:
+- \(k=0\): the repetition code \([6,1,6]\);
+- \(k=1\): a \([6,3,4]\) code with weights \(0^1\,4^{45}\,6^{18}\);
+- \(k=2\): the sum-zero code \([6,5,2]\), weights \(0^1\,2^{45}\,3^{120}\,4^{315}\,5^{360}\,6^{183}\).
+
+The dimensions add to \(9=\log_4[\Lambda_{\mathbb H}:(2\mathfrak p)^6]\). The \(k=1\) code is exactly Registry 45's hexacode after exchanging the last two coordinates and scaling by \((1,\bar\omega,1,\bar\omega,\bar\omega,1)\). So Registry 44 (\(\mathcal H/\mathfrak p\cong\mathbb F_4\)) and Registry 45 (the hexacode) are the middle layer of \(\Lambda_{\mathbb H}\).
+
+### Part B. \(W\) on \(\Lambda_{\mathbb H}\)
+
+**Proposition 56.3 (\(W\) generates the centre of a \(6{\cdot}\mathrm{Suz}\)).**
+1. \(W=R_{q_H}\), applied in every slot, maps \(\Lambda_{\mathbb H}\) onto itself. \(W^3=-1\), and the traces of \(W^n\), \(n=1,\dots,6\), are \(12,-12,-24,-12,12,24\). The frame shape is \(1^{12}6^{12}/2^{12}3^{12}\).
+2. \(W^2=R_{q_H^2}=R_\omega\) fixes no nonzero vector (\(\det(W^2-1)\ne0\)).
+3. \(\mathrm{Co}_0\) has exactly four classes of elements of order 3, and only one acts without fixed vectors. That class, \(3A\), defines the complex Leech lattice, whose automorphism group is \(6{\cdot}\mathrm{Suz}\) (Cited: ATLAS; Conway–Sloane, *Trans. AMS* 280 (1983), p. 472). So \(C(W^2)\cong6{\cdot}\mathrm{Suz}\).
+4. \(W=-(W^2)^2\) is a polynomial in \(W^2\), so it is central in \(C(W^2)\). It has order 6, so it generates the centre.
+
+*Proof.* Items 1 and 2 are exact computations on the lattice basis (certificate). Item 3 is cited. Item 4: \(q_H^2=\omega\) and \(q_H^3=-1\) give \(q_H=-\omega^{-1}=-\omega^2\). □
+
+- **Grade.** Proposition: computation exact, identification Cited.
+- **For the framework.** Registry 12's operator, defined on one copy of \(\mathcal H\) (\(D_4\)), is a scalar of the Leech lattice in Hurwitz coordinates. No map from the residue-side \(w=1361\) to this lattice is claimed (Registry 158 stands).
+
+**Computation 56.4 (which of the 1152 act slotwise).** All 24 left and all 24 right unit multiplications preserve \(\Lambda_{\mathbb H}\). Of the 1152 automorphisms of \(\mathcal H\) (the group \(W(F_4)\)), applied in every slot, exactly the 288 maps \(x\mapsto axb\) (\(a,b\) units) preserve \(\Lambda_{\mathbb H}\). Conjugation \(x\mapsto\bar x\) does not, and no element of determinant \(-1\) does. *Correction 57.1.1: true for uniform, unsigned, unpermuted maps only; with one sign flip, conjugation preserves \(\Lambda_{\mathbb H}\) (57.1).*
+- **Credit.** Two-sided closure is stated by Conway–Sloane (1983, §2.6, p. 469) for their MOG model of the Hurwitz Leech lattice (Cited). It is verified here for Basak's model. "Exactly 288" and the failure of conjugation are new as far as we know (withdrawn, 57.1.1).
+
+**Note 56.10 (which \(2{\cdot}G_2(4)\)).**
+- In Basak's convention the coefficients sit on the right. So the left multiplications are the scalars, and the Hermitian group \(2{\cdot}G_2(4)\) (Nebe–Sloane catalogue, entry "LAMBDA24 (The Leech lattice as a Hurwitzian lattice)") consists of maps commuting with them. It contains the right multiplications, so it contains \(W=R_{q_H}\).
+- The \(6{\cdot}\mathrm{Suz}=C(W^2)\) of 56.3 therefore does **not** contain that \(2{\cdot}G_2(4)\), whose centre is \(\pm1\).
+- Since \(\Lambda_{\mathbb H}\) is two-sided (56.4), it is also a right \(\mathcal H\)-lattice. For that structure \(W\) is a scalar, and \(C(W^2)\) contains the group of right-\(\mathcal H\)-linear maps. By uniqueness of the Hurwitz structure (Cited, 56.11) that group is also a \(2{\cdot}G_2(4)\); it contains the left multiplications.
+- **Rule for write-ups.** Name the module structure before naming the \(2{\cdot}G_2(4)\). The statement "\(2{\cdot}G_2(4)\subset6{\cdot}\mathrm{Suz}\)" (Wilson 2011, §5) refers to the \(6{\cdot}\mathrm{Suz}\) of a left scalar in Basak's convention.
+
+### Part C. The same class on \(\Lambda_{\mathbb O}\)
+
+**Computation 56.5 (the \(\Phi_6\)-elements of \(\mathrm{Aut}_{\mathbb Z[s]}(L)\)).** In the convention of Supplement 23, with the octonion lines \(\{t,t+1,t+3\}\):
+1. **The lattice.** \(\Lambda_{\mathbb O}\) is even, unimodular and rootless. Counted again through the classes of \(L/2L\), it has exactly 196560 minimal vectors. \(R_s\) and \(L_s\) preserve it, which reproduces Supplement 36.
+2. **The group.** \(\mathrm{Aut}_{\mathbb Z[s]}(L)=\{g\in\mathrm{Aut}(L):gR_s=R_sg\}\) has 5040 elements, by backtracking on the images of four roots. That is the order of \(2{\cdot}A_7\) (Bachoc–Nebe 1998, Cited in 35.2; Hentschel–Krieg–Nebe give the order 5040, Cited). Element census by (order, trace on \(\mathbb R^8\)):
+   - order 1 or 2: \((1,8)^1\), \((2,-8)^1\);
+   - order 3: \((3,-4)^{70}\), \((3,2)^{280}\);
+   - order 4 to 7: \((4,0)^{210}\), \((5,-2)^{504}\), \((6,-2)^{280}\), \((6,4)^{70}\), \((7,1)^{720}\);
+   - order 8 to 14: \((8,0)^{1260}\), \((10,2)^{504}\), \((12,0)^{420}\), \((14,-1)^{720}\).
+3. **The 70 \(\Phi_6\)-elements.** The 70 elements of type \((6,4)\) satisfy \(M^2-M+1=0\), the minimal polynomial of \(W\). All 70 act diagonally on \(\Lambda_{\mathbb O}\). The traces of the diagonal action are \(12,-12,-24,-12,12,24\), as for \(W\) on \(\Lambda_{\mathbb H}\).
+4. **Not single products.** None of the 70 is \(x\mapsto ux\) or \(x\mapsto xu\) on all of \(\mathbb O\), consistent with Computation 23.0.1.
+
+- **Reading.** By Conway's uniqueness and the uniqueness of the class \(3A\), these 70 and \(W\) lie in one class of \(\mathrm{Co}_0\). Computation 56.8 shows it without the citation, for one of them.
+
+**Computation 56.6 (the line/triangle rule).** Group the 70 into 35 cyclic subgroups \(\langle M\rangle\), and let \(T=M^2\) be the element of order 3 in each.
+1. **The seven letters.** Two of the 35 commute iff their \(T\)'s commute. The commuting graph is 4-regular. There are exactly 7 families of 15 pairwise non-commuting subgroups, and each subgroup lies in exactly 3 of them. Call the families letters, so that each subgroup gets a 3-set of letters.
+2. **The labelling.** The index shift \(g:i_t\mapsto i_{t+1}\) permutes the letters in one 7-cycle. Exactly one letter is fixed by the doubling \(d:i_t\mapsto i_{2t}\); call it 0 and call \(g^t(0)\) letter \(t\). Then \(d\) acts as \(t\mapsto2t\).
+3. **Three-cycle relations.** Two subgroups commute iff their 3-sets are disjoint. If the 3-sets meet in one letter, \(T_aT_b\) has order 5 modulo \(\pm1\); if they meet in two, it has order 2 or 3. These are the relations of 3-cycles in \(A_7\), so the labelling is the action of \(2{\cdot}A_7\) on the letters \(i_0,\dots,i_6\).
+4. **The rule.** Each subgroup preserves exactly one quaternion subalgebra \(Q_\ell=\langle1,i_a,i_b,i_c\rangle\), \(\ell=\{a,b,c\}\) a Fano line, and on it acts as one-sided multiplication by \(u=M(1)\), with \(\operatorname{Re}u=\tfrac12\).
+   - **A line \(\ell\).** The subgroup preserves \(Q_\ell\) and acts there as \(x\mapsto xu\). There are 7 such subgroups, 14 elements.
+   - **A triangle \(\Delta\).** The subgroup preserves \(Q_\ell\) for the unique line \(\ell\) disjoint from \(\Delta\), and acts there as \(x\mapsto ux\). There are 28 such subgroups, 56 elements.
+   - **Per line.** \(\ell\) is preserved by its own 3-cycle and by the 3-cycles on the four triangles inside its complementary oval. That is \(2+8\) elements.
+
+- **Grade.** Computation, exact (certificate C1). Proved as Theorem 57.2.
+- **Credit.** Wilson ("Conway's group and octonions", *J. Group Theory* 14, 2011, §§2, 4, 5) labels the letters of \(A_8\supset A_7\) by \(1,i_0,\dots,i_6\). He has \(2{\cdot}A_7\) act diagonally on his octonionic Leech lattice, and gives one triangle that becomes a left multiplication and one line that becomes a right multiplication, in the \(\mathcal H^6\) coordinates of his 1982 paper (Cited). The classification of all 70 is new as far as we know.
+
+**Computation 56.7 (\(E_8\) over \(\mathcal H\otimes\mathbb Z[s]\)).** Let \(\tau\) be the element of order 3 on the line \(\{0,1,3\}\).
+1. **The centralizer.** \(C(\tau)\) in \(\mathrm{Aut}_{\mathbb Z[s]}(L)\) has 72 elements.
+2. **The \(2{\cdot}A_4\).** The 3-cycles on the four letters of the oval \(\{2,4,5,6\}\) generate a group \(G\) of order 24. It commutes with \(\tau\) and with \(R_s\).
+3. **The Hurwitz order.** The integral span of \(G\) is a ring of rank 4 with basis \(1,I,J,\tfrac12(1+I+J+K)\), where \(I^2=J^2=-1\), \(IJ=-JI=K\), and its 24 units are exactly \(G\). So it is the Hurwitz order \(\mathcal H\), with \(G=2{\cdot}A_4=\mathrm{SL}_2(3)\) its unit group. In the certificate's choice, \(I\) and \(J\) are signed permutations of the basis \(1,i_0,\dots,i_6\). On \(Q_{013}\) they are left multiplication by \(-i_3\) and by \(i_0\).
+4. **\(E_8\) is free over \(\mathcal H\otimes\mathbb Z[s]\).** \(L\) is free of rank 1 over \(\mathcal H\otimes\mathbb Z[s]\), acting through \(G\) and \(R_s\). 144 of the 240 roots generate it.
+5. **\(E_8\) is free over \(\mathcal O_K\).** \(\tau\) and \(R_s\) commute, with \(\tau^2+\tau+1=0\) and \(R_s^2+R_s+2=0\). So \(\mathbb Z[\tau,R_s]\cong\mathbb Z[\omega]\otimes\mathbb Z[\alpha]\). That is the ring of integers \(\mathcal O_K\) of \(K=\mathbb Q(\sqrt{-3},\sqrt{-7})\), the discriminants \(-3\) and \(-7\) being coprime. \(L\) is free of rank 2 over \(\mathcal O_K\), with explicit generators.
+
+- **Remark.** \(2{\cdot}A_7\) is transitive on 4-subsets. So conjugation gives 35 Hurwitz orders in \(\mathrm{End}(L)\) commuting with \(R_s\), one for each 4-subset of the letters.
+- **With 35.2.** \(\Lambda_{\mathbb O}=P_b\otimes_{\mathbb Z[\alpha]}(E_8,R_s)\), so as a right \(\mathcal H\)-module \(\Lambda_{\mathbb O}\cong P_b\otimes_{\mathbb Z}\mathcal H\). Computation 56.8 makes this an explicit isometry with \(\Lambda_{\mathbb H}\).
+- **Grade.** Computation, exact (certificate C2). New as far as we know; Kirschmer's habilitation (Ch. 8–9) and Elkies–Gross (1996) were not read. The trace form and the Hermitian group are Proposition 57.3; existence is probably folklore.
+
+**Computation 56.8 (the dictionary \(\varphi:\Lambda_{\mathbb H}\to\Lambda_{\mathbb O}\)).** Let \(\rho(i)=I\), \(\rho(j)=J\) as in 56.7, extended to a ring map \(\rho:\mathcal H\to\mathrm{End}(L)\).
+1. **Definition.** The certificate lists six minimal vectors \(v_1,\dots,v_6\) of \(\Lambda_{\mathbb H}\) and six minimal vectors \(w_1,\dots,w_6\) of \(\Lambda_{\mathbb O}\). Define \(\varphi(v_mb)=w_m\rho(b)\) for \(b=1,i,j,k\), and extend linearly.
+2. **An isometry onto.** \(\varphi\) maps a basis of \(\Lambda_{\mathbb H}\) into \(\Lambda_{\mathbb O}\), preserves the form, and has \(|\det|\) equal to that of a basis of \(\Lambda_{\mathbb O}\). So it is an isometry onto \(\Lambda_{\mathbb O}\). The entries of its matrix have denominators 1, 2 and 4.
+3. **Equivariance.** \(\varphi(xh)=\varphi(x)\rho(h)\) for all \(h\in\mathcal H\).
+4. **Where \(W\) goes.** \(\varphi\circ W=\rho(q_H)\circ\varphi\). \(\rho(q_H)=\tfrac12(1+I+J+IJ)\) lies in \(\mathrm{Aut}_{\mathbb Z[s]}(L)\) and generates the \(\Phi_6\)-subgroup of the triangle \(\{4,5,6\}\). By 56.6 it acts on \(Q_{013}\) as a left multiplication.
+
+- **How it was found** (exploration).
+  - All 196560 minimal vectors of both lattices were enumerated through residue states.
+  - The \(v_m\) were chosen in turn with the rarest inner-product signature against the earlier ones. The multiplicities were 40, 32, 2, 2 and 1.
+  - A backtracking search for the \(w_m\) under the constraints \(\langle w_m\rho(b),w_n\rangle=\langle v_mb,v_n\rangle\) succeeded after 10 nodes.
+  - The certificate checks only the result.
+- **Reading.** \(W\) on the quaternionic Leech lattice and the three-cycle \((i_4\,i_5\,i_6)\) of \(2{\cdot}A_7\) on the octonionic one are the same automorphism of \(\Lambda_{24}\), carried by an explicit map. Registry 12 now has an octonionic form that Registry 53 and Computation 23.0.1 could not reach with single products.
+- **Not settled.** With this \(\varphi\), \(\varphi^{-1}\tau\varphi\) commutes with right multiplication by \(\mathcal H\) but is not a left unit multiplication of \(\Lambda_{\mathbb H}\) (Open 56.12(2)). *Closed by 57.4: it is a diagonal left multiplication by conjugates of \(\omega\), and \(\varphi'=\varphi\circ D\) turns it into \(L_\omega\).*
+- **Grade.** Computation, exact (certificate C3). New as far as we know.
+
+### Part D. Corrections and review
+
+**Correction 56.9 (Registry 51, its closing sentence).** Master 11 concludes that quaternionic structure "cannot be retrofitted onto the binary coordinates; it requires the native octavian coordinates".
+- **Not the octavian coordinates.** No slotwise unit multiplication acts on \(\Lambda_{\mathbb O}\) (Registry 53, Computation 23.0.1). The Hurwitz order acts there only through \(2{\cdot}A_4\subset2{\cdot}A_7\) (56.7, 56.8).
+- **The Hurwitz coordinates do.** Quaternionic structure is native to Hurwitz coordinates \(\mathcal H^6\), where both one-sided unit actions hold (56.1–56.4).
+- **MOG coordinates.** Conway–Sloane (1983, §2.6) give a MOG-based model in which the Leech lattice is a two-sided Hurwitz module (Cited; their map was not checked here). Registry 51's test covered the 384 uniform signed-unit row assignments only, so its conclusion is wider than its test.
+- **Status.** The refutation as tested stands; the conclusion is replaced by the three points above.
+
+**Review 56.11 (literature check, 2 December 2026).** A literature report was obtained on 56.1–56.8 and on the Hashimoto item of Supplement 51. Verdicts:
+
+| Item | Verdict | Source |
+|---|---|---|
+| Two-sided unit closure (56.4) | Known | Conway–Sloane, *Trans. AMS* 280 (1983), §2.6, p. 469 |
+| Exactly 288; conjugation fails (56.4) | Not found; withdrawn as new (57.1.1) | — |
+| The three-code filtration (56.2) | Hexacode use known; the chain not found | Wilson 1982 not read; Bachoc, *JCTA* 78 (1997) seen as a snippet only |
+| \(W\) and \(6{\cdot}\mathrm{Suz}\) (56.3) | Known in substance; see 56.10 | Wilson 2011 §5; Conway–Sloane 1983, pp. 468, 472 |
+| Uniqueness of the Hurwitz structure on \(\Lambda_{24}\) | Known (secondary chain) | Nebe–Sloane catalogue, citing Bachoc–Nebe, *Exp. Math.* 6 (1997), and Quebbemann |
+| \(\Lambda_{24}\) as a trace of \(P_b\otimes_{\mathbb Z[\alpha]}P_c\) | Known | Nebe, Oberwolfach 2012 slides; Nebe, *Crelle* 673 (2012), Remark 2.7 (already 35.1) |
+| Letters \(i_0,\dots,i_6\); one line and one triangle example (56.6) | Partially known | Wilson 2011, §§2, 4, 5 |
+| The 70 = 56 + 14 classification (56.6) | Not found | — |
+| \(E_8\) free over \(\mathcal H\otimes\mathbb Z[\alpha]\) or over \(\mathcal O_K\) (56.7) | Not found | Kirschmer habilitation, Elkies–Gross not read |
+| Supplement 51: \(O_0(\Omega_7)=7{:}3\) and \(\lvert O(\Omega_7)\rvert=14112\) | Implied, not printed | Hashimoto, *Nagoya Math. J.* 206 (2012), Table 10.2 (#8, #33), Cor. 4.3, Thm. 5.1 |
+
+- **For Supplement 51.** Hashimoto's tables give \(O_0(\Omega_7)\cong7{:}3\), and his Theorem 5.1 gives \(|O(\Omega_7)|=21\cdot|O_3(\mathbb F_7)|=21\cdot672=14112\). Neither number is printed as such. Computation 51.2 agrees with both. Its grade stays Computation, now with that derivation as a cross-check. The coinvariant lattice of a symplectic \(7{:}3\) being \(\Omega_7\) (51.3(2)) is implied by his Corollary 4.3.
+- **Not read in full** by the report: Wilson 1982, SPLAG, the ATLAS, Bachoc 1997, Bachoc–Nebe 1997, Elkies–Gross 1996, Kirschmer's habilitation. Verdicts resting on them are marked.
+
+**Open 56.12.**
+1. Read Wilson (1982) for 56.2, and Kirschmer's habilitation (Ch. 8–9) and Elkies–Gross (1996) for 56.7.
+2. Identify \(\varphi^{-1}\tau\varphi\). It is an \(\mathcal H\)-linear automorphism of \(\Lambda_{\mathbb H}\) of order 3 without fixed vectors. Is it conjugate, under maps commuting with right multiplication, to a left unit multiplication? *Closed by 57.4: yes.*
+3. Write the form of \(E_8\) on the free generator of 56.7 as a trace form on \(\mathcal H\otimes\mathbb Z[\alpha]\). *Closed by 57.3.*
+
+### Grade and scope
+- **Grades.**
+  - 56.1, 56.2, 56.4, 56.5, 56.6, 56.7 and 56.8 are Computations, exact.
+  - 56.3 is a Proposition; its class identification is Cited.
+  - 56.9 is a Correction to Registry 51, and 56.10 a convention note.
+  - Review 56.11 is a review. Open 56.12 is open.
+- **New here, as far as we know:**
+  - the exact slotwise stabilizer, 288 of 1152 (56.4) — a coordinate count, Correction 57.1.1;
+  - the three-code filtration of \(\Lambda_{\mathbb H}\) with Registry 45's hexacode in the middle (56.2), pending Wilson 1982;
+  - the line/triangle classification of the 70 \(\Phi_6\)-elements of \(2{\cdot}A_7\) (56.6);
+  - \(E_8\) free of rank 1 over \(\mathcal H\otimes\mathbb Z[s]\) and of rank 2 over \(\mathcal O_{\mathbb Q(\sqrt{-3},\sqrt{-7})}\) (56.7);
+  - the explicit isometry \(\varphi\) carrying \(W\) to \((i_4\,i_5\,i_6)\) (56.8).
+- **Not new.**
+  - Wilson's lattice and its \(2{\cdot}G_2(4)\); two-sided closure.
+  - The complex Leech lattice and \(6{\cdot}\mathrm{Suz}\); the four classes of order 3 in \(\mathrm{Co}_0\).
+  - \(\mathrm{Aut}_{\mathbb Z[\alpha]}(E_8)\) of order 5040.
+  - Uniqueness of the Hurwitz structure; \(\Lambda_{24}=\operatorname{Tr}(P_b\otimes P_c)\).
+  - The 5040 here is \(2\lvert A_7\rvert=7!\), arithmetic; no link to Brocard's \(7!\) is claimed, as in 49.2.
+- **For the framework.**
+  - The quaternionic and octonionic tracks are one picture. Registry 12's \(W\) is a Hurwitz scalar of \(\Lambda_{24}\).
+  - On \(\Lambda_{\mathbb O}\) the Hurwitz order sits inside \(2{\cdot}A_7=\mathrm{Aut}_{\mathbb Z[\alpha]}(E_8)\), one copy for each 4-set of imaginary units.
+  - The explicit \(\varphi\) translates between the two.
+
+**Floor, 2 December 2026 (quaternions).** The quaternion side is built and certified (33 checks). Registry 51's conclusion is corrected, and the Hashimoto item of Supplement 51 is closed as implied. Opens 56.12(1)–(3) are added. Opens 29.5, 31.5, 36.8 (second half), 39.11(1), 40.6(2), 41.5(1)–(3) and 50.6(1) are unchanged.
+
+---
+
+## 57. Supplement, 3 December 2026: the four "new as far as we know" items of Supplement 56, examined
+
+D. F. asked to examine the four items Supplement 56 marked new as far as we know: the count 288, the 56/14 classification, \(E_8\) over \(\mathcal H\otimes\mathbb Z[\alpha]\), and the explicit isometry. Everything below is exact arithmetic unless marked Cited. In short:
+- **The 288 is a count in Basak's coordinates (Correction 57.1.1).** Allow a sign pattern and a permutation of the six slots, and every one of the 1152 elements of \(W(F_4)\) is the slot action of a monomial automorphism of \(\Lambda_{\mathbb H}\). Conjugation needs one sign flip. The slot permutations form \(\mathrm{PGL}_2(5)\) on \(\mathbb P^1(\mathbb F_5)\) (57.1).
+- **The 56/14 split is a theorem.** Each oval carries a Hurwitz order acting on the quaternion subalgebra of its complementary line by left multiplication; a line's own 3-cycle commutes with it and so acts on the right (57.2).
+- **\(E_8\) over \(\mathcal H\otimes\mathbb Z[\alpha]\), written as a trace form.** The form is \(\operatorname{Tr}_{K/\mathbb Q}\operatorname{trd}(c\,x\,y^*)\) for an explicit Hermitian \(c\) with \(\operatorname{nrd}(c)=1/14\), and the Hermitian group is cyclic of order 6 (57.3). This closes Open 56.12(3).
+- **The dictionary made two-sided.** \(\varphi^{-1}\tau\varphi\) is a diagonal left multiplication by conjugates of \(\omega\), and an explicit diagonal automorphism turns it into \(L_\omega\). Under the new \(\varphi'\), the octonion \(s\) becomes a block matrix of Eisenstein units (57.4). This closes Open 56.12(2).
+- **Novelty re-graded** item by item (57.5).
+
+Certificate: `scripts/quaternionic_leech.py`, now 46 checks (Part D adds 13), about 3 to 4 minutes. Three new planted copies (`PLANT=5` the old reading that conjugation fails in every sign pattern, `PLANT=6` a wrong trace-form constant, `PLANT=7` the diagonal automorphism with \(k\) in place of \(j\)) each exit 1, as do `PLANT=1`–`4`.
+
+### Part A. The count 288
+
+**Setting.** The slots \((v_\infty,v_0,v_1,v_2,v_3,v_4)\) are labelled by \(\mathbb P^1(\mathbb F_5)=\{\infty,0,1,2,3,4\}\). Let \(\theta\) be an automorphism of \(\mathcal H\), applied in every slot, and let \(P\) be a signed permutation of the slots. Write \(\sigma(x)=(1+i)x(1+i)^{-1}\), an orientation-preserving automorphism of \(\mathcal H\) not of the form \(x\mapsto axb\); \(\sigma(i)=i\), \(\sigma(j)=k\).
+
+**Computation 57.1 (monomial automorphisms of \(\Lambda_{\mathbb H}\)).**
+1. **Counts.** For each \(\theta\in\{\mathrm{id},\ x\mapsto\bar x,\ \sigma,\ \sigma\circ\bar{\ }\}\), exactly 1920 signed slot permutations \(P\) make \(v\mapsto P(\theta(v))\) an automorphism of \(\Lambda_{\mathbb H}\): 60 permutations, each with 32 sign patterns.
+2. **The permutations.** They are \(\mathrm{PSL}_2(5)\), acting on \(\mathbb P^1(\mathbb F_5)\), for \(\theta=\mathrm{id}\) and \(\theta=\bar{\ }\). They are the other coset \(\mathrm{PGL}_2(5)\setminus\mathrm{PSL}_2(5)\) for \(\theta=\sigma\) and \(\theta=\sigma\circ\bar{\ }\).
+3. **Conjugation.** \((v_\infty,\dots,v_4)\mapsto(\bar v_\infty,\bar v_0,\bar v_1,\bar v_2,\bar v_3,-\bar v_4)\) is an automorphism. No permutation is needed, only one sign.
+4. **A \(\sigma\)-semilinear automorphism.** \(g(v)=(\sigma v_\infty,\ \sigma v_0,\ \sigma v_3,\ \sigma v_1,\ \sigma v_4,\ -\sigma v_2)\) is an automorphism with \(g(xh)=g(x)\,\sigma(h)\) for all \(h\in\mathcal H\). Its slot permutation is \(x\mapsto2x\) on \(\mathbb P^1(\mathbb F_5)\); 2 is a non-square mod 5.
+5. **All of \(W(F_4)\).** Composing with the 288 maps \(x\mapsto axb\), which preserve \(\Lambda_{\mathbb H}\) slotwise (56.4), every one of the \(1152=4\cdot288\) elements of \(W(F_4)\) is the slot action of some monomial automorphism.
+6. **Non-uniform units.** Diagonal automorphisms with different units in different slots also exist, for example \(\operatorname{diag}(L_i,L_i,1,L_j,L_j,1)\) (57.4).
+
+- **Grade.** Computation, exact (certificate D1: all \(4\cdot720\cdot32\) candidates tested, up to the global sign).
+- **Reading.**
+  - \(g\) realizes the outer \(.2\) of \((2{\cdot}A_4\circ2{\cdot}G_2(4)).2\), the normalizer of the Hurwitz structure (Cited: the maximal subgroup \((A_4\times G_2(4)){:}2\) of \(\mathrm{Co}_1\), ATLAS), by an explicit monomial map.
+  - The conjugation-type automorphism of item 3 sends right multiplication by \(h\) to left multiplication by \(\bar h\). So it conjugates the right-linear \(2{\cdot}G_2(4)\) to the left-linear one: the two groups of Note 56.10 are conjugate in \(\mathrm{Co}_0\) by an explicit signed conjugation.
+  - The \(\mathrm{PSL}_2(5)\) here comes from labelling the slots by \(\mathbb P^1(\mathbb F_5)\), which Wilson and Basak do. No link to the Brocard solution \(m=5\) is claimed (58.5).
+
+**Correction 57.1.1 (to Computation 56.4 and Review 56.11).** 56.4 is true as written: among maps that act the same way in every slot, with no sign change and no slot permutation, exactly the 288 maps \(x\mapsto axb\) preserve \(\Lambda_{\mathbb H}\). Its last sentence, "Conjugation \(x\mapsto\bar x\) does not, and no element of determinant \(-1\) does", holds only in that sense; with one sign flip conjugation preserves \(\Lambda_{\mathbb H}\) (57.1(3)). The count is a property of the coordinates, not of the lattice. The mark "new as far as we know" on "exactly 288; conjugation fails" is withdrawn.
+
+### Part B. The 56/14 split
+
+**Theorem 57.2 (the line/triangle rule).** Let \(2{\cdot}A_7=\mathrm{Aut}_{\mathbb Z[s]}(L)\) act on the letters \(0,\dots,6\) as in 56.6. For a 4-set \(C\) of letters let \(G_C\) be the group generated by the 3-cycle elements \(T\) whose 3-sets lie in \(C\).
+1. **The 35 groups.** \(|G_C|=24\) for every \(C\). The \(\mathrm{SL}_2(3)\) subgroups of \(2{\cdot}A_7\) whose elements of order 3 fix no vector are exactly the 35 groups \(G_C\), and \(2{\cdot}A_7\) permutes them transitively.
+2. **Ovals.** Let \(O\) be an oval, the complement of a line \(\ell\), and \(\mathcal H_O\) the integral span of \(G_O\), a Hurwitz order (56.7(3)). Then \(\{h(1):h\in\mathcal H_O\}\) is a Hurwitz order in the quaternion subalgebra \(Q_\ell=\langle1,i_a,i_b,i_c\rangle\), \(h\mapsto h(1)\) is a ring anti-isomorphism, and every \(h\in\mathcal H_O\) acts on \(Q_\ell\) as left multiplication by \(h(1)\).
+3. **The other 28 four-sets** (a line plus a point). The span of the \(h(1)\) is 4-dimensional but not closed under multiplication, and \(G_C\) does not act on it by left multiplication.
+4. **Lines.** The 3-cycle element \(\tau_\ell\) of a line commutes with \(\mathcal H_{O}\) for the complementary oval \(O\), maps 1 into \(Q_\ell\), and acts on \(Q_\ell\) as \(x\mapsto x\,\tau_\ell(1)\).
+5. **The rule.** A triangle \(\Delta\) misses exactly one line \(\ell'\), so \(\Delta\subset O_{\ell'}\), and its 3-cycle, a unit of \(\mathcal H_{O_{\ell'}}\), acts on \(Q_{\ell'}\) by left multiplication. Hence the 70 \(\Phi_6\)-elements split as \(28\times2=56\) left and \(7\times2=14\) right, as in 56.6.
+
+*Proof.* Items 1–3 and the facts "\(\tau_\ell\) commutes with \(\mathcal H_O\)" and "\(\tau_\ell(1)\in Q_\ell\)" in item 4 are exact computations (certificate D2: all 35 four-sets, all 7 lines). In item 4, write \(u=h(1)\) for \(h\in\mathcal H_O\). Then \(\tau_\ell(u)=\tau_\ell h(1)=h\,\tau_\ell(1)=u\,\tau_\ell(1)\) by item 2, since \(\tau_\ell(1)\in Q_\ell\). The \(u\) span \(Q_\ell\), so \(\tau_\ell\) is right multiplication by \(\tau_\ell(1)\) there. In item 5, the lines through at least one point of a triangle number \(3\cdot3-3=6\) of the 7, so exactly one misses it. □
+
+- **Grade.** Theorem; items 1–3 and the two facts in item 4 are exact computations (certificate D2). Computation 56.6 becomes its corollary.
+- **Census, for the record** (exploration, not certified). \(2{\cdot}A_7\) has 210 subgroups \(\mathrm{SL}_2(3)\): the 35 above and 175 whose elements of order 3 have trace 2. It also has 35 subgroups \(Q_8\times C_3\), the \(Q_8\) of a 4-set with the 3-cycle on the complementary three letters.
+- **Credit.** Not found in print (56.11). New as far as we know, now with a proof.
+
+### Part C. \(E_8\) over \(\mathcal H\otimes\mathbb Z[\alpha]\)
+
+**Setting.** \(K=\mathbb Q(\sqrt{-7})\), \(\alpha=s\) acting as \(R_s\), \(\sqrt{-7}=2s+1\). \(B=(-1,-1)_{\mathbb Q}\), \(A=\mathcal H\otimes\mathbb Z[\alpha]\) with basis \(\{1,\rho(i),\rho(j),\rho(q_H)\}\otimes\{1,R_s\}\) as in 56.7, and \(\rho(k)=\rho(i)\rho(j)\). The involution \(x\mapsto x^*\) is quaternion conjugation together with complex conjugation; on \(\mathrm{End}(L)\) it is the transpose. \(T(x)=\operatorname{Tr}_{K/\mathbb Q}\operatorname{trd}(x)\), which is half the trace of \(x\) on \(L\).
+
+**Proposition 57.3 (the trace form).**
+1. **A maximal order.** \(A\) is a maximal order of \(B\otimes K\), which is ramified exactly at the two primes of \(K\) over 2.
+2. **The form.** At the free generator \(v=(-1,0,0,-1,0,0,0,0)\) of 56.7(4), for all \(x,y\in A\),
+\[
+b(vx,vy)=T(c\,x\,y^*),\qquad c=\tfrac12+\sqrt{-7}\,w,\qquad w=-\tfrac1{14}\bigl(2\rho(j)+\rho(k)\bigr).
+\]
+   \(c^*=c\), \(T(c)=2\), \(\operatorname{nrd}(w)=5/196\), \(\operatorname{nrd}(c)=\tfrac14-7\cdot\tfrac5{196}=\tfrac1{14}\), and \(cA=A^{\#}\), the dual of \(A\) under \(T(xy^*)\).
+3. **\(c\) cannot be central.** The form \(T(xy^*)\) on \(A\) is the tensor product of \(\operatorname{trd}(x\bar y)\) on \(\mathcal H\) (determinant 4) and \(\operatorname{Tr}(x\bar y)\) on \(\mathbb Z[\alpha]\) (determinant 7), so its determinant is \(4^2\cdot7^4=38416\). Unimodularity forces \(\operatorname{nrd}(c)^4=1/38416\), so \(\operatorname{nrd}(c)=1/14\). A Hermitian central \(c\) lies in \(\mathbb Q\) and would need \(c^2=1/14\).
+4. **The Hermitian group.** The centralizer of \(G_{\{2,4,5,6\}}\) in \(\mathrm{Aut}_{\mathbb Z[s]}(L)\) is \(\{\pm1,\pm\tau,\pm\tau^2\}\), cyclic of order 6, with \(\tau\) the 3-cycle element of the complementary line \(\{0,1,3\}\). So \(E_8\) is a module over \(\mathbb Z[\tau]\otimes A\cong\mathbb Z[\omega]\otimes\mathcal H\otimes\mathbb Z[\alpha]\), in agreement with 56.7(5).
+5. **Uniqueness up to \(2{\cdot}A_7\).** There are 35 such structures, one for each 4-set, permuted transitively (57.2(1)).
+
+*Proof of 1.* \(-7\equiv1\pmod8\), so 2 splits in \(K\), and \(B\otimes K_{\mathfrak q}=B\otimes\mathbb Q_2\) is a division algebra at both primes \(\mathfrak q\) over 2. At odd \(p\), \(\mathcal H\otimes\mathbb Z_p\cong M_2(\mathbb Z_p)\). So the discriminant of \(A\) over \(\mathbb Z[\alpha]\) is \(2\,\mathbb Z[\alpha]\), the product of the two ramified primes, which is the discriminant of a maximal order. Items 2 and 4 are exact (certificate D3); item 3 is the computation shown. □
+
+- **Grade.** Proposition: items 1 and 3 proved, items 2 and 4 exact computations (certificate D3). Closes Open 56.12(3).
+- **Credit.** Existence is a few lines from \(2{\cdot}A_7=\mathrm{Aut}_{\mathbb Z[\alpha]}(E_8)\) (Cited, 56.7), and is probably folklore. The nearest printed analogue found: Nebe, "The unreasonable effectiveness of the tensor product" (arXiv:1201.1832, §4), a Hermitian Leech lattice over \(\mathbb Q(\sqrt{-11})\) with automorphism group \(2{\cdot}G_2(4)\) and endomorphism algebra the maximal order of \(\mathbb Q_{\infty,2}\) (Cited, read 3 December 2026). The explicit \(c\) and the group of order 6 were not found; explicit form new as far as we know.
+
+### Part D. The dictionary made two-sided
+
+**Computation 57.4 (\(\varphi^{-1}\tau\varphi\), and \(\varphi'\)).** \(\varphi\) is the isometry of 56.8; \(\tau\) acts on \(\Lambda_{\mathbb O}\) diagonally; slots are ordered \((\infty,0,1,2,3,4)\).
+1. **\(\varphi^{-1}\tau\varphi\).** It is left multiplication by \(\operatorname{diag}(i\omega i^{-1},\ i\omega i^{-1},\ \omega,\ j\omega j^{-1},\ j\omega j^{-1},\ \omega)\). All six entries are conjugate to \(\omega\) in the unit group.
+2. **The conjugator.** \(D=\operatorname{diag}(L_i,L_i,1,L_j,L_j,1)\) is an automorphism of \(\Lambda_{\mathbb H}\). Of the \(6^6\) diagonal maps \(\operatorname{diag}(L_{g_a})\) with \(g_a\omega g_a^{-1}\) equal to the entries in item 1, exactly 96 are automorphisms.
+3. **\(\varphi'=\varphi\circ D\).** \(\varphi'(\omega x)=\tau\,\varphi'(x)\) and \(\varphi'(xh)=\varphi'(x)\rho(h)\) for all \(h\in\mathcal H\). So left \(\omega\) corresponds to \(\tau\) and right \(\mathcal H\) to \(\rho(\mathcal H)\). This answers Open 56.12(2): yes.
+4. **The octonion \(s\) in Hurwitz coordinates.** \(\varphi'^{-1}R_s\varphi'\) is left multiplication by the block matrix \(S=S_{\infty0}\oplus S_{13}\oplus S_{24}\) on the slot pairs \((\infty,0)\), \((1,3)\), \((2,4)\), with rows indexing the output slot:
+\[
+S_{\infty0}=S_{24}=\begin{pmatrix}\bar\omega&-\omega\\ \bar\omega&\omega\end{pmatrix},\qquad
+S_{13}=\begin{pmatrix}\omega&\bar\omega\\ -\omega&\bar\omega\end{pmatrix}.
+\]
+   Each block has trace \(-1\) and determinant 2, and \(S^2+S+2=0\). All entries are Eisenstein units.
+
+- **Reading.** In Basak's coordinates the Leech lattice is a module over \(\mathbb Z[\omega]\otimes\mathbb Z[\alpha]\otimes\mathcal H\): \(\omega\) acts on the left in every slot, \(\alpha\) as the block matrix \(S\), and \(\mathcal H\) on the right.
+- **How it was found** (exploration). \(\varphi^{-1}\tau\varphi\) was computed from \(\varphi\) directly, and \(D\) read off its diagonal. A blind search over three generators of \(\mathbb Z[\omega]\otimes\mathcal H\) was started first and stopped once the direct route worked.
+- **Grade.** Computation, exact (certificate D4). Existence of some such \(\varphi'\) follows from uniqueness of the Hurwitz structure (Cited, 56.11). The explicit \(\varphi\), \(\varphi'\) and \(S\) are new as far as we know.
+
+### Part E. Novelty, re-graded
+
+**Review 57.5.**
+
+| Item of 56 marked new | Status now |
+|---|---|
+| Exactly 288; conjugation fails (56.4) | Correction 57.1.1: a coordinate count; conjugation works with one sign flip. Withdrawn as new; 57.1 enters the Highlights instead |
+| The 70 = 56 + 14 classification (56.6) | Theorem 57.2, with proof. New as far as we know |
+| \(E_8\) over \(\mathcal H\otimes\mathbb Z[\alpha]\) (56.7) | Proposition 57.3. Existence probably folklore; the explicit \(c\) and the group of order 6 new as far as we know |
+| The isometry \(\varphi\) (56.8) | Computation 57.4. Existence follows from uniqueness; the explicit \(\varphi'\) and \(S\) new as far as we know |
+
+**Open 57.6.**
+1. Carried from 56.12(1): read Wilson (1982), Kirschmer's habilitation (Ch. 8–9) and Elkies–Gross (1996).
+2. Identify the structure of 57.4 over the integers of \(\mathbb Q(\sqrt{-3},\sqrt{-7})\) on \(\Lambda_{24}\): its automorphism group, the centralizer of \(\langle L_\omega,S\rangle\) in \(\mathrm{Co}_0\).
+3. The full monomial automorphism group of \(\Lambda_{\mathbb H}\) in Basak's coordinates, with non-uniform units: its order and structure.
+
+### Grade and scope
+- **Grades.** 57.1 Computation; 57.1.1 Correction to 56.4; 57.2 Theorem; 57.3 Proposition; 57.4 Computation; 57.5 review; 57.6 open.
+- **Opens closed.** 56.12(2) by 57.4; 56.12(3) by 57.3. 56.12(1) carried as 57.6(1).
+- **Not new.** \(\mathrm{PGL}_2(5)\) acting on \(\mathbb P^1(\mathbb F_5)\); the normalizer \((A_4\times G_2(4)){:}2\) in \(\mathrm{Co}_1\); maximal orders of \(B\otimes K\).
+
+**Floor, 3 December 2026 (quaternions, second pass).** The four items of 56 are examined and re-graded; the certificate has 46 checks, all passing, and seven planted copies, all failing. Opens 56.12(2) and (3) are closed. Opens 29.5, 31.5, 36.8 (second half), 39.11(1), 40.6(2), 41.5(1)–(3), 50.6(1) and 57.6(1)–(3) are open.
+
+---
+
+## 58. Supplement, 3 December 2026: the prime word in the modular group
+
+D. F. brought a side project: a visualizer engine that walks \(n=1,2,\dots\) and treats prime steps differently. A parallel session audited the engine and proposed reading it in the modular group. This supplement checks that audit, tests whether 71, 5040 or 24 play any role, and ties the result to the twin-admissible box (Registries 14–15), the twin splitting law (Registry 90) and the Hardy–Littlewood conjecture. In short:
+- **The engine** (58.1). Its \(+\) mode has a closed form; its flip does nothing in \(\times/\div\) mode; one reported census is corrected.
+- **The prime word** (58.2). With \(B=1\), a prime step is \(S:x\mapsto-1/x\) and any other step is \(T:x\mapsto x+1\). Between primes with gap \(g\) the state moves by \(ST^{g-1}\). Gap 1 gives \(S\) (order 2), gap 2 gives \(ST\) (order 3), gaps \(\ge4\) are hyperbolic.
+- **Twins are where the relations fire** (58.3). The pile-ups that would collapse the word have a full axis in the twin-admissible box. Each twin gap is absorbed into its neighbours by \((ST)^3=1\), and the extra absorptions are exactly the prime quadruplets, quintuplets and sextuplets.
+- **A boundary point** (58.4). The backward limit \(\xi=0.72954836537051\ldots\) has a continued fraction read off the reduced gap list.
+- **71, 5040 and 24** (58.5). They were inputs to the engine, not outputs (Refuted). Brocard gives the honest bridge: modulo \(m=5,11,71\) the vector state space has \(4!,5!,7!\) elements. The word does not notice it.
+- **Hardy–Littlewood** (58.6). With the box constants, the constellation counts and the absorption count agree with prediction to \(10^8\).
+
+Certificate: `scripts/prime_word_psl2z.py` (standard library; exact for every promoted claim; 22 checks; about 20 seconds). Three planted copies (`PLANT=1` a wrong absorption rule, `PLANT=2` the step \(n=1\) read as prime and 18 merges expected, `PLANT=3` 71 recorded as an outlier) each exit 1.
+
+### 58.1 The engine
+
+**Computation 58.1 (audit of the engine).** \(B\) is the engine's scale; a normal step adds or multiplies by \(n/B\); a flipped step uses \(B/n\) instead.
+1. **\(\times/\div\) mode.** Dividing by \(B/n\) equals multiplying by \(n/B\), so the flipped and normal paths agree at every step, for every \(B\) and every trigger. The engine's "symmetry" note is this identity. (Identity.)
+2. **\(+\) mode.** A flipped step changes the result by \(-(n/B+B/n)\). With the prime trigger,
+\[
+\Delta_N=-\frac1B\sum_{p\le N}p\;-\;B\sum_{p\le N}\frac1p .
+\]
+   At \(B=71\), \(N=24\) this is \(-107.8343\). The second sum is Mertens'; the first grows like \(N^2/(2\log N)\), so the flipped path at \(B=71\), started at 1, turns negative and returns to \(\ge0\) at \(n=154\) (at \(n=155\) from 0).
+3. **A prime \(B\).** \(n/B+B/n\ge2\), with equality only at \(n=B\). So a prime \(B\) matters at one step; otherwise \(B\) sets the scale. Over \(60\le B\le80\) the return point divided by \(B\) runs smoothly between 2.145 and 2.188; \(B=71\) gives 2.169 (exploration).
+4. **Mode 3.** The audit described mode 3 two ways: "flips everything except multiples of \(B\)" and "fires exactly when \(n/\gcd(n,B)\) is prime". These disagree. The second rule fires 3213 times per period at \(B=5040\), not the 3220 reported. By firing rate, 5040 ranks 36th among \(B\le12000\); 120 is first, then 360, 240, 180. *Correction 58.1.1.*
+5. **Steps of \(1/B\).** \(z\mapsto z+1/B\) and \(z\mapsto-1/z\) generate the Hecke group \(G(1/B)\). For \(\lambda<2\), \(G(\lambda)\) is discrete only at \(\lambda=2\cos(\pi/q)\ge1\) (Hecke, Cited), so not for \(B\ge2\). Keep \(B=1\).
+6. **Interface bugs** reported by the audit (Step Shift column cumulative; values below \(10^{-9}\) rounded to 0; a floating symmetry test; a parser crash on `1e3`) were not re-checked here; the code was not available. Logged.
+
+- **Grade.** Identities (1, 3, 5) and Computation (2, 4), exact (certificate 58.1).
+
+### 58.2 The prime word
+
+**Proposition 58.2.** Take \(B=1\), the projective state \((p:q)\), \(T=\begin{pmatrix}1&1\\0&1\end{pmatrix}\) at a step \(n\) that is not prime (including \(n=1\)), and \(S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) at a prime step.
+1. **Letters.** Between consecutive primes with gap \(g\), the state moves by \(A_g=ST^{g-1}=\begin{pmatrix}0&-1\\1&g-1\end{pmatrix}\), that is \(x\mapsto-1/(x+g-1)\). Its trace is \(g-1\).
+2. **Types.** Gap 1 (only \(2\to3\)) gives \(S\), of order 2 in \(\mathrm{PSL}_2(\mathbb Z)\), the rotation about \(i\). Gap 2 gives \(ST:z\mapsto-1/(z+1)\), of order 3, the rotation about its fixed point \(\omega=e^{2\pi i/3}\). Gaps \(g\ge4\) give hyperbolic elements. \(S\) and \(ST\) generate \(\mathrm{PSL}_2(\mathbb Z)\cong C_2*C_3\).
+3. **Start.** The steps \(n=2,3\) cancel (\(S^2=-I\)). From the state 1 the state first reaches \(\infty\) at \(n=17\), so plain fractions fail and projective coordinates are needed.
+4. **Twin absorption.** \(ST^b\cdot ST\cdot ST^a=\pm\,ST^{b-1}\cdot ST^{a-1}\), from \((ST)^3=\pm I\). In the notation of minus continued fractions, \([[a_1,a_2,\dots]]=a_1-1/(a_2-1/(\cdots))\), with entries \(a=g-1\):
+\[
+[[\dots,b,1,a,\dots]]=[[\dots,b-1,a-1,\dots]],\qquad [[\dots,b,0,a,\dots]]=[[\dots,b+a,\dots]].
+\]
+
+- **Grade.** Proposition, proved by the matrix identities; items 3 and 4 also checked exactly (certificate 58.2).
+- **What the word adds.** It is written letter by letter from the gap list, so on its own it is a re-encoding. What is new are its relations (58.3) and the limit point of its backward products (58.4); both are functions of the gaps.
+
+### 58.3 Reduction and prime constellations
+
+**Theorem 58.3.1 (blocked pile-ups are full axes of the box).**
+1. Two gap-1 letters in a row need \(n,n+1,n+2\) prime. The pattern \(\{0,1,2\}\) fills the mod-2 axis, so its admissible set is empty for every even modulus.
+2. Two twin letters in a row need \(p,p+2,p+4\) prime. The pattern \(\{0,2,4\}\) fills the mod-3 axis; this happens only at \(3,5,7\).
+3. So neither \(S^2\) nor \((ST)^3\) ever collapses a run of letters past the start. Registry 90's Eisenstein half (the lower twin is \(\equiv2\pmod3\)) is the same mod-3 axis with one admissible tick, \(A_{\{0,2\}}(3)=\{2\}\).
+
+*Proof.* Lemma 1.2 of the twin-box note (Registries 14–15): the axis at \(p\) has length \(p^{a-1}(p-\nu_p(H))\), which is 0 when \(H\) meets every class mod \(p\). □
+
+**Computation 58.3.2 (the reduction below \(10^7\)).** Reduce the word for the gaps from \(7\to11\) on by the two rules of 58.2(4).
+1. **Absorptions.** There are 58,978 twin gaps and 60,178 absorptions.
+2. **The extras are constellations.** The 1,200 extra absorptions equal 898 quadruplets (gaps \(2,4,2\)) plus 161 and 159 quintuplets (\(4,2,4,2\) and \(2,4,2,4\)) minus 18 sextuplets (\(4,2,4,2,4\)).
+3. **Merges.** There are exactly 17 zero entries, hence 17 merges. They are exactly the 17 prime sextuplets that start above 7.
+4. **After reduction** every interior entry is \(\ge2\).
+5. **An example.** The sextuplet \(97,101,103,107,109,113\) fuses the gaps \(89\to97\) and \(113\to127\) into one reduced entry \(19=7+13-1\).
+
+- **Grade.** Computation, exact (certificate 58.3). Item 2 is an identity of counts below \(10^7\); whether it holds for all \(x\) is Open 58.7(4).
+
+**Identity 58.3.3 (box counts on 5040).** By the product formula of Registry 14, \(\varphi_H(5040)\) is: twin 360 (\(8\cdot3\cdot3\cdot5\)), quadruplet 72 (\(8\cdot3\cdot1\cdot3\)), each quintuplet 48 (\(8\cdot3\cdot1\cdot2\)), sextuplet 24 (\(8\cdot3\cdot1\cdot1\)); and 0 for \(\{0,1,2\}\) and \(\{0,2,4\}\). The 72 and 24 come from the mod-5 and mod-7 axes shrinking. They are not Registry 91's twin-pivot 72 or the Leech dimension 24.
+
+### 58.4 The boundary point \(\xi\)
+
+**Computation 58.4.1.** Let \(a_k=g_k-1\) for the gaps from \(3\to5\) on, so \((a_k)=(1,1,3,1,3,1,3,5,1,5,\dots)\), and \(\xi=\lim_K[[a_1,\dots,a_K]]\).
+1. \(\xi=0.72954836537051\ldots\). The truncations at 200 and 400 terms agree to \(10^{-25}\), whatever tail is appended.
+2. Its regular continued fraction begins \([0;1,2,1,2,3,3,1,2,1,2,2,2,1,1,1,3,1,17,\dots]\). The 17 is the sextuplet of 58.3.2(5).
+
+**Proposition 58.4.2 (the continued fraction from the gaps).** If \([[c_1,c_2,\dots]]\) has \(c_k\ge2\) for \(k\ge2\), its regular continued fraction is \([c_1-1;\,1,\,c_2-2,\,1,\,c_3-2,\,\dots]\), with each \(0\) merged into its neighbours (\([\dots,x,0,y,\dots]=[\dots,x+y,\dots]\)).
+
+*Proof.* \(a-1/y=(a-1)+\cfrac1{1+\cfrac1{y-1}}\), and \(y-1=[[c-1,\dots]]\) when \(y=[[c,\dots]]\). Induct. □
+
+- **Use.** Fully reduce the gap word (58.3.2), then read the regular continued fraction of \(\xi\) off it. Checked exactly on 78 tails (certificate 58.4).
+- **Irrationality.** \(\xi\) is irrational if the reduced entries are not eventually all 2. Gaps are unbounded and each reduction changes an entry by an amount bounded by the local constellation, which admissibility mod 3 and 5 limits. That is a sketch, not a proof (Open 58.7(1)).
+- **Grade.** 58.4.1 Computation, exact (certificate 58.4); 58.4.2 Proposition (classical form).
+
+### 58.5 The word mod \(m\), and the numbers 71, 5040, 24
+
+**Identity 58.5.1 (Brocard's bridge).** The solutions of \(n!+1=m^2\) have \(m=5,11,71\), all prime. So \(|\mathbb F_m^2\setminus0|=m^2-1=n!\): the vector state of the word modulo \(m\) has exactly \(4!=24\), \(5!=120\) or \(7!=5040\) values, and \(|\mathrm{SL}_2(\mathbb F_{71})|=71\cdot7!\). This is Brocard's equation restated.
+
+**Computation 58.5.2 (the word mod \(m\)).** Run the word modulo \(m\) from \((1,1)\) and record the state after each of the 664,579 prime steps below \(10^7\). Every state is visited, and \(\chi^2\) per degree of freedom (1 for uniform) is:
+
+| \(m\) | states | primes | random model |
+|---|---|---|---|
+| 5 | 24 | 0.802 | 1.013 |
+| 7 | 48 | 0.873 | 0.755 |
+| 11 | 120 | 0.992 | 1.000 |
+| 13 | 168 | 1.086 | 1.046 |
+| 67 | 4488 | 0.978 | 0.994 |
+| **71** | **5040** | **0.990** | **0.976** |
+| 73 | 5328 | 0.992 | 0.984 |
+| 79 | 6240 | 1.027 | 1.022 |
+
+The random model declares \(n\ge3\) prime with probability \(1/\ln n\) (seed 1). The word spreads evenly for every \(m\); 71 is ordinary.
+
+**Refuted 58.5.3 ("71, 5040 and 24 came out of the engine").** They were the engine's settings: \(B=71\), \(N=24\), and \(B=5040\) for mode 3. The return point and the mode-3 rate are smooth in \(B\) (58.1), and the word modulo 71 behaves like the word modulo 67 or 73 (58.5.2).
+
+- **Cautions** (Logged). 5, 11 and 71 are all supersingular, which is not significant: 15 of the 20 primes up to 71 are. The modular group's own 24 (the \(\eta\) multiplier is a 24th root of unity; \(\eta^{24}=\Delta\)) is the same for every word and every \(N\). The \(\mathrm{PSL}_2(5)\) of 57.1 comes from the coordinate labels.
+- **Grade.** 58.5.1 Identity; 58.5.2 Computation (counts exact, \(\chi^2\) recorded to three places); 58.5.3 Refuted.
+
+### 58.6 Hardy–Littlewood with the box constants
+
+**Computation 58.6.1.** For a pattern \(H\) of size \(k\), the Hardy–Littlewood constant is the product over all primes of the box's local factors, \((1-\nu_p(H)/p)(1-1/p)^{-k}\). The prediction for \((x_1,x_2]\) is that constant times \(\int_{x_1}^{x_2}dt/\log^kt\).
+1. **Constants.** 1.3203 (twins), 4.1512 (quadruplets), 10.1318 (each quintuplet), 17.2986 (sextuplets), matching the published values (Cited).
+2. **Counts in \((10^7,10^8]\).**
+
+| Pattern | Count | Count ÷ prediction |
+|---|---|---|
+| Twin | 381,332 | 0.999 |
+| Quadruplet \(2,4,2\) | 3,869 | 0.999 |
+| Quintuplet \(2,4,2,4\) | 537 | 0.999 |
+| Quintuplet \(4,2,4,2\) | 525 | 0.976 |
+| Sextuplet | 64 | 1.223 |
+| Extra absorptions (58.3.2) | 4,867 | 0.994 |
+
+   The sextuplet excess is 1.6 standard deviations, ordinary for about 52 expected.
+3. **Method note.** Count over intervals. Measured from 2, the integral over-weights small \(t\) for dense patterns; sextuplets then come out at 0.07 and 0.24 of prediction below \(10^6\) and \(10^7\).
+4. **The box ladder.** The constant truncated at the primes of \(N\), \(\varphi_H(N)N^{k-1}/\varphi(N)^k\), as a multiple of the true one:
+
+| Pattern | 5040 | 55440 | 720720 | 12252240 |
+|---|---|---|---|---|
+| Twin | 1.035 | 1.025 | 1.018 | 1.014 |
+| Quadruplet | 1.261 | 1.175 | 1.120 | 1.092 |
+| Quintuplet | 1.507 | 1.324 | 1.215 | 1.162 |
+| Sextuplet | 1.930 | 1.554 | 1.353 | 1.260 |
+
+- **Reading.** The box's shape is exact at every level; its volume at 5040 stands in well only for twins. The denser the pattern, the more the primes from 11 on matter. This agrees with Proposition 4.1 of the twin-box note, where the truncated products decrease to \(2C_2\).
+- **Grade.** Computation: counts exact; constants and predictions floating, so recorded, not promoted (certificate 58.6).
+
+**Open 58.7.**
+1. Write the irrationality proof of \(\xi\) (bound the reduction cascades by admissibility).
+2. Compare the partial quotients of \(\xi\) with the Gauss–Kuzmin law.
+3. Extend 58.6 to \(10^9\) with a segmented sieve; sextuplets would then number in the hundreds.
+4. Prove that the extra absorptions equal quadruplets plus quintuplets minus sextuplets for all \(x\), or find the first denser constellation that breaks it.
+
+*Status after Supplement 59:* (1) closed by Theorem 59.3.1; (3) closed by Computation 59.4.1; (4) closed by Theorem 59.2.1; (2) carried as Open 59.7(3). The interface bugs of 58.1(6) are confirmed and fixed (Correction 59.0).
+
+### Grade and scope
+- **Grades.** 58.1 Identities and Computation, with Correction 58.1.1; 58.2 Proposition; 58.3.1 Theorem; 58.3.2 Computation; 58.3.3 Identity; 58.4.1 Computation; 58.4.2 Proposition; 58.5.1 Identity; 58.5.2 Computation; 58.5.3 Refuted; 58.6.1 Computation; 58.7 open.
+- **New here, as far as we know:** reading the twin-admissible box as the obstruction to collapsing the prime word in \(\mathrm{PSL}_2(\mathbb Z)\), with the absorption count split by constellation type (58.3), and the boundary point \(\xi\) with its continued fraction read off the reduced gaps (58.4). Both are statements about the gap list, and their rates are those Hardy–Littlewood predicts (58.6).
+- **Not new.** \(\mathrm{PSL}_2(\mathbb Z)\cong C_2*C_3\); minus continued fractions and their conversion; Hecke's discreteness criterion; the Hardy–Littlewood constants; Brocard's three solutions.
+
+**Floor, 3 December 2026 (prime word).** The side project is filed with a 22-check certificate, all passing, and three planted copies, all failing. The claim that 71, 5040 and 24 came out of the engine is refuted. Opens 58.7(1)–(4) are added.
+
+---
+
+## 59. Supplement, 3 December 2026: the twin-admissible box closes three opens, and its second moment
+
+D. F. asked to dig into the twin-admissible side of Supplement 58. This supplement closes Opens 58.7(1), (3) and (4), tests the walk of 58.2 against null models, and corrects Remark 4.2 of the twin-box note (Registries 14–15). It then derives the spread of twins over the box from the Hardy–Littlewood conjecture and tests it with no free parameters. In short:
+- **The walk sees local constellations, and nothing new** (59.1). Its growth is \(2\sum\log(g-1)\) to within 2.5%. The residual tracks the sizes of twin neighbours and the mod-5 constraint on quadruplets. A direct count finds both faster.
+- **The reduction identity holds for every \(x\)** (59.2). Mod 3 and mod 5 leave nine short runs of gaps from \(\{2,4\}\); every gap \(\ge6\) is a wall that the reduction never collapses. Open 58.7(4) is closed.
+- **\(\xi\) is irrational** (59.3). The same bound keeps every reduced entry \(\ge2\) and every gap \(\ge10\) at \(\ge3\). Open 58.7(1) is closed.
+- **Hardy–Littlewood to \(10^9\)** (59.4). The sextuplet excess of 58.6 was noise. Open 58.7(3) is closed.
+- **The box's first and second moments** (59.5). The mean occupancy is uniform, as the box note says. The spread is not: twins fill the box more evenly than random placement, and more so when \(q\) is smooth. Correction 59.5.4 to Remark 4.2.
+- **The twin variance law** (59.6). The spread is a sum of 4-tuple Hardy–Littlewood constants over \(h\equiv0\pmod q\). At each \(p\mid q\) those constants collapse onto the twin box's own axis. With no free parameters the prediction matches all ten moduli tested, at \(10^8\) and \(10^9\).
+
+Certificate: `scripts/twin_box_variance.py` (standard library; exact for every promoted claim; 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts, 19 checks, about 75 seconds). Three planted copies (`PLANT=1` a wrong absorption count for the run \(2,4,2\), `PLANT=2` the mod-5 admissibility test switched off, `PLANT=3` the box's axis factors dropped from the variance prediction) each exit 1.
+
+### 59.0 The engine's interface (closes 58.1(6))
+
+The four interface bugs logged in 58.1(6) are confirmed in the engine's code and fixed in its published version: the Step Shift column was the running total; values below \(10^{-9}\) were rounded to 0 (24!/71²⁴ ≈ 2.304e−21 read as 0); the symmetry note tested a float, not the exact difference; and `1e3` crashed the parser. A fifth: the base \(B\) was capped at 2000, so the mode-3 setting at \(B=5040\) could not be entered. With the cap raised, mode 3 at \(B=5040\) fires 390 times in the first 500 steps. The page now carries an exact check of the closed form of 58.1(2) and the walk of 58.2. *Correction 59.0.*
+
+### 59.1 The walk against null models
+
+**Computation 59.1.1 (what the walk's residual detects).** Let \(R(N)=\log\|M_N\|^2-2\sum_{g\le N}\log(g-1)\), the walk's growth minus its gap-size prediction (sum over gaps \(g>2\)). Compare the real gap list with re-orderings of it (200 runs each, \(N\le10^7\)).
+1. **Size.** At \(10^6\): \(\log\|M\|^2=314{,}670.6\), prediction \(322{,}813.3\), \(R=-8{,}142.7\) (\(-2.5\%\)). Exact big-integer check at \(10^5\) and \(10^6\): \(\det M=1\), and the float walk agrees to six decimals.
+2. **Against shuffles.** The real \(R\) is less negative than for gaps shuffled within blocks of 100: \(z=+9.6\) at \(10^6\), \(+35.3\) at \(10^7\). Blocks of 100 keep the slow growth of gaps, so the signal is local order.
+3. **R is the weakest detector.** Same null, \(N=2\cdot10^4\): forbidden mod-3 pairs \(z=-24\), equal consecutive gaps \(-10.6\), twin-neighbour size \(+7.9\), lag-1 correlation \(-5.3\), \(R\) \(-1.9\) (wrong sign). \(R\) first passes \(z=3\) near \(2\cdot10^5\).
+4. **Mechanism.** At \(10^6\) the real and shuffled \(R\) differ by \(+573\); the twin-absorption part of the reduction (58.2(4)) accounts for \(+632\), the rest for \(-59\). So \(R\) measures how large the gaps next to twins are.
+5. **Beyond pairs.** Against a Markov-1 chain on gap values (adjacent-pair statistics kept), \(z\) climbs from 0.2 at \(10^5\) to \(+2.9\) at \(10^7\). A Markov-1 chain refit every 20,000 gaps gives \(+3.0\), so drift in gap sizes is not the cause. A Markov-2 chain (triples kept) gives \(+0.5\). The excess is the mod-5 constraint on triples: \((2,4,2)\) needs \(p\equiv1\pmod5\) (one class; all 898 below \(10^7\) comply) and occurs at 0.71 of the Markov-1 rate; \((4,2,4)\) has two classes and occurs at 1.31. Fewer \((2,4,2)\) means fewer second absorptions, hence the less negative \(R\). Counting \((2,4,2)\) directly gives \(z=-9.7\).
+
+- **Reading.** The walk's statistics are those of local prime constellations, and a direct count of each constellation detects it faster. Equal consecutive gaps run at 0.44 of the local-shuffle rate at \(10^6\) (mod-3 exclusions, and \((6,6)\) at 0.83), consistent with the consecutive-prime residue bias of Lemke Oliver–Soundararajan (Cited).
+- **Grade.** Computation (floating, recorded, not promoted); certificate 59.1 rechecks item 1 and the block and Markov-2 nulls at \(10^6\). Refuted as a source of new structure at this scale.
+
+### 59.2 The reduction identity for all \(x\)
+
+**Theorem 59.2.1.** Reduce the word of 58.2 for the gaps from \(7\to11\) on by the two rules of 58.2(4). Let \(T,Q,Q_a,Q_b,S\) count twin gaps and the windows \((2,4,2)\), \((4,2,4,2)\), \((2,4,2,4)\), \((4,2,4,2,4)\) starting above 7. For every \(x\) at which the cut falls on a gap \(\ge6\),
+\[
+\#\text{absorptions}=T+Q+Q_a+Q_b-S,\qquad \#\text{merges}=S .
+\]
+No denser constellation breaks the identity, because none is admissible.
+
+*Proof.*
+1. **Runs.** Call a maximal block of consecutive gaps from \(\{2,4\}\) a run. Gaps \(2,4\) are \(2,1\pmod3\). A pattern with two equal nonzero gaps in a row, \(\{0,g,2g\}\), meets every class mod 3, so a run alternates. Offsets of \((2,4,2,4,2)\) and \((4,2,4,2,4,2)\) meet every class mod 5. So a run has at most 5 gaps, and the admissible runs are the nine \((2),(4),(2,4),(4,2),(2,4,2),(4,2,4),(2,4,2,4),(4,2,4,2),(4,2,4,2,4)\).
+2. **Each run.** Between two large entries, each run reduces to the same word in every order of applying the rules (all orders enumerated). Absorptions are \(1,0,1,1,3,1,4,4,4\), equal to the formula's count of its windows; only the sextuplet merges (once). The run takes this many units off its left/right neighbour: \((2)\) 1/1; \((2,4)\) 1/0; \((4,2)\) 0/1; \((2,4,2)\) 2/2; \((4,2,4)\) 0/0; \((2,4,2,4)\) 3/1; \((4,2,4,2)\) 1/3. So no run takes more than 3 from a side.
+3. **Walls.** A gap \(g\ge6\) gives the entry \(g-1\ge5\). It can absorb or merge only if worn to \(\le1\), which needs at least 4 units from its two neighbouring runs, and \(g-1-6\ge3\) once \(g\ge10\). For \(g=6\) the only ways to reach 4 are \((4,2,4,2\mid6\mid4,2,4,2)\) and \((2,4,2,4\mid6\mid2,4,2,4)\); both meet every class mod 5. For \(g=8\) the mod-3 alternation across the wall leaves at most \(1+1\). So walls never move, and runs reduce independently.
+4. **Sextuplets.** A sextuplet fuses its two walls into one entry \(\ge(5-3)+(5-3)-1=3\).
+5. **Sum.** Adding (2) over the runs gives the stated counts, since a window of the formula lies inside one run. A sextuplet at the very start of the list has no left wall and does not merge, which is why the merges count windows starting above 7. □
+
+- **Checks.** Below \(10^7\) only the nine runs occur and the per-run sums give 60,178 absorptions and 17 merges, reproducing 58.3.2. To \(10^9\): 3,424,504 twin gaps, 3,459,794 absorptions, 35,290 extras, 316 merges (317 sextuplet runs, one at the start). Independently, all 8,239,614 admissible clusters with gaps \(\le12\) and length \(\le13\) obey the identity, with no order dependence.
+- **Grade.** Theorem, unconditional; it uses only that a constellation of primes above 5 is admissible mod 3 and mod 5. Closes Open 58.7(4). The theorem also proves 58.3.2(4) for all \(x\): after reduction every interior entry is \(\ge2\).
+
+### 59.3 \(\xi\) is irrational
+
+**Theorem 59.3.1.** \(\xi=0.72954836537051\ldots\) of 58.4.1 is irrational.
+
+*Proof.*
+1. **Reduced entries.** By 59.2 the fully reduced word for the gaps from \(7\) on has every interior entry \(\ge2\). A gap \(g\ge10\) is a wall and loses at most 6, so it leaves an entry \(\ge3\). Gaps \(\ge10\) occur infinitely often (the average gap tends to infinity). So the reduced sequence \((c_k)\) has \(c_k\ge2\) for \(k\ge2\) and \(c_k\ge3\) infinitely often.
+2. **Tails.** Let \(x_k=[[c_k,c_{k+1},\dots]]\). Since \([[2,2,2,\dots]]=1\) and entries \(\ge3\) recur, \(x_k>1\) for every \(k\), and \(x_k=c_k-1/x_{k+1}\).
+3. **Descent.** If \(x_1\) were rational, every \(x_k\) would be, say \(x_k=u_k/v_k\) in lowest terms. Then \(x_{k+1}=v_k/(c_kv_k-u_k)\), still in lowest terms, so \(v_{k+1}=v_k/x_{k+1}<v_k\). Positive integers cannot decrease forever.
+4. **Back to \(\xi\).** The reduction rules preserve the value of every finite truncation ending at a wall (58.2(4)), and walls recur. The head \(3\to5\to7\) is a fixed integer Möbius map. So \(\xi\) is irrational with its tail. □
+
+- **Grade.** Theorem (convergence of minus continued fractions with entries \(\ge2\), Cited; 58.4.2). Closes Open 58.7(1). Open 58.7(2) (Gauss–Kuzmin) is carried as 59.7(3).
+
+### 59.4 Hardy–Littlewood to \(10^9\)
+
+**Computation 59.4.1.** Counts of windows starting in \((10^8,10^9]\), against the constant of 58.6.1 times \(\int dt/\log^kt\):
+
+| Pattern | Count | Expected | Count ÷ prediction | \(z\) |
+|---|---|---|---|---|
+| Twin | 2,984,194 | 2,984,940 | 1.000 | −0.43 |
+| Quadruplet \(2,4,2\) | 23,620 | 23,662 | 0.998 | −0.27 |
+| Quintuplet \(2,4,2,4\) | 2,936 | 2,904 | 1.011 | +0.59 |
+| Quintuplet \(4,2,4,2\) | 2,902 | 2,904 | 0.999 | −0.04 |
+| Sextuplet | 235 | 250 | 0.942 | −0.92 |
+
+- **Reading.** The sextuplet ratio 1.223 of 58.6 on \((10^7,10^8]\) was noise. The \((10^7,10^8]\) counts of 58.6 are reproduced exactly.
+- **Grade.** Computation: counts exact, predictions floating, recorded (certificate 59.4 with `FULL=1`). Closes Open 58.7(3).
+
+### 59.5 The box: first and second moments
+
+**Computation 59.5.1 (support and mean).** All 440,310 twin pairs with \(7<p<10^8\) lie in the 360 classes of the 5040 box (Registry 14). Along the CRT axes mod 16, 9, 5, 7 the shares are uniform over the admissible ticks, every \(|z|<1.6\). The first moment is what the box note says: the volume decides the mean.
+
+**Computation 59.5.2 (spread).** Write \(\chi^2/\mathrm{dof}\) for the spread of counts over the admissible classes; 1 is random placement. Twins (\(p>13\)) and primes:
+
+| \(q\) | twins \(10^8\) | twins \(10^9\) | primes \(10^9\) | Friedlander–Goldston |
+|---|---|---|---|---|
+| 5040 | 0.589 | 0.541 | 0.199 | 0.200 |
+| 4620 | 0.518 | 0.526 | 0.194 | 0.184 |
+| 6006 | 0.561 | 0.513 | 0.195 | 0.206 |
+| 55440 | 0.685 | 0.673 | 0.308 | 0.304 |
+| 720720 | 0.786 | 0.747 | 0.435 | 0.417 |
+| 5039 | 0.755 | 0.731 | 0.306 | 0.295 |
+| 5041 \(=71^2\) | 0.753 | 0.731 | 0.301 | 0.292 |
+| 4096 \(=2^{12}\) | 0.746 | 0.678 | 0.269 | 0.251 |
+| 10007 | 0.781 | 0.745 | 0.348 | 0.328 |
+| 100003 | 0.857 | 0.824 | 0.459 | 0.439 |
+
+1. **Both are under-dispersed** for every modulus: counts per class are more even than random placement gives.
+2. **Primes follow a known law.** The last column is \((\log q-\gamma-\log2\pi-\sum_{p\mid q}\log p/(p-1))/\log x\), the Friedlander–Goldston form of Hooley's variance (Cited). It matches to within 0.01–0.04 for all ten moduli.
+3. **Smooth moduli are more even.** Twins at \(10^9\): 0.51–0.54 for 5040, 4620, 6006 against 0.68–0.73 for 5039, 5041, 4096. 5040 is not special among smooth moduli (Registry 88 test passed as a smooth-modulus effect).
+
+**Correction 59.5.4 (to Remark 4.2 of the twin-box note).** The remark says the product-grid shape is "invisible to the density". It is invisible to the mean, but not to the spread: the primes dividing \(q\), the axes of the box, set the second moment (59.6.1(3)).
+
+- **Grade.** 59.5.1 Computation (membership exact); 59.5.2 Computation (floating, recorded); 59.5.4 Correction.
+
+### 59.6 The twin variance law
+
+Weights \(w_n=\log n\log(n+2)\) on lower twins \(n\le x\). For an admissible class \(a\bmod q\) let \(\Psi_2(x;q,a)=\sum_{n\equiv a}w_n\), and
+\[
+V_2(x;q)=\sum_{a\in A_2(q)}\Bigl(\Psi_2(x;q,a)-\frac{\Psi_2(x)}{\varphi_2(q)}\Bigr)^2,\qquad D(x)=\sum_n w_n^2 .
+\]
+
+**Proposition 59.6.1 (the law, from Hardy–Littlewood).**
+1. **Identity.** \(V_2=D\,(1-1/\varphi_2)+2\sum_{h\ge1}C(h)\,(1_{q\mid h}-1/\varphi_2)\), where \(C(h)=\sum_n w_nw_{n+h}\). Exact.
+2. **Hardy–Littlewood.** With \(C(h)\sim\mathfrak S(H_h)(x-h)\) for \(H_h=\{0,2,h,h+2\}\), and \(\mathfrak S(H_h)=\mathfrak S_2^2\prod_pg_p(h)\), \(\mathfrak S_2=2C_2\):
+\[
+g_p(h)=\frac{p\,(p-\nu_p)}{(p-2)^2}\ (p\ge5),\qquad \nu_p=\begin{cases}2,&p\mid h\\3,&p\mid h\mp2\\4,&\text{otherwise,}\end{cases}
+\]
+with \(g_2=2\) or 0 and \(g_3=3\) or 0 by whether \(2\mid h\), \(3\mid h\). Each \(g_p\) has mean 1 over \(h\bmod p\). The prediction is
+\[
+V_2\approx D\,(1-\tfrac1{\varphi_2})+2\mathfrak S_2^2\Bigl[\sum_{k\le x/q}F(qk)(x-qk)-\frac{x^2}{2\varphi_2(q)}\Bigr]-\frac{2W_1(x)}{\varphi_2(q)},
+\]
+with \(F=\prod_pg_p\) and \(W_1\) the \(q\)-independent remainder of \(\sum_{h\le x}\mathfrak S(H_h)(x-h)\).
+3. **The box's axes.** Along \(h=qk\), every \(p\mid q\) has \(\nu_p=2\): the 4-tuple collapses onto the twin pattern there, and \(\prod_{p\mid q}g_p(0)=q/\varphi_2(q)\), the inverse density of the box. The leading terms cancel exactly. The spread is what remains, and the box's axes enter through those fixed local factors.
+
+**Computation 59.6.2 (no free parameters).** \(F(qk)\) evaluated exactly (\(qk\) and \(qk\pm2\) fully factored); \(C_4=\prod_{p\ge5}p(p-4)/(p-2)^2=0.39688036\); \(W_1\) is at most 0.5% of \(V_2\). Ratio \(R=V_2/(D(1-1/\varphi_2))\), observed and predicted; \(z\) uses the sampling scatter \(\sqrt{2/(\varphi_2-1)}\):
+
+| \(q\) | \(\varphi_2\) | \(10^8\) obs / pred | \(z\) | \(10^9\) obs / pred | \(z\) |
+|---|---|---|---|---|---|
+| 5040 | 360 | 0.613 / 0.602 | +0.25 | 0.543 / 0.589 | −1.04 |
+| 55440 | 3240 | 0.695 / 0.695 | −0.02 | 0.681 / 0.674 | +0.39 |
+| 720720 | 35640 | 0.790 / 0.786 | +0.55 | 0.751 / 0.758 | −1.17 |
+| 4620 | 270 | 0.528 / 0.573 | −0.91 | 0.540 / 0.564 | −0.48 |
+| 6006 | 495 | 0.577 / 0.607 | −0.79 | 0.518 / 0.594 | −2.00 |
+| 5039 | 5037 | 0.764 / 0.751 | +0.85 | 0.741 / 0.724 | +1.19 |
+| 5041 | 4899 | 0.758 / 0.747 | +0.74 | 0.735 / 0.720 | +1.07 |
+| 4096 | 2048 | 0.747 / 0.713 | +1.53 | 0.686 / 0.689 | −0.12 |
+| 10007 | 10005 | 0.786 / 0.777 | +0.87 | 0.749 / 0.749 | −0.02 |
+| 100003 | 100001 | 0.861 / 0.859 | +0.60 | 0.825 / 0.826 | −0.18 |
+
+Over the twenty cases the \(z\) average +0.07 with spread 0.95. Dropping the axis factors of item 3 (the planted copy `PLANT=3`) breaks the agreement.
+
+**Computation 59.6.3 (the leading law).** Let \(m_q=q/\varphi_2(q)\) and \(S_q(H)=\sum_{k<H}(1-k/H)(F(qk)/m_q-1)\). On the singular series alone, to \(H=10^7\):
+\[
+m_q\,S_q(H)=-\frac{(\log H)^2}{4\mathfrak S_2}+b_q\log H+O(1),
+\]
+with the same leading coefficient for every \(q\) and \(b_q\approx-1.0\) (5039, 100003), \(-1.28\) (4096), \(-1.73\) (6), about \(-2.2\) (5040) and \(-2.4\) (4620).
+1. **Consistency.** At \(q=6\), \(F(6i)=6g(i)\) with \(g\) the normalised constant of \(\{0,2,6i,6i+2\}\). The leading term is then Merdy's \(\sum_{0<|i|<H}(1-|i|/H)(g(i)-1)\sim-(\log H)^2/(12\mathfrak S_2)\) (preprint, 2026; heuristic form due to Jiang, Jackson and Rios), halved for one side. Cited.
+2. **Consequence.** \(R\to1-\tfrac12(1-\theta_q)^2\) as \(x\to\infty\) with \(\theta_q=\log q/\log x\) fixed: the residue-class counterpart of their short-interval law \(1-\theta^2/2\). At \(10^9\) the second-order term still matters: for 5039 the leading law gives 0.827 against 0.724.
+3. **The box at second order.** \(q\) enters first through \(b_q\), the twin counterpart of Friedlander–Goldston's \(\sum_{p\mid q}\log p/(p-1)\). Measured against prime \(q\), the axis at 2 adds \(\approx0.28\) and the axis at 3 \(\approx0.43\) to \(-b_q\); these sit within 6% of \(\frac{2\log p}{p-\nu_p}\cdot\frac1{4\mathfrak S_2}\). The axes at 5, 7, 11 do not fit that form. Logged.
+
+- **Grade.** 59.6.1(1) Identity, checked by brute force at \(x=2\cdot10^5\), \(q=210\); 59.6.1(2)–(3) Proposition conditional on a uniform Hardy–Littlewood conjecture (the substitution for every \(h\le x\) is heuristic, as in Friedlander–Goldston); 59.6.2 Computation (floating, recorded, not promoted); 59.6.3 Computation, with item 3 Logged.
+
+**Open 59.7.**
+1. Derive \(b_q\) in closed form, conditional on Hardy–Littlewood: the twin counterpart of \(\gamma+\log2\pi+\sum_{p\mid q}\log p/(p-1)\).
+2. Prove the leading law of 59.6.3 for residue classes, conditional on a uniform Hardy–Littlewood hypothesis, as Merdy does for short intervals.
+3. Carried from 58.7(2): compare the partial quotients of \(\xi\) with the Gauss–Kuzmin law.
+4. Test consecutive twins for a class-repulsion bias across the box (the Lemke Oliver–Soundararajan analogue).
+
+### Grade and scope
+- **Grades.** 59.0 Correction; 59.1.1 Computation (Refuted as new structure); 59.2.1 Theorem; 59.3.1 Theorem; 59.4.1 Computation; 59.5.1–2 Computation; 59.5.4 Correction; 59.6.1 Identity and conditional Proposition; 59.6.2 Computation; 59.6.3 Computation with item 3 Logged; 59.7 open.
+- **Opens closed.** 58.1(6) by 59.0; 58.7(1) by 59.3.1; 58.7(3) by 59.4.1; 58.7(4) by 59.2.1. 58.7(2) carried as 59.7(3).
+- **New here, as far as we know:** the reduction identity for all \(x\) and the irrationality of \(\xi\) (both about the word of 58.2); the twin counterpart of the Hooley–Friedlander–Goldston variance for residue classes, written exactly as a sum of 4-tuple singular series over \(h\equiv0\pmod q\), tested with no free parameters to \(10^9\) on ten moduli; and the reading of its \(q\)-dependence through the axes of the twin-admissible box. The method is the standard one of Friedlander–Goldston and Montgomery–Soundararajan.
+- **Not new.** Hooley's conjecture and Friedlander–Goldston's form of it for primes; the short-interval twin law \(1-\theta^2/2\) (Jiang–Jackson–Rios; Merdy); sums of singular series along progressions (Kuperberg 2023); consecutive-prime biases (Lemke Oliver–Soundararajan).
+
+**Floor, 3 December 2026 (twin box).** Supplement 59 is filed with an 18-check certificate, all passing, and three planted copies, all failing. Opens 58.1(6), 58.7(1), 58.7(3) and 58.7(4) are closed; 59.7(1)–(4) are added.
+
+---
+
+## 60. Supplement, 7 December 2026: base-free Kaprekar maps on prime factors, and when they collapse to 0
+
+D. F. brought a side project, with its history. While looking for shortcuts in the Kaggle Santa 2026 challenge (the Elf Calculator), he asked whether Kaprekar's routine could provide one: arrange the digits of a number in descending and in ascending order, subtract, and repeat (in base 10 every four-digit number whose digits are not all equal reaches 6174; Kaprekar, *Scripta Mathematica* 15 (1955) 244–245, Cited). His first construction put the integers in an order with primes ahead of composites, then applied several Kaprekar-style functions. It gave striking results, which he then traced to artifacts of base 10. That set the question this supplement records: how can the routine be made base-free, and which rules achieve it? After several iterations and tests, with mathematical help from Gemini, Google search and Claude, the rules became the maps of his Shift Perturbation Lab: the digits are the prime factors of \(n\), which no base can change, and the places carry weights (primorials, or Riemann zeros) in the role of a base's place values. The idea and the iterations are D. F.'s. The stages before this session are recorded as he described them; they were not re-run here.
+
+This supplement defines the map from the Lab's code, proves what it measures, audits a report on the Lab's \(+1\) to \(+12\) shift experiment written with another AI assistant, and runs controls. In short:
+- **The map** (60.1). Prime factors as digits, weighted places, descending minus ascending.
+- **Closed form** (60.2). \(f(n)\) is a sum of mirror gaps (largest factor minus smallest, second-largest minus second-smallest, …) times weight gaps. For an odd number of factors the middle one drops out. Primes step to \(p-1\) and products of two primes to \(q-p\) on the primorial engine.
+- **Zero set and 0-traps** (60.3). \(f(n)=0\) exactly at 1 and at prime powers \(p^m\), \(m\ge2\). Under the shifted map \(x\mapsto f(x+c)\), 0 is absorbing exactly when \(c\) is 1 or such a prime power.
+- **Collapse** (60.4). \(f(n)<n\) for every \(n\) if and only if the weights grow no faster than doubling: the first gap is at most 1, and the spread over \(m\) places is at most \(2^{m-1}\). Then every orbit falls to 0. Binary weights do; the primorial weights sit exactly on the edge at primes and break at three and four factors, which is where the roughly 3% of orbits that never reach 0 come from.
+- **The shift report, audited** (60.5). Most of its numbers were not produced by the Lab's code: Corrections, and one Refuted claim.
+- **Controls** (60.6). No mod-12 routing; the zeta zeros do no special work; 1297's cycle is real but not significant (Refuted, Logged).
+- **Opens** (60.7), including the original question: no Elf Calculator shortcut was found or tested.
+
+Certificate: `scripts/kaprekar_collapse.py` (standard library; exact for every promoted claim; 29 checks, about 10 seconds; `FULL=1` adds the recorded controls, 36 checks, about 10 seconds). Three planted copies (`PLANT=1` a prime read as the single digit \(p\), `PLANT=2` the collapse condition with \(2^m\) in place of \(2^{m-1}\), `PLANT=3` the report's claim that 0 is never absorbing for \(c\ge1\)) each exit 1.
+
+### 60.1 The map
+
+**Definition 60.1.** For \(n\ge2\) let \(a_1\le\dots\le a_k\) be the prime factors of \(n\) with multiplicity; for a prime \(p\) take \(k=2\) and \((a_1,a_2)=(1,p)\). Fix place weights \(W_0,W_1,\dots\). Put the digits in descending and in ascending order, weight position \(i\) by \(W_{k-1-i}\) (primorial engine: the largest weight on the largest digit) or by \(W_i\) (zeta engines), and let \(f(n)\) be the absolute difference of the two weighted sums, rounded half up when the weights are not integers. \(f(0)=f(1)=0\).
+1. **Engines in the Lab.** Base-Free Primorial: \(W_i=p_i\#=1,2,6,30,210,\dots\), held at \(6469693230\) from \(i=10\). Standard Zeta: \(W_i=\gamma_{i+1}\), the Riemann zeros. Prime-First Zeta: the zeros with prime index first, then the rest (not increasing beyond nine places). The zeta weights are the Lab's double-precision values, continued as \(W_{24}+2.5\,i\) beyond 25 places.
+2. **Modes.** Initial shift: iterate \(f\) from \(n+c\). Iterated shift: \(x\mapsto f(x+c)\).
+
+- **Grade.** Definition, read from the Lab's `evalStep` and checked against it by running the page's JavaScript (60.2).
+
+### 60.2 Closed form
+
+**Theorem 60.2.1 (mirror pairs).** With \(h=\lfloor k/2\rfloor\),
+\[
+f(n)=\Bigl|\sum_{j=1}^{h}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr|,
+\]
+rounded half up for non-integer weights. For increasing weights every term is \(\ge0\).
+
+*Proof.* Positions \(i\) and \(k-1-i\) carry the same two digits, swapped between the two arrangements, so together they contribute \((a_{k-i}-a_{i+1})(w_i-w_{k-1-i})\) with \(w\) the position weights. For odd \(k\) the middle position carries the same digit in both. Put \(j=i+1\). □ This is the classical pairing for Kaprekar's routine with \(10^i\) replaced by \(W_i\).
+
+**Corollary 60.2.2.**
+1. **Primes.** \(f(p)=(p-1)(W_1-W_0)\); on the primorial engine \(p\mapsto p-1\).
+2. **Two distinct primes** \(p<q\): \(f(pq)=(q-p)(W_1-W_0)\); on the primorial engine the gap \(q-p\).
+3. **The middle factor drops out** for odd \(k\): on the primorial engine \(f(7\cdot m\cdot17)=5\,(17-7)=50\) for \(m=7,11,13,17\).
+
+- **Grade.** Theorem and Corollary. The closed form equals the Lab's definition for every \(n\le10^5\) on the primorial, binary and arithmetic (\(d=101/100\), exact) weights, and on both zeta engines (recorded) (certificate 60.2).
+
+### 60.3 The zero set and the 0-traps
+
+**Corollary 60.3.1.** For strictly increasing weights whose gaps are at least \(1/2\), \(f(n)=0\) if and only if \(n=1\) or \(n=p^m\) with \(m\ge2\).
+
+*Proof.* All terms are \(\ge0\). If \(a_k>a_1\) the first term is at least \(W_{k-1}-W_0\ge\tfrac12\), so rounding cannot reach 0; a prime gives \((p-1)(W_1-W_0)\ge\tfrac12\). If \(a_k=a_1\) every gap is 0. □
+
+**Corollary 60.3.2 (0-traps).** Under \(x\mapsto f(x+c)\) the state 0 goes to \(f(c)\). So 0 is a fixed point if and only if \(c=1\) or \(c\) is a prime power with exponent \(\ge2\); for \(c\le12\), exactly \(c\in\{1,4,8,9\}\), on every engine.
+
+- **Grade.** Corollaries, proved. The zero set is the 108 prime powers \(\le10^5\) on the primorial, binary and both zeta engines (the Prime-First weights are not increasing, so there it is a Computation only) (certificate 60.3).
+
+### 60.4 When everything collapses to 0
+
+**Theorem 60.4.1 (collapse criterion).** Let \(W_0<W_1<\cdots\). Then \(f(n)<n\) for every \(n\ge2\) if and only if
+\[
+\text{(C)}\qquad W_1-W_0\le1\quad\text{and}\quad W_{m-1}-W_0\le2^{m-1}\ \text{ for every } m\ge3 .
+\]
+When (C) holds, every orbit of \(f\) strictly decreases until it reaches 0.
+
+*Proof.* (If.) A prime gives \((p-1)(W_1-W_0)\le p-1\). Let \(n\) be composite with \(k\ge2\) factors, \(h=\lfloor k/2\rfloor\), \(b_j=a_{k+1-j}\). Each weight gap satisfies \(W_{k-j}-W_{j-1}\le W_{k-j}-W_0\le2^{k-j}\) by (C) (when \(k-j+1=2\) it is at most \(1\le2\)). Each digit gap is at most \(b_j-2\). So the sum is at most \(2^{k-h}L\), where \(L=\sum_{j=1}^{h}(b_j-2)\,2^{h-j}\). Induction on \(h\) gives \(L\le\prod_jb_j-1\): for \(h=1\), \(L=b_1-2\); for \(h\ge2\), \(L\le(b_1-2)2^{h-1}+P'-1\le b_1P'-1\) with \(P'=\prod_{j\ge2}b_j\ge2^{h-1}\). The remaining \(k-h\) factors are each \(\ge2\), so \(n\ge2^{k-h}\prod_jb_j\). Hence the sum is at most \(n-2^{k-h}\le n-2\), and rounding keeps \(f(n)<n\). So an orbit strictly decreases while it is \(\ge2\); it reaches 1 or 0 after finitely many steps, and \(f(1)=f(0)=0\).
+(Only if.) If \(W_1-W_0>1\), then \((p-1)(W_1-W_0)\ge p-\tfrac12\) for every large prime \(p\), so \(f(p)\ge p\). If \(W_{m-1}-W_0>2^{m-1}\) for some \(m\ge3\), take \(n=2^{m-1}q\) with \(q\) a large prime: only the outer pair has a gap, so \(f(n)=(q-2)(W_{m-1}-W_0)\), rounded, which is \(\ge n\) once \(q\) is large. □
+
+**Computation 60.4.2 (examples).**
+1. **Binary weights** \(W_i=2^i\) meet (C), with spread \(2^{m-1}-1\). Every positive integer collapses to 0; no \(n\le10^6\) grows.
+2. **Arithmetic weights** \(W_i=i\,d\) meet (C) exactly when \(d\le1\). At \(d=1\) every \(n\le20{,}000\) reaches 0. At \(d=101/100\) (exact arithmetic) the first prime that grows is 53, since \(52\cdot1.01=52.52\) rounds to 53; 15,980 of the 19,999 numbers \(2\le n\le20{,}000\) reach 0 (79.90%), and 20 other cycles appear.
+3. **Primorial weights.** \(W_1-W_0=1\) is on the boundary, so primes step down by exactly 1. At three places the spread is \(5>4\) and at four it is \(29>8\): \(f(44)=45\), \(f(24)=29\). Of \(n\le10^6\), 216,226 grow; the first are 24, 40, 44, 48. Iterating from \(n=2,\dots,2000\): 1,941 reach 0 (97.10%), 52 end in the 2-cycle \((80,627)\) (2.60%), and 6 in the 6-cycle on \(\{1900,3636,3637,20718,20719,33321\}\) (0.30%).
+4. **Standard Zeta.** \(W_1-W_0=\gamma_2-\gamma_1\approx6.887>1\), so every large prime grows; 250,191 of \(n\le10^6\) grow, the first being 2, 3, 5, 6 (recorded).
+5. **Random weights** (seed 2026, 25 values uniform on \([\gamma_1,\gamma_{25}]\), as in 60.6.2). Of ten sets only one meets (C), and it is the one in which every \(m\le20{,}000\) reaches 0. Two sets miss (C) narrowly: one only at four places (spread 8.03 against 8), reaching 0 for 99.9%; one at four and five places (9.08 against 8, 16.14 against 16), 99.2% (recorded). Twenty sets with exact rational weights built to meet (C) show no growth below 20,000 (certificate).
+
+- **Grade.** 60.4.1 Theorem; 60.4.2 Computation, exact for items 1–3 and the twenty exact sets, recorded for items 4–5.
+- **Reading.** The 0 drain of the Lab is governed by how fast the place weights grow compared with doubling, not by primes, mod 12 or the zeta zeros. The primorial engine sits on the edge for primes and leaks where primorials outgrow doubling.
+
+### 60.5 The shift report, audited
+
+The Lab came with a report, *Empirical Results & Analysis: +1 to +12 Additive Shift Perturbations*, written with another AI assistant. Running the Lab's own JavaScript (in Node) and an exact port of it shows that most of the report's numbers were not produced by that code.
+
+**Correction 60.5.1 (first steps near 1297).** Primorial engine, as computed against as reported: \(1296\mapsto543{,}021\) (335), \(1298\mapsto285\) (272), \(1300\mapsto2{,}383\) (311), \(1302\mapsto857\) (740), \(1304\mapsto4{,}669\) (966), \(1308\mapsto3{,}107\) (638), \(1309\mapsto50\) (52). The report is right for primes, for products of two primes (\(1299\mapsto430\), \(1306\mapsto651\)) and for \(1305\mapsto762\): the cases a reader can do by hand. Standard Zeta (recorded): \(1300\mapsto235\) (179), \(1302\mapsto488\) (563), \(1305\mapsto432\) (424), \(1306\mapsto4{,}484\) (4,483), \(1308\mapsto1{,}747\) (1,164).
+
+**Correction 60.5.2 (routing of 1297 under Standard Zeta, recorded).** 1297 lies on a 10-cycle,
+\[
+1297\to8926\to30724\to83518\to287594\to990361\to6820921\to46977821\to57295\to17750\to1297,
+\]
+which no shift \(+1,\dots,+12\) reaches. Nine of the twelve shifts end in a 24-cycle with minimum 97 and maximum 107,718; \(+3\), \(+5\) and \(+10\) drain to 0. The report merged the two cycles into one "24-step super-orbit" through 46,977,821 and routed 7 of 13 channels into it. Its \((41,275,65,55)\) 4-cycle and \((80,627)\) 2-cycle are real.
+
+**Refuted 60.5.3 ("an iterated shift eliminates the 0 drain for every \(c\ge1\)").** By 60.3.2, 0 is absorbing at \(c=1,4,8,9\). Exact census, primorial engine, \(n=2,\dots,2000\), iterating through 0 and 1:
+
+| \(c\) | stuck at 0 | in a cycle through 0 | never reach 0 | main end points |
+|---|---|---|---|---|
+| 0 | 1,941 | 0 | 58 | 0; \((80,627)\) 52 |
+| 1 | 206 | 0 | 1,793 | fixed point 1: 753; a 14-cycle up to 26,532,493: 112 |
+| 2 | 0 | 1,978 | 21 | \((0,1,2)\); \((87,88)\) 21 |
+| 3 | 0 | 1,069 | 930 | \((0,2,4,6)\); a 52-cycle up to \(6.54\times10^{17}\): 716 |
+| 4 | 1,859 | 0 | 140 | 0; \((3,6)\) 140 |
+| 5 | 0 | 560 | 1,439 | \((0,4)\); a 23-cycle up to 6,558,521,905: 508; \((2,6,10)\) 464 |
+| 6 | 0 | 1,972 | 27 | \((0,1,5,6,10)\) |
+| 7 | 0 | 1,415 | 584 | \((0,6,12,18)\); \((29,33,45,55,87)\) 400 |
+| 8 | 1,462 | 0 | 537 | 0; \((15,22)\) 446 |
+| 9 | 989 | 0 | 1,010 | 0; \((11,15,17,29)\) 750 |
+| 10 | 0 | 0 | 1,999 | \((2,5)\) 1,996 |
+| 11 | 0 | 0 | 1,999 | an 8-cycle 2…28: 1,015; a 6-cycle 745…11,753: 810 |
+| 12 | 0 | 1,411 | 588 | a 7-cycle through 0, up to 209; \((55,66)\) 588 |
+
+Only \(c=10\) and \(c=11\) avoid 0 entirely. The report's "\(+2\): 2 fixed point" is the 3-cycle \((0,1,2)\); its "\(+3\): \((2,4)\)" is \((0,2,4,6)\); its "\(+4\): \((2,5,8,11)\)" is not a cycle, since \(5+4=9\mapsto0\). Its base row (96.45%, 2.95%, 0.60%) should read 97.10%, 2.60%, 0.30%.
+
+**Correction 60.5.4 (smaller slips in the report).** Section A lists primes at \(c\in\{0,4,12\}\); its own table has \(\{0,4,6,10\}\), since \(1309=7\cdot11\cdot17\). A chain labelled "4 steps" has 11. A self-correction was left in the \(+9\) row. That primes above 3 lie in the units mod 12 is elementary; Dirichlet's theorem adds that each of the four classes holds infinitely many. Adding 12 preserves residues mod 12, not 2- and 3-adic valuations (\(4\to16\)).
+
+**Correction 60.5.5 (the Lab page).** 1. An orbit reaching 1 is labelled "Fixed: 1", though \(f(1)=0\). 2. Iterated mode stops at 0 or 1 before applying the shift, so it never tests re-injection; even so, the page's own benchmark reports 10–99% drain for \(c\ge1\), not 0%. 3. Orbits longer than 90 steps are labelled as fixed points. 4. `factorize()` is exact only below \(250000^2=6.25\times10^{10}\), while orbits of the shifted map reach \(6.5\times10^{17}\). The page is not yet fixed (Open 60.7(1)).
+
+- **Grade.** 60.5.1, 60.5.2, 60.5.4, 60.5.5 Correction; 60.5.3 Refuted, with an exact census (certificate 60.5; the \(c=3,9,11\) rows need `FULL=1`, which factors to \(10^{18}\) by Pollard–Brent).
+
+### 60.6 Controls
+
+**Refuted 60.6.1 (mod-12 routing).** For \(m\le20{,}000\) under Standard Zeta, the association between the basin of \(m\) and \(m \bmod k\) is small for every modulus. Cramér's \(V\) is 0.023 at \(k=6\), 0.031 at 10, 0.036 at 12, 0.024 at 14, 0.037 at 16, 0.043 at 20, 0.045 at 24; with the basins shuffled it is 0.022 at 12. Twelve does not stand out (recorded). Shifting \(n\) does change its basin, as it would for any map this irregular.
+
+**Refuted 60.6.2 (the zeta zeros carry the dynamics).** Replace the zeros by ten sets of random increasing weights on \([\gamma_1,\gamma_{25}]\), and by five sets of the zeros each moved by at most \(\pm0.05\) (seed 2026). The share of \(m\le20{,}000\) reaching 0 is 99.9, 81.6, 49.8, 20.9, 79.9, 54.5, 100.0, 46.5, 99.2, 89.9% for the random sets and 75.2, 6.5, 17.4, 88.4, 14.6% for the moved ones, against 24.8% for the zeros. 1297's cycle survives in none of the random sets and in one of the five moved ones. The basins are set by (C) and by how the weight products round, not by any property of the zeros (recorded).
+
+**Logged 60.6.3 (1297 is periodic).** Under Standard Zeta, 31 numbers \(\le20{,}000\) lie on cycles: 4 in \([2,100)\), 13 in \([100,1000)\), 11 in \([1000,10^4)\), 3 in \([10^4,20000]\). Of 27 framework numbers checked (7, 12, 24, 31, 37, 41, 53, 71, 83, 96, 111, 120, 154, 210, 217, 240, 306, 360, 720, 1001, 1152, 1296, 1297, 2310, 5040, 5041, 7777), two are periodic, 41 and 1297, against 0.548 expected from those densities; two or more happen with probability 0.105 (Poisson). The list was chosen after the fact. Not significant; Logged.
+
+**Correction 60.6.4 (escapes).** Under the shifted map, orbits that pass \(10^{12}\) come back. At \(+3\) they enter a 52-cycle through 269 with maximum 654,081,136,751,462,713; at \(+9\) and \(+11\) they end in small cycles. With exact factorization every orbit from \(n=2,\dots,2000\) closes, for every \(c\le12\). This withdraws a remark made in the session that some shifts send orbits running away.
+
+- **Grade.** 60.6.1 and 60.6.2 Refuted (floating, recorded); 60.6.3 Logged; 60.6.4 Correction (exact, `FULL=1`).
+
+**Open 60.7.**
+1. Fix the Lab page (Correction 60.5.5) so the iterated mode follows \(x\mapsto f(x+c)\) through 0 and 1.
+2. For weights meeting (C) and \(c\) equal to 1 or a prime power \(\ge4\), is 0 the only end point of \(x\mapsto f(x+c)\)? (C) gives only \(f(x+c)\le x+c-1\), which bounds growth but does not force descent.
+3. For the primorial weights, characterize the numbers that never reach 0 (58 of \(2,\dots,2000\)). Are they all fed through the growth set \(\{n: f(n)\ge n\}=\{24,40,44,48,\dots\}\)?
+4. Does every weight system that violates (C) have a cycle other than 0? (For arithmetic weights just above \(d=1\): yes, in the range tested.)
+5. The starting question: does a Kaprekar-type routine give any shortcut for the Elf Calculator? Not tested here; no link has been established.
+
+### Grade and scope
+- **Grades.** 60.1 Definition; 60.2.1 Theorem; 60.2.2 Corollary; 60.3.1–2 Corollary; 60.4.1 Theorem; 60.4.2 Computation; 60.5.1–2 Correction; 60.5.3 Refuted; 60.5.4–5 Correction; 60.6.1–2 Refuted; 60.6.3 Logged; 60.6.4 Correction; 60.7 open.
+- **New here, as far as we know:** D. F.'s base-free form of Kaprekar's routine, with prime factors as digits and weighted places, and its exact collapse criterion (C), which shows that the 0 drain is decided by the growth of the place weights against doubling.
+- **Not new.** Kaprekar's routine and the pairing of positions in its difference (Kaprekar 1949–1955); the descent argument; Miller–Rabin and Pollard–Brent, used in the certificate.
+
+**Floor, 7 December 2026 (base-free Kaprekar).** Supplement 60 is filed with a 29-check certificate (36 with `FULL=1`), all passing, and three planted copies, all failing. The report's composite first steps, routing and iterated-shift table are corrected; mod-12 routing and a special role for the zeta zeros are refuted; 1297's cycle is logged. Opens 60.7(1)–(5) are added.
+
+---
+
+## 61. Supplement, 9 December 2026: the base-free Kaprekar map continued — the growth set, the survival census, geometric weights and prime-gap rules
+
+This supplement continues Supplement 60. It records the work of 7–9 December 2026 on the map of Definition 60.1: the structure of the growth set under the Lab's weights, a census of orbits to \(2^{24}\), the collapse time under binary weights, the structure of the basins of the two nonzero cycles, the same map with geometric weights of ratio \(\varphi\), \(e\) and \(\pi\), and the effect of prime pairs and prime gaps. The tests of 61.7 and 61.8 (the constants \(\varphi\), \(e\), \(\pi\); twin primes and other prime gaps) were D. F.'s questions. A standalone copy of this material, with its data files, is kept as the master record `Base-Free-Kaprekar-Master-Record.md` in `research/kaprekar/` of this repository (also in the Team-Perception repository, `kaprekar/`).
+
+In short:
+- **Definitions** (61.1). Capped primorial weights (Supplement 60's primorial weights), geometric weights, weight gaps, the growth set \(G=\{n:f(n)\ge n\}\), survivors, gap-\(g\) pair powers.
+- **The growth set** (61.2). An exact cofactor identity; \(G\) described exactly for three to five prime factors; the exceptions above the outer gap are finite for each factor count; \(G\) has natural density 0, every member has \(n/P(n)<64{,}463{,}596{,}641\) and at most 36 prime factors; every nonzero cycle meets \(G\).
+- **Census** (61.3). For \(n<2^{24}\) the only nonzero cycles are \((80,627)\) and the 6-cycle through 1900; 3.2033% of starts never reach 0.
+- **Binary weights** (61.4). Collapse within \(\log_2n+1.68\) steps below \(2^{24}\); a proposed two-step halving lemma is refuted.
+- **Basins** (61.5). The outer-gap rule \(f=5(a_3-a_1)\) for three prime factors; the values from which survivors enter the cycles.
+- **Entry values** (61.6). Where orbits first fall below 4,096, for five weight systems, with permutation tests.
+- **Geometric weights** (61.7). Ratio \(\varphi\): every orbit reaches 0 (proved). Ratios \(e\) and \(\pi\): survival rates and cycles to \(2^{22}\).
+- **Prime pairs and gaps** (61.8). The image of \(p^r(p+g)^s\) does not depend on \(p\); exact rules for twin pairs and for 16 gaps with no surviving pattern; containing a prime pair does not change survival in the data.
+- **Control, literature, corrections, opens** (61.9–61.12).
+
+Certificate: none yet (Open 61.12(6)). Exact claims are recorded with their ranges, methods and seeds in 61.13; the anchors of 61.1 are asserted before each run.
+
+### 61.1 Definitions and conventions
+
+Throughout, \(f\) is given by the closed form of Theorem 60.2.1: for \(n\ge2\) with prime factors \(a_1\le\dots\le a_k\) (a prime \(p\) read as \((1,p)\), \(k=2\)),
+\[
+f_W(n)=\operatorname{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr|,\qquad f_W(0)=f_W(1)=0 .
+\]
+Rounding is half up, as in Definition 60.1. The computations of 61.7 rounded half to even; for ratios \(e\) and \(\pi\) the unrounded value is either an integer or a non-zero integer polynomial in a transcendental number divided by \(c-1\), hence never a half-integer, so the two rules agree; Proposition 61.7.1 holds under either rule.
+
+**Definition 61.1.1 (weight systems).**
+
+*Table 61.1.*
+
+| System | Weights |
+|---|---|
+| Binary | \(W_i=2^i\) |
+| Primorial, capped at \(29\#\) | \(W_0,\dots,W_{10}\) = 1, 2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870, 6469693230; \(W_i=W_{10}=29\#\) for \(i\ge10\) |
+| Geometric, ratio \(c\) | \(W_i=c^i\), \(c\in\{\varphi,e,\pi\}\), \(\varphi=(1+\sqrt5)/2\) |
+| Unit-gap geometric, ratio \(c\) | \(W_i=c^i/(c-1)\), so that \(W_1-W_0=1\) |
+
+The capped primorial weights are the primorial weights of Supplement 60 (the Lab's, and those of `kaprekar_collapse.py`). In tables, "Capped primorial", "Geometric \(c\)" and "Unit-gap \(c\)" denote the families. Unless stated otherwise, \(f\) denotes \(f_W\) with capped primorial weights.
+
+**Definition 61.1.2 (weight gaps).** For \(k\ge2\) and \(1\le j\le\lfloor k/2\rfloor\), \(D^{(k)}_j=W_{k-j}-W_{j-1}\). The outer gap is \(D^{(k)}_1=W_{k-1}-W_0\); the gap sum is \(C_k=\sum_jD^{(k)}_j\). Where \(k\) is fixed, \(D_j=D^{(k)}_j\).
+
+**Definition 61.1.3 (orbit terms).** A start \(n\) reaches 0 if some iterate equals 0; it survives if its orbit enters a cycle other than \(\{0\}\). The survival rate of a set is the share of its members that survive. The growth set is \(G=\{n\ge2:f(n)\ge n\}\). For \(\Omega(n)=k\ge2\), \(P=P(n)\) is the largest prime factor and \(m=n/P\) the cofactor. A cycle is denoted \(Z(v)\) by its least member \(v\).
+
+**Definition 61.1.4 (blocks and entry values).** \(B_b=[2^b,2^{b+1})\). The entry value \(e_T(n)\) is the first orbit value below \(T\); here \(T=4096\).
+
+**Definition 61.1.5 (gap-\(g\) pair powers).** For primes \(p\) and \(q=p+g\) and \(r,s\ge1\), \(p^rq^s\) is a gap-\(g\) pair power with pattern \((k,r)\), \(k=r+s\).
+
+**Conventions.** Computation (exact) is integer arithmetic on the stated range; Computation (recorded) uses non-integer weights carried to 90 significant decimal digits; Computation (sampled) is exact arithmetic on a random sample with stated size and seed. \(z\) is a difference divided by its binomial standard error. Distribution comparisons use total-variation distance (TV) and a permutation test of 300 shuffles; \(p<0.004\) means no shuffle reached the observed value.
+
+**Anchors (60.4.2, 60.5.1).** \(f(1296)=543{,}021\), \(f(44)=45\), \(f(24)=29\), \(f(80)=627\), \(f(627)=80\); of \(2\le n\le2{,}000\), 1,941 reach 0, 52 end in \(Z(80)=(80,627)\) and 6 in \(Z(1900)\). The programs of 61.13 assert these values before they run: the \(2^{22}\) census asserts the five values of \(f\); the \(2^{24}\) census and the Golay control assert the first three and the census of \(2\le n\le2{,}000\).
+
+### 61.2 The growth set under capped primorial weights
+
+**Theorem 61.2.1 (cofactor identity).** Let the weights be non-decreasing integers and \(\Omega(n)=k\ge2\), \(n=mP\). Then
+\[
+f(n)-n=P\,(D_1-m)+R(m),\qquad R(m)=\sum_{j=2}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)D_j\;-\;a_1D_1 ,
+\]
+and \(R(m)\) depends only on the prime factors of \(m\).
+
+*Proof.* For \(j\le\lfloor k/2\rfloor\), \(k-j\ge j-1\), so \(D_j\ge0\); with \(a_{k+1-j}\ge a_j\) every term is \(\ge0\) and the absolute value drops. The term \(j=1\) is \((P-a_1)D_1\). For \(j\ge2\), \(a_{k+1-j}\) and \(a_j\) are factors of \(m\). Subtract \(n=mP\). □
+
+**Corollary 61.2.2 (slope).** For fixed \(k\) and \(m\), \(mP\in G\) if and only if \(P(D_1-m)+R(m)\ge0\). If \(m<D_1\), \(mP\in G\) for every admissible prime \(P\ge-R(m)/(D_1-m)\); if \(m>D_1\), only for admissible primes \(P\le R(m)/(m-D_1)\); if \(m=D_1\), exactly when \(R(m)\ge0\). Admissible means \(P\) is at least the largest prime factor of \(m\).
+
+**Lemma 61.2.3.** If \(n\in G\) and \(\Omega(n)=k\ge2\), then \(m<C_k\).
+
+*Proof.* Each difference \(a_{k+1-j}-a_j\le P-2\) and \(D_1\ge1\), so \(f(n)<P\,C_k\); growth gives \(mP\le f(n)\). □
+
+**Proposition 61.2.4 (no cofactor equals the outer gap).** For \(3\le k\le36\), no integer with exactly \(k-1\) prime factors equals \(D^{(k)}_1=W_{k-1}-1\).
+
+*Proof.* Table 61.2: in no row does the number of prime factors equal \(k-1\). □
+
+*Table 61.2.*
+
+| \(k\) | \(D_1\) | Factorization | Prime factors | Required |
+|---|---|---|---|---|
+| 3 | 5 | 5 | 1 | 2 |
+| 4 | 29 | 29 | 1 | 3 |
+| 5 | 209 | 11 · 19 | 2 | 4 |
+| 6 | 2,309 | 2309 | 1 | 5 |
+| 7 | 30,029 | 30029 | 1 | 6 |
+| 8 | 510,509 | 61 · 8369 | 2 | 7 |
+| 9 | 9,699,689 | 53 · 197 · 929 | 3 | 8 |
+| 10 | 223,092,869 | 37 · 131 · 46027 | 3 | 9 |
+| ≥ 11 | 6,469,693,229 | 79 · 81894851 | 2 | ≥ 10 |
+
+**Theorem 61.2.5 (growth set, three to five prime factors).** Let \(3\le\Omega(n)=k\le5\). Then \(n\in G\) if and only if \(m<D_1\) and \(P\ge-R(m)/(D_1-m)\). The cofactors with \(m<D_1\) are those of Table 61.3. For \(k=3\): \(n\in G\) if and only if \(n=4P\) with \(P\ge11\) prime.
+
+*Table 61.3. Cofactors below the outer gap.*
+
+| \(k\) | \(D_1\) | \(C_k\) | Cofactors \(m<D_1\) with \(k-1\) prime factors |
+|---|---|---|---|
+| 3 | 5 | 5 | 4 |
+| 4 | 29 | 33 | 8, 12, 18, 20, 27, 28 |
+| 5 | 209 | 237 | 16, 24, 36, 40, 54, 56, 60, 81, 84, 88, 90, 100, 104, 126, 132, 135, 136, 140, 150, 152, 156, 184, 189, 196, 198, 204 (26 values) |
+
+*Table 61.4. Cofactors with \(D_1<m<C_k\).*
+
+| \(k\) | \(m\) | Factors | \(R(m)\) | Bound \(R(m)/(m-D_1)\) | Largest factor of \(m\) | Grows |
+|---|---|---|---|---|---|---|
+| 4 | 30 | 2 · 3 · 5 | −50 | negative | 5 | no |
+| 5 | 210 | 2 · 3 · 5 · 7 | −306 | negative | 7 | no |
+| 5 | 220 | 2 · 2 · 5 · 11 | −166 | negative | 11 | no |
+| 5 | 225 | 3 · 3 · 5 · 5 | −571 | negative | 5 | no |
+| 5 | 228 | 2 · 2 · 3 · 19 | 58 | 3.05 | 19 | no |
+| 5 | 232 | 2 · 2 · 2 · 29 | 338 | 14.7 | 29 | no |
+| 5 | 234 | 2 · 3 · 3 · 13 | −138 | negative | 13 | no |
+
+*Proof.* By Lemma 61.2.3, \(m<C_k\); by Proposition 61.2.4, \(m\ne D_1\). Table 61.4 lists every cofactor with \(D_1<m<C_k\) and \(k-1\) prime factors; none admits an admissible prime \(P\le R(m)/(m-D_1)\). The case \(m<D_1\) is Corollary 61.2.2. For \(k=3\): \(D_1=5\), the only cofactor below 5 with two prime factors is 4, and \(R(4)=-10\), so \(P\ge10\). □
+
+**Theorem 61.2.6 (finiteness of exceptions).** For each \(k\ge3\), \(E_k=\{n\in G:\Omega(n)=k,\ m>D_1\}\) is finite.
+
+*Proof.* The cofactor ranges over \(D_1<m<C_k\) (Lemma 61.2.3); for each \(m\), \(P\le R(m)/(m-D_1)\) (Corollary 61.2.2). □
+
+**Computation 61.2.7 (exceptions at six to eight factors).** Exact.
+
+*Table 61.5.*
+
+| \(k\) | \(D_1\) | \(C_k\) | Cofactors in \(E_k\) | \(\lvert E_k\rvert\) | Largest element | Elements below \(2^{24}\) |
+|---|---|---|---|---|---|---|
+| 6 | 2,309 | 2,541 | 7 | 247 | 1,855,416 | 247 |
+| 7 | 30,029 | 32,541 | 83 | 13,449 | 764,031,776 | 1,874 |
+| 8 | 510,509 | 543,021 | 876 | 795,783 | approx. \(9.5\times10^{11}\) | — |
+
+The counts below \(2^{24}\) equal those found by direct iteration (61.3). \(E_9\) has not been enumerated.
+
+*Table 61.6. The set \(E_6\) (\(D^{(6)}=(2309,208,24)\)).*
+
+| Cofactor \(m\) | Factors | \(R(m)\) | Primes \(P\) | Count | Largest element |
+|---|---|---|---|---|---|
+| 2,322 | 2 · 3 · 3 · 3 · 43 | 3,702 | 43 to 283 | 48 | 657,126 |
+| 2,328 | 2 · 2 · 2 · 3 · 97 | 15,166 | 97 to 797 | 115 | 1,855,416 |
+| 2,360 | 2 · 2 · 2 · 5 · 59 | 7,310 | 59 to 139 | 18 | 328,040 |
+| 2,384 | 2 · 2 · 2 · 2 · 149 | 25,958 | 149 to 337 | 34 | 803,408 |
+| 2,412 | 2 · 2 · 3 · 3 · 67 | 8,902 | 67 to 83 | 5 | 200,196 |
+| 2,416 | 2 · 2 · 2 · 2 · 151 | 26,374 | 151 to 241 | 18 | 582,256 |
+| 2,424 | 2 · 2 · 2 · 3 · 101 | 15,998 | 101 to 139 | 9 | 336,936 |
+| Total | | | | 247 | |
+
+**Theorem 61.2.8 (density of the growth set).** Under capped primorial weights every \(n\in G\) satisfies \(n/P(n)<C^\ast\), where the cofactor bound is
+\[
+C^\ast=10\,W_{10}-\sum_{i=0}^{9}W_i=64{,}463{,}596{,}641 .
+\]
+Hence \(\#(G\cap[1,x])\le(C^\ast-1)\,\pi(x)\) and \(G\) has natural density 0. More precisely \(\#(G\cap[1,x])\le\sum_{m<C^\ast}\pi(x/m)=(H+o(1))\,x/\log x\) with \(H=\sum_{m<C^\ast}1/m\approx25.47\).
+
+*Proof.* For \(k\ge20\) and \(j\le\lfloor k/2\rfloor\), \(k-j\ge10\), so \(W_{k-j}=W_{10}\); for \(j\ge11\), \(D_j=0\). Hence \(C_k=C^\ast\) for \(k\ge20\), and \(C_k<C^\ast\) for \(2\le k<20\) (Computation, exact). Primes are not in \(G\) (\(f(p)=p-1\)). By Lemma 61.2.3 every \(n\in G\cap[1,x]\) is \(mP\) with \(m<C^\ast\) and \(P\le x/m\) prime. □
+
+**Corollary 61.2.9 (factor-count cap).** If \(n\in G\), then \(\Omega(n)\le36\).
+
+*Proof.* \(2^{\Omega(n)-1}\le m<C^\ast\) and \(2^{35}=34{,}359{,}738{,}368<C^\ast<2^{36}=68{,}719{,}476{,}736\). □
+
+**Lemma 61.2.10.** Every cycle of \(f\) other than \(\{0\}\) contains an element of \(G\).
+
+*Proof.* Otherwise the values strictly decrease around the cycle. □
+
+**Remark 61.2.11 (scope).** 61.2.1, 61.2.2, 61.2.3, 61.2.6 and 61.2.10 hold for any non-decreasing integer weights. 61.2.8 and 61.2.9 use \(W_i=W_{10}\) for \(i\ge10\); for uncapped primorial weights \(C_k\) is unbounded and the proof of 61.2.8 does not apply.
+
+- **Grade.** 61.2.1 Theorem (and Computation, exact: no failure for \(n<2^{24}\); rechecked for \(n<2^{18}\)); 61.2.2 Corollary; 61.2.3 Lemma; 61.2.4 Proposition (finite check); 61.2.5 Theorem, computer-assisted; 61.2.6 Theorem; 61.2.7 Computation; 61.2.8 Theorem (\(H\) computed as \(\ln C^\ast+\gamma\)); 61.2.9 Corollary; 61.2.10 Lemma.
+
+### 61.3 Census of orbits under capped primorial weights
+
+Range \(2\le n<2^{24}\) unless stated. Computation (exact). Run twice with independent factoring code for values \(\ge2^{24}\); identical results.
+
+**Computation 61.3.1 (cycles).** The only cycles other than \(\{0\}\) entered are
+\[
+Z(80)=(80,\ 627)\qquad\text{and}\qquad Z(1900)=(1900,\ 3637,\ 3636,\ 20719,\ 20718,\ 33321).
+\]
+The largest orbit value visited is approximately \(4.6\times10^{20}\).
+
+**Computation 61.3.2 (survival).** 3.2033% of starts survive; 73.13% of survivors end in \(Z(80)\) and 26.87% in \(Z(1900)\). The blocks \(B_{20}\) to \(B_{23}\) give 3.20%, 3.21%, 3.23%, 3.19%. The share weighted by \(1/n\) is 2.35%. A second run to \(2^{22}\) gives 3.205%, split 73.05% and 26.95% (block values in Table 61.9).
+
+**Computation 61.3.3 (survival by property).**
+
+*Table 61.7.*
+
+| Property | Survival rate |
+|---|---|
+| \(\Omega(n)=1,\dots,13\) | 3.16% to 3.28% |
+| Odd / even | 3.18% / 3.22% |
+| Primes | 6.41% of survivors are prime; 6.42% of all starts are prime |
+| Start in \(G\) / not in \(G\), blocks \(B_{16}\), \(B_{20}\), \(B_{23}\) | 3.20%, 3.24%, 3.21% / 3.16%, 3.19%, 3.19% |
+
+**Computation 61.3.4 (share of the growth set).** The share of \(B_b\) in \(G\) is largest near \(b=10\) (27.9%) and is 18.1% in \(B_{23}\); least-squares slope −0.7545 points per block over \(10\le b\le23\) (−0.727 over \(16\le b\le23\)). 2.2% of odd \(n<2^{24}\) are in \(G\). In \(B_{12}\), 62.7% of numbers have \(\Omega\ge3\); in \(B_{23}\), 75.7%.
+
+*Table 61.8. Share in \(G\) within each factor count.*
+
+| \(\Omega(n)\) | \(B_{12}\) | \(B_{23}\) |
+|---|---|---|
+| 3 | 13.3% | 7.0% |
+| 4 | 34.7% | 13.6% |
+| 5 | 72.2% | 20.8% |
+| 6 | 99.5% | 38.4% |
+
+### 61.4 Binary weights: collapse time
+
+Binary weights satisfy (C), so every orbit reaches 0 (Theorem 60.4.1). Let \(s(n)\) be the steps to 0 and \(h(n)\) the least \(r\) with \(2f^r(n)\le n\). Computation (exact), \(2\le n<2^{24}\).
+
+**Computation 61.4.1 (steps to 0).** \(s(n)\le\log_2n+1.68\), with the largest excess at \(n=641\) (\(s=11\)); the largest \(s\) is 22, at \(n=13{,}707{,}758\); in every block \(\max s\le b+2\), with equality for \(8\le b\le13\); block means 5.11 (\(B_8\)), 7.59 (\(B_{16}\)), 8.72 (\(B_{23}\)).
+
+**Computation 61.4.2 (halving).** \(h(n)\le5\) for every \(n\) in \(B_b\), \(15\le b\le23\). In \(B_{23}\), 0.65% of starts have \(h(n)\ge3\).
+
+**Refuted 61.4.3.** The statement \(2f(f(n))\le n\) for all \(n\ge2\) (proposed in a literature report of 8 December 2026) fails for 123,083 values below \(2^{24}\); the smallest is \(29\mapsto28\mapsto15\).
+
+### 61.5 Basin structure under capped primorial weights
+
+Range \(2\le n<2^{22}\). Computation (exact) unless stated.
+
+*Table 61.9. Survivors by block.*
+
+| \(b\) | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| Survivors | 1 | 3 | 9 | 12 | 35 | 65 | 133 | 265 |
+| Rate | 1.562% | 2.344% | 3.516% | 2.344% | 3.418% | 3.174% | 3.247% | 3.235% |
+
+| \(b\) | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
+|---|---|---|---|---|---|---|---|---|
+| Survivors | 507 | 1,052 | 2,078 | 4,219 | 8,443 | 16,800 | 33,519 | 67,270 |
+| Rate | 3.094% | 3.210% | 3.171% | 3.219% | 3.221% | 3.204% | 3.197% | 3.208% |
+
+The 30 smallest survivors are 80, 171, 236, 249, 270, 271, 285, 346, 347, 354, 399, 502, 503, 590, 627, 698, 717, 741, 744, 760, 761, 802, 826, 827, 969, 1047, 1083, 1116, 1117, 1127.
+
+**Proposition 61.5.1 (outer-gap rule; five-factor form).** Under capped primorial weights,
+\[
+\Omega(n)=3:\ f(n)=5\,(a_3-a_1);\qquad \Omega(n)=5:\ f(n)=209\,(a_5-a_1)+28\,(a_4-a_2).
+\]
+A three-factor number survives if and only if \(5(a_3-a_1)\) survives.
+
+*Proof.* \(D^{(3)}=(5)\), \(D^{(5)}=(209,28)\). □
+
+**Identity 61.5.2.** \(80=5\cdot16\); \(1900=5\cdot380\); \(270=5\cdot54\); \(285=5\cdot57\); \(590=5\cdot118\); \(760=5\cdot152\); \(627=209\cdot3+28\cdot0\); \(3637=209\cdot17+28\cdot3\).
+
+**Computation 61.5.3 (cycle entry).** Of the 134,403 survivors below \(2^{22}\) that are not cycle members, the first cycle member reached is 80 (50.02%), 627 (23.03%), 1900 (15.89%), 3637 (10.42%), 3636 (0.34%), 20719 (0.14%), 33321 (0.11%), 20718 (0.04%). Steps to the cycle: median 7, mean 8.27, maximum 43. The last value before the cycle takes 645 distinct values; the ten most frequent account for 88.2% of survivors.
+
+*Table 61.10. The sixteen most frequent last values before the cycle.*
+
+| Value | Factors | Image | Share of survivors |
+|---|---|---|---|
+| 285 | 3 · 5 · 19 | 80 | 25.08% |
+| 270 | 2 · 3 · 3 · 3 · 5 | 627 | 21.06% |
+| 399 | 3 · 7 · 19 | 80 | 9.57% |
+| 47109 | 3 · 41 · 383 | 1900 | 6.82% |
+| 760 | 2 · 2 · 2 · 5 · 19 | 3637 | 6.69% |
+| 741 | 3 · 13 · 19 | 80 | 5.54% |
+| 5745 | 3 · 5 · 383 | 1900 | 4.64% |
+| 1140 | 2 · 2 · 3 · 5 · 19 | 3637 | 3.38% |
+| 171 | 3 · 3 · 19 | 80 | 3.10% |
+| 6409 | 13 · 17 · 29 | 80 | 2.27% |
+| 1250 | 2 · 5 · 5 · 5 · 5 | 627 | 1.97% |
+| 357339 | 3 · 311 · 383 | 1900 | 1.63% |
+| 10933 | 13 · 29 · 29 | 80 | 1.05% |
+| 1127 | 7 · 7 · 23 | 80 | 0.86% |
+| 8043 | 3 · 7 · 383 | 1900 | 0.53% |
+| 1901 | 1901 (prime) | 1900 | 0.51% |
+
+*Table 61.11. Table 61.10 grouped by the forms of Proposition 61.5.1 (sums over the listed values only).*
+
+| Form | Image | Listed values | Share of survivors |
+|---|---|---|---|
+| \(\Omega=3\), \(a_3-a_1=16\) | 80 | 285, 399, 741, 171, 6409, 10933, 1127 | 47.47% |
+| \(\Omega=5\), \(a_1=2\), \(a_5=5\), \(a_4=a_2\) | 627 | 270, 1250 | 23.03% |
+| \(\Omega=3\), \(a_3-a_1=380\) | 1900 | 47109, 5745, 357339, 8043 | 13.62% |
+| \(\Omega=5\), \(a_1=2\), \(a_5=19\), \(a_4-a_2=3\) | 3637 | 760, 1140 | 10.07% |
+| Prime, \(p-1\) | 1900 | 1901 | 0.51% |
+| Total | | | 94.70% |
+
+The cycle members \(627=3\cdot11\cdot19\) and \(33321=3\cdot29\cdot383\) are of the first and third forms.
+
+**Computation 61.5.4 (images landing in the basins).** For \(v\in B_b\) let \(d(v)\) be the number of \(n<2^{22}\) with \(f(n)=v\).
+
+*Table 61.12.*
+
+| \(b\) | Survivors among targets | Share of images that are survivors | Mean \(d\): survivors / others |
+|---|---|---|---|
+| 8 | 3.516% | 3.621% | 65.556 / 63.583 |
+| 10 | 3.418% | 5.145% | 105.514 / 68.837 |
+| 12 | 3.247% | 3.329% | 53.346 / 51.989 |
+| 14 | 3.094% | 3.083% | 18.943 / 19.016 |
+| 16 | 3.171% | 3.196% | 5.375 / 5.332 |
+| 18 | 3.221% | 3.301% | 1.467 / 1.430 |
+| 20 | 3.197% | 3.132% | 0.383 / 0.391 |
+
+**Computation 61.5.5 (residue classes).** Range \(2^{20}\le n<2^{22}\), survival 3.204%. For \(n\equiv0\) against the other residues: mod 2, 3.244% / 3.164%; mod 3, 3.171% / 3.220%; mod 4, 3.196% / 3.207%; mod 5, 3.240% / 3.195%; mod 7, 3.220% / 3.201%; mod 29, 3.178% / 3.205%; mod 209, 3.315% / 3.203%.
+
+- **Grade.** 61.5.1 Proposition; 61.5.2 Identity; 61.5.3–5 Computation (exact).
+
+### 61.6 Entry values below 4,096
+
+**Computation 61.6.1.** Sampled. For each system of Table 61.13, up to 60,000 starts were drawn without replacement from each of \(B_{14}\) (all 16,384), \(B_{17}\), \(B_{20}\), \(B_{23}\), seed 20261208, and \(e_{4096}(n)\) was recorded; orbits that enter a cycle lying wholly above 4,096 are recorded separately. Coarse bins: \(\{0\}\), \(\{1\}\), \([2^i,2^{i+1})\) for \(1\le i\le11\); fine bins: width 64. The fate of every \(v<4096\) is exact. Exact for capped primorial weights, recorded for geometric weights.
+
+*Table 61.13. Survival of the sampled starts.*
+
+| System | \(B_{14}\) | \(B_{17}\) | \(B_{20}\) | \(B_{23}\) |
+|---|---|---|---|---|
+| Capped primorial | 3.094% | 3.252% | 3.217% | 3.158% |
+| Unit-gap \(\pi\) | 3.949% | 4.097% | 4.052% | 3.832% |
+| Unit-gap \(e\) | 6.177% | 5.868% | 6.038% | 6.025% |
+| Geometric \(e\) | 26.746% | 26.407% | 26.470% | 26.590% |
+| Geometric \(\pi\) | 33.624% | 33.992% | 34.078% | 33.902% |
+
+*Table 61.14. TV between blocks; permutation null mean; null 95th percentile; \(p\).*
+
+| System | Coarse, \(B_{17}\) vs \(B_{20}\) | Coarse, \(B_{20}\) vs \(B_{23}\) | Fine, \(B_{17}\) vs \(B_{20}\) | Fine, \(B_{20}\) vs \(B_{23}\) |
+|---|---|---|---|---|
+| Capped primorial | 0.0119; 0.0052; 0.0080; \(p<0.004\) | 0.0063; 0.0050; 0.0082; \(p=0.22\) | 0.0218; 0.0179; 0.0208; \(p=0.007\) | 0.0194; 0.0179; 0.0208; \(p=0.243\) |
+| Unit-gap \(\pi\) | 0.0114; 0.0051; 0.0081; \(p=0.003\) | 0.0121; 0.0053; 0.0083; \(p<0.004\) | 0.0204; 0.0180; 0.0209; \(p=0.083\) | 0.0194; 0.0179; 0.0210; \(p=0.227\) |
+| Unit-gap \(e\) | 0.0159; 0.0054; 0.0082; \(p<0.004\) | 0.0112; 0.0054; 0.0083; \(p=0.003\) | 0.0247; 0.0179; 0.0208; \(p<0.004\) | 0.0204; 0.0179; 0.0209; \(p=0.103\) |
+| Geometric \(e\) | 0.0092; 0.0051; 0.0079; \(p=0.013\) | 0.0051; 0.0052; 0.0079; \(p=0.49\) | 0.0176; 0.0181; 0.0211; \(p=0.607\) | 0.0176; 0.0182; 0.0209; \(p=0.647\) |
+| Geometric \(\pi\) | 0.0095; 0.0047; 0.0079; \(p=0.01\) | 0.0037; 0.0051; 0.0082; \(p=0.74\) | 0.0193; 0.0180; 0.0207; \(p=0.19\) | 0.0175; 0.0181; 0.0207; \(p=0.633\) |
+
+For capped primorial weights the coarse TV between \(B_{14}\) and \(B_{17}\) is 0.0542.
+
+*Table 61.15. Pooled samples of \(B_{20}\) and \(B_{23}\): survival, the survivor share of \(2\le v<4096\), and the bin-weighted value \(\sum_{\text{bins}}\Pr(e_{4096}\in\text{bin})\cdot(\text{survivor share of the bin})\).*
+
+| System | Survival | Survivor share of \(2\le v<4096\) | Bin-weighted value | \(z\) |
+|---|---|---|---|---|
+| Capped primorial | 3.188% | 3.053% | 3.022% | 3.3 |
+| Unit-gap \(\pi\) | 3.942% | 4.201% | 4.188% | −4.4 |
+| Unit-gap \(e\) | 6.032% | 6.180% | 6.139% | −1.6 |
+| Geometric \(e\) | 26.530% | 26.356% | 26.301% | 1.8 |
+| Geometric \(\pi\) | 33.990% | 33.781% | 33.611% | 2.8 |
+
+For every system the pooled survival differs from the survivor share of \(2\le v<4096\) by at most 0.26 percentage points, and from the bin-weighted value by at most 0.38. Under geometric \(\pi\) weights, 0.007% of the pooled sample enters a cycle lying wholly above 4,096.
+
+### 61.7 Geometric weights with ratio \(\varphi\), \(e\) and \(\pi\)
+
+**Proposition 61.7.1.** Under geometric and unit-gap geometric weights with ratio \(\varphi\), every orbit reaches 0.
+
+*Proof.* Geometric: \(W_1-W_0=\varphi-1<1\), \(W_{m-1}-W_0=\varphi^{m-1}-1\le2^{m-1}\). Unit-gap: \(W_1-W_0=1\), \(W_{m-1}-W_0=\sum_{t=0}^{m-2}\varphi^t\le2^{m-1}-1\). Both satisfy (C); apply Theorem 60.4.1. □
+
+**Computation 61.7.2 (where (C) fails).** Recorded: geometric \(e\), first gap 1.718 > 1; geometric \(\pi\), first gap 2.142 > 1; unit-gap \(e\), \(m=4\), \(W_3-W_0=11.107>8\); unit-gap \(\pi\), \(m=3\), \(W_2-W_0=4.142>4\). Exact: capped primorial, \(m=3\), \(5>4\) (60.4.2).
+
+**Computation 61.7.3 (census).** Range \(2\le n<2^{22}\); recorded (exact for capped primorial weights); caps \(10^{24}\) on values and 3,000 steps, not reached. Under both \(\varphi\) systems, \(f(n)<n\) for every \(2\le n<2^{18}\) and every start reaches 0.
+
+*Table 61.16.*
+
+| System | Survival | Share in \(G\) | Cycles | Largest value visited |
+|---|---|---|---|---|
+| Geometric \(e\) | 26.605% | 17.05% | 4 | \(2.77\times10^{9}\) |
+| Geometric \(\pi\) | 34.148% | 25.12% | 24 | \(2.18\times10^{12}\) |
+| Unit-gap \(e\) | 5.987% | 4.14% | 2 | \(5.66\times10^{8}\) |
+| Unit-gap \(\pi\) | 3.978% | 8.41% | 5 | \(2.93\times10^{10}\) |
+| Capped primorial | 3.205% | 20.10% | 2 | \(4.61\times10^{20}\) |
+
+*Table 61.17. Survival by block, \(10\le b\le21\).*
+
+| \(b\) | Geometric \(e\) | Geometric \(\pi\) | Unit-gap \(e\) | Unit-gap \(\pi\) | Capped primorial |
+|---|---|---|---|---|---|
+| 10 | 27.441% | 35.059% | 6.250% | 4.688% | 3.418% |
+| 11 | 25.830% | 34.424% | 6.201% | 4.199% | 3.174% |
+| 12 | 27.393% | 34.888% | 5.786% | 4.248% | 3.247% |
+| 13 | 25.720% | 34.509% | 6.128% | 3.821% | 3.235% |
+| 14 | 26.746% | 33.624% | 6.177% | 3.949% | 3.094% |
+| 15 | 26.569% | 34.296% | 6.055% | 3.824% | 3.210% |
+| 16 | 26.559% | 34.296% | 5.962% | 4.068% | 3.171% |
+| 17 | 26.524% | 34.239% | 5.938% | 4.041% | 3.219% |
+| 18 | 26.713% | 34.164% | 5.964% | 3.974% | 3.221% |
+| 19 | 26.719% | 34.114% | 5.927% | 3.972% | 3.204% |
+| 20 | 26.626% | 34.140% | 5.997% | 4.002% | 3.197% |
+| 21 | 26.560% | 34.148% | 6.001% | 3.964% | 3.208% |
+
+*Table 61.18. Cycles, with the share of survivors ending in each.*
+
+| System | Cycle | Share |
+|---|---|---|
+| Geometric \(e\) | (5, 7, 10) | 53.42% |
+| | (112, 268, 415, 134) | 45.13% |
+| | (3) | 1.45% |
+| | (2) | below 0.01% |
+| Geometric \(\pi\) | (89, 188, 399, 142, 148, 310, 257, 548, 1197, 507) | 59.99% |
+| | (364) | 18.25% |
+| | (137, 291, 201) | 16.90% |
+| | (90) | 4.30% |
+| | (3060, 4858) | 0.53% |
+| | 19 further cycles | 0.03% in total |
+| Unit-gap \(e\) | (56) | 91.01% |
+| | (480, 787, 786) | 8.99% |
+| Unit-gap \(\pi\) | (236) | 33.07% |
+| | (156, 157) | 21.14% |
+| | (268, 269) | 21.05% |
+| | (244) | 20.45% |
+| | (756) | 4.29% |
+| Capped primorial | (80, 627) | 73.05% |
+| | (1900, 3637, 3636, 20719, 20718, 33321) | 26.95% |
+
+The geometric-\(\pi\) cycles include (230058, 383450), (228078, 380150) and the fixed point 224430, which lie wholly above 4,096.
+
+**Identity 61.7.4.** Where \(W_1-W_0=1\) (unit-gap geometric and capped primorial weights), \(f(p)=p-1\) for every prime \(p\); the cycle steps \(157\mapsto156\), \(269\mapsto268\), \(787\mapsto786\), \(3637\mapsto3636\), \(20719\mapsto20718\) are of this form. Under geometric \(e\) weights, \(f(2)=\operatorname{rd}(e-1)=2\) and \(f(3)=\operatorname{rd}(2(e-1))=3\). Under unit-gap \(e\) weights, \(f(56)=\operatorname{rd}\bigl(5(e^2+e+1)\bigr)=\operatorname{rd}(55.54)=56\).
+
+- **Grade.** 61.7.1 Proposition; 61.7.2 Computation (recorded; exact for the primorial row); 61.7.3 Computation (recorded); 61.7.4 Identity.
+
+### 61.8 Prime pairs and prime gaps
+
+Capped primorial weights throughout.
+
+**Theorem 61.8.1 (gap-\(g\) pair powers).** Let \(p\) and \(q=p+g\) be primes, \(r,s\ge1\), \(k=r+s\), \(\mu=\min(r,s)\). Then
+\[
+f\bigl(p^rq^s\bigr)=g\sum_{j=1}^{\mu}D^{(k)}_j ,
+\]
+which does not depend on \(p\). For \(k\ge20\) the right side equals \(g\sum_{j=1}^{\min(\mu,10)}(W_{10}-W_{j-1})\), which does not depend on \(k\).
+
+*Proof.* The sorted list is \(r\) copies of \(p\), then \(s\) copies of \(q\). In pair \(j\), \(a_j=p\) if and only if \(j\le r\), and \(a_{k+1-j}=q\) if and only if \(j\le s\); the pair contributes \(gD^{(k)}_j\) for \(j\le\mu\) and 0 otherwise. The case \(k\ge20\) is the computation in the proof of 61.2.8. □
+
+There are 630 patterns \((k,r)\) with \(2\le k\le36\); by 61.8.1 the fate of \(p^rq^{k-r}\) is the same for every prime pair with gap \(g\), and these patterns represent every \(k\). A gap is realized if \(g\) is even, or \(g\) is odd and \(g+2\) is prime (pair \((2,g+2)\)).
+
+**Computation 61.8.2 (pattern census, \(1\le g\le200\)).** Exact: for each \(g\) and pattern, the orbit of the image was followed to 0 or a cycle. Full table: `research/kaprekar/data/gap_spectrum_exact.csv`.
+
+*Table 61.19. Selected realized gaps.*
+
+| \(g\) | Pair type | Three-factor numbers survive | Surviving patterns (of 630) | Fewest factors |
+|---|---|---|---|---|
+| 1 | (2, 3) | no | 52 | 11 |
+| 2 | twin | no | 52 | 9 |
+| 3 | (2, 5) | no | 2 | 5 |
+| 4 | cousin | no | 4 | 8 |
+| 5 | (2, 7) | no | 48 | 13 |
+| 6 | sexy | no | 2 | 14 |
+| 8 | | no | 4 | 8 |
+| 9 | (2, 11) | no | 2 | 16 |
+| 10 | | no | 38 | 18 |
+| 11 | (2, 13) | no | 1 | 6 |
+| 12 | | no | 7 | 8 |
+| 14 | | no | 4 | 8 |
+| 16 | | yes | 50 | 3 |
+| 18 | | no | 46 | 9 |
+| 20 | | no | 4 | 8 |
+| 30 | | no | 2 | 9 |
+| 54 | | yes | 4 | 3 |
+| 57 | (2, 59) | yes | 48 | 3 |
+| 118 | | yes | 42 | 3 |
+
+**Corollary 61.8.3 (twin pairs).** For every twin prime pair \((p,p+2)\): (1) \(p^4(p+2)^5\) and \(p^5(p+2)^4\) survive (image 20,485,002); (2) for every \(k\ge12\), \(p^2(p+2)^{k-2}\) and \(p^{k-2}(p+2)^2\) survive (image 25,878,772,914); (3) every other \(p^r(p+2)^s\), \(r,s\ge1\), reaches 0.
+
+*Proof.* 61.8.1 and 61.8.2 for \(g=2\): the 52 surviving patterns are exactly those of (1) and (2) with \(k\le36\); 61.8.1 extends (2) and (3) to every \(k\). □ Direct check: \(3^5\cdot5^4=151{,}875\), \(3^4\cdot5^5=253{,}125\), \(3^{10}\cdot5^2=1{,}476{,}225\) and \(3^2\cdot5^{10}=87{,}890{,}625\) survive.
+
+**Corollary 61.8.4 (three-factor numbers by outer gap).** A three-factor number with outer gap \(g\) survives if and only if \(5g\) survives (61.5.1). The realized \(g\le200\) for which this holds are 16, 54, 57, 118, 152 (four of the 100 even \(g\le200\)). Of all \(g\le800{,}000\), 3.258% satisfy it; of even \(g\le800{,}000\), 3.202%.
+
+**Corollary 61.8.5 (gaps with no surviving pattern).** For \(g\in\{56,62,88,94,96,126,130,132,146,158,162,178,190\}\) and \(g\in\{65,125,191\}\) (pairs \((2,67)\), \((2,127)\), \((2,193)\)), every gap-\(g\) pair power reaches 0. These are all realized \(g\le200\) with this property.
+
+**Computation 61.8.6 (starts containing a prime pair).** Exact. Range \(2^{20}\le n<2^{22}\), survival 3.204%. A start contains a gap-\(g\) pair if two of its distinct prime factors differ by \(g\). Of the 48 gaps \(1\le g\le63\) with at least 200 such starts, none has \(|z|\ge3\) against the overall rate; the standard deviation of the 48 values of \(z\) is 1.22. Full table: `research/kaprekar/data/gap_spectrum_data.csv`.
+
+*Table 61.20. Selected gaps.*
+
+| \(g\) | Starts with a gap-\(g\) pair | Survival | \(z\) |
+|---|---|---|---|
+| 1 | 524,288 | 3.217% | 0.5 |
+| 2 | 306,137 | 3.183% | −0.7 |
+| 4 | 203,324 | 3.222% | 0.5 |
+| 6 | 139,848 | 3.239% | 0.7 |
+| 8 | 162,803 | 3.230% | 0.6 |
+| 12 | 94,507 | 3.218% | 0.2 |
+| 16 | 89,615 | 3.222% | 0.3 |
+| 30 | 43,909 | 3.045% | −1.9 |
+| 54 | 32,895 | 3.359% | 1.6 |
+| 57 | 26,658 | 3.057% | −1.4 |
+
+By twin pair: (3, 5), 209,715 starts, 3.175%; (5, 7), 59,919, 3.283%; (11, 13), 20,112, 3.038%; larger pairs, 16,391, 3.093%.
+
+**Computation 61.8.7 (twin primes).** Exact. Twin primes in \([2^{20},2^{22})\): 38,920, survival 3.160%; other primes: 175,002, 3.128%. In \([4096,2^{22})\): twin primes 55,776, 3.166%; other primes 239,607, 3.168%; upper twins 3.216%, lower twins 3.116%. \(Z(1900)\) contains the twin prime 20719 (with 20717); \(Z(80)\) contains none.
+
+**Computation 61.8.8 (orbits passing a value of a given kind).** Exact. Range \(2^{20}\le n<2^{22}\); a start is counted if its orbit passes, at a value \(\ge4096\) that is not a cycle member, a value of the stated kind.
+
+*Table 61.21.*
+
+| Kind of value passed | Starts | Survival if passed | Otherwise |
+|---|---|---|---|
+| Twin prime | 11.58% | 4.164% | 3.078% |
+| Prime that is not a twin | 26.47% | 2.705% | 3.384% |
+| Number containing a twin pair | 62.86% | 3.287% | 3.063% |
+| Number containing a gap-4 pair | 39.76% | 3.554% | 2.973% |
+| Number containing a gap-6 pair | 33.42% | 3.165% | 3.223% |
+
+Over \(1\le g\le63\) the passing comparison gives \(|z|\ge3\) for 44 of 48 gaps, with both signs (standard deviation of \(z\) 41.4). Starts passed through twin primes 261,059 times and through other primes 788,987 times. Of the 10,332 twin-prime passages on surviving orbits, 3,560 (34.5%) are at the single value 29,641,879, and 45.8% at five values (29,641,879; 344,249; 12,919; 6,089; 37,547). The per-start and per-prime rates are those of 61.8.6 and 61.8.7.
+
+- **Grade.** 61.8.1 Theorem; 61.8.2 Computation (exact); 61.8.3 and 61.8.5 Theorem, computer-assisted; 61.8.4 Corollary (lists and shares exact); 61.8.6–8 Computation (exact).
+
+### 61.9 Golay codewords (control)
+
+**Computation 61.9.1.** Sampled. The 4,095 nonzero codewords of the extended binary Golay code \([24,12,8]\), generated by \(G=[I_{12}\mid B]\) with \(B\) the bordered quadratic-residue matrix (`golay_standard.py`; coordinate \(k\) is bit \(k\) of the integer), against 4,096 integers uniform on \([1,2^{24})\), seed 20261207; weight enumerator 1, 759, 2,576, 759, 1 checked. Binary weights: mean steps to 0 8.611 against 8.575 (Welch \(p=0.45\)), maximum 17 against 19. Capped primorial weights: 3.49% against 3.12% never reach 0 (two-proportion \(p=0.35\)); the 143 Golay survivors end in \(Z(80)\) (103) and \(Z(1900)\) (40). The reversed bit reading gives no difference at \(p<0.01\). The Golay set is not distinguished from the control.
+
+### 61.10 Literature
+
+**Logged 61.10.1.** A literature search on 8 December 2026 (web index; automated OEIS queries unavailable) returned no prior statement of this map or its cycles. A search record, not a proof of novelty; a manual OEIS search is pending.
+
+**Computation 61.10.2 (OEIS).** \(f(2),\dots,f(21)\) = 1, 2, 0, 4, 1, 6, 0, 0, 3, 10, 5, 12, 5, 2, 0, 16, 5, 18, 15, 4. A243981 (minimum range of a factorization of \(n\), excluding \(\{n\}\)) agrees for \(2\le n\le11\) and differs at \(n=12\) (1 against 5). A046665 (largest minus smallest prime divisor) agrees on products of two distinct primes and differs on primes.
+
+### 61.11 Corrections
+
+**Correction 61.11.1 (noise floor).** The session record of 8 December gave a noise floor of 0.006–0.007 for the coarse TV between blocks, measured by splitting one block's sample into halves; that overstates the floor for two full samples. The permutation null of Table 61.14 replaces it (capped primorial, \(B_{20}\) vs \(B_{23}\): null mean 0.0050, 95th percentile 0.0082). The conclusion for capped primorial weights stands (\(p=0.22\)).
+
+**Correction 61.11.2 (logarithmic density).** A note proposed stating the 3.2% as a logarithmic density. None has been measured: the \(1/n\)-weighted survival below \(2^{24}\) is 2.35% (Open 61.12(2)).
+
+### 61.12 Opens
+
+**Open 61.12.**
+1. Under capped primorial weights the only cycles other than \(\{0\}\) are \(Z(80)\) and \(Z(1900)\). Verified below \(2^{24}\).
+2. The survival rate of \(B_b\) converges as \(b\to\infty\) (natural density of survivors); \(B_{12}\) to \(B_{21}\) lie in \([3.094\%,3.247\%]\). The existence and value of the logarithmic density are likewise open.
+3. Under binary weights, \(h(n)\le5\) for every \(n\ge2^{15}\). Verified below \(2^{24}\).
+4. The size of \(E_9\).
+5. Under unit-gap geometric weights with ratios \(e\) and \(\pi\), the coarse entry-value distributions of \(B_{20}\) and \(B_{23}\) differ beyond the permutation null (\(p=0.003\), \(p<0.004\)); whether they converge is open.
+6. Write the certificate for this supplement.
+
+**Against Open 60.7.** 60.7(3) is narrowed: the growth set is described (61.2.5–61.2.9), every nonzero cycle meets it (61.2.10), and the values from which survivors enter the cycles are tabulated (61.5.3); a characterization of the survivors remains open. 60.7(4): each of the four geometric systems of 61.7 that violates (C) has a cycle other than 0 below \(2^{22}\); consistent with a yes, not a proof. 60.7(5) is unchanged.
+
+### 61.13 Computation record
+
+| Computation | Range | Method | File |
+|---|---|---|---|
+| Census, capped primorial and binary (61.3, 61.4, 61.2.7) | \(2\le n<2^{24}\) | Smallest-prime-factor sieve below \(2^{24}\), `sympy.factorint` above; linked computer, Claude Science plugin; repeated with independent factoring code | `kaprekar_dyadic_blocks.csv`, `kaprekar_survey_2e24.json`, `kaprekar_trends.png` (session work folder) |
+| Census, capped primorial and geometric (61.5, 61.7, 61.8) | \(2\le n<2^{22}\) | Sieve below \(2^{22}\); Miller–Rabin (bases up to 41) and Pollard–Brent above; 90-digit decimal arithmetic for geometric weights; caps \(10^{24}\) and 3,000 steps, not reached | Session record, 8 December 2026 |
+| Entry values (61.6) | Samples of \(B_{14},B_{17},B_{20},B_{23}\) | Seed 20261208; permutation seed 1; 300 shuffles | `research/kaprekar/data/funnel_by_constant.json` |
+| Pair patterns and gap data (61.8) | \(1\le g\le200\); \(2^{20}\le n<2^{22}\) | As above | `research/kaprekar/data/gap_spectrum_exact.csv`, `gap_spectrum_data.csv` |
+| Golay control (61.9) | 4,095 codewords, 4,096 controls | Standard library; seed 20261207 | `golay_map_experiment.py` |
+
+The files under `research/kaprekar/data/` are byte-identical to the run outputs (SHA-256 in `research/kaprekar/README.md`).
+
+### Grade and scope
+- **Grades.** 61.1 Definitions; 61.2.1, 61.2.6, 61.2.8 Theorem; 61.2.5 Theorem, computer-assisted; 61.2.2, 61.2.9 Corollary; 61.2.3, 61.2.10 Lemma; 61.2.4 Proposition; 61.2.7 Computation; 61.3 Computation (exact); 61.4.1–2 Computation; 61.4.3 Refuted; 61.5.1 Proposition; 61.5.2 Identity; 61.5.3–5 Computation; 61.6.1 Computation (sampled); 61.7.1 Proposition; 61.7.2–3 Computation (recorded); 61.7.4 Identity; 61.8.1 Theorem; 61.8.3, 61.8.5 Theorem, computer-assisted; 61.8.4 Corollary; 61.8.2, 61.8.6–8 Computation; 61.9.1 Computation (sampled); 61.10.1 Logged; 61.10.2 Computation; 61.11.1–2 Correction; 61.12 open.
+- **New here, as far as we know** (61.10.1): the cofactor identity and the density-zero theorem for the growth set of this map; the outer-gap rule and the pair-power theorem with the twin-pair families; the census of survival under capped primorial and geometric weights.
+- **Not new.** Kaprekar's routine (Kaprekar 1949–1955); the counting of \(mP\) with bounded \(m\) by \(\pi(x/m)\); total-variation distance and permutation tests; Miller–Rabin and Pollard–Brent; the sequences A243981 and A046665.
+
+**Floor, 9 December 2026 (base-free Kaprekar, continued).** Supplement 61 is filed without a certificate; its exact claims are recorded with ranges, methods and seeds (61.13), and its data files are in `research/kaprekar/`. The growth set is proved to have density 0 under the capped primorial weights and is described exactly for three to five factors; a two-step halving lemma is refuted; an earlier noise floor is corrected. Opens 61.12(1)–(6) are added; Open 60.7(3) is narrowed.
+
+---
+
 ## R. Registry 1–159 (Master 11)
 
 Index of `docs/freehahn_master-11.tex`, 11 September 2026. The statement and the proof, where there is one, are in that file. Entries 4 and 86 are vacant.
@@ -5248,10 +6520,10 @@ Index of `docs/freehahn_master-11.tex`, 11 September 2026. The statement and the
 | 9 | Fixed point r≡-1 of r→2r+1 mod p | Theorem | ✓ 26.A |
 | 10 | φ(5040)=1152=/Wg(F_4)/ | Theorem | 20.2 (integers equal; groups not isomorphic) |
 | 11 | CRT decomposition of (ZZ/5040)^× | Theorem | ✓ 9.1, 16.7 |
-| 12 | Wg = right mult. by Hurwitz unit q_H, order 6 | Theorem | ✓ 20.3 |
+| 12 | Wg = right mult. by Hurwitz unit q_H, order 6 | Theorem | ✓ 20.3; on Λ₂₄, 56.3 |
 | 13 | Central Dichotomy: cells vs. edges as Wg(F_4)-sets | Theorem | regraded 26.A (no W(F₄) action on residues) |
-| 14 | Twin-admissible product grid, 360 on 5040 | Theorem | ✓ 26.A |
-| 15 | Admissible box multiplicativity up the ladder | Theorem | ✓ 26.A |
+| 14 | Twin-admissible product grid, 360 on 5040 | Theorem | ✓ 26.A; constellations 58.3, 58.6 |
+| 15 | Admissible box multiplicativity up the ladder | Theorem | ✓ 26.A; ladder vs. Hardy–Littlewood, 58.6 |
 | 16 | Klein-four character localization of the core orbit | Computational | ✓ 21.1 (base rate ~40%) |
 | 17 | Heegner–Euler prime cells p∈11,17,41 | Theorem | ✓ 20.8; 26.C |
 | 18 | Octavian E_8: 240 units, exact root profile | Computational | ✓ 19.4 |
@@ -5280,16 +6552,16 @@ Index of `docs/freehahn_master-11.tex`, 11 September 2026. The statement and the
 | 41 | Pisano skeleton; π(5040)=240 | Computational | ✓ 20.7 |
 | 42 | Pisano fixed points 24,120,600,3000=24·5^k | Computational | ✓ 20.7 |
 | 43 | Wall–Sun–Sun scan empty to 10^6; near-miss null | Comp.+Cited | ✓ 20.7 |
-| 44 | HHH/(1+i)HHHcongFF_4, generator ω | Computational | ✓ 19.9 |
-| 45 | Hexacode [6,3,4]_4 | Computational | ✓ 19.8 |
+| 44 | HHH/(1+i)HHHcongFF_4, generator ω | Computational | ✓ 19.9; layer of Λ_H, 56.2 |
+| 45 | Hexacode [6,3,4]_4 | Computational | ✓ 19.8; middle layer of Λ_H, 56.2 |
 | 46 | Golay in MOG coordinates (Curtis) | Computational | ✓ 19.8 |
 | 47 | Binary Leech in MOG coordinates: full certificate | Computational | ✓ 19.10 |
 | 48 | Genus of X_0(p)^+: Ogg instance check | Computational | ✓ 20.8 |
 | 49 | 53,83 genus 1; anchor genus split | Computational | ✓ 20.8 |
 | 50 | Genus-weaving law fails at 97 (genus 3) | Refuted | ✓ 20.8 (refutation stands) |
-| 51 | No blockwise Hurwitz dictionary on binary coords | Refuted |  |
+| 51 | No blockwise Hurwitz dictionary on binary coords | Refuted | as tested; conclusion corrected, 56.9 |
 | 52 | Octonionic Leech over the octavian ring | Theorem | ✓ 20.5 (opposite bars) |
-| 53 | One-unit diagonal symmetries of Lat_OO are ±1 | Computational | ✓ 20.5 |
+| 53 | One-unit diagonal symmetries of Lat_OO are ±1 | Computational | ✓ 20.5, 56.5 |
 | 54 | B_u(x)=(xbar u)u=x (Artin); in-session retraction | Correction | ✓ 20.4 |
 | 55 | Icosian ring is E_8; correct golden form | Comp.+Cited | ✓ 20.6 |
 | 56 | C_11 dies at 13#; C_29,C_41 survive | Computational |  |
@@ -5326,7 +6598,7 @@ Index of `docs/freehahn_master-11.tex`, 11 September 2026. The statement and the
 | 87 | Factorial-prime sandwich 7!±1; Brown lane | Logged | 54.4; Correction 54.1 |
 | 88 | Complete decomposition of 5040 (structural vs. fishing) | Computational |  |
 | 89 | Genus tabulation: g(X_0(p)^+)=0⇔ supersingular | Computational | ✓ 20.8 |
-| 90 | Twin splitting law in ZZ[ω] and ZZ[i] | Theorem | ✓ 26.A |
+| 90 | Twin splitting law in ZZ[ω] and ZZ[i] | Theorem | ✓ 26.A; mod-3 axis of the prime word, 58.3 |
 | 91 | 72 is the unique Brocard twin-pivot among 11 divisors | Computational |  |
 | 92 | Fiber-involution uniqueness is generic given -I | Lemma | ✓ 26.A |
 | 93 | e^π e floor-lock onto 72; mantissa error | Refuted |  |

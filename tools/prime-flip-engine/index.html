@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime-Triggered Flip Engine</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+  if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };
+</script>
+<style>
+  body { background-color: #090d16; color: #e2e8f0; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  canvas { display: block; width: 100%; height: 100%; }
+  input, select, button { font-size: 16px; }
+  .tab[aria-selected="true"] { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.5); color: #fcd34d; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+  .chartbox { position: relative; height: 340px; }
+  @media (max-width: 600px) { .chartbox { height: 280px; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased font-sans">
+
+<header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Prime-Triggered Flip Engine</h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Exact rational arithmetic. Two experiments: flip the incoming term, or flip the running state.</p>
+    </div>
+    <nav class="flex gap-2" role="tablist">
+      <button id="tabTerm" class="tab px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 text-sm font-medium" role="tab" aria-selected="true">Term flip</button>
+      <button id="tabState" class="tab px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 text-sm font-medium" role="tab" aria-selected="false">State flip · PSL(2,Z)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+<!-- ===================== TERM FLIP VIEW ===================== -->
+<div id="viewTerm" class="space-y-6">
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="baseInput" class="text-xs font-semibold text-slate-400">Base denominator B</label>
+          <span id="basePrimeBadge" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">PRIME</span>
+        </div>
+        <input id="baseInput" type="number" min="2" max="1000000" value="71" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-mono focus:outline-none focus:border-amber-500">
+        <p class="text-[11px] text-slate-500">Incoming terms 1/B, 2/B, 3/B …</p>
+      </div>
+      <div class="space-y-1.5">
+        <label for="startValInput" class="text-xs font-semibold text-slate-400">Starting value s₀</label>
+        <input id="startValInput" type="text" inputmode="decimal" value="1" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-mono focus:outline-none focus:border-sky-500">
+        <p class="text-[11px] text-slate-500">Decimals and 1e3 notation read exactly</p>
+      </div>
+      <div class="space-y-1.5">
+        <label for="operatorSelect" class="text-xs font-semibold text-slate-400">Base action</label>
+        <select id="operatorSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-mono focus:outline-none focus:border-amber-500">
+          <option value="+" selected>+ (flips to −)</option>
+          <option value="-">− (flips to +)</option>
+          <option value="*">× (flips to ÷)</option>
+          <option value="/">÷ (flips to ×)</option>
+        </select>
+        <p class="text-[11px] text-slate-500">A trigger inverts the operator and uses B/n</p>
+      </div>
+      <div class="space-y-1.5">
+        <label for="triggerModeSelect" class="text-xs font-semibold text-slate-400">Trigger rule</label>
+        <select id="triggerModeSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white focus:outline-none focus:border-amber-500">
+          <option value="step_n" selected>Step n is prime</option>
+          <option value="num_or_den">n or B is prime</option>
+          <option value="reduced_num_or_den">Reduced n/B has a prime part</option>
+        </select>
+        <p class="text-[11px] text-slate-500">When the flip fires</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="stepsInput" class="text-xs font-semibold text-slate-400">Steps (5–500)</label>
+          <input id="stepsNumberInput" type="number" min="5" max="500" value="24" aria-label="Steps" class="w-20 px-2 py-0.5 rounded bg-slate-950 border border-slate-700/80 text-amber-400 font-mono font-semibold text-right focus:outline-none focus:border-amber-500">
+        </div>
+        <input id="stepsInput" type="range" min="5" max="500" value="24" class="w-full accent-amber-500 cursor-pointer mt-2">
+        <div class="flex gap-2 pt-1">
+          <button id="playPauseBtn" class="flex-1 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium"><span id="playIcon">▶</span> <span id="playText">Animate</span></button>
+          <button id="resetStepBtn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-medium">Show all</button>
+        </div>
+      </div>
+    </div>
+    <p id="modeNote" class="mt-4 text-sm text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2.5 leading-relaxed"></p>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="text-xs font-medium text-slate-400">Normal final state</div>
+      <div id="kpiNormalExact" class="text-lg font-mono font-bold text-sky-400 mt-1 truncate">--</div>
+      <div id="kpiNormalDec" class="text-xs font-mono text-slate-500 mt-0.5 truncate">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-amber-500/30 rounded-2xl p-4">
+      <div class="text-xs font-medium text-amber-300/80">Flipped final state</div>
+      <div id="kpiFlippedExact" class="text-lg font-mono font-bold text-amber-400 mt-1 truncate">--</div>
+      <div id="kpiFlippedDec" class="text-xs font-mono text-slate-400 mt-0.5 truncate">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="text-xs font-medium text-slate-400">Triggers fired</div>
+      <div id="kpiTriggers" class="text-lg font-mono font-bold text-emerald-400 mt-1">--</div>
+      <div id="kpiTriggerRatio" class="text-xs text-slate-500 mt-0.5">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="text-xs font-medium text-slate-400">Net divergence Δ (flipped − normal)</div>
+      <div id="kpiDivergence" class="text-lg font-mono font-bold text-purple-400 mt-1 truncate">--</div>
+      <div id="kpiDivergenceExact" class="text-xs font-mono text-slate-500 mt-0.5 truncate">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-emerald-500/30 rounded-2xl p-4">
+      <div class="text-xs font-medium text-emerald-300/80">Closed-form check</div>
+      <div id="kpiClosed" class="text-lg font-mono font-bold text-emerald-400 mt-1">--</div>
+      <div id="kpiClosedNote" class="text-xs font-mono text-slate-400 mt-0.5">--</div>
+    </div>
+  </section>
+
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-sm sm:text-base font-semibold text-white" id="termChartTitle">Normal vs flipped trajectory</h2>
+        <p class="text-xs text-slate-400">Tap or hover the chart to inspect a step.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <button id="chartModeToggle" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium">View: <span id="chartModeLabel" class="text-amber-400 font-semibold">Trajectories</span></button>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>Normal</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Flipped</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-rose-400 bg-rose-500/30 inline-block"></span>Trigger</span>
+      </div>
+    </div>
+    <div id="chartContainer" class="chartbox w-full bg-slate-950/90 border border-slate-800/90 rounded-xl overflow-hidden">
+      <canvas id="trajectoryCanvas"></canvas>
+      <div id="chartTooltip" class="hidden pointer-events-none absolute z-10 bg-slate-900/95 border border-slate-700 rounded-xl p-3 shadow-2xl text-xs max-w-xs"></div>
+    </div>
+  </section>
+
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+    <div class="p-4 sm:p-5 border-b border-slate-800">
+      <h2 class="text-sm sm:text-base font-semibold text-white">Step-by-step ledger</h2>
+      <p class="text-xs text-slate-400">Step Δ is the change at that step; cumulative Δ is the running total. Both come from exact fractions.</p>
+    </div>
+    <div class="overflow-x-auto max-h-[500px] overflow-y-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-950/90 sticky top-0 z-10 text-[11px] uppercase tracking-wide text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-3 px-3 font-semibold">n</th>
+            <th class="py-3 px-3 font-semibold">Term</th>
+            <th class="py-3 px-3 font-semibold">Trigger</th>
+            <th class="py-3 px-3 font-semibold text-sky-400">Normal</th>
+            <th class="py-3 px-3 font-semibold text-amber-400">Flipped</th>
+            <th class="py-3 px-3 font-semibold text-right">Step Δ</th>
+            <th class="py-3 px-3 font-semibold text-right">Cumulative Δ</th>
+          </tr>
+        </thead>
+        <tbody id="ledgerBody" class="divide-y divide-slate-800/60 text-xs sm:text-sm font-mono"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== STATE FLIP VIEW ===================== -->
+<div id="viewState" class="space-y-6 hidden">
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+    <div>
+      <h2 class="text-base sm:text-lg font-semibold text-white">The primes as a walk in the modular group</h2>
+      <p class="text-sm text-slate-300 mt-1 leading-relaxed">Start at x = 1. Composite n (and n = 1): x ↦ x + 1, the generator T. Prime n: x ↦ −1/x, the generator S. Between consecutive primes with gap g the state moves by S·T<sup>g−1</sup> = [[0, −1], [1, g−1]]. B is fixed at 1: steps of 1/B generate the Hecke group G(1/B), which is not discrete for B ≥ 2.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="font-mono text-sky-300 text-sm">gap 1 (2 → 3)</div><div class="text-sm text-slate-300 mt-1">S, elliptic, order 2</div></div>
+      <div class="rounded-xl border border-amber-500/30 bg-slate-950/70 p-3"><div class="font-mono text-amber-300 text-sm">gap 2 (twin primes)</div><div class="text-sm text-slate-300 mt-1">ST, elliptic, order 3</div></div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="font-mono text-rose-300 text-sm">gap g ≥ 4</div><div class="text-sm text-slate-300 mt-1">trace g − 1 ≥ 3, hyperbolic</div></div>
+    </div>
+    <p class="text-xs text-slate-400">S and ST generate PSL(2,Z) ≅ C₂ * C₃. Expectation: the walk's growth, log‖M‖², is about 2·Σ log(g − 1). The test is whether the residual R = log‖M‖² − 2·Σ log(g − 1) for the real primes differs from the residual for re-ordered gaps.</p>
+  </section>
+
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+      <div class="space-y-1.5">
+        <label for="sN" class="text-xs font-semibold text-slate-400">Range N (100 – 2,000,000)</label>
+        <input id="sN" type="number" min="100" max="2000000" step="any" value="1000000" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-mono focus:outline-none focus:border-amber-500">
+      </div>
+      <div class="space-y-1.5">
+        <label for="sNull" class="text-xs font-semibold text-slate-400">Null model</label>
+        <select id="sNull" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white focus:outline-none focus:border-amber-500">
+          <option value="block" selected>Shuffle gaps within blocks of 100</option>
+          <option value="global">Shuffle all gaps</option>
+          <option value="blockclass">Block shuffle, keep each gap's class mod 6</option>
+          <option value="markov">Markov-1: keep adjacent-pair statistics</option>
+        </select>
+      </div>
+      <div class="space-y-1.5">
+        <label for="sReps" class="text-xs font-semibold text-slate-400">Null replicates (5–200)</label>
+        <input id="sReps" type="number" min="5" max="200" value="30" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white font-mono focus:outline-none focus:border-amber-500">
+      </div>
+      <div class="space-y-1.5">
+        <button id="sRun" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium">Run walk</button>
+      </div>
+    </div>
+    <p id="sProgress" class="text-xs font-mono text-slate-400 mt-3" aria-live="polite"></p>
+  </section>
+
+  <div id="sVerdict" class="rounded-2xl border px-4 py-3 text-sm leading-relaxed border-slate-800 bg-slate-900/70 text-slate-300">Run the walk to compare it with the null.</div>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="text-xs font-medium text-slate-400">Primes ≤ N / step types</div>
+      <div id="kS1" class="text-lg font-mono font-bold text-white mt-1">--</div>
+      <div id="kS1b" class="text-xs text-slate-500 mt-0.5">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-amber-500/30 rounded-2xl p-4">
+      <div class="text-xs font-medium text-amber-300/80">log‖M‖² vs 2Σ log(g−1)</div>
+      <div id="kS2" class="text-lg font-mono font-bold text-amber-400 mt-1">--</div>
+      <div id="kS2b" class="text-xs font-mono text-slate-400 mt-0.5">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="text-xs font-medium text-slate-400">Residual R: real vs null</div>
+      <div id="kS3" class="text-lg font-mono font-bold text-purple-400 mt-1">--</div>
+      <div id="kS3b" class="text-xs font-mono text-slate-500 mt-0.5">--</div>
+    </div>
+    <div class="bg-slate-900/70 border border-emerald-500/30 rounded-2xl p-4">
+      <div class="text-xs font-medium text-emerald-300/80">Exact BigInt check</div>
+      <div id="kS4" class="text-lg font-mono font-bold text-emerald-400 mt-1">--</div>
+      <div id="kS4b" class="text-xs font-mono text-slate-400 mt-0.5">--</div>
+      <button id="sExactBtn" class="hidden mt-2 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium">Run exact check (slow at this N)</button>
+    </div>
+  </section>
+
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <h2 class="text-sm sm:text-base font-semibold text-white" id="sChartTitle">Residual R along the walk</h2>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button data-sm="residual" class="smode tab px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200" aria-selected="true">Residual vs null</button>
+        <button data-sm="z" class="smode tab px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200" aria-selected="false">z-score vs N</button>
+        <button data-sm="disp" class="smode tab px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200" aria-selected="false">Growth vs prediction</button>
+      </div>
+    </div>
+    <div id="sLegend" class="flex flex-wrap gap-3 text-xs text-slate-300"></div>
+    <div id="sChartBox" class="chartbox w-full bg-slate-950/90 border border-slate-800/90 rounded-xl overflow-hidden">
+      <canvas id="sCanvas"></canvas>
+      <div id="sTip" class="hidden pointer-events-none absolute z-10 bg-slate-900/95 border border-slate-700 rounded-xl p-2.5 shadow-2xl text-xs font-mono"></div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <h2 class="text-sm sm:text-base font-semibold text-white">Adjacent gap pairs: real ÷ null</h2>
+      <p class="text-xs text-slate-400 mb-3">Rows: first gap. Columns: next gap. 1.00 means as often as the null. 0 means never.</p>
+      <div class="overflow-x-auto"><table class="w-full text-right font-mono text-xs sm:text-sm" id="pairTable"></table></div>
+    </div>
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="p-4 sm:p-5 border-b border-slate-800">
+        <h2 class="text-sm sm:text-base font-semibold text-white">First 40 gap steps (exact)</h2>
+      </div>
+      <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+        <table class="w-full text-left font-mono text-xs sm:text-sm">
+          <thead class="bg-slate-950/90 sticky top-0 text-[11px] uppercase tracking-wide text-slate-400"><tr><th class="py-2 px-3">p → q</th><th class="py-2 px-3">g</th><th class="py-2 px-3 hidden sm:table-cell">Step matrix</th><th class="py-2 px-3">Type</th><th class="py-2 px-3 text-right">State at q</th></tr></thead>
+          <tbody id="gapLedger" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+    <h2 class="text-sm sm:text-base font-semibold text-white">Reference run at N = 1,000,000 (Python, exact check at 10⁵)</h2>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-left text-sm">
+        <thead class="text-[11px] uppercase tracking-wide text-slate-400 border-b border-slate-800"><tr><th class="py-2 pr-3">Result</th><th class="py-2 pr-3">Value</th><th class="py-2">Status</th></tr></thead>
+        <tbody class="divide-y divide-slate-800/60 text-slate-300">
+          <tr><td class="py-2 pr-3">Step S·T<sup>g−1</sup>: order 2 at g=1, order 3 at g=2, hyperbolic at g≥4</td><td class="py-2 pr-3 font-mono">trace = g − 1</td><td class="py-2 text-emerald-400">Proved</td></tr>
+          <tr><td class="py-2 pr-3">Growth vs prediction</td><td class="py-2 pr-3 font-mono">314,670.6 vs 322,813.3 (R = −2.5%)</td><td class="py-2 text-sky-400">Tested</td></tr>
+          <tr><td class="py-2 pr-3">z vs shuffle all / blocks of 100 / mod-6 blocks</td><td class="py-2 pr-3 font-mono">+11.2 / +10.8 / +14.0</td><td class="py-2 text-sky-400">Tested</td></tr>
+          <tr><td class="py-2 pr-3">z vs Markov-1 (100 replicates)</td><td class="py-2 pr-3 font-mono">+1.2</td><td class="py-2 text-sky-400">Tested</td></tr>
+          <tr><td class="py-2 pr-3">Equal consecutive gaps, real ÷ local shuffle</td><td class="py-2 pr-3 font-mono">0.44</td><td class="py-2 text-sky-400">Tested</td></tr>
+          <tr><td class="py-2 pr-3">State returns to ∞ (start x = 1)</td><td class="py-2 pr-3 font-mono">once, at n = 17</td><td class="py-2 text-sky-400">Tested</td></tr>
+          <tr><td class="py-2 pr-3">Walk carries information beyond adjacent gap pairs</td><td class="py-2 pr-3 font-mono">not detected</td><td class="py-2 text-rose-400">Null at this scale</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+{
+/* ---------- exact BigInt rationals ---------- */
+const bigAbs = n => n < 0n ? -n : n;
+function bigGcd(a, b) { a = bigAbs(a); b = bigAbs(b); while (b !== 0n) { const t = b; b = a % b; a = t; } return a === 0n ? 1n : a; }
+function makeFrac(num, den = 1n) {
+  num = BigInt(num); den = BigInt(den);
+  if (den === 0n) return { num: 0n, den: 0n, invalid: true };
+  if (num === 0n) return { num: 0n, den: 1n, invalid: false };
+  if (den < 0n) { num = -num; den = -den; }
+  const g = bigGcd(num, den);
+  return { num: num / g, den: den / g, invalid: false };
+}
+const INV = { num: 0n, den: 0n, invalid: true };
+const addFrac = (a, b) => (a.invalid || b.invalid) ? INV : makeFrac(a.num * b.den + b.num * a.den, a.den * b.den);
+const subFrac = (a, b) => (a.invalid || b.invalid) ? INV : makeFrac(a.num * b.den - b.num * a.den, a.den * b.den);
+const mulFrac = (a, b) => (a.invalid || b.invalid) ? INV : makeFrac(a.num * b.num, a.den * b.den);
+const divFrac = (a, b) => (a.invalid || b.invalid || b.num === 0n) ? INV : makeFrac(a.num * b.den, a.den * b.num);
+const eqFrac = (a, b) => !a.invalid && !b.invalid && a.num === b.num && a.den === b.den;
+const applyOp = (a, b, op) => op === '-' ? subFrac(a, b) : op === '*' ? mulFrac(a, b) : op === '/' ? divFrac(a, b) : addFrac(a, b);
+const invertOp = op => ({ '+': '-', '-': '+', '*': '/', '/': '*' })[op];
+const opSymbol = op => ({ '+': '+', '-': '−', '*': '×', '/': '÷' })[op] || op;
+
+// Parse decimal or e-notation exactly ("1e3", "-2.5E-4", ".5")
+function parseStart(str) {
+  const m = String(str).trim().match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
+  if (!m || (!m[2] && !m[3])) return makeFrac(1n);
+  const sign = m[1] === '-' ? -1n : 1n, ip = m[2] || '0', fp = m[3] || '';
+  let num = sign * BigInt(ip + fp), den = 10n ** BigInt(fp.length);
+  const e = Math.max(-60, Math.min(60, parseInt(m[4] || '0', 10)));
+  if (e >= 0) num *= 10n ** BigInt(e); else den *= 10n ** BigInt(-e);
+  return makeFrac(num, den);
+}
+// Float conversion that keeps 17 significant digits at any size (overflow/underflow only past double range)
+function splitBig(x) { const s = bigAbs(x).toString(); const k = Math.max(0, s.length - 18); return { m: Number(s.slice(0, s.length - k)), k }; }
+function fracToNumber(f) {
+  if (f.invalid) return NaN; if (f.num === 0n) return 0;
+  const a = splitBig(f.num), b = splitBig(f.den);
+  return (f.num < 0n ? -1 : 1) * (a.m / b.m) * 10 ** (a.k - b.k);
+}
+function fracLog10(f) {
+  if (f.invalid) return NaN; if (f.num === 0n) return -Infinity;
+  const a = splitBig(f.num), b = splitBig(f.den);
+  return Math.log10(a.m) - Math.log10(b.m) + (a.k - b.k);
+}
+function fmtVal(f, dp = 5) {
+  if (f.invalid) return 'undefined'; if (f.num === 0n) return '0';
+  const v = fracToNumber(f);
+  if (isFinite(v) && Math.abs(v) >= 1e-4 && Math.abs(v) < 1e9) return v.toFixed(dp);
+  const lg = fracLog10(f), e = Math.floor(lg);
+  return `${((f.num < 0n ? -1 : 1) * 10 ** (lg - e)).toFixed(3)}e${e}`;
+}
+function formatFrac(f, maxDigits = 18) {
+  if (f.invalid) return 'undefined (÷0)'; if (f.den === 1n) return f.num.toString().length > maxDigits ? '≈ ' + fmtVal(f, 3) : f.num.toString();
+  const n = f.num.toString(), d = f.den.toString();
+  if (n.length > maxDigits || d.length > maxDigits) return `${n.length > 10 ? n.slice(0, 7) + '…' : n}/${d.length > 10 ? d.slice(0, 7) + '…' : d}`;
+  return `${n}/${d}`;
+}
+function formatMixed(f) {
+  if (f.invalid) return 'undefined'; if (f.den === 1n) return formatFrac(f);
+  if (bigAbs(f.num) < f.den) return formatFrac(f);
+  if (f.den.toString().length > 12) return `≈ ${fmtVal(f, 4)}`;
+  const whole = f.num / f.den, rem = bigAbs(f.num) % f.den;
+  return `${whole} ${rem}/${f.den}`;
+}
+function isPrime(num) {
+  const n = Number(num < 0 ? -num : num);
+  if (!Number.isInteger(n) || n < 2) return false; if (n < 4) return true;
+  if (n % 2 === 0 || n % 3 === 0) return false;
+  for (let i = 5; i * i <= n; i += 6) if (n % i === 0 || n % (i + 2) === 0) return false;
+  return true;
+}
+const clampInt = (v, lo, hi, def) => Math.max(lo, Math.min(hi, parseInt(v, 10) || def));
+const $ = id => document.getElementById(id);
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+/* ---------- views / tabs ---------- */
+function showView(name) {
+  const st = name === 'state-flip';
+  $('viewTerm').classList.toggle('hidden', st); $('viewState').classList.toggle('hidden', !st);
+  $('tabTerm').setAttribute('aria-selected', String(!st)); $('tabState').setAttribute('aria-selected', String(st));
+  if (st) { if (!stateRun && !stateBusy) runState(); else drawState(); } else drawChart(currentSlice());
+}
+$('tabTerm').addEventListener('click', () => { location.hash = 'term-flip'; });
+$('tabState').addEventListener('click', () => { location.hash = 'state-flip'; });
+window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+
+/* ================= TERM FLIP ================= */
+let sim = { rows: [], B: 71, op: '+', mode: 'step_n' };
+let visibleStepCount = 24, animationTimer = null, hoveredIndex = -1, chartViewMode = 'trajectories';
+const baseInput = $('baseInput'), startValInput = $('startValInput'), operatorSelect = $('operatorSelect'),
+  triggerModeSelect = $('triggerModeSelect'), stepsInput = $('stepsInput'), stepsNumberInput = $('stepsNumberInput');
+const canvas = $('trajectoryCanvas'), ctx = canvas.getContext('2d'), chartContainer = $('chartContainer'), chartTooltip = $('chartTooltip');
+const currentSlice = () => sim.rows.slice(0, visibleStepCount + 1);
+const isMult = () => sim.op === '*' || sim.op === '/';
+
+function finishRow(r) {
+  r.normalVal = fracToNumber(r.normalState); r.flippedVal = fracToNumber(r.flippedState);
+  r.normalLog = fracLog10(r.normalState); r.flippedLog = fracLog10(r.flippedState);
+  r.delta = fracToNumber(r.deltaFrac); r.stepDelta = fracToNumber(r.stepDeltaFrac);
+  return r;
+}
+function runSimulation() {
+  const B = clampInt(baseInput.value, 2, 1000000, 71), total = clampInt(stepsInput.value, 5, 500, 24);
+  const op = operatorSelect.value, mode = triggerModeSelect.value, s0 = parseStart(startValInput.value);
+  sim = { rows: [], B, op, mode };
+  const badge = $('basePrimeBadge');
+  if (isPrime(B)) { badge.textContent = 'PRIME'; badge.className = 'text-[11px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30'; }
+  else { badge.textContent = 'COMPOSITE'; badge.className = 'text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700'; }
+  let nS = s0, fS = s0, prevD = makeFrac(0n);
+  sim.rows.push(finishRow({ step: 0, triggered: false, triggerReason: 'Seed', normalState: nS, flippedState: fS, deltaFrac: prevD, stepDeltaFrac: prevD }));
+  const bPrime = isPrime(B);
+  for (let n = 1; n <= total; n++) {
+    const reduced = makeFrac(BigInt(n), BigInt(B));
+    let triggered = false, reason = 'Composite (pass)';
+    if (mode === 'step_n') {
+      if (isPrime(n)) { triggered = true; reason = `n = ${n} prime`; } else if (n === 1) reason = 'n = 1 (unit)';
+    } else if (mode === 'num_or_den') {
+      const np = isPrime(n);
+      if (np || bPrime) { triggered = true; reason = np && bPrime ? `${n} & ${B} prime` : np ? `n = ${n} prime` : `B = ${B} prime`; }
+    } else {
+      const rn = isPrime(reduced.num), rd = isPrime(reduced.den);
+      if (rn || rd) { triggered = true; reason = rn ? `reduced num ${reduced.num} prime` : `reduced den ${reduced.den} prime`; }
+      else reason = `${reduced.num}/${reduced.den} no prime`;
+    }
+    nS = applyOp(nS, reduced, op);
+    const fop = triggered ? invertOp(op) : op, fterm = triggered ? makeFrac(BigInt(B), BigInt(n)) : reduced;
+    fS = applyOp(fS, fterm, fop);
+    const d = subFrac(fS, nS), sd = subFrac(d, prevD); prevD = d;
+    sim.rows.push(finishRow({ step: n, rawTerm: `${n}/${B}`, triggered, triggerReason: reason, normalOp: op, normalTerm: reduced, normalState: nS, flippedOp: fop, flippedTerm: fterm, flippedState: fS, deltaFrac: d, stepDeltaFrac: sd }));
+  }
+  if (visibleStepCount > total || !animationTimer) visibleStepCount = total;
+  renderAll();
+}
+
+function modeNoteText(slice) {
+  const { B, op, mode } = sim, N = slice.length - 1, bp = isPrime(B);
+  if (op === '*' || op === '/') return `The flip cancels here: x ÷ (B/n) = x × (n/B). The flipped path equals the normal path at every step, for every B and every trigger rule. The chart plots log₁₀|value|.`;
+  const sg = op === '+' ? '−' : '+';
+  if (mode === 'step_n') {
+    const tail = B > N ? `n = B = ${B} is past step ${N}.` : bp ? `B = ${B} is prime, so the flip at n = ${B} costs exactly 2, the smallest any flip can cost (n/B + B/n ≥ 2).` : `B is composite, so no flip reaches the minimum cost of 2 (that needs n = B prime).`;
+    return `Each flip moves Δ by ${sg}(n/B + B/n), so Δ_N = ${sg}(Σp)/B ${sg} B·Σ1/p over primes p ≤ N: a prime sum and Mertens' reciprocal sum. ${tail}`;
+  }
+  if (mode === 'num_or_den' && bp) return `B is prime, so every step flips: flipped = s₀ ${sg} B·H_N, where H_N is the harmonic number.`;
+  if (mode === 'reduced_num_or_den' && bp) return `B is prime, so every n not divisible by B flips.`;
+  if (mode === 'reduced_num_or_den') return `Flips when n/gcd(n, B) or B/gcd(n, B) is prime. At B = 5040 that means primes above 7 and those primes times divisors of 5040; 2, 3, 5 and 7 never fire.`;
+  return `Each flip moves Δ by ${sg}(n/B + B/n).`;
+}
+
+function renderAll() {
+  const slice = currentSlice(), last = slice[slice.length - 1];
+  const trig = slice.filter(r => r.triggered), steps = slice.length - 1;
+  $('kpiNormalExact').textContent = formatMixed(last.normalState);
+  $('kpiNormalDec').textContent = `${formatFrac(last.normalState, 14)} ≈ ${fmtVal(last.normalState)}`;
+  $('kpiFlippedExact').textContent = formatMixed(last.flippedState);
+  $('kpiFlippedDec').textContent = `${formatFrac(last.flippedState, 14)} ≈ ${fmtVal(last.flippedState)}`;
+  $('kpiTriggers').textContent = `${trig.length} / ${steps}`;
+  $('kpiTriggerRatio').textContent = `${steps ? Math.round(trig.length / steps * 100) : 0}% of steps flip`;
+  $('kpiDivergence').textContent = last.deltaFrac.num === 0n ? '0 (exact)' : (last.deltaFrac.num > 0n ? '+' : '') + fmtVal(last.deltaFrac, 4);
+  $('kpiDivergenceExact').textContent = `exact: ${formatFrac(last.deltaFrac, 14)}`;
+  // closed form: Δ = ∓ Σ_T (n/B + B/n) for +/−, Δ = 0 for ×/÷
+  let cf = makeFrac(0n);
+  if (!isMult()) {
+    for (const r of trig) cf = addFrac(cf, addFrac(makeFrac(BigInt(r.step), BigInt(sim.B)), makeFrac(BigInt(sim.B), BigInt(r.step))));
+    if (sim.op === '+') cf = subFrac(makeFrac(0n), cf);
+  }
+  const ok = eqFrac(cf, last.deltaFrac);
+  $('kpiClosed').textContent = ok ? 'Match ✓ exact' : 'Mismatch';
+  $('kpiClosed').className = `text-lg font-mono font-bold mt-1 ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
+  $('kpiClosedNote').textContent = isMult() ? 'Δ = 0 (identity)' : `Δ = ${sim.op === '+' ? '−' : '+'}Σ over flips of (n/B + B/n)`;
+  $('modeNote').textContent = modeNoteText(slice);
+  $('termChartTitle').textContent = isMult() ? 'log₁₀|value| (paths coincide exactly)' : chartViewMode === 'divergence' ? 'Net divergence Δ' : 'Normal vs flipped trajectory';
+  renderTable(slice); drawChart(slice);
+}
+
+function renderTable(rows) {
+  const disp = rows.length > 250 ? [...rows.slice(0, 60), { separator: true, omitted: rows.length - 210 }, ...rows.slice(-150)] : rows;
+  const dcell = f => {
+    const z = f.num === 0n; const c = z ? 'text-slate-500' : f.num > 0n ? 'text-emerald-400' : 'text-rose-400';
+    return `<td class="py-2.5 px-3 text-right font-semibold whitespace-nowrap ${c}">${z ? '0' : (f.num > 0n ? '+' : '') + fmtVal(f, 4)}</td>`;
+  };
+  $('ledgerBody').innerHTML = disp.map(r => {
+    if (r.separator) return `<tr class="bg-slate-950/80 text-slate-400"><td colspan="7" class="py-3 px-3 text-center font-sans text-xs">${r.omitted} steps hidden from the table (all are on the chart)</td></tr>`;
+    if (r.step === 0) return `<tr class="bg-slate-900/40 text-slate-400"><td class="py-2.5 px-3 font-semibold text-slate-300">0</td><td class="py-2.5 px-3">—</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-[11px]">Seed</span></td><td class="py-2.5 px-3 text-sky-300">${formatMixed(r.normalState)}</td><td class="py-2.5 px-3 text-amber-300">${formatMixed(r.flippedState)}</td><td class="py-2.5 px-3 text-right text-slate-500">0</td><td class="py-2.5 px-3 text-right text-slate-500">0</td></tr>`;
+    const badge = r.triggered
+      ? `<span class="inline-flex px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-sans font-semibold whitespace-nowrap">FLIP · ${r.triggerReason}</span>`
+      : `<span class="inline-flex px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-400 text-[11px] font-sans whitespace-nowrap">${r.triggerReason}</span>`;
+    return `<tr class="${r.triggered ? 'bg-amber-500/[0.04]' : ''}">
+      <td class="py-2.5 px-3 font-bold ${r.triggered ? 'text-amber-400' : 'text-slate-300'}">${r.step}</td>
+      <td class="py-2.5 px-3 text-slate-300">${r.rawTerm}</td><td class="py-2.5 px-3">${badge}</td>
+      <td class="py-2.5 px-3 whitespace-nowrap"><div class="text-sky-300 font-semibold"><span class="text-slate-500">${opSymbol(r.normalOp)} ${formatFrac(r.normalTerm)} →</span> ${formatMixed(r.normalState)}</div><div class="text-[11px] text-slate-500">≈ ${fmtVal(r.normalState)}</div></td>
+      <td class="py-2.5 px-3 whitespace-nowrap"><div class="${r.triggered ? 'text-amber-300' : 'text-slate-200'} font-semibold"><span class="${r.triggered ? 'text-rose-400 font-bold' : 'text-slate-500'}">${opSymbol(r.flippedOp)} ${formatFrac(r.flippedTerm)} →</span> ${formatMixed(r.flippedState)}</div><div class="text-[11px] text-slate-500">≈ ${fmtVal(r.flippedState)}</div></td>
+      ${dcell(r.stepDeltaFrac)}${dcell(r.deltaFrac)}</tr>`;
+  }).join('');
+}
+
+const yN = r => isMult() ? r.normalLog : r.normalVal;
+const yF = r => isMult() ? r.flippedLog : r.flippedVal;
+const yD = r => r.delta;
+function axisFmt(v, span) { const a = Math.abs(v); if (a >= 1e6) return v.toExponential(1); if (span < 5) return v.toFixed(2); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1); }
+
+function drawChart(rows) {
+  const dpr = window.devicePixelRatio || 1, rect = chartContainer.getBoundingClientRect();
+  if (!rect.width) return;
+  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = rect.width, H = rect.height; ctx.clearRect(0, 0, W, H);
+  if (rows.length < 2) return;
+  const pl = 60, pr = 18, pt = 26, pb = 34, pw = W - pl - pr, ph = H - pt - pb;
+  const div = chartViewMode === 'divergence';
+  const vals = [];
+  rows.forEach(r => { if (div) { if (isFinite(yD(r))) vals.push(yD(r)); } else { [yN(r), yF(r)].forEach(v => isFinite(v) && vals.push(v)); } });
+  let minY = Math.min(...vals, isMult() ? Infinity : 0), maxY = Math.max(...vals, isMult() ? -Infinity : 1);
+  if (!isFinite(minY) || !isFinite(maxY)) { minY = -1; maxY = 1; }
+  if (Math.abs(maxY - minY) < 1e-6) { minY -= 1; maxY += 1; }
+  const m = (maxY - minY) * 0.1; minY -= m; maxY += m;
+  const maxStep = sim.rows.length - 1;
+  const X = s => pl + (s / Math.max(1, maxStep)) * pw;
+  const Y = v => !isFinite(v) ? pt + ph : pt + ph - (v - minY) / (maxY - minY) * ph;
+  ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = '#64748b'; ctx.strokeStyle = 'rgba(51,65,85,.45)'; ctx.lineWidth = 1;
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 5; i++) { const y = pt + i / 5 * ph, v = maxY - i / 5 * (maxY - minY); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(pl + pw, y); ctx.stroke(); ctx.fillText(axisFmt(v, maxY - minY), pl - 6, y); }
+  if (minY < 0 && maxY > 0) { ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(pl, Y(0)); ctx.lineTo(pl + pw, Y(0)); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const xt = Math.min(maxStep, W < 520 ? 5 : 10);
+  for (let t = 0; t <= xt; t++) { const s = Math.round(t / xt * maxStep); ctx.fillText(`${s}`, X(s), pt + ph + 10); }
+  if (isMult()) { ctx.textAlign = 'left'; ctx.fillText('log₁₀|x|', pl + 4, 6); }
+  if (maxStep <= 160) rows.forEach(r => { if (r.triggered) { ctx.strokeStyle = 'rgba(244,63,94,.16)'; ctx.beginPath(); ctx.moveTo(X(r.step), pt); ctx.lineTo(X(r.step), pt + ph); ctx.stroke(); } });
+  const line = (acc, col) => { ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); rows.forEach((r, i) => { const x = X(r.step), y = Y(acc(r)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
+  if (div) {
+    line(yD, '#c084fc');
+    rows.forEach((r, i) => { if (r.triggered || i === hoveredIndex) { ctx.fillStyle = r.triggered ? '#fbbf24' : '#c084fc'; ctx.beginPath(); ctx.arc(X(r.step), Y(yD(r)), i === hoveredIndex ? 6 : (maxStep > 120 ? 2.8 : 4.5), 0, 7); ctx.fill(); } });
+  } else {
+    line(yN, '#38bdf8'); line(yF, '#fbbf24');
+    const bR = maxStep > 150 ? 1.4 : maxStep > 75 ? 2.2 : 3, tR = maxStep > 150 ? 2.6 : maxStep > 75 ? 3.6 : 4.8;
+    rows.forEach((r, i) => {
+      const x = X(r.step);
+      if (maxStep <= 150 || i === hoveredIndex) { ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, Y(yN(r)), i === hoveredIndex ? 5.5 : bR, 0, 7); ctx.fill(); }
+      if (r.triggered) { ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = maxStep > 150 ? 1.2 : 2; ctx.beginPath(); ctx.arc(x, Y(yF(r)), i === hoveredIndex ? 7 : tR, 0, 7); ctx.fill(); ctx.stroke(); }
+      else if (maxStep <= 150 || i === hoveredIndex) { ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(x, Y(yF(r)), i === hoveredIndex ? 5.5 : bR, 0, 7); ctx.fill(); }
+    });
+  }
+  if (hoveredIndex >= 0 && hoveredIndex < rows.length) { ctx.strokeStyle = 'rgba(226,232,240,.35)'; ctx.lineWidth = 1; const hx = X(rows[hoveredIndex].step); ctx.beginPath(); ctx.moveTo(hx, pt); ctx.lineTo(hx, pt + ph); ctx.stroke(); }
+}
+
+function handlePointer(cx) {
+  const rect = canvas.getBoundingClientRect(), relX = cx - rect.left, pl = 60, pr = 18, pw = rect.width - pl - pr;
+  if (relX < pl - 10 || relX > rect.width - pr + 10) return hideTip();
+  const step = Math.round(Math.max(0, Math.min(1, (relX - pl) / pw)) * (sim.rows.length - 1)), slice = currentSlice();
+  if (step >= slice.length) return;
+  hoveredIndex = step; const r = slice[step]; drawChart(slice);
+  chartTooltip.classList.remove('hidden');
+  chartTooltip.innerHTML = `<div class="font-bold text-white mb-1">n = ${r.step}${r.rawTerm ? ` (${r.rawTerm})` : ''}</div>
+    <div class="mb-2 text-[11px] ${r.triggered ? 'text-rose-400 font-bold' : 'text-slate-400'}">${r.triggered ? 'FLIP · ' : ''}${r.triggerReason}</div>
+    <div class="space-y-1 font-mono text-[11px]"><div class="text-sky-400">Normal ≈ ${fmtVal(r.normalState, 4)}</div><div class="text-amber-400">Flipped ≈ ${fmtVal(r.flippedState, 4)}</div>
+    <div class="text-purple-400">Δ = ${r.deltaFrac.num === 0n ? '0' : fmtVal(r.deltaFrac, 4)} · step Δ = ${r.stepDeltaFrac.num === 0n ? '0' : fmtVal(r.stepDeltaFrac, 4)}</div></div>`;
+  let left = relX + 14; if (left + 230 > rect.width) left = relX - 244;
+  chartTooltip.style.left = `${Math.max(8, left)}px`; chartTooltip.style.top = '12px';
+}
+function hideTip() { if (hoveredIndex !== -1) { hoveredIndex = -1; chartTooltip.classList.add('hidden'); drawChart(currentSlice()); } }
+canvas.addEventListener('mousemove', e => handlePointer(e.clientX));
+canvas.addEventListener('mouseleave', hideTip);
+canvas.addEventListener('touchstart', e => e.touches.length && handlePointer(e.touches[0].clientX), { passive: true });
+canvas.addEventListener('touchmove', e => e.touches.length && handlePointer(e.touches[0].clientX), { passive: true });
+
+function stopAnimation() { if (animationTimer) { clearInterval(animationTimer); animationTimer = null; } $('playIcon').textContent = '▶'; $('playText').textContent = 'Animate'; }
+$('playPauseBtn').addEventListener('click', () => {
+  if (animationTimer) return stopAnimation();
+  const total = sim.rows.length - 1; if (visibleStepCount >= total) visibleStepCount = 0;
+  $('playIcon').textContent = '⏸'; $('playText').textContent = 'Pause'; renderAll();
+  animationTimer = setInterval(() => { if (visibleStepCount < total) { visibleStepCount++; renderAll(); } else stopAnimation(); }, 320);
+});
+$('resetStepBtn').addEventListener('click', () => { stopAnimation(); visibleStepCount = sim.rows.length - 1; renderAll(); });
+[baseInput, startValInput, operatorSelect, triggerModeSelect].forEach(el => el.addEventListener('input', () => { stopAnimation(); runSimulation(); }));
+function syncSteps(v) { const c = clampInt(v, 5, 500, 24); stepsInput.value = c; stepsNumberInput.value = c; stopAnimation(); visibleStepCount = c; runSimulation(); }
+stepsInput.addEventListener('input', () => syncSteps(stepsInput.value));
+stepsNumberInput.addEventListener('change', () => syncSteps(stepsNumberInput.value));
+$('chartModeToggle').addEventListener('click', () => {
+  chartViewMode = chartViewMode === 'trajectories' ? 'divergence' : 'trajectories';
+  $('chartModeLabel').textContent = chartViewMode === 'trajectories' ? 'Trajectories' : 'Net divergence Δ';
+  renderAll();
+});
+
+/* ================= STATE FLIP (PSL(2,Z) walk) ================= */
+let stateRun = null, stateBusy = false, sMode = 'residual', sHover = -1;
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function sieve(N) { const c = new Uint8Array(N + 1), ps = []; for (let i = 2; i <= N; i++) if (!c[i]) { ps.push(i); for (let j = i * i; j <= N; j += i) c[j] = 1; } return ps; }
+
+// Float walk with renormalisation. Start: after n=1 (T) and n=2 (S), M = S·T = [[0,-1],[1,1]].
+function walkFloat(gs, cp, tail) {
+  let a = 0, b = -1, c = 1, d = 1, L = 0, k = 0; const out = new Float64Array(cp.length);
+  for (let i = 0; i < gs.length; i++) {
+    const s1 = gs[i] - 1, na = -c, nb = -d, nc = a + s1 * c, nd = b + s1 * d;
+    a = na; b = nb; c = nc; d = nd;
+    const mx = Math.max(Math.abs(a), Math.abs(b), Math.abs(c), Math.abs(d));
+    if (mx > 1e100) { a /= mx; b /= mx; c /= mx; d /= mx; L += Math.log(mx); }
+    while (k < cp.length && cp[k] === i + 1) { out[k++] = 2 * L + Math.log(a * a + b * b + c * c + d * d); }
+  }
+  const ta = a + tail * c, tb = b + tail * d;
+  return { out, final: 2 * L + Math.log(ta * ta + tb * tb + c * c + d * d) };
+}
+function predPrefix(gs, cp) {
+  const out = new Float64Array(cp.length); let s = 0, k = 0;
+  for (let i = 0; i < gs.length; i++) { if (gs[i] > 2) s += 2 * Math.log(gs[i] - 1); while (k < cp.length && cp[k] === i + 1) out[k++] = s; }
+  return { out, total: s };
+}
+function nullGaps(kind, gs, rnd, trans) {
+  const o = Int32Array.from(gs), n = o.length, H = 2;
+  const shuf = (lo, hi) => { for (let i = hi - 1; i > lo; i--) { const j = lo + Math.floor(rnd() * (i - lo + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } };
+  if (kind === 'global') shuf(H, n);
+  else if (kind === 'block') for (let s = H; s < n; s += 100) shuf(s, Math.min(n, s + 100));
+  else if (kind === 'blockclass') {
+    for (let s = H; s < n; s += 100) {
+      const e = Math.min(n, s + 100), by = [[], [], []];
+      for (let i = s; i < e; i++) by[(gs[i] % 6) / 2].push(gs[i]);
+      by.forEach(v => { for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } });
+      const p = [0, 0, 0]; for (let i = s; i < e; i++) { const k = (gs[i] % 6) / 2; o[i] = by[k][p[k]++]; }
+    }
+  } else if (kind === 'markov') {
+    for (let i = 3; i < n; i++) { const l = trans.get(o[i - 1]); o[i] = l ? l[Math.floor(rnd() * l.length)] : gs[H + Math.floor(rnd() * (n - H))]; }
+  }
+  return o;
+}
+const PAIR = [2, 4, 6, 8, 10, 12];
+function countPairs(gs, acc) { const ix = g => PAIR.indexOf(g); for (let i = 2; i + 1 < gs.length; i++) { const a = ix(gs[i]), b = ix(gs[i + 1]); if (a >= 0 && b >= 0) acc[a * 6 + b]++; } }
+const hexLn = x => { const s = (x < 0n ? -x : x).toString(16), k = Math.max(0, s.length - 12); return Math.log(parseInt(s.slice(0, s.length - k), 16)) + k * Math.log(16); };
+
+async function exactCheck(run) {
+  const { gaps, tail, P } = run; let a = 0n, b = -1n, c = 1n, d = 1n, p = -1n, q = 2n; const hits = [];
+  for (let i = 0; i < gaps.length; i++) {
+    const s = BigInt(gaps[i] - 1), na = -c, nb = -d; c = a + s * c; d = b + s * d; a = na; b = nb;
+    const np = -q; q = p + s * q; p = np;
+    if (q === 0n) hits.push(P[i + 1]);
+    if (i % 1500 === 0) { $('sProgress').textContent = `Exact BigInt walk: ${i.toLocaleString('en-US')} / ${gaps.length.toLocaleString('en-US')} gap steps`; await tick(); }
+  }
+  const t = BigInt(tail); a += t * c; b += t * d; p += t * q;
+  const det = a * d - b * c, fro = a * a + b * b + c * c + d * d;
+  run.exact = { det, logFro: hexLn(fro), height: hexLn(bigAbs(p) > bigAbs(q) ? p : q), hits };
+  $('sProgress').textContent = `Done. N = ${run.N.toLocaleString('en-US')}.`;
+}
+
+async function runState() {
+  if (stateBusy) return; stateBusy = true; $('sRun').disabled = true;
+  try {
+    const N = clampInt($('sN').value, 100, 2000000, 1000000), kind = $('sNull').value, reps = clampInt($('sReps').value, 5, 200, 30);
+    $('sN').value = N; $('sReps').value = reps;
+    $('sProgress').textContent = 'Sieving primes…'; await tick();
+    const P = sieve(N), G = P.length - 1, gaps = new Int32Array(G);
+    for (let i = 0; i < G; i++) gaps[i] = P[i + 1] - P[i];
+    const tail = N - P[P.length - 1], K = Math.min(200, G), cpSet = new Set();
+    for (let k = 1; k <= K; k++) cpSet.add(Math.max(1, Math.round(k * G / K)));
+    const cp = [...cpSet].sort((x, y) => x - y), xs = cp.map(i => P[i]);
+    const A = walkFloat(gaps, cp, tail), PA = predPrefix(gaps, cp);
+    const Ract = cp.map((_, k) => A.out[k] - PA.out[k]), Rfinal = A.final - PA.total;
+    const trans = new Map(); for (let i = 2; i + 1 < G; i++) { const g = gaps[i]; if (!trans.has(g)) trans.set(g, []); trans.get(g).push(gaps[i + 1]); }
+    const sum = new Float64Array(cp.length), sq = new Float64Array(cp.length), fin = [], pairNull = new Float64Array(36), pairAct = new Float64Array(36);
+    countPairs(gaps, pairAct);
+    const rnd = mulberry32(20261203);
+    for (let r = 0; r < reps; r++) {
+      const g2 = nullGaps(kind, gaps, rnd, trans), W2 = walkFloat(g2, cp, tail), P2 = predPrefix(g2, cp);
+      for (let k = 0; k < cp.length; k++) { const v = W2.out[k] - P2.out[k]; sum[k] += v; sq[k] += v * v; }
+      fin.push(W2.final - P2.total); countPairs(g2, pairNull);
+      if (r % 2 === 0) { $('sProgress').textContent = `Null replicate ${r + 1} / ${reps}`; await tick(); }
+    }
+    const mean = cp.map((_, k) => sum[k] / reps), sd = cp.map((_, k) => Math.sqrt(Math.max(0, (sq[k] - reps * mean[k] ** 2) / (reps - 1))));
+    const fm = fin.reduce((s, v) => s + v, 0) / reps, fsd = Math.sqrt(fin.reduce((s, v) => s + (v - fm) ** 2, 0) / (reps - 1));
+    stateRun = { N, kind, reps, P, gaps, tail, cp, xs, A, PA, Ract, Rfinal, mean, sd, fm, fsd, z: (Rfinal - fm) / fsd,
+      zs: cp.map((_, k) => sd[k] > 0 ? (Ract[k] - mean[k]) / sd[k] : 0), pairAct, pairNull, exact: null,
+      twins: gaps.reduce((s, g) => s + (g === 2), 0), hyper: gaps.reduce((s, g) => s + (g > 2), 0) };
+    renderState();
+    if (N <= 1000000) { await exactCheck(stateRun); renderState(); }
+    else $('sProgress').textContent = `Done. N = ${N.toLocaleString('en-US')}. Exact check is optional at this size.`;
+  } finally { stateBusy = false; $('sRun').disabled = false; }
+}
+
+const NULL_TEXT = { block: 'shuffling gaps within blocks of 100', global: 'shuffling all gaps', blockclass: 'block shuffles that keep each gap’s class mod 6', markov: 'a Markov-1 chain that keeps adjacent-pair statistics' };
+const LOST_TEXT = { block: 'which gaps sit next to each other', global: 'gap order (adjacent pairs and the slow growth of gaps)', blockclass: 'adjacent-gap structure beyond the mod-6 pattern', markov: 'structure beyond adjacent gap pairs' };
+const fmt = (v, d = 1) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function renderState() {
+  const s = stateRun; if (!s) return;
+  const n0 = s.P.length;
+  $('kS1').textContent = n0.toLocaleString('en-US');
+  $('kS1b').textContent = `1 order-2 · ${s.twins.toLocaleString('en-US')} order-3 (twin) · ${s.hyper.toLocaleString('en-US')} hyperbolic`;
+  $('kS2').textContent = fmt(s.A.final);
+  $('kS2b').textContent = `prediction ${fmt(s.PA.total)} · R = ${fmt(s.Rfinal)} (${(100 * s.Rfinal / s.PA.total).toFixed(2)}%)`;
+  $('kS3').textContent = `z = ${s.z >= 0 ? '+' : ''}${s.z.toFixed(2)}`;
+  $('kS3b').textContent = `real ${fmt(s.Rfinal)} · null ${fmt(s.fm)} ± ${fmt(s.fsd)} (${s.reps} runs)`;
+  if (s.exact) {
+    const e = s.exact, okDet = e.det === 1n, diff = Math.abs(e.logFro - s.A.final);
+    $('kS4').textContent = okDet && diff < 1e-6 * Math.max(1, s.A.final) ? 'det = 1 ✓' : 'check failed';
+    $('kS4b').textContent = `exact log‖M‖² ${e.logFro.toFixed(6)} · state height ${fmt(e.height)} · returns to ∞ at n = ${e.hits.length ? e.hits.join(', ') : 'none'}`;
+    $('sExactBtn').classList.add('hidden');
+  } else { $('kS4').textContent = 'not run'; $('kS4b').textContent = 'Float walk only at this N.'; $('sExactBtn').classList.remove('hidden'); }
+  const inside = Math.abs(s.z) < 2, v = $('sVerdict');
+  v.className = `rounded-2xl border px-4 py-3 text-sm leading-relaxed ${inside ? 'border-sky-500/40 bg-sky-500/10 text-sky-100' : 'border-amber-500/40 bg-amber-500/10 text-amber-100'}`;
+  v.textContent = inside
+    ? `Inside the null (z = ${s.z.toFixed(2)}). At N = ${s.N.toLocaleString('en-US')}, the walk shows nothing that ${NULL_TEXT[s.kind]} doesn’t already reproduce.`
+    : `Outside the null (z = ${s.z >= 0 ? '+' : ''}${s.z.toFixed(2)}). The real primes leave a residual that ${NULL_TEXT[s.kind]} can’t reproduce, so the walk is reacting to ${LOST_TEXT[s.kind]}.`;
+  // pair table
+  let h = `<thead><tr class="text-slate-400"><th class="py-1.5 px-2 text-left">g \\ next</th>${PAIR.map(g => `<th class="py-1.5 px-2">${g}</th>`).join('')}</tr></thead><tbody>`;
+  PAIR.forEach((g, i) => {
+    h += `<tr><th class="py-1.5 px-2 text-left text-slate-400">${g}</th>`;
+    PAIR.forEach((_, j) => {
+      const e = s.pairNull[i * 6 + j] / s.reps, a = s.pairAct[i * 6 + j];
+      if (e < 0.5) { h += `<td class="py-1.5 px-2 text-slate-600">—</td>`; return; }
+      const r = a / e, cl = r === 0 ? 'text-rose-400 font-bold' : r < 0.9 ? 'text-amber-300' : r > 1.1 ? 'text-emerald-400' : 'text-slate-300';
+      h += `<td class="py-1.5 px-2 ${cl}">${r.toFixed(2)}</td>`;
+    });
+    h += '</tr>';
+  });
+  $('pairTable').innerHTML = h + '</tbody>';
+  // gap ledger, exact small-state arithmetic
+  let p = -1n, q = 2n, rows = '';
+  for (let i = 0; i < Math.min(40, s.gaps.length); i++) {
+    const g = s.gaps[i], a = BigInt(g - 1), np = -q; q = p + a * q; p = np;
+    let st; if (q === 0n) st = '∞'; else { const f = makeFrac(p, q); st = f.den === 1n ? f.num.toString() : `${f.num}/${f.den}`; }
+    const type = g === 1 ? '<span class="text-sky-300">order 2</span>' : g === 2 ? '<span class="text-amber-300">order 3</span>' : '<span class="text-rose-300">hyperbolic</span>';
+    rows += `<tr><td class="py-1.5 px-3 whitespace-nowrap">${s.P[i]} → ${s.P[i + 1]}</td><td class="py-1.5 px-3">${g}</td><td class="py-1.5 px-3 whitespace-nowrap text-slate-400 hidden sm:table-cell">[[0,−1],[1,${g - 1}]]</td><td class="py-1.5 px-3 whitespace-nowrap">${type}</td><td class="py-1.5 px-3 text-right whitespace-nowrap ${st === '∞' ? 'text-rose-400 font-bold' : ''}">${st}</td></tr>`;
+  }
+  $('gapLedger').innerHTML = rows;
+  drawState();
+}
+
+const sCanvas = $('sCanvas'), sCtx = sCanvas.getContext('2d'), sBox = $('sChartBox');
+function legend(items) { $('sLegend').innerHTML = items.map(([c, t, band]) => `<span class="flex items-center gap-1.5"><span class="inline-block ${band ? 'w-4 h-3 rounded-sm' : 'w-4 h-0.5'}" style="background:${c}"></span>${t}</span>`).join(''); }
+function drawState() {
+  const s = stateRun; const r = sBox.getBoundingClientRect(); if (!s || !r.width) return;
+  const dpr = window.devicePixelRatio || 1; sCanvas.width = r.width * dpr; sCanvas.height = r.height * dpr; sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height, c = sCtx; c.clearRect(0, 0, W, H);
+  const pl = 66, pr = 16, pt = 18, pb = 32, pw = W - pl - pr, ph = H - pt - pb;
+  let lines = [], band = null, hl = [];
+  if (sMode === 'residual') {
+    band = { lo: s.mean.map((m, k) => m - 2 * s.sd[k]), hi: s.mean.map((m, k) => m + 2 * s.sd[k]), col: 'rgba(56,189,248,.18)' };
+    lines = [{ y: s.mean, col: '#38bdf8', w: 1.5 }, { y: s.Ract, col: '#fbbf24', w: 2.5 }];
+    legend([['#fbbf24', 'Real primes'], ['#38bdf8', 'Null mean'], ['rgba(56,189,248,.35)', 'Null ± 2 sd', true]]);
+    $('sChartTitle').textContent = 'Residual R = log‖M‖² − 2Σ log(g−1)';
+  } else if (sMode === 'z') {
+    lines = [{ y: s.zs, col: '#c084fc', w: 2.5 }]; hl = [2, -2];
+    legend([['#c084fc', 'z = (real − null mean) / null sd'], ['#fb7185', '|z| = 2']]);
+    $('sChartTitle').textContent = 'z-score as N grows';
+  } else {
+    lines = [{ y: s.PA.out, col: '#38bdf8', w: 2 }, { y: Array.from(s.A.out), col: '#fbbf24', w: 2.5 }];
+    legend([['#fbbf24', 'log‖M‖² (walk)'], ['#38bdf8', '2Σ log(g−1)']]);
+    $('sChartTitle').textContent = 'Walk growth vs prediction';
+  }
+  const all = []; lines.forEach(l => l.y.forEach(v => isFinite(v) && all.push(v))); if (band) { all.push(...band.lo, ...band.hi); } hl.forEach(v => all.push(v));
+  let lo = Math.min(...all, sMode === 'z' ? -2.5 : Infinity), hi = Math.max(...all, sMode === 'z' ? 2.5 : -Infinity);
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; } const m = (hi - lo) * 0.08; lo -= m; hi += m;
+  const xmax = s.xs[s.xs.length - 1], X = x => pl + x / xmax * pw, Y = v => pt + ph - (v - lo) / (hi - lo) * ph;
+  c.font = '11px "JetBrains Mono", monospace'; c.fillStyle = '#64748b'; c.strokeStyle = 'rgba(51,65,85,.45)'; c.lineWidth = 1; c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (let i = 0; i <= 5; i++) { const y = pt + i / 5 * ph, v = hi - i / 5 * (hi - lo); c.beginPath(); c.moveTo(pl, y); c.lineTo(pl + pw, y); c.stroke(); c.fillText(axisFmt(v, hi - lo), pl - 6, y); }
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  const nt = W < 520 ? 3 : 5;
+  for (let t = 0; t <= nt; t++) { const x = t / nt * xmax; c.fillText(x >= 999500 ? (x / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : x >= 1e3 ? Math.round(x / 1e3) + 'k' : Math.round(x), X(x), pt + ph + 9); }
+  if (lo < 0 && hi > 0) { c.strokeStyle = 'rgba(148,163,184,.5)'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(pl, Y(0)); c.lineTo(pl + pw, Y(0)); c.stroke(); c.setLineDash([]); }
+  hl.forEach(v => { c.strokeStyle = 'rgba(251,113,133,.7)'; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(pl, Y(v)); c.lineTo(pl + pw, Y(v)); c.stroke(); c.setLineDash([]); });
+  if (band) { c.fillStyle = band.col; c.beginPath(); s.xs.forEach((x, k) => k ? c.lineTo(X(x), Y(band.hi[k])) : c.moveTo(X(x), Y(band.hi[k]))); for (let k = s.xs.length - 1; k >= 0; k--) c.lineTo(X(s.xs[k]), Y(band.lo[k])); c.closePath(); c.fill(); }
+  lines.forEach(l => { c.strokeStyle = l.col; c.lineWidth = l.w; c.beginPath(); s.xs.forEach((x, k) => k ? c.lineTo(X(x), Y(l.y[k])) : c.moveTo(X(x), Y(l.y[k]))); c.stroke(); });
+  const tip = $('sTip');
+  if (sHover >= 0 && sHover < s.xs.length) {
+    const hx = X(s.xs[sHover]); c.strokeStyle = 'rgba(226,232,240,.35)'; c.lineWidth = 1; c.beginPath(); c.moveTo(hx, pt); c.lineTo(hx, pt + ph); c.stroke();
+    const k = sHover;
+    tip.innerHTML = `<div class="text-white font-bold">n = ${s.xs[k].toLocaleString('en-US')}</div><div class="text-amber-300">R real ${fmt(s.Ract[k])}</div><div class="text-sky-300">R null ${fmt(s.mean[k])} ± ${fmt(s.sd[k])}</div><div class="text-purple-300">z ${s.zs[k].toFixed(2)}</div>`;
+    tip.classList.remove('hidden'); let left = hx + 12; if (left + 190 > W) left = hx - 200; tip.style.left = Math.max(6, left) + 'px'; tip.style.top = '10px';
+  } else tip.classList.add('hidden');
+}
+function sPointer(cx) { const s = stateRun; if (!s) return; const r = sCanvas.getBoundingClientRect(), x = (cx - r.left - 66) / (r.width - 82) * s.xs[s.xs.length - 1]; let best = 0; s.xs.forEach((v, k) => { if (Math.abs(v - x) < Math.abs(s.xs[best] - x)) best = k; }); sHover = best; drawState(); }
+sCanvas.addEventListener('mousemove', e => sPointer(e.clientX));
+sCanvas.addEventListener('mouseleave', () => { sHover = -1; drawState(); });
+sCanvas.addEventListener('touchstart', e => e.touches.length && sPointer(e.touches[0].clientX), { passive: true });
+sCanvas.addEventListener('touchmove', e => e.touches.length && sPointer(e.touches[0].clientX), { passive: true });
+document.querySelectorAll('.smode').forEach(b => b.addEventListener('click', () => { sMode = b.dataset.sm; document.querySelectorAll('.smode').forEach(x => x.setAttribute('aria-selected', String(x === b))); drawState(); }));
+$('sRun').addEventListener('click', runState);
+$('sExactBtn').addEventListener('click', async () => { if (!stateRun || stateBusy) return; stateBusy = true; try { await exactCheck(stateRun); renderState(); } finally { stateBusy = false; } });
+
+let rz; const ro = new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { drawChart(currentSlice()); drawState(); }, 60); });
+ro.observe(chartContainer); ro.observe(sBox);
+
+runSimulation();
+showView(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
