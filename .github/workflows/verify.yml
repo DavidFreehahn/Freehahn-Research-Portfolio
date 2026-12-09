@@ -77,6 +77,8 @@ jobs:
         run: python3 scripts/prime_word_psl2z.py
       - name: Reduction theorem, xi irrational, twin variance law from Hardy-Littlewood (Supplement 59)
         run: python3 scripts/twin_box_variance.py
+      - name: Base-free Kaprekar maps on prime factors and the collapse criterion (Supplement 60)
+        run: python3 scripts/kaprekar_collapse.py
       - name: Lab observations, Correction 29.4.1 (Supplement 30)
         run: python3 scripts/lab_observations.py
       - name: QR family and the [72,36,16] question (Supplement 31)

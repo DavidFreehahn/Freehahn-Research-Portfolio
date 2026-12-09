@@ -11,7 +11,7 @@ Current to **2 October 2026**. Two layers:
 | [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md) | Master Reference 11 (11 September 2026), every statement and proof, rendered from [freehahn_master-11.tex](freehahn_master-11.tex) |
 | [FREEHAHN-PROGRAM.md](FREEHAHN-PROGRAM.md) | Research program and premise; Brocard–Ramanujan literature table; summary of what is proved; reproducibility; literature |
 | [FREEHAHN-MASTER-12-front.md](FREEHAHN-MASTER-12-front.md) | Front matter only: relation to Master 11, grading standard, independent verification, contents |
-| [FREEHAHN-MASTER-12.md](FREEHAHN-MASTER-12.md) | Full master: §§0–14, Appendix P (PARI/GP), Supplements 15–59, Registry 1–159 |
+| [FREEHAHN-MASTER-12.md](FREEHAHN-MASTER-12.md) | Full master: §§0–14, Appendix P (PARI/GP), Supplements 15–61, Registry 1–159 |
 | [FREEHAHN-LEMMAS.md](FREEHAHN-LEMMAS.md) | Lemma record for the $n!$ machine, with the Supplement 24 record table |
 | [FREEHAHN-GS-ROTATION.md](FREEHAHN-GS-ROTATION.md) | Supplement 25 companion: how the current GS was derived (the half-turn), with full checks |
 | [FREEHAHN-PROOFS-2.1-4.1-2.5.md](FREEHAHN-PROOFS-2.1-4.1-2.5.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1, Proposition 2.5, with the repaired statements |
