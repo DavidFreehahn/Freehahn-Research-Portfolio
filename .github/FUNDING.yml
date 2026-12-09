@@ -1,3 +1,6 @@
-# Shows the "Sponsor" button on this repository once the GitHub Sponsors profile for DavidFreehahn is approved
+github: DavidFreehahn
+custom:
+  - "https://cash.app/$DavidFreehahn"
+  - "https://paypal.me/Freehahn"# Shows the "Sponsor" button on this repository once the GitHub Sponsors profile for DavidFreehahn is approved
 # and Settings → General → Features → Sponsorships is ticked.
 github: DavidFreehahn
