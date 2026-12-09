@@ -89,12 +89,21 @@ check("5. withdrawn statements appear only where they are marked as corrected or
 # 6. math on the pages GitHub renders uses only what GitHub's renderer accepts: no refused macro
 #    (GitHub shows "The following macros are not allowed"), no backslash before punctuation inside $...$
 #    (Markdown removes it first, so \{ \} lose their braces, \, prints a comma, \# is an error), and no \( \)
-#    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace. Part 2 of the record is exempt.
-pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md', ROOT / 'docs' / 'README.md'] + sorted(ROOT.glob('research/*/README.md'))
+#    delimiters (not math on GitHub). Use \mathrm, \lbrace, \rbrace, \thinspace, or $`...`$ and ```math blocks, which GitHub
+#    passes to MathJax untouched (tools/github-math converts to those). The research record in docs/ is checked too.
+pages = [ROOT / 'README.md', ROOT / 'scripts' / 'README.md'] + sorted((ROOT / 'docs').glob('*.md')) + sorted(ROOT.glob('research/*/README.md'))
 REFUSED = ('operatorname', 'rm', 'hbox')
 math_bad = []
 for p in pages:
-    body = re.sub(r'```.*?```', lambda m: '\n' * m.group(0).count('\n'), p.read_text(encoding='utf-8'), flags=re.S)
+    text = p.read_text(encoding='utf-8')
+    raw = [(text.count('\n', 0, m.start()) + 1, m.group(1)) for m in re.finditer(r'^[ \t]*```math[ \t]*\n(.*?)^[ \t]*```', text, re.S | re.M)]
+    body = re.sub(r'```.*?```', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
+    raw += [(body.count('\n', 0, m.start()) + 1, m.group(1)) for m in re.finditer(r'\$`(.+?)`\$', body)]
+    body = re.sub(r'\$`(.+?)`\$', lambda m: ' ' * len(m.group(0)), body)
+    for line, s_ in raw:     # untouched by Markdown: only refused macros matter
+        bad = [f'\\{m}' for m in re.findall(r'\\([A-Za-z]+)', s_) if m in REFUSED]
+        if bad:
+            math_bad.append((p.relative_to(ROOT).as_posix(), line, ' '.join(bad)))
     spans = [(m.start(), m.group(1)) for m in re.finditer(r'\$\$(.+?)\$\$', body, re.S)]
     rest = re.sub(r'\$\$(.+?)\$\$', lambda m: ' ' * len(m.group(0)), body, flags=re.S)
     rest = re.sub(r'`[^`\n]*`', lambda m: ' ' * len(m.group(0)), rest)

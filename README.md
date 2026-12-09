@@ -651,7 +651,7 @@ In [`docs/`](./docs/): **one research record, in two parts**, with a summary to 
 | [Proofs: the Brocard–Pell dictionary](./docs/PROOFS-BROCARD-PELL.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1, Proposition 2.5 |
 | [Lemmas](./docs/LEMMAS.md) · [How GS was derived](./docs/GS-DERIVATION.md) | The lemma record for the $n!$ machine; the Supplement 25 companion |
 
-Part 1 was earlier called *Master Reference 11* and Part 2 *Master Supplement 12*; inside the record, "Master 11" and "Master 12" mean those parts. Part 2 and the companions write mathematics with `\( … \)`, which GitHub shows as plain text; any LaTeX-aware viewer (VS Code, Obsidian, Typora, pandoc) renders it. This page uses `$…$`, which GitHub renders.
+Part 1 was earlier called *Master Reference 11* and Part 2 *Master Supplement 12*; inside the record, "Master 11" and "Master 12" mean those parts. Every formula in these documents renders on GitHub.
 
 ### Grading standard
 
@@ -694,7 +694,7 @@ Builds Wilson's octonionic Leech lattice with its 196560 minimal vectors, puts $
 docs/           the research record (Part 1, foundations; Part 2, Brocard, Pell and the lattices), current results, proofs, program
 scripts/        thirty-nine certified programs and the claims index (standard library only)
 research/       pentagonal zero enrichment; kaprekar (master record, data and figures, Supplements 60–61); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
-tools/          the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
+tools/          github-math (converts new text into the math forms GitHub renders); the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
 ```
 
 Earlier exploratory projects, the earlier framework papers, the machine-learning experiments and the revision history are kept privately, outside this repository. Nothing there is part of the graded record; the claims they made that the audits regraded or excluded are listed under [Corrections on record](#corrections-on-record) below and in Part 2, Supplement 24 and Note 24.13.

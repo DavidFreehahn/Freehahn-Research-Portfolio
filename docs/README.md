@@ -38,7 +38,7 @@ From 1 October 2026, **GS** means the set of Definition 3.1 in Current results (
 
 ## Notation
 
-Part 1 writes mathematics with `$…$`, which GitHub renders. Part 2 and the other documents use `\( … \)`, which GitHub shows as plain text; any LaTeX-aware viewer (VS Code, Obsidian, Typora, pandoc) renders it.
+Every document writes its mathematics in forms GitHub renders: $`…`$ inline and `math` blocks for displays. New text written with `\( … \)` or `$…$` is converted by [`tools/github-math`](../tools/github-math/), and CI fails if a formula GitHub cannot render gets in.
 
 ## Not in this repository
 
