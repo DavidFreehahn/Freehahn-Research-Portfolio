@@ -9,7 +9,7 @@ Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
 This file is the document. It does not depend on the explorer, on a URL, or on `freehahn_master-11.tex`. Save it as Markdown (`.md`) or plain text. The explorer, when used, regenerates the finite censuses from integer arithmetic; the theorems are the statements below.
 
-The \(n!\) machine is **one chapter**. Master 11 remains the archive of \(\mathbb{Z}/5040\mathbb{Z}\). Its registry, entries 1–159 with the status of each, is §R of this file. The statements are in [freehahn_master-11.tex](freehahn_master-11.tex), in this same folder, and readable in [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md). Supplements 15 through 59, after §14 and Appendix P, are the 22 September – 3 December computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
+The \(n!\) machine is **one chapter**. Master 11 remains the archive of \(\mathbb{Z}/5040\mathbb{Z}\). Its registry, entries 1–159 with the status of each, is §R of this file. The statements are in [freehahn_master-11.tex](freehahn_master-11.tex), in this same folder, and readable in [FREEHAHN-MASTER-11.md](FREEHAHN-MASTER-11.md). Supplements 15 through 61, after §14 and Appendix P, are the 22 September – 9 December computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
 
 ---
 
@@ -23,7 +23,7 @@ This supplement is the \(n!\) machine that Master 11 did not write: \(n!=S_n^2 K
 
 ---
 
-## Highlights (3 December 2026)
+## Highlights (9 December 2026)
 
 Graded headline results of Masters 11–12. Each row points to the statement; the grade is the record's, not a summary of it.
 
@@ -43,6 +43,9 @@ Graded headline results of Masters 11–12. Each row points to the statement; th
 | The 1152 and 675 coincidences are counting and 3-smoothness; the Logged registry entries are ordinary at their base rates | Correction; Computation | 20.2, 53, 54 |
 | In the reduced prime word, absorptions equal twins plus quadruplets plus quintuplets minus sextuplets, and merges equal sextuplets, for every \(x\); the boundary point \(\xi\) is irrational | Theorem (uses only admissibility mod 3 and 5) | 59.2, 59.3 |
 | Twins fill the twin-admissible box more evenly than random placement; Hardy–Littlewood 4-tuple constants, whose local factors at \(p\mid q\) are the box's own axes, predict the spread with no free parameters for ten moduli to \(10^9\) | Identity; Proposition conditional on Hardy–Littlewood; Computation | 59.5, 59.6 |
+| For Kaprekar's routine on prime factors with weighted places (a base-free form), \(f(n)<n\) for every \(n\) exactly when the weights grow no faster than doubling; then every orbit collapses to 0. The primorial weights sit on that edge at primes and break at three and four factors | Theorem | 60.4 |
+| For the base-free Kaprekar map under the primorial weights (capped at \(29\#\)), the growth set \(\{n:f(n)\ge n\}\) has natural density 0: every member has \(n/P(n)<64{,}463{,}596{,}641\) and at most 36 prime factors; for three to five prime factors it is described exactly | Theorem; Theorem, computer-assisted | 61.2.5, 61.2.8, 61.2.9 |
+| The image of \(p^r(p+g)^s\) under the base-free Kaprekar map does not depend on \(p\); for every twin prime pair, \(p^4(p+2)^5\) and \(p^5(p+2)^4\) never reach 0, and for 16 gaps \(g\le200\) every such power reaches 0. For starts in \([2^{20},2^{22})\) containing a prime pair of gap \(g\le63\), no gap moves survival by 3 standard errors | Theorem; Theorem, computer-assisted; Computation | 61.8.1, 61.8.3, 61.8.5, 61.8.6 |
 
 ---
 
@@ -87,7 +90,7 @@ Period of \(\sqrt{n!}\) equals 2 at exactly those three \(n\) in the range. Kern
 
 PARI one-liners: `core(n!)` is \(K_n\); `quadunit(4*core(n!))` is the fundamental unit of the order \(\mathbb{Z}[\sqrt{K_n}]\) of discriminant \(4K_n\), which is the order this document uses (not the maximal order when \(K_n\equiv 1\pmod 4\); see Remark 3.3); the period comes from the integer \((m,d,a)\)-loop in `scripts/verify.gp`, not from `contfrac(sqrt(n!))`, which is floating (Appendix P). *Correction 19.1.*
 
-Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts: 19 checks, about 75 seconds).
+Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts: 19 checks, about 75 seconds). Base-free Kaprekar maps and the collapse criterion (Supplement 60): `python3 scripts/kaprekar_collapse.py` (standard library, 29 checks, about 10 seconds; `FULL=1` adds the recorded controls: 36 checks, about 10 seconds). Supplement 61 (the growth set, survival census, geometric weights and prime-gap rules) has no certificate yet (Open 61.12(6)); its data files are in [research/kaprekar/](../research/kaprekar/).
 
 ---
 
@@ -109,7 +112,7 @@ Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternio
 13. Session record 17–18 September 2026  
 14. Archive map (Master 10 and 11)  
 P. PARI/GP verification (appendix)  
-15–59. Supplements, 22 September – 3 December 2026  
+15–61. Supplements, 22 September – 9 December 2026  
 R. Registry 1–159 (Master 11)  
 
 The sections that follow are the lemma record in full.
@@ -5836,6 +5839,665 @@ with the same leading coefficient for every \(q\) and \(b_q\approx-1.0\) (5039, 
 - **Not new.** Hooley's conjecture and Friedlander–Goldston's form of it for primes; the short-interval twin law \(1-\theta^2/2\) (Jiang–Jackson–Rios; Merdy); sums of singular series along progressions (Kuperberg 2023); consecutive-prime biases (Lemke Oliver–Soundararajan).
 
 **Floor, 3 December 2026 (twin box).** Supplement 59 is filed with an 18-check certificate, all passing, and three planted copies, all failing. Opens 58.1(6), 58.7(1), 58.7(3) and 58.7(4) are closed; 59.7(1)–(4) are added.
+
+---
+
+## 60. Supplement, 7 December 2026: base-free Kaprekar maps on prime factors, and when they collapse to 0
+
+D. F. brought a side project, with its history. While looking for shortcuts in the Kaggle Santa 2026 challenge (the Elf Calculator), he asked whether Kaprekar's routine could provide one: arrange the digits of a number in descending and in ascending order, subtract, and repeat (in base 10 every four-digit number whose digits are not all equal reaches 6174; Kaprekar, *Scripta Mathematica* 15 (1955) 244–245, Cited). His first construction put the integers in an order with primes ahead of composites, then applied several Kaprekar-style functions. It gave striking results, which he then traced to artifacts of base 10. That set the question this supplement records: how can the routine be made base-free, and which rules achieve it? After several iterations and tests, with mathematical help from Gemini, Google search and Claude, the rules became the maps of his Shift Perturbation Lab: the digits are the prime factors of \(n\), which no base can change, and the places carry weights (primorials, or Riemann zeros) in the role of a base's place values. The idea and the iterations are D. F.'s. The stages before this session are recorded as he described them; they were not re-run here.
+
+This supplement defines the map from the Lab's code, proves what it measures, audits a report on the Lab's \(+1\) to \(+12\) shift experiment written with another AI assistant, and runs controls. In short:
+- **The map** (60.1). Prime factors as digits, weighted places, descending minus ascending.
+- **Closed form** (60.2). \(f(n)\) is a sum of mirror gaps (largest factor minus smallest, second-largest minus second-smallest, …) times weight gaps. For an odd number of factors the middle one drops out. Primes step to \(p-1\) and products of two primes to \(q-p\) on the primorial engine.
+- **Zero set and 0-traps** (60.3). \(f(n)=0\) exactly at 1 and at prime powers \(p^m\), \(m\ge2\). Under the shifted map \(x\mapsto f(x+c)\), 0 is absorbing exactly when \(c\) is 1 or such a prime power.
+- **Collapse** (60.4). \(f(n)<n\) for every \(n\) if and only if the weights grow no faster than doubling: the first gap is at most 1, and the spread over \(m\) places is at most \(2^{m-1}\). Then every orbit falls to 0. Binary weights do; the primorial weights sit exactly on the edge at primes and break at three and four factors, which is where the roughly 3% of orbits that never reach 0 come from.
+- **The shift report, audited** (60.5). Most of its numbers were not produced by the Lab's code: Corrections, and one Refuted claim.
+- **Controls** (60.6). No mod-12 routing; the zeta zeros do no special work; 1297's cycle is real but not significant (Refuted, Logged).
+- **Opens** (60.7), including the original question: no Elf Calculator shortcut was found or tested.
+
+Certificate: `scripts/kaprekar_collapse.py` (standard library; exact for every promoted claim; 29 checks, about 10 seconds; `FULL=1` adds the recorded controls, 36 checks, about 10 seconds). Three planted copies (`PLANT=1` a prime read as the single digit \(p\), `PLANT=2` the collapse condition with \(2^m\) in place of \(2^{m-1}\), `PLANT=3` the report's claim that 0 is never absorbing for \(c\ge1\)) each exit 1.
+
+### 60.1 The map
+
+**Definition 60.1.** For \(n\ge2\) let \(a_1\le\dots\le a_k\) be the prime factors of \(n\) with multiplicity; for a prime \(p\) take \(k=2\) and \((a_1,a_2)=(1,p)\). Fix place weights \(W_0,W_1,\dots\). Put the digits in descending and in ascending order, weight position \(i\) by \(W_{k-1-i}\) (primorial engine: the largest weight on the largest digit) or by \(W_i\) (zeta engines), and let \(f(n)\) be the absolute difference of the two weighted sums, rounded half up when the weights are not integers. \(f(0)=f(1)=0\).
+1. **Engines in the Lab.** Base-Free Primorial: \(W_i=p_i\#=1,2,6,30,210,\dots\), held at \(6469693230\) from \(i=10\). Standard Zeta: \(W_i=\gamma_{i+1}\), the Riemann zeros. Prime-First Zeta: the zeros with prime index first, then the rest (not increasing beyond nine places). The zeta weights are the Lab's double-precision values, continued as \(W_{24}+2.5\,i\) beyond 25 places.
+2. **Modes.** Initial shift: iterate \(f\) from \(n+c\). Iterated shift: \(x\mapsto f(x+c)\).
+
+- **Grade.** Definition, read from the Lab's `evalStep` and checked against it by running the page's JavaScript (60.2).
+
+### 60.2 Closed form
+
+**Theorem 60.2.1 (mirror pairs).** With \(h=\lfloor k/2\rfloor\),
+\[
+f(n)=\Bigl|\sum_{j=1}^{h}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr|,
+\]
+rounded half up for non-integer weights. For increasing weights every term is \(\ge0\).
+
+*Proof.* Positions \(i\) and \(k-1-i\) carry the same two digits, swapped between the two arrangements, so together they contribute \((a_{k-i}-a_{i+1})(w_i-w_{k-1-i})\) with \(w\) the position weights. For odd \(k\) the middle position carries the same digit in both. Put \(j=i+1\). □ This is the classical pairing for Kaprekar's routine with \(10^i\) replaced by \(W_i\).
+
+**Corollary 60.2.2.**
+1. **Primes.** \(f(p)=(p-1)(W_1-W_0)\); on the primorial engine \(p\mapsto p-1\).
+2. **Two distinct primes** \(p<q\): \(f(pq)=(q-p)(W_1-W_0)\); on the primorial engine the gap \(q-p\).
+3. **The middle factor drops out** for odd \(k\): on the primorial engine \(f(7\cdot m\cdot17)=5\,(17-7)=50\) for \(m=7,11,13,17\).
+
+- **Grade.** Theorem and Corollary. The closed form equals the Lab's definition for every \(n\le10^5\) on the primorial, binary and arithmetic (\(d=101/100\), exact) weights, and on both zeta engines (recorded) (certificate 60.2).
+
+### 60.3 The zero set and the 0-traps
+
+**Corollary 60.3.1.** For strictly increasing weights whose gaps are at least \(1/2\), \(f(n)=0\) if and only if \(n=1\) or \(n=p^m\) with \(m\ge2\).
+
+*Proof.* All terms are \(\ge0\). If \(a_k>a_1\) the first term is at least \(W_{k-1}-W_0\ge\tfrac12\), so rounding cannot reach 0; a prime gives \((p-1)(W_1-W_0)\ge\tfrac12\). If \(a_k=a_1\) every gap is 0. □
+
+**Corollary 60.3.2 (0-traps).** Under \(x\mapsto f(x+c)\) the state 0 goes to \(f(c)\). So 0 is a fixed point if and only if \(c=1\) or \(c\) is a prime power with exponent \(\ge2\); for \(c\le12\), exactly \(c\in\{1,4,8,9\}\), on every engine.
+
+- **Grade.** Corollaries, proved. The zero set is the 108 prime powers \(\le10^5\) on the primorial, binary and both zeta engines (the Prime-First weights are not increasing, so there it is a Computation only) (certificate 60.3).
+
+### 60.4 When everything collapses to 0
+
+**Theorem 60.4.1 (collapse criterion).** Let \(W_0<W_1<\cdots\). Then \(f(n)<n\) for every \(n\ge2\) if and only if
+\[
+\text{(C)}\qquad W_1-W_0\le1\quad\text{and}\quad W_{m-1}-W_0\le2^{m-1}\ \text{ for every } m\ge3 .
+\]
+When (C) holds, every orbit of \(f\) strictly decreases until it reaches 0.
+
+*Proof.* (If.) A prime gives \((p-1)(W_1-W_0)\le p-1\). Let \(n\) be composite with \(k\ge2\) factors, \(h=\lfloor k/2\rfloor\), \(b_j=a_{k+1-j}\). Each weight gap satisfies \(W_{k-j}-W_{j-1}\le W_{k-j}-W_0\le2^{k-j}\) by (C) (when \(k-j+1=2\) it is at most \(1\le2\)). Each digit gap is at most \(b_j-2\). So the sum is at most \(2^{k-h}L\), where \(L=\sum_{j=1}^{h}(b_j-2)\,2^{h-j}\). Induction on \(h\) gives \(L\le\prod_jb_j-1\): for \(h=1\), \(L=b_1-2\); for \(h\ge2\), \(L\le(b_1-2)2^{h-1}+P'-1\le b_1P'-1\) with \(P'=\prod_{j\ge2}b_j\ge2^{h-1}\). The remaining \(k-h\) factors are each \(\ge2\), so \(n\ge2^{k-h}\prod_jb_j\). Hence the sum is at most \(n-2^{k-h}\le n-2\), and rounding keeps \(f(n)<n\). So an orbit strictly decreases while it is \(\ge2\); it reaches 1 or 0 after finitely many steps, and \(f(1)=f(0)=0\).
+(Only if.) If \(W_1-W_0>1\), then \((p-1)(W_1-W_0)\ge p-\tfrac12\) for every large prime \(p\), so \(f(p)\ge p\). If \(W_{m-1}-W_0>2^{m-1}\) for some \(m\ge3\), take \(n=2^{m-1}q\) with \(q\) a large prime: only the outer pair has a gap, so \(f(n)=(q-2)(W_{m-1}-W_0)\), rounded, which is \(\ge n\) once \(q\) is large. □
+
+**Computation 60.4.2 (examples).**
+1. **Binary weights** \(W_i=2^i\) meet (C), with spread \(2^{m-1}-1\). Every positive integer collapses to 0; no \(n\le10^6\) grows.
+2. **Arithmetic weights** \(W_i=i\,d\) meet (C) exactly when \(d\le1\). At \(d=1\) every \(n\le20{,}000\) reaches 0. At \(d=101/100\) (exact arithmetic) the first prime that grows is 53, since \(52\cdot1.01=52.52\) rounds to 53; 15,980 of the 19,999 numbers \(2\le n\le20{,}000\) reach 0 (79.90%), and 20 other cycles appear.
+3. **Primorial weights.** \(W_1-W_0=1\) is on the boundary, so primes step down by exactly 1. At three places the spread is \(5>4\) and at four it is \(29>8\): \(f(44)=45\), \(f(24)=29\). Of \(n\le10^6\), 216,226 grow; the first are 24, 40, 44, 48. Iterating from \(n=2,\dots,2000\): 1,941 reach 0 (97.10%), 52 end in the 2-cycle \((80,627)\) (2.60%), and 6 in the 6-cycle on \(\{1900,3636,3637,20718,20719,33321\}\) (0.30%).
+4. **Standard Zeta.** \(W_1-W_0=\gamma_2-\gamma_1\approx6.887>1\), so every large prime grows; 250,191 of \(n\le10^6\) grow, the first being 2, 3, 5, 6 (recorded).
+5. **Random weights** (seed 2026, 25 values uniform on \([\gamma_1,\gamma_{25}]\), as in 60.6.2). Of ten sets only one meets (C), and it is the one in which every \(m\le20{,}000\) reaches 0. Two sets miss (C) narrowly: one only at four places (spread 8.03 against 8), reaching 0 for 99.9%; one at four and five places (9.08 against 8, 16.14 against 16), 99.2% (recorded). Twenty sets with exact rational weights built to meet (C) show no growth below 20,000 (certificate).
+
+- **Grade.** 60.4.1 Theorem; 60.4.2 Computation, exact for items 1–3 and the twenty exact sets, recorded for items 4–5.
+- **Reading.** The 0 drain of the Lab is governed by how fast the place weights grow compared with doubling, not by primes, mod 12 or the zeta zeros. The primorial engine sits on the edge for primes and leaks where primorials outgrow doubling.
+
+### 60.5 The shift report, audited
+
+The Lab came with a report, *Empirical Results & Analysis: +1 to +12 Additive Shift Perturbations*, written with another AI assistant. Running the Lab's own JavaScript (in Node) and an exact port of it shows that most of the report's numbers were not produced by that code.
+
+**Correction 60.5.1 (first steps near 1297).** Primorial engine, as computed against as reported: \(1296\mapsto543{,}021\) (335), \(1298\mapsto285\) (272), \(1300\mapsto2{,}383\) (311), \(1302\mapsto857\) (740), \(1304\mapsto4{,}669\) (966), \(1308\mapsto3{,}107\) (638), \(1309\mapsto50\) (52). The report is right for primes, for products of two primes (\(1299\mapsto430\), \(1306\mapsto651\)) and for \(1305\mapsto762\): the cases a reader can do by hand. Standard Zeta (recorded): \(1300\mapsto235\) (179), \(1302\mapsto488\) (563), \(1305\mapsto432\) (424), \(1306\mapsto4{,}484\) (4,483), \(1308\mapsto1{,}747\) (1,164).
+
+**Correction 60.5.2 (routing of 1297 under Standard Zeta, recorded).** 1297 lies on a 10-cycle,
+\[
+1297\to8926\to30724\to83518\to287594\to990361\to6820921\to46977821\to57295\to17750\to1297,
+\]
+which no shift \(+1,\dots,+12\) reaches. Nine of the twelve shifts end in a 24-cycle with minimum 97 and maximum 107,718; \(+3\), \(+5\) and \(+10\) drain to 0. The report merged the two cycles into one "24-step super-orbit" through 46,977,821 and routed 7 of 13 channels into it. Its \((41,275,65,55)\) 4-cycle and \((80,627)\) 2-cycle are real.
+
+**Refuted 60.5.3 ("an iterated shift eliminates the 0 drain for every \(c\ge1\)").** By 60.3.2, 0 is absorbing at \(c=1,4,8,9\). Exact census, primorial engine, \(n=2,\dots,2000\), iterating through 0 and 1:
+
+| \(c\) | stuck at 0 | in a cycle through 0 | never reach 0 | main end points |
+|---|---|---|---|---|
+| 0 | 1,941 | 0 | 58 | 0; \((80,627)\) 52 |
+| 1 | 206 | 0 | 1,793 | fixed point 1: 753; a 14-cycle up to 26,532,493: 112 |
+| 2 | 0 | 1,978 | 21 | \((0,1,2)\); \((87,88)\) 21 |
+| 3 | 0 | 1,069 | 930 | \((0,2,4,6)\); a 52-cycle up to \(6.54\times10^{17}\): 716 |
+| 4 | 1,859 | 0 | 140 | 0; \((3,6)\) 140 |
+| 5 | 0 | 560 | 1,439 | \((0,4)\); a 23-cycle up to 6,558,521,905: 508; \((2,6,10)\) 464 |
+| 6 | 0 | 1,972 | 27 | \((0,1,5,6,10)\) |
+| 7 | 0 | 1,415 | 584 | \((0,6,12,18)\); \((29,33,45,55,87)\) 400 |
+| 8 | 1,462 | 0 | 537 | 0; \((15,22)\) 446 |
+| 9 | 989 | 0 | 1,010 | 0; \((11,15,17,29)\) 750 |
+| 10 | 0 | 0 | 1,999 | \((2,5)\) 1,996 |
+| 11 | 0 | 0 | 1,999 | an 8-cycle 2…28: 1,015; a 6-cycle 745…11,753: 810 |
+| 12 | 0 | 1,411 | 588 | a 7-cycle through 0, up to 209; \((55,66)\) 588 |
+
+Only \(c=10\) and \(c=11\) avoid 0 entirely. The report's "\(+2\): 2 fixed point" is the 3-cycle \((0,1,2)\); its "\(+3\): \((2,4)\)" is \((0,2,4,6)\); its "\(+4\): \((2,5,8,11)\)" is not a cycle, since \(5+4=9\mapsto0\). Its base row (96.45%, 2.95%, 0.60%) should read 97.10%, 2.60%, 0.30%.
+
+**Correction 60.5.4 (smaller slips in the report).** Section A lists primes at \(c\in\{0,4,12\}\); its own table has \(\{0,4,6,10\}\), since \(1309=7\cdot11\cdot17\). A chain labelled "4 steps" has 11. A self-correction was left in the \(+9\) row. That primes above 3 lie in the units mod 12 is elementary; Dirichlet's theorem adds that each of the four classes holds infinitely many. Adding 12 preserves residues mod 12, not 2- and 3-adic valuations (\(4\to16\)).
+
+**Correction 60.5.5 (the Lab page).** 1. An orbit reaching 1 is labelled "Fixed: 1", though \(f(1)=0\). 2. Iterated mode stops at 0 or 1 before applying the shift, so it never tests re-injection; even so, the page's own benchmark reports 10–99% drain for \(c\ge1\), not 0%. 3. Orbits longer than 90 steps are labelled as fixed points. 4. `factorize()` is exact only below \(250000^2=6.25\times10^{10}\), while orbits of the shifted map reach \(6.5\times10^{17}\). The page is not yet fixed (Open 60.7(1)).
+
+- **Grade.** 60.5.1, 60.5.2, 60.5.4, 60.5.5 Correction; 60.5.3 Refuted, with an exact census (certificate 60.5; the \(c=3,9,11\) rows need `FULL=1`, which factors to \(10^{18}\) by Pollard–Brent).
+
+### 60.6 Controls
+
+**Refuted 60.6.1 (mod-12 routing).** For \(m\le20{,}000\) under Standard Zeta, the association between the basin of \(m\) and \(m \bmod k\) is small for every modulus. Cramér's \(V\) is 0.023 at \(k=6\), 0.031 at 10, 0.036 at 12, 0.024 at 14, 0.037 at 16, 0.043 at 20, 0.045 at 24; with the basins shuffled it is 0.022 at 12. Twelve does not stand out (recorded). Shifting \(n\) does change its basin, as it would for any map this irregular.
+
+**Refuted 60.6.2 (the zeta zeros carry the dynamics).** Replace the zeros by ten sets of random increasing weights on \([\gamma_1,\gamma_{25}]\), and by five sets of the zeros each moved by at most \(\pm0.05\) (seed 2026). The share of \(m\le20{,}000\) reaching 0 is 99.9, 81.6, 49.8, 20.9, 79.9, 54.5, 100.0, 46.5, 99.2, 89.9% for the random sets and 75.2, 6.5, 17.4, 88.4, 14.6% for the moved ones, against 24.8% for the zeros. 1297's cycle survives in none of the random sets and in one of the five moved ones. The basins are set by (C) and by how the weight products round, not by any property of the zeros (recorded).
+
+**Logged 60.6.3 (1297 is periodic).** Under Standard Zeta, 31 numbers \(\le20{,}000\) lie on cycles: 4 in \([2,100)\), 13 in \([100,1000)\), 11 in \([1000,10^4)\), 3 in \([10^4,20000]\). Of 27 framework numbers checked (7, 12, 24, 31, 37, 41, 53, 71, 83, 96, 111, 120, 154, 210, 217, 240, 306, 360, 720, 1001, 1152, 1296, 1297, 2310, 5040, 5041, 7777), two are periodic, 41 and 1297, against 0.548 expected from those densities; two or more happen with probability 0.105 (Poisson). The list was chosen after the fact. Not significant; Logged.
+
+**Correction 60.6.4 (escapes).** Under the shifted map, orbits that pass \(10^{12}\) come back. At \(+3\) they enter a 52-cycle through 269 with maximum 654,081,136,751,462,713; at \(+9\) and \(+11\) they end in small cycles. With exact factorization every orbit from \(n=2,\dots,2000\) closes, for every \(c\le12\). This withdraws a remark made in the session that some shifts send orbits running away.
+
+- **Grade.** 60.6.1 and 60.6.2 Refuted (floating, recorded); 60.6.3 Logged; 60.6.4 Correction (exact, `FULL=1`).
+
+**Open 60.7.**
+1. Fix the Lab page (Correction 60.5.5) so the iterated mode follows \(x\mapsto f(x+c)\) through 0 and 1.
+2. For weights meeting (C) and \(c\) equal to 1 or a prime power \(\ge4\), is 0 the only end point of \(x\mapsto f(x+c)\)? (C) gives only \(f(x+c)\le x+c-1\), which bounds growth but does not force descent.
+3. For the primorial weights, characterize the numbers that never reach 0 (58 of \(2,\dots,2000\)). Are they all fed through the growth set \(\{n: f(n)\ge n\}=\{24,40,44,48,\dots\}\)?
+4. Does every weight system that violates (C) have a cycle other than 0? (For arithmetic weights just above \(d=1\): yes, in the range tested.)
+5. The starting question: does a Kaprekar-type routine give any shortcut for the Elf Calculator? Not tested here; no link has been established.
+
+### Grade and scope
+- **Grades.** 60.1 Definition; 60.2.1 Theorem; 60.2.2 Corollary; 60.3.1–2 Corollary; 60.4.1 Theorem; 60.4.2 Computation; 60.5.1–2 Correction; 60.5.3 Refuted; 60.5.4–5 Correction; 60.6.1–2 Refuted; 60.6.3 Logged; 60.6.4 Correction; 60.7 open.
+- **New here, as far as we know:** D. F.'s base-free form of Kaprekar's routine, with prime factors as digits and weighted places, and its exact collapse criterion (C), which shows that the 0 drain is decided by the growth of the place weights against doubling.
+- **Not new.** Kaprekar's routine and the pairing of positions in its difference (Kaprekar 1949–1955); the descent argument; Miller–Rabin and Pollard–Brent, used in the certificate.
+
+**Floor, 7 December 2026 (base-free Kaprekar).** Supplement 60 is filed with a 29-check certificate (36 with `FULL=1`), all passing, and three planted copies, all failing. The report's composite first steps, routing and iterated-shift table are corrected; mod-12 routing and a special role for the zeta zeros are refuted; 1297's cycle is logged. Opens 60.7(1)–(5) are added.
+
+---
+
+## 61. Supplement, 9 December 2026: the base-free Kaprekar map continued — the growth set, the survival census, geometric weights and prime-gap rules
+
+This supplement continues Supplement 60. It records the work of 7–9 December 2026 on the map of Definition 60.1: the structure of the growth set under the Lab's weights, a census of orbits to \(2^{24}\), the collapse time under binary weights, the structure of the basins of the two nonzero cycles, the same map with geometric weights of ratio \(\varphi\), \(e\) and \(\pi\), and the effect of prime pairs and prime gaps. The tests of 61.7 and 61.8 (the constants \(\varphi\), \(e\), \(\pi\); twin primes and other prime gaps) were D. F.'s questions. A standalone copy of this material, with its data files, is kept as the master record `Base-Free-Kaprekar-Master-Record.md` in `research/kaprekar/` of this repository (also in the Team-Perception repository, `kaprekar/`).
+
+In short:
+- **Definitions** (61.1). Capped primorial weights (Supplement 60's primorial weights), geometric weights, weight gaps, the growth set \(G=\{n:f(n)\ge n\}\), survivors, gap-\(g\) pair powers.
+- **The growth set** (61.2). An exact cofactor identity; \(G\) described exactly for three to five prime factors; the exceptions above the outer gap are finite for each factor count; \(G\) has natural density 0, every member has \(n/P(n)<64{,}463{,}596{,}641\) and at most 36 prime factors; every nonzero cycle meets \(G\).
+- **Census** (61.3). For \(n<2^{24}\) the only nonzero cycles are \((80,627)\) and the 6-cycle through 1900; 3.2033% of starts never reach 0.
+- **Binary weights** (61.4). Collapse within \(\log_2n+1.68\) steps below \(2^{24}\); a proposed two-step halving lemma is refuted.
+- **Basins** (61.5). The outer-gap rule \(f=5(a_3-a_1)\) for three prime factors; the values from which survivors enter the cycles.
+- **Entry values** (61.6). Where orbits first fall below 4,096, for five weight systems, with permutation tests.
+- **Geometric weights** (61.7). Ratio \(\varphi\): every orbit reaches 0 (proved). Ratios \(e\) and \(\pi\): survival rates and cycles to \(2^{22}\).
+- **Prime pairs and gaps** (61.8). The image of \(p^r(p+g)^s\) does not depend on \(p\); exact rules for twin pairs and for 16 gaps with no surviving pattern; containing a prime pair does not change survival in the data.
+- **Control, literature, corrections, opens** (61.9–61.12).
+
+Certificate: none yet (Open 61.12(6)). Exact claims are recorded with their ranges, methods and seeds in 61.13; the anchors of 61.1 are asserted before each run.
+
+### 61.1 Definitions and conventions
+
+Throughout, \(f\) is given by the closed form of Theorem 60.2.1: for \(n\ge2\) with prime factors \(a_1\le\dots\le a_k\) (a prime \(p\) read as \((1,p)\), \(k=2\)),
+\[
+f_W(n)=\operatorname{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)\bigl(W_{k-j}-W_{j-1}\bigr)\Bigr|,\qquad f_W(0)=f_W(1)=0 .
+\]
+Rounding is half up, as in Definition 60.1. The computations of 61.7 rounded half to even; for ratios \(e\) and \(\pi\) the unrounded value is either an integer or a non-zero integer polynomial in a transcendental number divided by \(c-1\), hence never a half-integer, so the two rules agree; Proposition 61.7.1 holds under either rule.
+
+**Definition 61.1.1 (weight systems).**
+
+*Table 61.1.*
+
+| System | Weights |
+|---|---|
+| Binary | \(W_i=2^i\) |
+| Primorial, capped at \(29\#\) | \(W_0,\dots,W_{10}\) = 1, 2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870, 6469693230; \(W_i=W_{10}=29\#\) for \(i\ge10\) |
+| Geometric, ratio \(c\) | \(W_i=c^i\), \(c\in\{\varphi,e,\pi\}\), \(\varphi=(1+\sqrt5)/2\) |
+| Unit-gap geometric, ratio \(c\) | \(W_i=c^i/(c-1)\), so that \(W_1-W_0=1\) |
+
+The capped primorial weights are the primorial weights of Supplement 60 (the Lab's, and those of `kaprekar_collapse.py`). In tables, "Capped primorial", "Geometric \(c\)" and "Unit-gap \(c\)" denote the families. Unless stated otherwise, \(f\) denotes \(f_W\) with capped primorial weights.
+
+**Definition 61.1.2 (weight gaps).** For \(k\ge2\) and \(1\le j\le\lfloor k/2\rfloor\), \(D^{(k)}_j=W_{k-j}-W_{j-1}\). The outer gap is \(D^{(k)}_1=W_{k-1}-W_0\); the gap sum is \(C_k=\sum_jD^{(k)}_j\). Where \(k\) is fixed, \(D_j=D^{(k)}_j\).
+
+**Definition 61.1.3 (orbit terms).** A start \(n\) reaches 0 if some iterate equals 0; it survives if its orbit enters a cycle other than \(\{0\}\). The survival rate of a set is the share of its members that survive. The growth set is \(G=\{n\ge2:f(n)\ge n\}\). For \(\Omega(n)=k\ge2\), \(P=P(n)\) is the largest prime factor and \(m=n/P\) the cofactor. A cycle is denoted \(Z(v)\) by its least member \(v\).
+
+**Definition 61.1.4 (blocks and entry values).** \(B_b=[2^b,2^{b+1})\). The entry value \(e_T(n)\) is the first orbit value below \(T\); here \(T=4096\).
+
+**Definition 61.1.5 (gap-\(g\) pair powers).** For primes \(p\) and \(q=p+g\) and \(r,s\ge1\), \(p^rq^s\) is a gap-\(g\) pair power with pattern \((k,r)\), \(k=r+s\).
+
+**Conventions.** Computation (exact) is integer arithmetic on the stated range; Computation (recorded) uses non-integer weights carried to 90 significant decimal digits; Computation (sampled) is exact arithmetic on a random sample with stated size and seed. \(z\) is a difference divided by its binomial standard error. Distribution comparisons use total-variation distance (TV) and a permutation test of 300 shuffles; \(p<0.004\) means no shuffle reached the observed value.
+
+**Anchors (60.4.2, 60.5.1).** \(f(1296)=543{,}021\), \(f(44)=45\), \(f(24)=29\), \(f(80)=627\), \(f(627)=80\); of \(2\le n\le2{,}000\), 1,941 reach 0, 52 end in \(Z(80)=(80,627)\) and 6 in \(Z(1900)\). The programs of 61.13 assert these values before they run: the \(2^{22}\) census asserts the five values of \(f\); the \(2^{24}\) census and the Golay control assert the first three and the census of \(2\le n\le2{,}000\).
+
+### 61.2 The growth set under capped primorial weights
+
+**Theorem 61.2.1 (cofactor identity).** Let the weights be non-decreasing integers and \(\Omega(n)=k\ge2\), \(n=mP\). Then
+\[
+f(n)-n=P\,(D_1-m)+R(m),\qquad R(m)=\sum_{j=2}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\bigr)D_j\;-\;a_1D_1 ,
+\]
+and \(R(m)\) depends only on the prime factors of \(m\).
+
+*Proof.* For \(j\le\lfloor k/2\rfloor\), \(k-j\ge j-1\), so \(D_j\ge0\); with \(a_{k+1-j}\ge a_j\) every term is \(\ge0\) and the absolute value drops. The term \(j=1\) is \((P-a_1)D_1\). For \(j\ge2\), \(a_{k+1-j}\) and \(a_j\) are factors of \(m\). Subtract \(n=mP\). □
+
+**Corollary 61.2.2 (slope).** For fixed \(k\) and \(m\), \(mP\in G\) if and only if \(P(D_1-m)+R(m)\ge0\). If \(m<D_1\), \(mP\in G\) for every admissible prime \(P\ge-R(m)/(D_1-m)\); if \(m>D_1\), only for admissible primes \(P\le R(m)/(m-D_1)\); if \(m=D_1\), exactly when \(R(m)\ge0\). Admissible means \(P\) is at least the largest prime factor of \(m\).
+
+**Lemma 61.2.3.** If \(n\in G\) and \(\Omega(n)=k\ge2\), then \(m<C_k\).
+
+*Proof.* Each difference \(a_{k+1-j}-a_j\le P-2\) and \(D_1\ge1\), so \(f(n)<P\,C_k\); growth gives \(mP\le f(n)\). □
+
+**Proposition 61.2.4 (no cofactor equals the outer gap).** For \(3\le k\le36\), no integer with exactly \(k-1\) prime factors equals \(D^{(k)}_1=W_{k-1}-1\).
+
+*Proof.* Table 61.2: in no row does the number of prime factors equal \(k-1\). □
+
+*Table 61.2.*
+
+| \(k\) | \(D_1\) | Factorization | Prime factors | Required |
+|---|---|---|---|---|
+| 3 | 5 | 5 | 1 | 2 |
+| 4 | 29 | 29 | 1 | 3 |
+| 5 | 209 | 11 · 19 | 2 | 4 |
+| 6 | 2,309 | 2309 | 1 | 5 |
+| 7 | 30,029 | 30029 | 1 | 6 |
+| 8 | 510,509 | 61 · 8369 | 2 | 7 |
+| 9 | 9,699,689 | 53 · 197 · 929 | 3 | 8 |
+| 10 | 223,092,869 | 37 · 131 · 46027 | 3 | 9 |
+| ≥ 11 | 6,469,693,229 | 79 · 81894851 | 2 | ≥ 10 |
+
+**Theorem 61.2.5 (growth set, three to five prime factors).** Let \(3\le\Omega(n)=k\le5\). Then \(n\in G\) if and only if \(m<D_1\) and \(P\ge-R(m)/(D_1-m)\). The cofactors with \(m<D_1\) are those of Table 61.3. For \(k=3\): \(n\in G\) if and only if \(n=4P\) with \(P\ge11\) prime.
+
+*Table 61.3. Cofactors below the outer gap.*
+
+| \(k\) | \(D_1\) | \(C_k\) | Cofactors \(m<D_1\) with \(k-1\) prime factors |
+|---|---|---|---|
+| 3 | 5 | 5 | 4 |
+| 4 | 29 | 33 | 8, 12, 18, 20, 27, 28 |
+| 5 | 209 | 237 | 16, 24, 36, 40, 54, 56, 60, 81, 84, 88, 90, 100, 104, 126, 132, 135, 136, 140, 150, 152, 156, 184, 189, 196, 198, 204 (26 values) |
+
+*Table 61.4. Cofactors with \(D_1<m<C_k\).*
+
+| \(k\) | \(m\) | Factors | \(R(m)\) | Bound \(R(m)/(m-D_1)\) | Largest factor of \(m\) | Grows |
+|---|---|---|---|---|---|---|
+| 4 | 30 | 2 · 3 · 5 | −50 | negative | 5 | no |
+| 5 | 210 | 2 · 3 · 5 · 7 | −306 | negative | 7 | no |
+| 5 | 220 | 2 · 2 · 5 · 11 | −166 | negative | 11 | no |
+| 5 | 225 | 3 · 3 · 5 · 5 | −571 | negative | 5 | no |
+| 5 | 228 | 2 · 2 · 3 · 19 | 58 | 3.05 | 19 | no |
+| 5 | 232 | 2 · 2 · 2 · 29 | 338 | 14.7 | 29 | no |
+| 5 | 234 | 2 · 3 · 3 · 13 | −138 | negative | 13 | no |
+
+*Proof.* By Lemma 61.2.3, \(m<C_k\); by Proposition 61.2.4, \(m\ne D_1\). Table 61.4 lists every cofactor with \(D_1<m<C_k\) and \(k-1\) prime factors; none admits an admissible prime \(P\le R(m)/(m-D_1)\). The case \(m<D_1\) is Corollary 61.2.2. For \(k=3\): \(D_1=5\), the only cofactor below 5 with two prime factors is 4, and \(R(4)=-10\), so \(P\ge10\). □
+
+**Theorem 61.2.6 (finiteness of exceptions).** For each \(k\ge3\), \(E_k=\{n\in G:\Omega(n)=k,\ m>D_1\}\) is finite.
+
+*Proof.* The cofactor ranges over \(D_1<m<C_k\) (Lemma 61.2.3); for each \(m\), \(P\le R(m)/(m-D_1)\) (Corollary 61.2.2). □
+
+**Computation 61.2.7 (exceptions at six to eight factors).** Exact.
+
+*Table 61.5.*
+
+| \(k\) | \(D_1\) | \(C_k\) | Cofactors in \(E_k\) | \(\lvert E_k\rvert\) | Largest element | Elements below \(2^{24}\) |
+|---|---|---|---|---|---|---|
+| 6 | 2,309 | 2,541 | 7 | 247 | 1,855,416 | 247 |
+| 7 | 30,029 | 32,541 | 83 | 13,449 | 764,031,776 | 1,874 |
+| 8 | 510,509 | 543,021 | 876 | 795,783 | approx. \(9.5\times10^{11}\) | — |
+
+The counts below \(2^{24}\) equal those found by direct iteration (61.3). \(E_9\) has not been enumerated.
+
+*Table 61.6. The set \(E_6\) (\(D^{(6)}=(2309,208,24)\)).*
+
+| Cofactor \(m\) | Factors | \(R(m)\) | Primes \(P\) | Count | Largest element |
+|---|---|---|---|---|---|
+| 2,322 | 2 · 3 · 3 · 3 · 43 | 3,702 | 43 to 283 | 48 | 657,126 |
+| 2,328 | 2 · 2 · 2 · 3 · 97 | 15,166 | 97 to 797 | 115 | 1,855,416 |
+| 2,360 | 2 · 2 · 2 · 5 · 59 | 7,310 | 59 to 139 | 18 | 328,040 |
+| 2,384 | 2 · 2 · 2 · 2 · 149 | 25,958 | 149 to 337 | 34 | 803,408 |
+| 2,412 | 2 · 2 · 3 · 3 · 67 | 8,902 | 67 to 83 | 5 | 200,196 |
+| 2,416 | 2 · 2 · 2 · 2 · 151 | 26,374 | 151 to 241 | 18 | 582,256 |
+| 2,424 | 2 · 2 · 2 · 3 · 101 | 15,998 | 101 to 139 | 9 | 336,936 |
+| Total | | | | 247 | |
+
+**Theorem 61.2.8 (density of the growth set).** Under capped primorial weights every \(n\in G\) satisfies \(n/P(n)<C^\ast\), where the cofactor bound is
+\[
+C^\ast=10\,W_{10}-\sum_{i=0}^{9}W_i=64{,}463{,}596{,}641 .
+\]
+Hence \(\#(G\cap[1,x])\le(C^\ast-1)\,\pi(x)\) and \(G\) has natural density 0. More precisely \(\#(G\cap[1,x])\le\sum_{m<C^\ast}\pi(x/m)=(H+o(1))\,x/\log x\) with \(H=\sum_{m<C^\ast}1/m\approx25.47\).
+
+*Proof.* For \(k\ge20\) and \(j\le\lfloor k/2\rfloor\), \(k-j\ge10\), so \(W_{k-j}=W_{10}\); for \(j\ge11\), \(D_j=0\). Hence \(C_k=C^\ast\) for \(k\ge20\), and \(C_k<C^\ast\) for \(2\le k<20\) (Computation, exact). Primes are not in \(G\) (\(f(p)=p-1\)). By Lemma 61.2.3 every \(n\in G\cap[1,x]\) is \(mP\) with \(m<C^\ast\) and \(P\le x/m\) prime. □
+
+**Corollary 61.2.9 (factor-count cap).** If \(n\in G\), then \(\Omega(n)\le36\).
+
+*Proof.* \(2^{\Omega(n)-1}\le m<C^\ast\) and \(2^{35}=34{,}359{,}738{,}368<C^\ast<2^{36}=68{,}719{,}476{,}736\). □
+
+**Lemma 61.2.10.** Every cycle of \(f\) other than \(\{0\}\) contains an element of \(G\).
+
+*Proof.* Otherwise the values strictly decrease around the cycle. □
+
+**Remark 61.2.11 (scope).** 61.2.1, 61.2.2, 61.2.3, 61.2.6 and 61.2.10 hold for any non-decreasing integer weights. 61.2.8 and 61.2.9 use \(W_i=W_{10}\) for \(i\ge10\); for uncapped primorial weights \(C_k\) is unbounded and the proof of 61.2.8 does not apply.
+
+- **Grade.** 61.2.1 Theorem (and Computation, exact: no failure for \(n<2^{24}\); rechecked for \(n<2^{18}\)); 61.2.2 Corollary; 61.2.3 Lemma; 61.2.4 Proposition (finite check); 61.2.5 Theorem, computer-assisted; 61.2.6 Theorem; 61.2.7 Computation; 61.2.8 Theorem (\(H\) computed as \(\ln C^\ast+\gamma\)); 61.2.9 Corollary; 61.2.10 Lemma.
+
+### 61.3 Census of orbits under capped primorial weights
+
+Range \(2\le n<2^{24}\) unless stated. Computation (exact). Run twice with independent factoring code for values \(\ge2^{24}\); identical results.
+
+**Computation 61.3.1 (cycles).** The only cycles other than \(\{0\}\) entered are
+\[
+Z(80)=(80,\ 627)\qquad\text{and}\qquad Z(1900)=(1900,\ 3637,\ 3636,\ 20719,\ 20718,\ 33321).
+\]
+The largest orbit value visited is approximately \(4.6\times10^{20}\).
+
+**Computation 61.3.2 (survival).** 3.2033% of starts survive; 73.13% of survivors end in \(Z(80)\) and 26.87% in \(Z(1900)\). The blocks \(B_{20}\) to \(B_{23}\) give 3.20%, 3.21%, 3.23%, 3.19%. The share weighted by \(1/n\) is 2.35%. A second run to \(2^{22}\) gives 3.205%, split 73.05% and 26.95% (block values in Table 61.9).
+
+**Computation 61.3.3 (survival by property).**
+
+*Table 61.7.*
+
+| Property | Survival rate |
+|---|---|
+| \(\Omega(n)=1,\dots,13\) | 3.16% to 3.28% |
+| Odd / even | 3.18% / 3.22% |
+| Primes | 6.41% of survivors are prime; 6.42% of all starts are prime |
+| Start in \(G\) / not in \(G\), blocks \(B_{16}\), \(B_{20}\), \(B_{23}\) | 3.20%, 3.24%, 3.21% / 3.16%, 3.19%, 3.19% |
+
+**Computation 61.3.4 (share of the growth set).** The share of \(B_b\) in \(G\) is largest near \(b=10\) (27.9%) and is 18.1% in \(B_{23}\); least-squares slope −0.7545 points per block over \(10\le b\le23\) (−0.727 over \(16\le b\le23\)). 2.2% of odd \(n<2^{24}\) are in \(G\). In \(B_{12}\), 62.7% of numbers have \(\Omega\ge3\); in \(B_{23}\), 75.7%.
+
+*Table 61.8. Share in \(G\) within each factor count.*
+
+| \(\Omega(n)\) | \(B_{12}\) | \(B_{23}\) |
+|---|---|---|
+| 3 | 13.3% | 7.0% |
+| 4 | 34.7% | 13.6% |
+| 5 | 72.2% | 20.8% |
+| 6 | 99.5% | 38.4% |
+
+### 61.4 Binary weights: collapse time
+
+Binary weights satisfy (C), so every orbit reaches 0 (Theorem 60.4.1). Let \(s(n)\) be the steps to 0 and \(h(n)\) the least \(r\) with \(2f^r(n)\le n\). Computation (exact), \(2\le n<2^{24}\).
+
+**Computation 61.4.1 (steps to 0).** \(s(n)\le\log_2n+1.68\), with the largest excess at \(n=641\) (\(s=11\)); the largest \(s\) is 22, at \(n=13{,}707{,}758\); in every block \(\max s\le b+2\), with equality for \(8\le b\le13\); block means 5.11 (\(B_8\)), 7.59 (\(B_{16}\)), 8.72 (\(B_{23}\)).
+
+**Computation 61.4.2 (halving).** \(h(n)\le5\) for every \(n\) in \(B_b\), \(15\le b\le23\). In \(B_{23}\), 0.65% of starts have \(h(n)\ge3\).
+
+**Refuted 61.4.3.** The statement \(2f(f(n))\le n\) for all \(n\ge2\) (proposed in a literature report of 8 December 2026) fails for 123,083 values below \(2^{24}\); the smallest is \(29\mapsto28\mapsto15\).
+
+### 61.5 Basin structure under capped primorial weights
+
+Range \(2\le n<2^{22}\). Computation (exact) unless stated.
+
+*Table 61.9. Survivors by block.*
+
+| \(b\) | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| Survivors | 1 | 3 | 9 | 12 | 35 | 65 | 133 | 265 |
+| Rate | 1.562% | 2.344% | 3.516% | 2.344% | 3.418% | 3.174% | 3.247% | 3.235% |
+
+| \(b\) | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
+|---|---|---|---|---|---|---|---|---|
+| Survivors | 507 | 1,052 | 2,078 | 4,219 | 8,443 | 16,800 | 33,519 | 67,270 |
+| Rate | 3.094% | 3.210% | 3.171% | 3.219% | 3.221% | 3.204% | 3.197% | 3.208% |
+
+The 30 smallest survivors are 80, 171, 236, 249, 270, 271, 285, 346, 347, 354, 399, 502, 503, 590, 627, 698, 717, 741, 744, 760, 761, 802, 826, 827, 969, 1047, 1083, 1116, 1117, 1127.
+
+**Proposition 61.5.1 (outer-gap rule; five-factor form).** Under capped primorial weights,
+\[
+\Omega(n)=3:\ f(n)=5\,(a_3-a_1);\qquad \Omega(n)=5:\ f(n)=209\,(a_5-a_1)+28\,(a_4-a_2).
+\]
+A three-factor number survives if and only if \(5(a_3-a_1)\) survives.
+
+*Proof.* \(D^{(3)}=(5)\), \(D^{(5)}=(209,28)\). □
+
+**Identity 61.5.2.** \(80=5\cdot16\); \(1900=5\cdot380\); \(270=5\cdot54\); \(285=5\cdot57\); \(590=5\cdot118\); \(760=5\cdot152\); \(627=209\cdot3+28\cdot0\); \(3637=209\cdot17+28\cdot3\).
+
+**Computation 61.5.3 (cycle entry).** Of the 134,403 survivors below \(2^{22}\) that are not cycle members, the first cycle member reached is 80 (50.02%), 627 (23.03%), 1900 (15.89%), 3637 (10.42%), 3636 (0.34%), 20719 (0.14%), 33321 (0.11%), 20718 (0.04%). Steps to the cycle: median 7, mean 8.27, maximum 43. The last value before the cycle takes 645 distinct values; the ten most frequent account for 88.2% of survivors.
+
+*Table 61.10. The sixteen most frequent last values before the cycle.*
+
+| Value | Factors | Image | Share of survivors |
+|---|---|---|---|
+| 285 | 3 · 5 · 19 | 80 | 25.08% |
+| 270 | 2 · 3 · 3 · 3 · 5 | 627 | 21.06% |
+| 399 | 3 · 7 · 19 | 80 | 9.57% |
+| 47109 | 3 · 41 · 383 | 1900 | 6.82% |
+| 760 | 2 · 2 · 2 · 5 · 19 | 3637 | 6.69% |
+| 741 | 3 · 13 · 19 | 80 | 5.54% |
+| 5745 | 3 · 5 · 383 | 1900 | 4.64% |
+| 1140 | 2 · 2 · 3 · 5 · 19 | 3637 | 3.38% |
+| 171 | 3 · 3 · 19 | 80 | 3.10% |
+| 6409 | 13 · 17 · 29 | 80 | 2.27% |
+| 1250 | 2 · 5 · 5 · 5 · 5 | 627 | 1.97% |
+| 357339 | 3 · 311 · 383 | 1900 | 1.63% |
+| 10933 | 13 · 29 · 29 | 80 | 1.05% |
+| 1127 | 7 · 7 · 23 | 80 | 0.86% |
+| 8043 | 3 · 7 · 383 | 1900 | 0.53% |
+| 1901 | 1901 (prime) | 1900 | 0.51% |
+
+*Table 61.11. Table 61.10 grouped by the forms of Proposition 61.5.1 (sums over the listed values only).*
+
+| Form | Image | Listed values | Share of survivors |
+|---|---|---|---|
+| \(\Omega=3\), \(a_3-a_1=16\) | 80 | 285, 399, 741, 171, 6409, 10933, 1127 | 47.47% |
+| \(\Omega=5\), \(a_1=2\), \(a_5=5\), \(a_4=a_2\) | 627 | 270, 1250 | 23.03% |
+| \(\Omega=3\), \(a_3-a_1=380\) | 1900 | 47109, 5745, 357339, 8043 | 13.62% |
+| \(\Omega=5\), \(a_1=2\), \(a_5=19\), \(a_4-a_2=3\) | 3637 | 760, 1140 | 10.07% |
+| Prime, \(p-1\) | 1900 | 1901 | 0.51% |
+| Total | | | 94.70% |
+
+The cycle members \(627=3\cdot11\cdot19\) and \(33321=3\cdot29\cdot383\) are of the first and third forms.
+
+**Computation 61.5.4 (images landing in the basins).** For \(v\in B_b\) let \(d(v)\) be the number of \(n<2^{22}\) with \(f(n)=v\).
+
+*Table 61.12.*
+
+| \(b\) | Survivors among targets | Share of images that are survivors | Mean \(d\): survivors / others |
+|---|---|---|---|
+| 8 | 3.516% | 3.621% | 65.556 / 63.583 |
+| 10 | 3.418% | 5.145% | 105.514 / 68.837 |
+| 12 | 3.247% | 3.329% | 53.346 / 51.989 |
+| 14 | 3.094% | 3.083% | 18.943 / 19.016 |
+| 16 | 3.171% | 3.196% | 5.375 / 5.332 |
+| 18 | 3.221% | 3.301% | 1.467 / 1.430 |
+| 20 | 3.197% | 3.132% | 0.383 / 0.391 |
+
+**Computation 61.5.5 (residue classes).** Range \(2^{20}\le n<2^{22}\), survival 3.204%. For \(n\equiv0\) against the other residues: mod 2, 3.244% / 3.164%; mod 3, 3.171% / 3.220%; mod 4, 3.196% / 3.207%; mod 5, 3.240% / 3.195%; mod 7, 3.220% / 3.201%; mod 29, 3.178% / 3.205%; mod 209, 3.315% / 3.203%.
+
+- **Grade.** 61.5.1 Proposition; 61.5.2 Identity; 61.5.3–5 Computation (exact).
+
+### 61.6 Entry values below 4,096
+
+**Computation 61.6.1.** Sampled. For each system of Table 61.13, up to 60,000 starts were drawn without replacement from each of \(B_{14}\) (all 16,384), \(B_{17}\), \(B_{20}\), \(B_{23}\), seed 20261208, and \(e_{4096}(n)\) was recorded; orbits that enter a cycle lying wholly above 4,096 are recorded separately. Coarse bins: \(\{0\}\), \(\{1\}\), \([2^i,2^{i+1})\) for \(1\le i\le11\); fine bins: width 64. The fate of every \(v<4096\) is exact. Exact for capped primorial weights, recorded for geometric weights.
+
+*Table 61.13. Survival of the sampled starts.*
+
+| System | \(B_{14}\) | \(B_{17}\) | \(B_{20}\) | \(B_{23}\) |
+|---|---|---|---|---|
+| Capped primorial | 3.094% | 3.252% | 3.217% | 3.158% |
+| Unit-gap \(\pi\) | 3.949% | 4.097% | 4.052% | 3.832% |
+| Unit-gap \(e\) | 6.177% | 5.868% | 6.038% | 6.025% |
+| Geometric \(e\) | 26.746% | 26.407% | 26.470% | 26.590% |
+| Geometric \(\pi\) | 33.624% | 33.992% | 34.078% | 33.902% |
+
+*Table 61.14. TV between blocks; permutation null mean; null 95th percentile; \(p\).*
+
+| System | Coarse, \(B_{17}\) vs \(B_{20}\) | Coarse, \(B_{20}\) vs \(B_{23}\) | Fine, \(B_{17}\) vs \(B_{20}\) | Fine, \(B_{20}\) vs \(B_{23}\) |
+|---|---|---|---|---|
+| Capped primorial | 0.0119; 0.0052; 0.0080; \(p<0.004\) | 0.0063; 0.0050; 0.0082; \(p=0.22\) | 0.0218; 0.0179; 0.0208; \(p=0.007\) | 0.0194; 0.0179; 0.0208; \(p=0.243\) |
+| Unit-gap \(\pi\) | 0.0114; 0.0051; 0.0081; \(p=0.003\) | 0.0121; 0.0053; 0.0083; \(p<0.004\) | 0.0204; 0.0180; 0.0209; \(p=0.083\) | 0.0194; 0.0179; 0.0210; \(p=0.227\) |
+| Unit-gap \(e\) | 0.0159; 0.0054; 0.0082; \(p<0.004\) | 0.0112; 0.0054; 0.0083; \(p=0.003\) | 0.0247; 0.0179; 0.0208; \(p<0.004\) | 0.0204; 0.0179; 0.0209; \(p=0.103\) |
+| Geometric \(e\) | 0.0092; 0.0051; 0.0079; \(p=0.013\) | 0.0051; 0.0052; 0.0079; \(p=0.49\) | 0.0176; 0.0181; 0.0211; \(p=0.607\) | 0.0176; 0.0182; 0.0209; \(p=0.647\) |
+| Geometric \(\pi\) | 0.0095; 0.0047; 0.0079; \(p=0.01\) | 0.0037; 0.0051; 0.0082; \(p=0.74\) | 0.0193; 0.0180; 0.0207; \(p=0.19\) | 0.0175; 0.0181; 0.0207; \(p=0.633\) |
+
+For capped primorial weights the coarse TV between \(B_{14}\) and \(B_{17}\) is 0.0542.
+
+*Table 61.15. Pooled samples of \(B_{20}\) and \(B_{23}\): survival, the survivor share of \(2\le v<4096\), and the bin-weighted value \(\sum_{\text{bins}}\Pr(e_{4096}\in\text{bin})\cdot(\text{survivor share of the bin})\).*
+
+| System | Survival | Survivor share of \(2\le v<4096\) | Bin-weighted value | \(z\) |
+|---|---|---|---|---|
+| Capped primorial | 3.188% | 3.053% | 3.022% | 3.3 |
+| Unit-gap \(\pi\) | 3.942% | 4.201% | 4.188% | −4.4 |
+| Unit-gap \(e\) | 6.032% | 6.180% | 6.139% | −1.6 |
+| Geometric \(e\) | 26.530% | 26.356% | 26.301% | 1.8 |
+| Geometric \(\pi\) | 33.990% | 33.781% | 33.611% | 2.8 |
+
+For every system the pooled survival differs from the survivor share of \(2\le v<4096\) by at most 0.26 percentage points, and from the bin-weighted value by at most 0.38. Under geometric \(\pi\) weights, 0.007% of the pooled sample enters a cycle lying wholly above 4,096.
+
+### 61.7 Geometric weights with ratio \(\varphi\), \(e\) and \(\pi\)
+
+**Proposition 61.7.1.** Under geometric and unit-gap geometric weights with ratio \(\varphi\), every orbit reaches 0.
+
+*Proof.* Geometric: \(W_1-W_0=\varphi-1<1\), \(W_{m-1}-W_0=\varphi^{m-1}-1\le2^{m-1}\). Unit-gap: \(W_1-W_0=1\), \(W_{m-1}-W_0=\sum_{t=0}^{m-2}\varphi^t\le2^{m-1}-1\). Both satisfy (C); apply Theorem 60.4.1. □
+
+**Computation 61.7.2 (where (C) fails).** Recorded: geometric \(e\), first gap 1.718 > 1; geometric \(\pi\), first gap 2.142 > 1; unit-gap \(e\), \(m=4\), \(W_3-W_0=11.107>8\); unit-gap \(\pi\), \(m=3\), \(W_2-W_0=4.142>4\). Exact: capped primorial, \(m=3\), \(5>4\) (60.4.2).
+
+**Computation 61.7.3 (census).** Range \(2\le n<2^{22}\); recorded (exact for capped primorial weights); caps \(10^{24}\) on values and 3,000 steps, not reached. Under both \(\varphi\) systems, \(f(n)<n\) for every \(2\le n<2^{18}\) and every start reaches 0.
+
+*Table 61.16.*
+
+| System | Survival | Share in \(G\) | Cycles | Largest value visited |
+|---|---|---|---|---|
+| Geometric \(e\) | 26.605% | 17.05% | 4 | \(2.77\times10^{9}\) |
+| Geometric \(\pi\) | 34.148% | 25.12% | 24 | \(2.18\times10^{12}\) |
+| Unit-gap \(e\) | 5.987% | 4.14% | 2 | \(5.66\times10^{8}\) |
+| Unit-gap \(\pi\) | 3.978% | 8.41% | 5 | \(2.93\times10^{10}\) |
+| Capped primorial | 3.205% | 20.10% | 2 | \(4.61\times10^{20}\) |
+
+*Table 61.17. Survival by block, \(10\le b\le21\).*
+
+| \(b\) | Geometric \(e\) | Geometric \(\pi\) | Unit-gap \(e\) | Unit-gap \(\pi\) | Capped primorial |
+|---|---|---|---|---|---|
+| 10 | 27.441% | 35.059% | 6.250% | 4.688% | 3.418% |
+| 11 | 25.830% | 34.424% | 6.201% | 4.199% | 3.174% |
+| 12 | 27.393% | 34.888% | 5.786% | 4.248% | 3.247% |
+| 13 | 25.720% | 34.509% | 6.128% | 3.821% | 3.235% |
+| 14 | 26.746% | 33.624% | 6.177% | 3.949% | 3.094% |
+| 15 | 26.569% | 34.296% | 6.055% | 3.824% | 3.210% |
+| 16 | 26.559% | 34.296% | 5.962% | 4.068% | 3.171% |
+| 17 | 26.524% | 34.239% | 5.938% | 4.041% | 3.219% |
+| 18 | 26.713% | 34.164% | 5.964% | 3.974% | 3.221% |
+| 19 | 26.719% | 34.114% | 5.927% | 3.972% | 3.204% |
+| 20 | 26.626% | 34.140% | 5.997% | 4.002% | 3.197% |
+| 21 | 26.560% | 34.148% | 6.001% | 3.964% | 3.208% |
+
+*Table 61.18. Cycles, with the share of survivors ending in each.*
+
+| System | Cycle | Share |
+|---|---|---|
+| Geometric \(e\) | (5, 7, 10) | 53.42% |
+| | (112, 268, 415, 134) | 45.13% |
+| | (3) | 1.45% |
+| | (2) | below 0.01% |
+| Geometric \(\pi\) | (89, 188, 399, 142, 148, 310, 257, 548, 1197, 507) | 59.99% |
+| | (364) | 18.25% |
+| | (137, 291, 201) | 16.90% |
+| | (90) | 4.30% |
+| | (3060, 4858) | 0.53% |
+| | 19 further cycles | 0.03% in total |
+| Unit-gap \(e\) | (56) | 91.01% |
+| | (480, 787, 786) | 8.99% |
+| Unit-gap \(\pi\) | (236) | 33.07% |
+| | (156, 157) | 21.14% |
+| | (268, 269) | 21.05% |
+| | (244) | 20.45% |
+| | (756) | 4.29% |
+| Capped primorial | (80, 627) | 73.05% |
+| | (1900, 3637, 3636, 20719, 20718, 33321) | 26.95% |
+
+The geometric-\(\pi\) cycles include (230058, 383450), (228078, 380150) and the fixed point 224430, which lie wholly above 4,096.
+
+**Identity 61.7.4.** Where \(W_1-W_0=1\) (unit-gap geometric and capped primorial weights), \(f(p)=p-1\) for every prime \(p\); the cycle steps \(157\mapsto156\), \(269\mapsto268\), \(787\mapsto786\), \(3637\mapsto3636\), \(20719\mapsto20718\) are of this form. Under geometric \(e\) weights, \(f(2)=\operatorname{rd}(e-1)=2\) and \(f(3)=\operatorname{rd}(2(e-1))=3\). Under unit-gap \(e\) weights, \(f(56)=\operatorname{rd}\bigl(5(e^2+e+1)\bigr)=\operatorname{rd}(55.54)=56\).
+
+- **Grade.** 61.7.1 Proposition; 61.7.2 Computation (recorded; exact for the primorial row); 61.7.3 Computation (recorded); 61.7.4 Identity.
+
+### 61.8 Prime pairs and prime gaps
+
+Capped primorial weights throughout.
+
+**Theorem 61.8.1 (gap-\(g\) pair powers).** Let \(p\) and \(q=p+g\) be primes, \(r,s\ge1\), \(k=r+s\), \(\mu=\min(r,s)\). Then
+\[
+f\bigl(p^rq^s\bigr)=g\sum_{j=1}^{\mu}D^{(k)}_j ,
+\]
+which does not depend on \(p\). For \(k\ge20\) the right side equals \(g\sum_{j=1}^{\min(\mu,10)}(W_{10}-W_{j-1})\), which does not depend on \(k\).
+
+*Proof.* The sorted list is \(r\) copies of \(p\), then \(s\) copies of \(q\). In pair \(j\), \(a_j=p\) if and only if \(j\le r\), and \(a_{k+1-j}=q\) if and only if \(j\le s\); the pair contributes \(gD^{(k)}_j\) for \(j\le\mu\) and 0 otherwise. The case \(k\ge20\) is the computation in the proof of 61.2.8. □
+
+There are 630 patterns \((k,r)\) with \(2\le k\le36\); by 61.8.1 the fate of \(p^rq^{k-r}\) is the same for every prime pair with gap \(g\), and these patterns represent every \(k\). A gap is realized if \(g\) is even, or \(g\) is odd and \(g+2\) is prime (pair \((2,g+2)\)).
+
+**Computation 61.8.2 (pattern census, \(1\le g\le200\)).** Exact: for each \(g\) and pattern, the orbit of the image was followed to 0 or a cycle. Full table: `research/kaprekar/data/gap_spectrum_exact.csv`.
+
+*Table 61.19. Selected realized gaps.*
+
+| \(g\) | Pair type | Three-factor numbers survive | Surviving patterns (of 630) | Fewest factors |
+|---|---|---|---|---|
+| 1 | (2, 3) | no | 52 | 11 |
+| 2 | twin | no | 52 | 9 |
+| 3 | (2, 5) | no | 2 | 5 |
+| 4 | cousin | no | 4 | 8 |
+| 5 | (2, 7) | no | 48 | 13 |
+| 6 | sexy | no | 2 | 14 |
+| 8 | | no | 4 | 8 |
+| 9 | (2, 11) | no | 2 | 16 |
+| 10 | | no | 38 | 18 |
+| 11 | (2, 13) | no | 1 | 6 |
+| 12 | | no | 7 | 8 |
+| 14 | | no | 4 | 8 |
+| 16 | | yes | 50 | 3 |
+| 18 | | no | 46 | 9 |
+| 20 | | no | 4 | 8 |
+| 30 | | no | 2 | 9 |
+| 54 | | yes | 4 | 3 |
+| 57 | (2, 59) | yes | 48 | 3 |
+| 118 | | yes | 42 | 3 |
+
+**Corollary 61.8.3 (twin pairs).** For every twin prime pair \((p,p+2)\): (1) \(p^4(p+2)^5\) and \(p^5(p+2)^4\) survive (image 20,485,002); (2) for every \(k\ge12\), \(p^2(p+2)^{k-2}\) and \(p^{k-2}(p+2)^2\) survive (image 25,878,772,914); (3) every other \(p^r(p+2)^s\), \(r,s\ge1\), reaches 0.
+
+*Proof.* 61.8.1 and 61.8.2 for \(g=2\): the 52 surviving patterns are exactly those of (1) and (2) with \(k\le36\); 61.8.1 extends (2) and (3) to every \(k\). □ Direct check: \(3^5\cdot5^4=151{,}875\), \(3^4\cdot5^5=253{,}125\), \(3^{10}\cdot5^2=1{,}476{,}225\) and \(3^2\cdot5^{10}=87{,}890{,}625\) survive.
+
+**Corollary 61.8.4 (three-factor numbers by outer gap).** A three-factor number with outer gap \(g\) survives if and only if \(5g\) survives (61.5.1). The realized \(g\le200\) for which this holds are 16, 54, 57, 118, 152 (four of the 100 even \(g\le200\)). Of all \(g\le800{,}000\), 3.258% satisfy it; of even \(g\le800{,}000\), 3.202%.
+
+**Corollary 61.8.5 (gaps with no surviving pattern).** For \(g\in\{56,62,88,94,96,126,130,132,146,158,162,178,190\}\) and \(g\in\{65,125,191\}\) (pairs \((2,67)\), \((2,127)\), \((2,193)\)), every gap-\(g\) pair power reaches 0. These are all realized \(g\le200\) with this property.
+
+**Computation 61.8.6 (starts containing a prime pair).** Exact. Range \(2^{20}\le n<2^{22}\), survival 3.204%. A start contains a gap-\(g\) pair if two of its distinct prime factors differ by \(g\). Of the 48 gaps \(1\le g\le63\) with at least 200 such starts, none has \(|z|\ge3\) against the overall rate; the standard deviation of the 48 values of \(z\) is 1.22. Full table: `research/kaprekar/data/gap_spectrum_data.csv`.
+
+*Table 61.20. Selected gaps.*
+
+| \(g\) | Starts with a gap-\(g\) pair | Survival | \(z\) |
+|---|---|---|---|
+| 1 | 524,288 | 3.217% | 0.5 |
+| 2 | 306,137 | 3.183% | −0.7 |
+| 4 | 203,324 | 3.222% | 0.5 |
+| 6 | 139,848 | 3.239% | 0.7 |
+| 8 | 162,803 | 3.230% | 0.6 |
+| 12 | 94,507 | 3.218% | 0.2 |
+| 16 | 89,615 | 3.222% | 0.3 |
+| 30 | 43,909 | 3.045% | −1.9 |
+| 54 | 32,895 | 3.359% | 1.6 |
+| 57 | 26,658 | 3.057% | −1.4 |
+
+By twin pair: (3, 5), 209,715 starts, 3.175%; (5, 7), 59,919, 3.283%; (11, 13), 20,112, 3.038%; larger pairs, 16,391, 3.093%.
+
+**Computation 61.8.7 (twin primes).** Exact. Twin primes in \([2^{20},2^{22})\): 38,920, survival 3.160%; other primes: 175,002, 3.128%. In \([4096,2^{22})\): twin primes 55,776, 3.166%; other primes 239,607, 3.168%; upper twins 3.216%, lower twins 3.116%. \(Z(1900)\) contains the twin prime 20719 (with 20717); \(Z(80)\) contains none.
+
+**Computation 61.8.8 (orbits passing a value of a given kind).** Exact. Range \(2^{20}\le n<2^{22}\); a start is counted if its orbit passes, at a value \(\ge4096\) that is not a cycle member, a value of the stated kind.
+
+*Table 61.21.*
+
+| Kind of value passed | Starts | Survival if passed | Otherwise |
+|---|---|---|---|
+| Twin prime | 11.58% | 4.164% | 3.078% |
+| Prime that is not a twin | 26.47% | 2.705% | 3.384% |
+| Number containing a twin pair | 62.86% | 3.287% | 3.063% |
+| Number containing a gap-4 pair | 39.76% | 3.554% | 2.973% |
+| Number containing a gap-6 pair | 33.42% | 3.165% | 3.223% |
+
+Over \(1\le g\le63\) the passing comparison gives \(|z|\ge3\) for 44 of 48 gaps, with both signs (standard deviation of \(z\) 41.4). Starts passed through twin primes 261,059 times and through other primes 788,987 times. Of the 10,332 twin-prime passages on surviving orbits, 3,560 (34.5%) are at the single value 29,641,879, and 45.8% at five values (29,641,879; 344,249; 12,919; 6,089; 37,547). The per-start and per-prime rates are those of 61.8.6 and 61.8.7.
+
+- **Grade.** 61.8.1 Theorem; 61.8.2 Computation (exact); 61.8.3 and 61.8.5 Theorem, computer-assisted; 61.8.4 Corollary (lists and shares exact); 61.8.6–8 Computation (exact).
+
+### 61.9 Golay codewords (control)
+
+**Computation 61.9.1.** Sampled. The 4,095 nonzero codewords of the extended binary Golay code \([24,12,8]\), generated by \(G=[I_{12}\mid B]\) with \(B\) the bordered quadratic-residue matrix (`golay_standard.py`; coordinate \(k\) is bit \(k\) of the integer), against 4,096 integers uniform on \([1,2^{24})\), seed 20261207; weight enumerator 1, 759, 2,576, 759, 1 checked. Binary weights: mean steps to 0 8.611 against 8.575 (Welch \(p=0.45\)), maximum 17 against 19. Capped primorial weights: 3.49% against 3.12% never reach 0 (two-proportion \(p=0.35\)); the 143 Golay survivors end in \(Z(80)\) (103) and \(Z(1900)\) (40). The reversed bit reading gives no difference at \(p<0.01\). The Golay set is not distinguished from the control.
+
+### 61.10 Literature
+
+**Logged 61.10.1.** A literature search on 8 December 2026 (web index; automated OEIS queries unavailable) returned no prior statement of this map or its cycles. A search record, not a proof of novelty; a manual OEIS search is pending.
+
+**Computation 61.10.2 (OEIS).** \(f(2),\dots,f(21)\) = 1, 2, 0, 4, 1, 6, 0, 0, 3, 10, 5, 12, 5, 2, 0, 16, 5, 18, 15, 4. A243981 (minimum range of a factorization of \(n\), excluding \(\{n\}\)) agrees for \(2\le n\le11\) and differs at \(n=12\) (1 against 5). A046665 (largest minus smallest prime divisor) agrees on products of two distinct primes and differs on primes.
+
+### 61.11 Corrections
+
+**Correction 61.11.1 (noise floor).** The session record of 8 December gave a noise floor of 0.006–0.007 for the coarse TV between blocks, measured by splitting one block's sample into halves; that overstates the floor for two full samples. The permutation null of Table 61.14 replaces it (capped primorial, \(B_{20}\) vs \(B_{23}\): null mean 0.0050, 95th percentile 0.0082). The conclusion for capped primorial weights stands (\(p=0.22\)).
+
+**Correction 61.11.2 (logarithmic density).** A note proposed stating the 3.2% as a logarithmic density. None has been measured: the \(1/n\)-weighted survival below \(2^{24}\) is 2.35% (Open 61.12(2)).
+
+### 61.12 Opens
+
+**Open 61.12.**
+1. Under capped primorial weights the only cycles other than \(\{0\}\) are \(Z(80)\) and \(Z(1900)\). Verified below \(2^{24}\).
+2. The survival rate of \(B_b\) converges as \(b\to\infty\) (natural density of survivors); \(B_{12}\) to \(B_{21}\) lie in \([3.094\%,3.247\%]\). The existence and value of the logarithmic density are likewise open.
+3. Under binary weights, \(h(n)\le5\) for every \(n\ge2^{15}\). Verified below \(2^{24}\).
+4. The size of \(E_9\).
+5. Under unit-gap geometric weights with ratios \(e\) and \(\pi\), the coarse entry-value distributions of \(B_{20}\) and \(B_{23}\) differ beyond the permutation null (\(p=0.003\), \(p<0.004\)); whether they converge is open.
+6. Write the certificate for this supplement.
+
+**Against Open 60.7.** 60.7(3) is narrowed: the growth set is described (61.2.5–61.2.9), every nonzero cycle meets it (61.2.10), and the values from which survivors enter the cycles are tabulated (61.5.3); a characterization of the survivors remains open. 60.7(4): each of the four geometric systems of 61.7 that violates (C) has a cycle other than 0 below \(2^{22}\); consistent with a yes, not a proof. 60.7(5) is unchanged.
+
+### 61.13 Computation record
+
+| Computation | Range | Method | File |
+|---|---|---|---|
+| Census, capped primorial and binary (61.3, 61.4, 61.2.7) | \(2\le n<2^{24}\) | Smallest-prime-factor sieve below \(2^{24}\), `sympy.factorint` above; linked computer, Claude Science plugin; repeated with independent factoring code | `kaprekar_dyadic_blocks.csv`, `kaprekar_survey_2e24.json`, `kaprekar_trends.png` (session work folder) |
+| Census, capped primorial and geometric (61.5, 61.7, 61.8) | \(2\le n<2^{22}\) | Sieve below \(2^{22}\); Miller–Rabin (bases up to 41) and Pollard–Brent above; 90-digit decimal arithmetic for geometric weights; caps \(10^{24}\) and 3,000 steps, not reached | Session record, 8 December 2026 |
+| Entry values (61.6) | Samples of \(B_{14},B_{17},B_{20},B_{23}\) | Seed 20261208; permutation seed 1; 300 shuffles | `research/kaprekar/data/funnel_by_constant.json` |
+| Pair patterns and gap data (61.8) | \(1\le g\le200\); \(2^{20}\le n<2^{22}\) | As above | `research/kaprekar/data/gap_spectrum_exact.csv`, `gap_spectrum_data.csv` |
+| Golay control (61.9) | 4,095 codewords, 4,096 controls | Standard library; seed 20261207 | `golay_map_experiment.py` |
+
+The files under `research/kaprekar/data/` are byte-identical to the run outputs (SHA-256 in `research/kaprekar/README.md`).
+
+### Grade and scope
+- **Grades.** 61.1 Definitions; 61.2.1, 61.2.6, 61.2.8 Theorem; 61.2.5 Theorem, computer-assisted; 61.2.2, 61.2.9 Corollary; 61.2.3, 61.2.10 Lemma; 61.2.4 Proposition; 61.2.7 Computation; 61.3 Computation (exact); 61.4.1–2 Computation; 61.4.3 Refuted; 61.5.1 Proposition; 61.5.2 Identity; 61.5.3–5 Computation; 61.6.1 Computation (sampled); 61.7.1 Proposition; 61.7.2–3 Computation (recorded); 61.7.4 Identity; 61.8.1 Theorem; 61.8.3, 61.8.5 Theorem, computer-assisted; 61.8.4 Corollary; 61.8.2, 61.8.6–8 Computation; 61.9.1 Computation (sampled); 61.10.1 Logged; 61.10.2 Computation; 61.11.1–2 Correction; 61.12 open.
+- **New here, as far as we know** (61.10.1): the cofactor identity and the density-zero theorem for the growth set of this map; the outer-gap rule and the pair-power theorem with the twin-pair families; the census of survival under capped primorial and geometric weights.
+- **Not new.** Kaprekar's routine (Kaprekar 1949–1955); the counting of \(mP\) with bounded \(m\) by \(\pi(x/m)\); total-variation distance and permutation tests; Miller–Rabin and Pollard–Brent; the sequences A243981 and A046665.
+
+**Floor, 9 December 2026 (base-free Kaprekar, continued).** Supplement 61 is filed without a certificate; its exact claims are recorded with ranges, methods and seeds (61.13), and its data files are in `research/kaprekar/`. The growth set is proved to have density 0 under the capped primorial weights and is described exactly for three to five factors; a two-step halving lemma is refuted; an earlier noise floor is corrected. Opens 61.12(1)–(6) are added; Open 60.7(3) is narrowed.
 
 ---
 

@@ -9,7 +9,7 @@ Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
 This file is the document. It does not depend on the explorer, on a URL, or on `freehahn_master-11.tex`. Save it as Markdown (`.md`) or plain text. The explorer, when used, regenerates the finite censuses from integer arithmetic; the theorems are the statements below.
 
-The \(n!\) machine is one chapter. The registry of Master 11, entries 1–159, is §R of [FREEHAHN-MASTER-12.md](FREEHAHN-MASTER-12.md). The statements are in [freehahn_master-11.tex](freehahn_master-11.tex). Supplements 15 through 59 follow §14 and Appendix P in the full file; §R is last.
+The \(n!\) machine is one chapter. The registry of Master 11, entries 1–159, is §R of [FREEHAHN-MASTER-12.md](FREEHAHN-MASTER-12.md). The statements are in [freehahn_master-11.tex](freehahn_master-11.tex). Supplements 15 through 61 follow §14 and Appendix P in the full file; §R is last.
 
 ---
 
@@ -23,7 +23,7 @@ This supplement is the \(n!\) machine that Master 11 did not write: \(n!=S_n^2 K
 
 ---
 
-## Highlights (3 December 2026)
+## Highlights (9 December 2026)
 
 Graded headline results of Masters 11–12. Each row points to the statement; the grade is the record's, not a summary of it.
 
@@ -43,6 +43,9 @@ Graded headline results of Masters 11–12. Each row points to the statement; th
 | The 1152 and 675 coincidences are counting and 3-smoothness; the Logged registry entries are ordinary at their base rates | Correction; Computation | 20.2, 53, 54 |
 | In the reduced prime word, absorptions equal twins plus quadruplets plus quintuplets minus sextuplets, and merges equal sextuplets, for every \(x\); the boundary point \(\xi\) is irrational | Theorem (uses only admissibility mod 3 and 5) | 59.2, 59.3 |
 | Twins fill the twin-admissible box more evenly than random placement; Hardy–Littlewood 4-tuple constants, whose local factors at \(p\mid q\) are the box's own axes, predict the spread with no free parameters for ten moduli to \(10^9\) | Identity; Proposition conditional on Hardy–Littlewood; Computation | 59.5, 59.6 |
+| For Kaprekar's routine on prime factors with weighted places (a base-free form), \(f(n)<n\) for every \(n\) exactly when the weights grow no faster than doubling; then every orbit collapses to 0. The primorial weights sit on that edge at primes and break at three and four factors | Theorem | 60.4 |
+| For the base-free Kaprekar map under the primorial weights (capped at \(29\#\)), the growth set \(\{n:f(n)\ge n\}\) has natural density 0: every member has \(n/P(n)<64{,}463{,}596{,}641\) and at most 36 prime factors; for three to five prime factors it is described exactly | Theorem; Theorem, computer-assisted | 61.2.5, 61.2.8, 61.2.9 |
+| The image of \(p^r(p+g)^s\) under the base-free Kaprekar map does not depend on \(p\); for every twin prime pair, \(p^4(p+2)^5\) and \(p^5(p+2)^4\) never reach 0, and for 16 gaps \(g\le200\) every such power reaches 0. For starts in \([2^{20},2^{22})\) containing a prime pair of gap \(g\le63\), no gap moves survival by 3 standard errors | Theorem; Theorem, computer-assisted; Computation | 61.8.1, 61.8.3, 61.8.5, 61.8.6 |
 
 ---
 
@@ -87,7 +90,7 @@ Period of \(\sqrt{n!}\) equals 2 at exactly those three \(n\) in the range. Kern
 
 PARI one-liners: `core(n!)` is \(K_n\); `quadunit(4*core(n!))` is the fundamental unit of the order \(\mathbb{Z}[\sqrt{K_n}]\) of discriminant \(4K_n\), which is the order this document uses (not the maximal order when \(K_n\equiv 1\pmod 4\); see Remark 3.3); the period comes from the integer \((m,d,a)\)-loop in `scripts/verify.gp`, not from `contfrac(sqrt(n!))`, which is floating (Appendix P). *Correction 19.1.*
 
-Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts: 19 checks, about 75 seconds).
+Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the \(10^9\) counts: 19 checks, about 75 seconds). Base-free Kaprekar maps and the collapse criterion (Supplement 60): `python3 scripts/kaprekar_collapse.py` (standard library, 29 checks, about 10 seconds; `FULL=1` adds the recorded controls: 36 checks, about 10 seconds). Supplement 61 (the growth set, survival census, geometric weights and prime-gap rules) has no certificate yet (Open 61.12(6)); its data files are in [research/kaprekar/](../research/kaprekar/).
 
 ---
 
@@ -109,7 +112,7 @@ Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternio
 13. Session record 17–18 September 2026  
 14. Archive map (Master 10 and 11)  
 P. PARI/GP verification (appendix)  
-15–59. Supplements, 22 September – 3 December 2026  
+15–61. Supplements, 22 September – 9 December 2026  
 R. Registry 1–159 (Master 11)  
 
 The sections that follow are the lemma record in full.
