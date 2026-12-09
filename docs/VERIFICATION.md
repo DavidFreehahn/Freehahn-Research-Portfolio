@@ -1,26 +1,22 @@
 # Verification record
 
-Every step of the certificate workflow ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)) was re-run on 9 December 2026 as recorded runs in Claude Science, outside GitHub Actions, on commit `463a646` (`main`). Each step ran exactly as the workflow runs it, from the repository root; its full output is kept in [`verification/`](verification/).
+Every step of the certificate workflow ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)) was re-run on 9 December 2026 as recorded runs in Claude Science, outside GitHub Actions, on commit `a9875b2` (`main`). Each step ran exactly as the workflow runs it, from the repository root; its full output is kept in [`verification/`](verification/).
 
-**Result: 44 of 44 steps pass**: the 40 programs in `scripts/` (the 39 certificates and the claims index), the two independent cross-checks in `research/brocard/`, and the two Atlas test suites,, 27 minutes of computing in all.
+**Result: 42 of 42 steps pass**: the 40 programs in `scripts/` (the 39 certificates and the claims index) and the two independent cross-checks in `research/brocard/`, 27 minutes of computing in all. The same run also passed the two Atlas test suites, steps 3 and 4, whose code is kept in a private repository; their rows and logs are left out here.
 
 | | |
 |---|---|
 | Python | 3.13.18 (the workflow uses 3.12) |
 | Platform | Linux-6.18.44-fc-v1422-x86_64 |
-| Packages | standard library for every certificate; SymPy 1.14.0 and mpmath 1.3.0 with NumPy for the two cross-checks, as the workflow pins them; NumPy and Pillow for the Atlas image tests |
+| Packages | standard library for every certificate; SymPy 1.14.0 and mpmath 1.3.0 with NumPy for the two cross-checks, as the workflow pins them |
 | How | two runs in parallel, alternating the workflow's steps; the `pip install` lines were replaced by installing the same versions into the run's environment |
 
 This re-run is a second, independent execution of the same programs, not a second proof: a mistake shared by a program and the statement it checks would pass both times. The figures on the landing page add a different kind of check: each recomputes the numbers it draws by a route separate from the certificate and asserts them against the record ([`figures/`](../figures/)).
-
-In the two Atlas logs, the temporary folder named in two expected error messages is written `$TMPDIR`; nothing else in the logs was changed.
 
 | Step | What it checks | Command | Result | Time | Output |
 |---|---|---|---|---|---|
 | 1 | Claims index (documents and certificates in step) | `python3 scripts/claims_index.py` | pass | 0 s | [log](verification/01_Claims_index_documents_and_certificates_in_step.txt) |
 | 2 | PARI census twin (Appendix P) | `python3 scripts/verify_pari.py` | pass | 0 s | [log](verification/02_PARI_census_twin_Appendix_P.txt) |
-| 3 | Atlas tests (tools/atlas) | `python3 tools/atlas/tests/test_atlas.py` | pass | 5 s | [log](verification/03_Atlas_tests_tools_atlas.txt) |
-| 4 | Atlas image tests (tools/atlas) | `python3 tools/atlas/tests/test_atlas_image.py` | pass | 14 s | [log](verification/04_Atlas_image_tests_tools_atlas.txt) |
 | 5 | Canonical definitions (baseline) | `python3 scripts/framework_defs.py` | pass | 0 s | [log](verification/05_Canonical_definitions_baseline.txt) |
 | 6 | Master 11 theorems | `python3 scripts/master11_checks.py` | pass | 0 s | [log](verification/06_Master_11_theorems.txt) |
 | 7 | Supplement 26 (log2 3 exact, Rabinowitsch, 1001) | `python3 scripts/supp26_checks.py` | pass | 2 s | [log](verification/07_Supplement_26_log2_3_exact_Rabinowitsch_1001.txt) |

@@ -63,7 +63,7 @@ Proved for every $n$, then audited line by line (Supplement 43). No fourth solut
 
 [Headline findings](#headline-findings) · [Lattice track](#the-lattice-track-nebes-extremal-72-dimensional-lattice-from-wilsons-octonions) · [Latest results](#latest-results-12-october--9-december-2026) · [Open problems](#open-problems) · [Programs](#programs) · [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything) · [Corrections on record](#corrections-on-record) · [Work with me](#work-with-me)
 
-**Open to career opportunities, work with schools and universities, and professional collaboration.** davidfreehahn@gmail.com
+**Open to career opportunities, scholarships or programs that would let me go back to college, and research collaboration.** davidfreehahn@gmail.com
 
 ---
 
@@ -484,9 +484,9 @@ All the open problems, side by side, in case one crosses over to another.
 | **Picture edited 40 times** | redrawn each time: picture destroyed | everything not asked about stays **exact**; undo returns the original |
 | **Large floor plan** (7200×5100, small print) | **5 / 12**, with 7 wrong part numbers | **12 / 12** |
 
-![40 real edits: original, whole-picture redraw, Atlas, ideal](./tools/atlas/qa/images/results/real_edits_montage.png)
+![40 real edits: original, whole-picture redraw, Atlas, ideal](./figures/atlas/real_edits_montage.png)
 
-**[`tools/atlas/`](./tools/atlas/)** · v0.4.0 · runs locally, uploads nothing itself · plugs into Claude Desktop and Claude Code · 61 automated tests, passing on Linux and Windows · [how it was tested](./tools/atlas/qa/README.md)
+**Atlas** · v0.4.0 · runs locally, uploads nothing itself · plugs into Claude Desktop and Claude Code · 61 automated tests, passing on Linux and Windows · **source code private:** available for licensing, pilots and evaluation on request (davidfreehahn@gmail.com)
 
 ### How it works
 
@@ -514,7 +514,7 @@ Atlas reorganizes the document before the model sees it, on the prime/composite 
 | per-question retrieval | 16 / 16 | 20,000 tokens for every question |
 | **Atlas** | **16 / 16** | the 19,645-token core once, plus 3 block fetches (about a fifth of retrieval's reading) |
 
-**Images, too.** The same idea works for pictures: a coordinate profile logged once, an overview read first, full-detail tiles by ID, and edits locked to the exact area they change. A real AI image model redrew the picture after every edit ([results](./tools/atlas/qa/images/RESULTS.md), [QA summary](./tools/atlas/qa/README.md)).
+**Images, too.** The same idea works for pictures: a coordinate profile logged once, an overview read first, full-detail tiles by ID, and edits locked to the exact area they change. A real AI image model redrew the picture after every edit.
 
 - **40 real edits** (badge and helmet recoloured, alternating). Redrawing the whole picture destroyed it and made the name tag unreadable. Under Atlas, everything but the two objects stayed exact, and undo returned the exact original.
 - **100 and 1000 edits.** Not one never-edited pixel changed under Atlas, at 384 and at 1024 pixels.
@@ -523,17 +523,13 @@ Atlas reorganizes the document before the model sees it, on the prime/composite 
 
 At a 40,000-token budget the core holds all 252 key statements in full. 61 automated tests (40 for documents, 21 for pictures) cover round trips (including 4,000 fuzzed documents, CRLF, Windows-1252 and BOM), edit semantics and history, budget behaviour, label packs, logic-safe filler trimming, masks, tamper detection, patch storage, and the connector end to end over MCP. They pass on Linux and on Windows 11.
 
-```
-python3 tools/atlas/atlas_layers.py split docs/FREEHAHN-MASTER-12.md out   # core.md, detail.md, filler.md, manifest.json
-python3 tools/atlas/atlas_layers.py verify docs/FREEHAHN-MASTER-12.md out  # byte-exact proof
-```
 
 **Status.** Working prototype, installed and tested on Windows with Claude Code as well as on Linux.
 
 - **Done:** the question test with fresh AI readers (16/16 on Master 12, above).
-- **Next:** the same questions through the API kit ([`qa/run_qa.py`](./tools/atlas/qa/run_qa.py)) with several models, and tests on real documents and large images.
+- **Next:** the same questions through the API kit with several models, and tests on real documents and large images.
 
-See the [Atlas README](./tools/atlas/README.md), the [quality-assurance summary](./tools/atlas/qa/README.md), the [test report](./tools/atlas/TEST_REPORT.md) and the [comparison with 14 related tools](./tools/atlas/COMPARISON.md).
+The Atlas source code, its test report, the quality-assurance record and a comparison with 14 related tools are not in this repository; they are available on request for licensing, pilots or evaluation.
 
 ---
 
@@ -542,7 +538,7 @@ See the [Atlas README](./tools/atlas/README.md), the [quality-assurance summary]
 I build careful, verifiable tools and research, and I'm looking for the right place to put them to work.
 
 - **Career opportunities.** Roles in AI tooling and evaluation, research engineering, and data and verification work: anywhere a result has to be checked before it is trusted.
-- **Schools and universities.** Guest talks, student projects and research mentoring, collaboration with faculty, and formal study.
+- **Study and scholarships.** I'm a former student of Kent State University at Tuscarawas, hoping to go back to college and take classes. I'd welcome scholarship, sponsored-study or continuing-education opportunities, and faculty who want to check or extend a result here.
 - **Professional collaboration.** Research partnerships, consulting, and licensing or piloting Atlas.
 
 Every result here is graded, regenerated from exact arithmetic or tested, and retracted in public when it fails. That is the standard I bring to shared work.
@@ -553,7 +549,7 @@ Every result here is graded, regenerated from exact arithmetic or tested, and re
 
 ## Programs
 
-Each program is a standalone Python 3 file using only the standard library and exact integer or rational arithmetic. Each prints its checks and exits 0 only if all of them pass. CI ([`verify.yml`](./.github/workflows/verify.yml)) reruns every one of them on every change to code, together with the Atlas tests and two independent cross-checks in [`research/brocard/`](./research/brocard/) (SymPy for Supplement 43; mpmath and NumPy for Supplements 46 and 48). Changes to text alone skip that run to save Actions minutes, but always run the claims index ([`claims.yml`](./.github/workflows/claims.yml)), which fails if a document cites a program that does not exist or that CI does not run. A recorded re-run of all 44 workflow steps outside CI, with each step's full output, is in [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) (9 December 2026: 44 of 44 pass).
+Each program is a standalone Python 3 file using only the standard library and exact integer or rational arithmetic. Each prints its checks and exits 0 only if all of them pass. CI ([`verify.yml`](./.github/workflows/verify.yml)) reruns every one of them on every change to code, together with two independent cross-checks in [`research/brocard/`](./research/brocard/) (SymPy for Supplement 43; mpmath and NumPy for Supplements 46 and 48). Changes to text alone skip that run to save Actions minutes, but always run the claims index ([`claims.yml`](./.github/workflows/claims.yml)), which fails if a document cites a program that does not exist or that CI does not run. A recorded re-run of all 42 workflow steps outside CI, with each step's full output, is in [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) (9 December 2026: 42 of 42 pass).
 
 | Program | What it certifies | Runtime |
 |---|---|---|
@@ -638,7 +634,7 @@ python3 scripts/verify_pari.py
 python3 scripts/claims_index.py
 ```
 
-No installation, no dependencies, Python ≥ 3.9. The Atlas image tests need Pillow and NumPy; the two cross-checks in [`research/brocard/`](./research/brocard/) need SymPy, and mpmath with NumPy.
+No installation, no dependencies, Python ≥ 3.9. The two cross-checks in [`research/brocard/`](./research/brocard/) need SymPy, and mpmath with NumPy.
 
 ---
 
@@ -700,7 +696,7 @@ Builds Wilson's octonionic Leech lattice with its 196560 minimal vectors, puts $
 docs/           Master Supplement 12: the graded record, proofs, research program
 scripts/        thirty-nine certified programs and the claims index (standard library only)
 research/       pentagonal zero enrichment; kaprekar (master record, data and figures, Supplements 60–61); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
-tools/          Atlas (long-document layering for AI, with MCP connector); the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
+tools/          the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
 ```
 
 Earlier exploratory projects, the pre-Master-12 framework papers, the machine-learning experiments and the revision history are kept privately, outside this repository. Nothing there is part of the graded record; the claims they made that the audits regraded or excluded are listed under [Corrections on record](#corrections-on-record) below and in Master 12, Supplement 24 and Note 24.13.
@@ -738,6 +734,6 @@ The archive audit (Master 12, Supplement 24 Part B), the external review (Supple
 
 ## Citation and contact
 
-Citation metadata: [`CITATION.cff`](./CITATION.cff). License: all rights reserved; you may read, cite and fork on GitHub, but any other use needs written permission ([`LICENSE`](./LICENSE)).
+Citation metadata: [`CITATION.cff`](./CITATION.cff). License: all rights reserved. You may read, cite and fork on GitHub, and download and run the programs unmodified to check the results (non-commercial); any other use needs written permission ([`LICENSE`](./LICENSE)). Corrections and checks are welcome as issues ([`CONTRIBUTING.md`](./CONTRIBUTING.md)); security reports go to [`SECURITY.md`](./SECURITY.md).
 
-David Freehahn · Perception Research Group · New Philadelphia, Ohio · davidfreehahn@gmail.com · open to roles, school partnerships and collaborations ([details](#work-with-me))
+David Freehahn · Perception Research Group · New Philadelphia, Ohio · davidfreehahn@gmail.com · open to roles, scholarship and study opportunities, and collaborations ([details](#work-with-me))

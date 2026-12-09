@@ -1,15 +1,19 @@
 Copyright (c) 2025-2026 David Freehahn. All rights reserved.
 
 This repository (software, documentation, research text, data and images) is published so that others can
-read and evaluate it. Publication does not grant a license to use it.
+read and evaluate it. Publication does not grant a license to use it beyond what is listed under "You may".
 
 You may:
   - view this repository, and fork it on GitHub as GitHub's Terms of Service allow;
+  - download the programs and run them unmodified, for personal, academic or other non-commercial purposes,
+    to check the results stated in this repository;
   - cite and briefly quote the research, with attribution (see CITATION.cff).
 
 You may not, without the copyright holder's prior written permission:
-  - copy, modify, distribute, sublicense or sell any part of this repository;
-  - use the software, including Atlas (tools/atlas), in any product, service or commercial setting;
+  - copy, modify, distribute, sublicense or sell any part of this repository, except as listed above;
+  - use the software in any product, service or commercial setting;
   - use the content to train or build other software or models.
+
+Atlas, the long-document tool described in README.md, is not part of this repository; its code is not published.
 
 For permission, licensing, collaboration or employment inquiries: davidfreehahn@gmail.com
