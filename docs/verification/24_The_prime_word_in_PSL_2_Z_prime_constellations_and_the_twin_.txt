@@ -1,0 +1,41 @@
+$ python3 scripts/prime_word_psl2z.py
+
+sieve to 1e8: 5761455 primes (3 s)
+
+=== 58.1 the engine ===
+PASS 58.1 + mode: flipping every prime step changes the result by -(sum p)/B - B(sum 1/p); B=71, N=24 gives -107.8343   [-107.83432764507066]
+PASS 58.1 x/÷ mode: dividing by B/n equals multiplying by n/B, so the flip changes nothing (n <= 500)
+PASS 58.1 the flipped + path at B=71 returns to >= 0 at n = 154 from start 1 (155 from start 0)   [(154, 155)]
+PASS 58.1 the rule "n/gcd(n,B) prime" fires 3213 times per period at B = 5040 (not 3220); 5040 ranks 36th by rate among B <= 12000; 120 is first   [(3213, 36, [120, 360, 240, 180])]
+
+=== 58.2 the prime word in PSL(2,Z) ===
+PASS 58.2 S^2 = -I and (ST)^3 = -I: in PSL(2,Z), S has order 2 and ST order 3; S T^(g-1) has trace g-1 (hyperbolic for g >= 4)
+PASS 58.2 projective state (p:q) from 1, with n = 1 a T step: it first reaches infinity at n = 17; the steps n = 2, 3 cancel (S S = -I)   [17]
+PASS 58.2 twin absorption: S T^b . S T . S T^a = +-S T^(b-1) . S T^(a-1) (from (ST)^3 = 1), all 1 <= a, b <= 9
+
+=== 58.3 reduction of the word and prime constellations ===
+PASS 58.3 box counts phi_H(5040): gaps 1,1 and 2,2 empty (a full mod-2 / mod-3 axis); twin 360, quadruplet 72, quintuplets 48, sextuplet 24   [[0, 360, 0, 0, 72, 48, 48, 24]]
+PASS 58.3 below 10^7 the word never has two gap-1 letters in a row, and two twin letters in a row only at 3, 5, 7   [(0, [3])]
+PASS 58.3 below 10^7: 58978 twin gaps give 60178 absorptions; the 1200 extra = 898 quadruplets + 161 + 159 quintuplets - 18 sextuplets   [(58978, 60178, {(2, 4, 2): 898, (4, 2, 4, 2): 161, (2, 4, 2, 4): 159, (4, 2, 4, 2, 4): 18})]
+PASS 58.3 the 17 zero entries (merges) are exactly the prime sextuplets (4,2,4,2,4) starting above 7; after reduction every interior entry is >= 2   [17]
+PASS 58.3 the sextuplet 97..113 fuses the gaps 89 -> 97 and 113 -> 127 into one reduced entry 19 = 7 + 13 - 1   [[(5, 83), (19, 89), (3, 127), (4, 131), (7, 139)]]
+
+=== 58.4 the boundary point xi ===
+PASS 58.4 xi = [[g_1 - 1, g_2 - 1, ...]] (gaps from 3 on) = 0.72954836537051...; 200 and 400 terms agree to 10^-25, independent of the tail   [0.72954836537051084630]
+PASS 58.4 the regular continued fraction of xi begins [0; 1, 2, 1, 2, 3, 3, 1, 2, 1, 2, 2, 2, 1, 1, 1, 3, 1, 17, ...]   [[0, 1, 2, 1, 2, 3, 3, 1, 2, 1, 2, 2, 2, 1, 1, 1, 3, 1, 17]]
+PASS 58.4 after full reduction [[c_1, c_2, ...]], the regular continued fraction is [c_1 - 1; 1, c_2 - 2, 1, c_3 - 2, ...] with zeros merged (78 tails)
+
+=== 58.5 the word mod m ===
+PASS 58.5 Brocard: n! + 1 = m^2 at (4,5), (5,11), (7,71) with m prime, so |F_m^2 \ 0| = 4!, 5!, 7! and |SL_2(F_71)| = 71 * 7!
+PASS 58.5 the word mod m from (1,1), state after each of the 664579 prime steps below 10^7: every state visited; chi^2/dof as recorded (71 = 0.990)   [{5: 0.802, 7: 0.873, 11: 0.992, 13: 1.086, 67: 0.978, 71: 0.99, 73: 0.992, 79: 1.027}]
+PASS 58.5 the same with a seeded random model (n "prime" with probability 1/ln n, seed 1): chi^2/dof as recorded   [{5: 1.013, 7: 0.755, 11: 1.0, 13: 1.046, 67: 0.994, 71: 0.976, 73: 0.984, 79: 1.022}]
+
+=== 58.6 Hardy-Littlewood with the box constants ===
+PASS 58.6 singular series from the box local factors: 1.3203, 4.1512, 10.1318, 10.1318, 17.2986 (the published constants)   [[1.3203, 4.1512, 10.1318, 10.1318, 17.2986]]
+PASS 58.6 counts in (10^7, 10^8]: 381332, 3869, 537, 525, 64; actual / predicted = 0.999, 0.999, 0.999, 0.976, 1.223   [([381332, 3869, 537, 525, 64], [0.999, 0.999, 0.999, 0.976, 1.223])]
+PASS 58.6 extra absorptions in (10^7, 10^8]: 4867 against 4895 predicted (ratio 0.994)   [(4867, 4895)]
+PASS 58.6 the box ladder: the truncated constant at 5040 overshoots by 3.5%, 26%, 51%, 51%, 93%, and shrinks slowly up the ladder   [[1.035, 1.261, 1.507, 1.507, 1.93]]
+
+22 passed, 0 failed, 27 s
+
+--- exit 0, 26.5 s ---

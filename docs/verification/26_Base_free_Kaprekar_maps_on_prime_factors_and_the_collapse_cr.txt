@@ -1,0 +1,50 @@
+$ python3 scripts/kaprekar_collapse.py
+
+== 60.2 closed form
+[PASS] closed form = Lab definition, primorial, 1 <= n <= 100,000
+[PASS] closed form = Lab definition, binary, 1 <= n <= 100,000
+[PASS] closed form = Lab definition, arithmetic d=101/100, 1 <= n <= 100,000
+[PASS] closed form = Lab definition, Standard Zeta [recorded], 1 <= n <= 100,000
+[PASS] closed form = Lab definition, Prime-First Zeta [recorded], 1 <= n <= 100,000
+[PASS] middle factor drops out: f(7*m*17) = 5*(17-7) = 50 for every prime 7 <= m <= 17 (primorial)
+[PASS] prime and two-prime steps (primorial): f(p) = p - 1, f(pq) = q - p, for all p, pq <= 10^5
+== 60.3 zero set and 0-traps
+[PASS] f(n) = 0 exactly at prime powers p^m, m >= 2 (108 of them), 2 <= n <= 10^5, primorial  (108 zeros)
+[PASS] f(n) = 0 exactly at prime powers p^m, m >= 2 (108 of them), 2 <= n <= 10^5, binary  (108 zeros)
+[PASS] f(n) = 0 exactly at prime powers p^m, m >= 2 (108 of them), 2 <= n <= 10^5, Standard Zeta [recorded]  (108 zeros)
+[PASS] f(n) = 0 exactly at prime powers p^m, m >= 2 (108 of them), 2 <= n <= 10^5, Prime-First Zeta [recorded]  (108 zeros)
+[PASS] 0 is a fixed point of x -> f(x + c), 1 <= c <= 12, exactly for c in {1, 4, 8, 9}  ([1, 4, 8, 9])
+== 60.4 collapse
+[PASS] binary weights 1, 2, 4, ...: f(n) < n for every 2 <= n <= 10^6 (Theorem 60.4.1 proves it for all n)  (2s)
+[PASS] 20 random exact weight sets meeting the condition: f(n) < n for all n <= 20,000
+[PASS] necessity, first gap 101/100 > 1: the first prime that grows is p = 53 (f(53) = round(52*1.01) = 53)  (p = 53)
+[PASS] necessity, primorial weights: spread 5 > 4 at three factors gives f(44) = 45; spread 29 > 8 at four gives f(24) = 29
+[PASS] primorial weights: 216,226 numbers n <= 10^6 grow; the first are 24, 40, 44, 48  (216226, [24, 40, 44, 48])
+[PASS] arithmetic weights, gap exactly 1: every n <= 20,000 reaches 0
+[PASS] arithmetic weights, gap 101/100: cycles appear (exact count recorded below)  (15980 of 19,999 reach 0 (79.90%), 20 other cycles)
+== 60.5 audit of the shift report
+[PASS] primorial first steps near 1297 (report had 1296->335, 1298->272, 1300->311, 1302->740, 1304->966, 1308->638, 1309->52)
+[PASS] [recorded] Standard Zeta first steps near 1297 (report had 179, 563, 424, 4483, 1164 for the first five)
+[PASS] [recorded] Standard Zeta: 1297 lies on a 10-cycle with maximum 46,977,821  ((1297, 8926, 30724, 83518, 287594, 990361, 6820921, 46977821, 57295, 17750))
+[PASS] [recorded] Standard Zeta: (41, 275, 65, 55) and (134, 448) are cycles
+[PASS] [recorded] Standard Zeta: 250,191 numbers n <= 10^6 grow; the first are 2, 3, 5, 6  (250191, [2, 3, 5, 6])
+[PASS] [recorded] Standard Zeta from 1297 + c: c = 0 is the 10-cycle; c = 3, 5, 10 drain; the other nine end in the 24-cycle (min 97, max 107,718)  ({0: '1297-cycle', 1: '24-cycle min 97 max 107718', 2: '24-cycle min 97 max 107718', 3: 'drain', 4: '24-cycle min 97 max 107718', 5: 'drain', 6: '24-cycle min 97 max 107718', 7: '24-cycle min 97 max 107718', 8: '24-cycle min 97 max 107718', 9: '24-cycle min 97 max 107718', 10: 'drain', 11: '24-cycle min 97 max 107718', 12: '24-cycle min 97 max 107718'})
+[PASS] plain primorial iteration, n = 2..2000: 1,941 reach 0, 52 end in (80, 627), 6 in one 6-cycle (1900 ... 33321)  (0: 1941, others: [((80, 627), 52), ((1900, 3637, 3636, 20719, 20718, 33321), 6)])
+   iterated shift x -> f(x + c), primorial, n = 2..2000, run through 0 and 1:
+     + 0  [0 fixed 1941 | cycle through 0    0 | avoids 0   58]  (0,): 1941; (80, 627): 52; (1900, 3636, 3637, 20718, 20719, 33321): 6
+     + 1  [0 fixed  206 | cycle through 0    0 | avoids 0 1793]  (1,): 753; (0,): 206; 14-cycle 23055..26,532,493: 112
+     + 2  [0 fixed    0 | cycle through 0 1978 | avoids 0   21]  (0, 1, 2): 1978; (87, 88): 21
+     + 4  [0 fixed 1859 | cycle through 0    0 | avoids 0  140]  (0,): 1859; (3, 6): 140
+     + 5  [0 fixed    0 | cycle through 0  560 | avoids 0 1439]  (0, 4): 560; 23-cycle 443..6,558,521,905: 508; (2, 6, 10): 464
+     + 6  [0 fixed    0 | cycle through 0 1972 | avoids 0   27]  (0, 1, 5, 6, 10): 1972; (170, 1881): 21; (1421, 1426, 2840, 5133): 6
+     + 7  [0 fixed    0 | cycle through 0 1415 | avoids 0  584]  (0, 6, 12, 18): 1415; (29, 33, 45, 55, 87): 400; (861,): 141
+     + 8  [0 fixed 1462 | cycle through 0    0 | avoids 0  537]  (0,): 1462; (15, 22): 446; 10-cycle 520..25,607: 35
+     +10  [0 fixed    0 | cycle through 0    0 | avoids 0 1999]  (2, 5): 1996; (513, 522): 2; (2090, 4865, 12217, 12226): 1
+     +12  [0 fixed    0 | cycle through 0 1411 | avoids 0  588]  7-cycle 0..209: 1411; (55, 66): 588
+[PASS] iterated shift: 0 still traps at c = 1, 4, 8 (206, 1,859, 1,462 of 1,999 orbits)  (206, 1859, 1462)
+[PASS] iterated shift: at c = 2 and c = 6 almost every orbit ends in a cycle through 0: (0, 1, 2) and (0, 1, 5, 6, 10)  (1978, 1972)
+[PASS] iterated shift: at c = 10 the 2-cycle (2, 5) takes 1,996 of 1,999 and 0 is never reached  (1996)
+
+29 of 29 checks pass (14s)
+
+--- exit 0, 14.6 s ---

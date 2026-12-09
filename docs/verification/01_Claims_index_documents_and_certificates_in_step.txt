@@ -1,0 +1,50 @@
+$ python3 scripts/claims_index.py
+
+[PASS] 1. every program the documents cite exists (or is listed as not in this repository): []
+[PASS]    listed as not in this repository, yet present (remove from the list): []
+[PASS] 2. every program the workflow runs exists: []
+[PASS] 3. every Python program in scripts/ is run by the workflow: []
+[PASS] 4. every program cited by a supplement of Master 12 is run by the workflow: []
+[PASS] 5. withdrawn statements appear only where they are marked as corrected or quoted: []
+
+Supplement -> programs cited (all run in CI):
+   22  golay_standard.py
+   23  octoleech_symmetry.py
+   24  archive_checks.py, gross_zagier.py
+   25  gs_rotation.py
+   26  master11_checks.py, octoleech_bars.py, supp26_checks.py
+   27  octoleech_tensor.py
+   28  nebe72_counts.py
+   29  nebe72_extremal.py
+   30  lab_observations.py, nebe72_extremal.py
+   31  code72.py
+   32  code72_order5.py
+   35  nebe72_counts.py, nebe72_extremal.py
+   36  left_right_split.py
+   37  s_to_monster.py
+   38  s_twist.py
+   39  co1_maximal.py, lab_certify.py
+   40  twist_codes.py
+   41  twisted_structures.py
+   42  brocard_pell.py, claims_index.py, gs_rotation.py, ring5040.py, verify_pari.py
+   43  brocard_audit.py
+   44  brocard_hunter.py, claims_index.py
+   45  brocard_bounds.py
+   46  brocard_j.py
+   47  brocard_class.py
+   48  brocard_ledger.py
+   50  k3_order7.py
+   51  k3_order7.py
+   52  k3_order7.py, twisted_structures.py
+   53  adinkra_codes.py
+   54  registry_logged_sweep.py
+   55  brocard_lock127.py
+   56  quaternionic_leech.py
+   57  quaternionic_leech.py
+   58  prime_word_psl2z.py
+   59  twin_box_variance.py
+   60  kaprekar_collapse.py
+
+CLAIMS INDEX CONSISTENT
+
+--- exit 0, 0.1 s ---

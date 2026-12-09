@@ -1,0 +1,10 @@
+$ python3 scripts/golay_standard.py
+
+Gate 1  A A^T = I (mod 2), self-dual: True
+Gate 2  generator rows have weight 0 mod 4: True [8, 12]
+        weight enumerator: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+Gate 3  759 octads, no weight-4 word, 4096 distinct words: True
+Gate 4  explicit map onto the cyclic Golay code: True
+CERTIFIED GOLAY STANDARD
+
+--- exit 0, 0.0 s ---

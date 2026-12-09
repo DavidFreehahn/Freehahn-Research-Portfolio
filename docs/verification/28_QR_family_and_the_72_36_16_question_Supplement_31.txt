@@ -1,0 +1,19 @@
+$ python3 scripts/code72.py
+
+[PASS] 31.1 QR code, length 8: doubly even, self-dual, d = 4 (bound 4) extremal: (True, True)
+[PASS] 31.1 QR code, length 24: doubly even, self-dual, d = 8 (bound 8) extremal: (True, True)
+[PASS] 31.1 QR code, length 32: doubly even, self-dual, d = 8 (bound 8) extremal: (True, True)
+[PASS] 31.1 QR code, length 48: doubly even, self-dual, d = 12 (bound 12) extremal: (True, True)
+[PASS] 31.1 QR code, length 72: doubly even, self-dual, d = 12 (bound 16) short of the bound: (True, True)
+[PASS] 31.2 Gleason, A12 = 0: integral, nonnegative, total 2^36: (True, Fraction(68719476736, 1))
+[PASS] 31.2 the putative [72,36,16] code has A16 = 249849, A20 = 18106704: (Fraction(249849, 1), Fraction(18106704, 1))
+       extremal enumerator, weights 16..36: A16=249849, A20=18106704, A24=462962955, A28=4397342400, A32=16602715899, A36=25756721120
+[PASS] 31.2 cross-check: the QR [48,24,12] code has exactly 17296 words of weight 12 (Gleason's extremal value): 17296
+[PASS] 31.2 QR [72,36,12]: A12 counted exactly; its Gleason enumerator is integral, nonnegative, total 2^36: (True, True, Fraction(68719476736, 1))
+       QR code of length 72: A12 = 2982, A16 = 214065, A20 = 18303516
+[PASS] 31.2 QR code: every coordinate lies in the same number of weight-12 words, 12*A12/72 = 497 (PSL2(71) is transitive): ([497], Fraction(497, 1))
+[PASS] 31.3 Construction A: (1/sqrt2) * 2 e_i has norm 2 for every n, so the lattice is never extremal (minimum <= 2): 2
+
+CERTIFIED: Supplement 31 (QR family, Gleason at 72, Construction A)
+
+--- exit 0, 216.3 s ---

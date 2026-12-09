@@ -1,0 +1,17 @@
+$ python3 scripts/nebe72_counts.py
+
+[PASS] E8 vectors of |x|^2 = 2, 4, 6, 8: [240, 2160, 6720, 17520]
+[PASS] Z-basis of L, covolume 1: 1
+[PASS] 28.1 Lambda_O: rank 24, Gram integral with even diagonal, det 1: (24, True, True, Fraction(1, 1))
+[PASS] 28.1 vectors of norm 4 in Lambda_O (Leech kissing number): 196560
+[PASS] 28.2 2 * (basis of Lambda_O)^-1 is integral (so 2 L^3 lies in Lambda_O): True
+[PASS] 28.2 R_s (x -> x s): preserves Lambda_O, A^2+A+2 = 0, A G A^T = 2G: (True, True)
+[PASS] 28.2 L_s (x -> s x): preserves Lambda_O, A^2+A+2 = 0, A G A^T = 2G: (True, True)
+[PASS] 28.3 R_s (x -> x s): |Lambda/Lambda A| = |Lambda/Lambda A-bar| = 2^12; zero class empty; 4095 classes of 48: (12, 12, False, 4095, [48])
+[PASS] 28.4 R_s (x -> x s): norm-6 vectors of Barnes (x) Lambda_O, and Nebe's Table 1 row(s) with that count: (1008000, [8])
+[PASS] 28.3 L_s (x -> s x): |Lambda/Lambda A| = |Lambda/Lambda A-bar| = 2^12; zero class empty; 4095 classes of 48: (12, 12, False, 4095, [48])
+[PASS] 28.4 L_s (x -> s x): norm-6 vectors of Barnes (x) Lambda_O, and Nebe's Table 1 row(s) with that count: (612864, [7])
+
+CERTIFIED: Supplement 28 (R_s -> Hermitian Leech structure no. 8, L_s -> no. 7; Nebe Table 1 rows 8, 7)
+
+--- exit 0, 100.5 s ---

@@ -1,0 +1,26 @@
+$ python3 scripts/master11_checks.py
+
+[PASS] R3  2*41+1 = 83 = 41+42: True
+[PASS] R5  p = k-1 for k in {12,30,42}: [11, 29, 41]
+[PASS] R5  each prime with 2p+1 prime: True
+[PASS] R8  chains from p>5, p!=4 mod 5, longer than 3 (p<200000): []
+[PASS] R8  orbit of r->2r+1 mod 5 from 1: [1, 3, 2, 0]
+[PASS] R8  bound is sharp: 41 -> 83 -> 167 (length 3): 3
+[PASS] R9  fixed points mod p, p odd prime < 200: True
+[PASS] R14 A(5040) = A(16)A(9)A(5)A(7) = 8*3*3*5: (360, 360)
+[PASS] R15 A(mn) = A(m)A(n) for coprime m,n <= 40: True
+[PASS] R67 orders = divisors of p-1, p < 300: True
+[PASS] R75 71*(a+71b) = b+71a mod 5040 on the whole 71x71 grid: True
+[PASS] R75 -1 is (a,b)->(70-a,70-b): True
+[PASS] R75 Klein four {1,71,-1,-71}: [1, 4969]
+[PASS] R75 no unit fixed by 71, -71, -1: 0
+[PASS] R75 fixed points of 71 = multiples of 72; of -71 = multiples of 70: (True, True)
+[PASS] R92 exactly one hit, x = -1, for 15 moduli M: True
+[PASS] R92 M = 80 gives t0 = 4159: 4159
+[PASS] R90 Z[omega]: p = 2 mod 3, p+2 = 1 mod 3: True
+[PASS] R90 Z[i]: exactly one of p, p+2 is 1 mod 4: True
+[PASS] R107 71*71 mod 5040: 1
+
+CERTIFIED: Master 11 theorems
+
+--- exit 0, 0.3 s ---

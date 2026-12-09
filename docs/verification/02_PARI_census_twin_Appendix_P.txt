@@ -1,0 +1,65 @@
+$ python3 scripts/verify_pari.py
+
+=== 1. Brocard ===
+n=4  issquare=1  period=2
+n=5  issquare=1  period=2
+n=6  issquare=0  period=4
+n=7  issquare=1  period=2
+n=8  issquare=0  period=16
+n=9  issquare=0  period=48
+n=10  issquare=0  period=8
+n=11  issquare=0  period=4
+n=12  issquare=0  period=56
+n=13  issquare=0  period=180
+n=14  issquare=0  period=44
+=== 2. Kernel ===
+n=4  K=6  S=2
+n=5  K=30  S=2
+n=6  K=5  S=12
+n=7  K=35  S=12
+n=8  K=70  S=24
+n=9  K=70  S=72
+n=10  K=7  S=720
+n=11  K=77  S=720
+n=12  K=231  S=1440
+n=13  K=3003  S=1440
+n=14  K=858  S=10080
+=== 3. Legendre ===
+=== 4. Pell 4..11 ===
+n=4  y_digits=1  y==1 True
+n=5  y_digits=1  y==1 True
+n=6  y_digits=1  y==1 False
+n=7  y_digits=1  y==1 True
+n=8  y_digits=9  y==1 False
+n=9  y_digits=30  y==1 False
+n=10  y_digits=4  y==1 False
+n=11  y_digits=2  y==1 False
+=== 5. n=13 ===
+y_digits=127
+y%71=0  x%71=1  x%1440=1
+gcd(y,13!)=1
+127|y False  127|x False
+=== 6. (6+sqrt(35))^2 ===
+=== 7. lambda ===
+lambda(5040)=12
+lambda(720720)=60
+lambda(55440)=60
+lambda(9017)=630
+lambda(1440)=24
+lambda(1080)=36
+lambda(720)=12
+lambda(40320)=96
+phi(5040)= 1152
+ord(71,5040)= 2 ord(127,5040)= 4
+=== 8. order census ===
+{1: 1, 2: 31, 3: 8, 4: 96, 6: 248, 12: 768} sum 1152
+=== 9. CRT ===
+2520
+=== 10. 71^2 mod 5040 ===
+=== 11. ord 16, 70 mod 71 ===
+35 40 2
+=== 12. F_13 ===
+F_13 1001 leftover 3
+FAILS 0
+
+--- exit 0, 0.0 s ---

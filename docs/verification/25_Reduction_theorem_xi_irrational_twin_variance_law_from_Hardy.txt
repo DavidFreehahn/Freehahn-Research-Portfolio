@@ -1,0 +1,39 @@
+$ python3 scripts/twin_box_variance.py
+
+sieve to 1e8: 5761455 primes (4 s)
+
+=== 59.1 the walk residual against null models (recorded) ===
+PASS 59.1 at 1e6 the walk residual R = log||M||^2 - 2 sum log(g-1) is -8142.7; against block-100 shuffles z > 5, against Markov-2 |z| < 2.5 (30 runs each)   [(-8142.7, 10.1, 0.69)]
+
+=== 59.2 absorptions and merges for all x (Open 58.7(4)) ===
+PASS 59.2.1 mod 3 forces a run of gaps from {2,4} to alternate; mod 5 caps it at 5 gaps; the admissible runs are exactly the nine   [[(2,), (4,), (2, 4), (4, 2), (2, 4, 2), (4, 2, 4), (2, 4, 2, 4), (4, 2, 4, 2), (4, 2, 4, 2, 4)]]
+PASS 59.2.2 each run reduces to one result in every order; absorptions 1,0,1,1,3,1,4,4,4 match the formula; only the sextuplet merges   [[((2, 4, 2), 3, 0, (2, 2)), ((4, 2, 4), 1, 0, (0, 0)), ((2, 4, 2, 4), 4, 0, (3, 1)), ((4, 2, 4, 2), 4, 0, (1, 3)), ((4, 2, 4, 2, 4), 4, 1, ('merge', 'merge'))]]
+PASS 59.2.3 a gap >= 6 is a wall: no admissible run-wall-run wears it to <= 1 (each side takes at most 3; the two 4-decrement cases fail mod 5)   [[]]
+PASS 59.2.4 a sextuplet fuses its two walls into one entry >= (5-3)+(5-3)-1 = 3
+PASS 59.2.5 below 1e7 only the nine runs occur; per-run sums give 60178 absorptions (58978 twins + 1200 extras) and 17 merges   [(60178, 17, 58978)]
+PASS 59.2.6 every admissible cluster with gaps <= 12 and length <= 9 obeys the identity (independent of the case analysis)   [(141720, 0, '2s')]
+
+=== 59.3 xi is irrational (Open 58.7(1)) ===
+PASS 59.3.1 below 1e7 every interior entry of the reduced word is >= 2   [2]
+PASS 59.3.2 every gap >= 10 leaves a reduced entry >= g-1-6 >= 3 (59.2.2: each side takes at most 3)   [3]
+PASS 59.3.3 descent lemma (proof in the text): x_k = c_k - 1/x_{k+1} with all x_k > 1 forces v_{k+1} = v_k / x_{k+1} < v_k; checked symbolically, proof is the record
+
+=== 59.4 Hardy-Littlewood counts (Open 58.7(3)) ===
+PASS 59.4.1 counts in (1e7, 1e8] as recorded in 58.6: 381332, 3869, 537, 525, 64   [[381332, 3869, 537, 525, 64]]
+SKIP 59.4.2 (1e8, 1e9] counts: run with FULL=1 (recorded: 2984194, 23620, 2936, 2902, 235; ratios 1.000, 0.998, 1.011, 0.999, 0.942)
+
+=== 59.5 the box: where twins sit, and how evenly ===
+PASS 59.5.1 every twin pair above 7 below 1e8 lies in one of the 360 classes of the 5040 box (440310 pairs)   [(440310, 0)]
+PASS 59.5.2 first moment: the axis shares mod 16, 9, 5, 7 are uniform over the box ticks, all |z| < 3 (recorded)   [1.5]
+PASS 59.5.3 second moment at 1e8: twins spread more evenly than random (chi2/dof < 1), more so for smooth q; primes match Friedlander-Goldston within 0.03 (recorded)   [[(5040, 0.589, 0.242, 0.225), (4620, 0.518, 0.222, 0.207), (5039, 0.755, 0.341, 0.332), (4096, 0.746, 0.281, 0.283)]]
+C4' = 0.39688036379373165
+
+=== 59.6 the twin variance law ===
+PASS 59.6.1 identity: V2 = D(1 - 1/phi2) + 2 sum_h C(h)(1[q|h] - 1/phi2), checked by brute force at x = 2e5, q = 210   [(6303484.6, 6303484.6)]
+PASS 59.6.2 the 4-tuple singular series S({0,2,h,h+2}) = S2^2 prod g_p(h) averages S2^2 q/phi2(q) over h = qk (recorded)   [[(5040, 13.998, 14.0), (4096, 1.998, 2.0), (5039, 0.999, 1.0)]]
+PASS 59.6.3 Hardy-Littlewood, no free parameters, x = 1e8: predicted and observed spread agree for all 10 moduli, |z| < 2.5 (recorded)   [[(5040, 0.613, 0.602, 0.25), (55440, 0.695, 0.695, -0.02), (720720, 0.79, 0.786, 0.55), (4620, 0.528, 0.573, -0.91), (6006, 0.576, 0.607, -0.79), (5039, 0.764, 0.751, 0.85), (5041, 0.758, 0.747, 0.74), (4096, 0.747, 0.713, 1.53), (10007, 0.786, 0.777, 0.87), (100003, 0.861, 0.859, 0.57)]]
+PASS 59.6.4 leading law: after removing -(log H)^2/(4 S2), the Fejer sums leave O(log H) (coefficient about -1.0 at 5039, -2.1 at 5040, H = 1e5; recorded)   [[(5039, -0.99), (5040, -2.09)]]
+
+18 passed, 0 failed, 17 s
+
+--- exit 0, 17.3 s ---

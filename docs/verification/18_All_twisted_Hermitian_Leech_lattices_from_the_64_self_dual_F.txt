@@ -1,0 +1,30 @@
+$ python3 scripts/twisted_structures.py
+
+41.1 self-dual codes of length 12 over F_7, up to signed permutations
+[PASS] number of self-dual codes of length 12 over F_7 (2 prod (7^i + 1), i < 6) and the mass N / (2^12 12!): (11110598963200, Fraction(9863813, 1741824))
+[PASS] the 64 listed codes are self-dual [12, 6] codes: (64, True)
+[PASS] they are pairwise inequivalent: invariants separate all but 2 codes, and an exhaustive search finds no signed permutation between those: (63, True)
+[PASS] 41.1 sum of 1/|Aut| over the 64 classes equals the mass: the list is complete: 9863813/1741824
+       automorphism group orders: [2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 12, 12, 12, 12, 12, 12, 12, 12, 12, 16, 16, 16, 18, 24, 32, 36, 36, 36, 36, 48, 48, 48, 48, 48, 48, 72, 72, 80, 96, 108, 120, 120, 144, 144, 144, 216, 324, 480, 504, 1728, 1944, 2304, 16128, 82944]
+
+41.3 Lambda(E, C) for all 64 codes and both glues: a root, or a Leech lattice
+[PASS] test vectors of E = D12+-: 2 x 67584 of norm 7 and 267168 of norm 14 of the types (3,2,1), (2,2,2,1,1), (2,1^10) (up to sign): (67584, 67584, 267168)
+[PASS] 41.3 120 of the 128 lattices contain an explicit vector of norm 2 (each checked: in Lambda(E, C), norm 2): (120, True)
+[PASS] 41.3 the other 8 (code number, glue) have no such vector: [(0, 1), (1, 1), (2, -1), (3, -1), (4, 1), (5, -1), (39, -1), (39, 1)]
+[PASS]    code  1, glue +1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 1008000 -> Nebe no. 8; |Aut(C)| = 144: (True, 1, True, True, 0, 196560, 8)
+[PASS]    code  4, glue +1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 40320 -> Nebe no. 2; |Aut(C)| = 48: (True, 1, True, True, 0, 196560, 2)
+[PASS]    code  5, glue -1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 104832 -> Nebe no. 3; |Aut(C)| = 24: (True, 1, True, True, 0, 196560, 3)
+[PASS]    code 39, glue +1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 612864 -> Nebe no. 7; |Aut(C)| = 36: (True, 1, True, True, 0, 196560, 7)
+[PASS]    code 39, glue -1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 612864 -> Nebe no. 7; |Aut(C)| = 36: (True, 1, True, True, 0, 196560, 7)
+[PASS]    code  3, glue -1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 354816 -> Nebe no. 6; |Aut(C)| = 96: (True, 1, True, True, 0, 196560, 6)
+[PASS]    code  0, glue +1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 2419200 -> Nebe no. 9; |Aut(C)| = 480: (True, 1, True, True, 0, 196560, 9)
+[PASS]    code  2, glue -1: basis spans Lambda(E, C), det 1, even; 196560 minimal vectors, 0 roots; norm-6 count 0 -> Nebe no. 1; |Aut(C)| = 120: (True, 1, True, True, 0, 196560, 1)
+[PASS] 41.4 twisted Hermitian Leech lattices by structure: nos. 1, 2, 3, 6, 8, 9 once each, no. 7 twice, nos. 4 and 5 never: [(1, 1), (2, 1), (3, 1), (6, 1), (7, 2), (8, 1), (9, 1)]
+[PASS] 41.4 the eight are pairwise non-isometric: distinct code classes, or one class with both glues and no automorphism with an odd number of sign changes: True
+[PASS] 41.4 weight distributions: the code of no. 7 has minimum distance 4 with 18 words of weight 4; the six others are [12,6,6] with 432 words of weight 6 and 2160 of weight 7: (4, 18, [(6, 432, 2160)])
+[PASS] 41.4 exactly 8 of the 64 classes have minimum distance 6: the 6 with 432 words of weight 6 are the codes of nos. 1, 2, 3, 6, 8, 9; the 2 with 480 give no Leech lattice: (8, True, [480, 480], False)
+[PASS] 41.4 the forms in the text: bordered circulant (no. 1, D12+), negacirculants (nos. 3, 6, 8, D12-), Paley (no. 9, D12+) are carried onto the listed codes by signed permutations of the right sign parity: [True, True, True, True, True]
+
+CERTIFIED: Supplement 41 (twisted_structures)
+
+--- exit 0, 184.1 s ---

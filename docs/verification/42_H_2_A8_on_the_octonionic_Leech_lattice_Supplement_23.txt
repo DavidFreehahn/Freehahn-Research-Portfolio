@@ -1,0 +1,9 @@
+$ python3 scripts/octoleech_symmetry.py --order
+
+roots of L: 240 | s in L: True | s-bar in R (not in L), as in Wilson: True
+G1/2: orthogonal True | fixes L True | fixes Ls True | fixes L s-bar True
+G2/2: orthogonal True | fixes L True | fixes Ls True | fixes L s-bar True
+|H| = 40320 | centre size 2 | -1 in H: True
+CERTIFIED: diagonal action fixes Lambda_O
+
+--- exit 0, 8.0 s ---

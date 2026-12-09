@@ -1,0 +1,57 @@
+$ python3 scripts/s_twist.py
+
+38.1 the map tau on L
+[PASS] 38.1 tau = reflection in s, then i_t -> i_{-t}: 4 tau is the integer matrix of the record: True
+[PASS] 38.1 tau is an isometry, tau^2 = 1, and tau maps L into L: (True, True, True)
+[PASS] 38.1 tau(x s) = tau(x) s-bar (R_s tau = tau R_{s-bar} as matrices): True
+[PASS] 38.1 tau(s) = -s and tau(1) = 1 + s/2 (so tau is not an algebra map): (True, True)
+
+38.2 the Barnes side
+[PASS] 38.2 kappa(a) = conj(a) C maps the 42 minimal vectors of M onto themselves: True
+[PASS] 38.2 kappa is a conjugate-linear isometry: h(kappa a, kappa b) = conj h(a, b) on a Z[a]-basis: True
+[PASS] 38.2 kappa^2 = 1 (conj(C) C = 1): True
+[PASS] 38.2 the conjugate-linear isometries kappa p (p in +-PSL2(7)): 336, all preserving the minimal vectors: (336, True)
+
+38.3 sigma on Lambda_O
+[PASS] 38.3 the two generators of 2.A7 are isometries of L commuting with R_s: True
+[PASS] 38.3 the generators give 2.A7: 5040 elements: 5040
+[PASS] 38.3 sigma(x,y,z) = (tau x, (tau y + tau z)s/2, (tau y - tau z)s/2) maps Lambda_O onto itself isometrically: (True, True)
+[PASS] 38.3 sigma^2 = 1 on Lambda_O: True
+[PASS] 38.3 sigma(v s) = sigma(v) s-bar (sigma turns R_s into R_{s-bar}): True
+[PASS] 38.3 sigma normalizes the PSL2(7) side: kappa p kappa lies in +-PSL2(7) for all 336 p: True
+[PASS] 38.3 sigma normalizes the 2.A7 side: tau g tau lies in 2.A7 for all 5040 g: True
+[PASS] 38.3 the action of sigma on Lambda_O agrees with kappa (x) tau on G (generators, basis of Lambda_O): True
+[PASS] 38.3 outer on PSL2(7): an order-7 element has Q(a)-trace t with t != conj(t), and sigma sends it to trace conj(t): (True, True)
+[PASS] 38.3 outer on 2.A7: an order-7 element has Q(a)-trace t != conj(t), and tau g tau has trace conj(t): (True, True)
+[PASS] 38.3 |H| = |G<sigma>| = 2 x 846720 = 1693440; image in Co1 has order 846720 = |(A7 x L2(7)):2|: (1693440, 846720, 846720)
+
+38.4 frame shapes of the coset sigma G
+[PASS] 38.4 twisted classes: PSL side 8 (sizes), 2.A7 side 10 (sizes): (8, [28, 28, 42, 42, 42, 42, 56, 56], 10, [42, 210, 420, 420, 420, 504, 504, 840, 840, 840])
+[PASS] 38.4 the coset has 846720 elements and 18 frame shapes: (Fraction(846720, 1), 18)
+[PASS] 38.4 transcribed Table 1 (as in s_to_monster.py): 160 entries, each of degree 24; fixed-point-free entries are exactly those in Table 2: (160, True, True)
+[PASS] 38.4 every frame shape of the coset is a Co0 frame shape: []
+       order   2  2^12                                            5880  Co0 2D    
+       order   4  2^-12 4^12                                      1176  Co0 4A      -> Monster 4D
+       order   6  2^3 6^3                                        47040  Co0 6O    
+       order   6  6^4                                           105840  Co0 6P    
+       order   8  2^-4 8^4                                        3528  Co0 8B      -> Monster 8D
+       order   8  2^4 4^-4 8^4                                   17640  Co0 8C    
+       order   8  4^-6 8^6                                       11760  Co0 8A      -> Monster 8F
+       order   8  4^2 8^2                                        35280  Co0 8I    
+       order  12  2^6 4^-6 6^-6 12^6                             23520  Co0 12A     -> Monster 12F
+       order  12  6^-4 12^4                                      49392  Co0 12B     -> Monster 12J
+       order  20  2^3 4^-3 10^-3 20^3                            28224  Co0 20A     -> Monster 20E
+       order  24  12^-2 24^2                                     70560  Co0 24B     -> Monster 24J
+       order  24  2^1 4^-1 6^1 8^1 12^-1 24^1                   141120  Co0 24H   
+       order  24  2^2 6^-2 8^-2 24^2                             70560  Co0 24C     -> Monster 24H
+       order  24  4^-1 8^-1 12^1 24^1                            70560  Co0 24G     -> Monster 24G
+       order  24  4^3 8^-3 12^-3 24^3                            23520  Co0 24A     -> Monster 24F
+       order  40  2^1 8^-1 10^-1 40^1                            84672  Co0 40AB    -> Monster 40CD
+       order  60  6^1 12^-1 30^-1 60^1                           56448  Co0 60B     -> Monster 60F
+[PASS] 38.4 the coset meets 12 Monster classes; new beyond the 39 of 37.5: (12, ['8D', '20E', '24F', '24G', '24H', '40CD', '60F'])
+[PASS] 38.4 H reaches 46 Monster classes in all: 46
+[PASS] 38.4 sigma itself has frame shape 2^12 (Co0 class 2D): 2D
+
+CERTIFIED: Supplement 38
+
+--- exit 0, 36.5 s ---

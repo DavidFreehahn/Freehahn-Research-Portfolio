@@ -1,0 +1,37 @@
+$ python3 scripts/brocard_j.py --selftest
+
+brocard_j.py  python 3.13.18  Linux  sha256 d999ea8237b151b6
+
+46.1 the cyclotomic factors of U_j(2u, 1)
+[PASS] Lemma 46.1, 2 <= u <= 400, 3 <= j <= 48: the non-primitive part of Phi_j is 1 or P(j) for j >= 4, a power of 3 for j = 3; the primitive part is > 1 and = +-1 (mod 2j)
+[PASS] j = 3 is a genuine exception: the non-primitive part of Phi_3 = 4u^2 - 1 (a power of 3 when 3 | D) reaches 2187 = 3^7 for u <= 1200
+[PASS] signed rank halving: p = (D/p) (mod 2 r(p)) for every odd prime p < 2000 not dividing D, 2 <= u < 60 (17387 pairs)
+
+46.3 Theorem: for n >= 2*10^6 a solution has j in {1, 2, 3, 6} (interval arithmetic, 40 digits)
+[PASS] constant: sum_{m > 10^6} ln m / (m(m-1)) <= (ln(10^6 - 1) + 1)/(10^6 - 1) * 1.000002 < 1.5e-5
+[PASS] (a) 5 <= j <= 5*10^4, j != 6: certified lower bound positive at n = 2*10^6 (least >= 1.954821, at j = 12)
+[PASS] (a) certified slope phi(j)/j - 2/phi(2j) - 2c/(ln n - ln 2) > 0 at n = 2*10^6 for every such j; the subtracted term decreases in n, so the lower bound increases for all n >= 2*10^6 (proof in 46.3(a))
+[PASS] (b) j = 4, ln n <= 10^10: base constant >= 1.063903; minus the BMOR term at ln n = 10^10 (<= 0.982678, increasing in ln n) and 2(ln 2 + 1)/(n0 - 1): certified >= 0.081224 > 0
+[PASS] (b) j = 4, ln n > 10^10: E(k1) = base - 0.048(2 ln(k1+1) - ln ln 10^6 + ...) + S(k1) - 0.096 k1/(k1^2 - ln(2k1+2)) is >= 2.757185 > 0 at k1 = 10^5, and E increases with k1 (proof in 46.3(b))
+[PASS] (b) S(k1) = sum_{k<=k1} k/((2k+1)(2k+2)) exceeds (1/4) ln k1 - (1/2) ln 2 + gamma/4 - 1/(8k1+4) (exact sums, k1 <= 2000; the general case is the H_m bounds of the proof)
+[PASS] (c) 5*10^4 < j <= 5*10^5, n >= 2*10^6: certified lower bound >= 2.4121 > 0; j > 5*10^5 (n >= 4j - 2): >= 2.1753 > 0 at ln j = ln(5*10^5), increasing in j (proof in 46.3(c)); slope: j r(j)^2 >= 1784.1 > 8; T1(10^5) <= G(10^5) <= 0.004207
+[PASS] (c) T1(10^5) computed directly lies below its majorant G(10^5)
+[PASS] (c) T1(q) <= G(q) for every q >= 10^5: the slack 2 ln q/(q-1) is <= 0.000231 < 0.002 at q = 10^5 and decreases (proof in Review 48.6)
+
+46.3 cited inputs, consistency checks on finite ranges (not proofs)
+[PASS] Bennett-Martin-O'Bryant-Rechnitzer Cor. 1.7: |theta(x;q,a) - x/phi(q)| < 0.024 x/ln x at x = 10^6..10^7, q in {8, 10, 12, 24, 30, 210, 1000, 99990}, a = +-1
+[PASS] Montgomery-Vaughan: pi(x;q,a) < 2x/(phi(q) ln(x/q)) for q <= 30 (sampled x <= 2*10^5)
+[PASS] Rosser-Schoenfeld Thm 15: n/phi(n) < e^gamma ln ln n + 2.50637/ln ln n for 3 <= n <= 10^6 and at n = 223092870 (the extremal case, margin small but negative)
+
+46.4 survivors of the test at sampled n, and the asymptotic constant
+[PASS] 2j >= phi(j) phi(2j) exactly for j in {1, 2, 3, 4, 6} (j <= 10^4; equality at j = 4)
+[PASS] survivors j >= 4 (j <= min((n+2)/4, 3000)): none at n = 10^3, 3*10^3; only j = 6 at n = 10^4, 10^5, 10^6
+
+46.5 the refined test: primitive primes have nu_p(n!) even and p = (K_n/p) (mod 2j)
+[PASS] (K_n/p) from the digit formula equals (K_n mod p / p) computed directly, n = 20, 37, 50
+  available / required for j = 2, 3, 4, 6: {1000: {2: 0.519, 3: 0.284, 4: 0.178, 6: 0.271}, 3000: {2: 0.637, 3: 0.182, 4: 0.256, 6: 0.149}, 10000: {2: 0.735, 3: 0.259, 4: 0.267, 6: 0.307}, 30000: {2: 0.634, 3: 0.287, 4: 0.171, 6: 0.249}}
+[PASS] at n = 10^3, 3*10^3, 10^4, 3*10^4 the refined test excludes j = 2, 3, 4 and 6 (largest ratio 0.735 < 1)
+
+CERTIFIED: Supplement 46 (the exponent j)
+
+--- exit 0, 8.1 s ---

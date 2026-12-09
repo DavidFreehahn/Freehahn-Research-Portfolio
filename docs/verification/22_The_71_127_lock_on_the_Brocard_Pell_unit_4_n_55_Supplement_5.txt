@@ -1,0 +1,15 @@
+$ python3 scripts/brocard_lock127.py
+
+55.1 the Brown numbers pass the lock
+55.2 fast method = direct iteration = exact Pell unit
+55.3 census 8 <= n <= 55
+     fires at p=71: 38 values; at p=127: 37 values; passes: [8, 9, 10, 11, 12, 14, 15, 16]
+55.4 ranks divide p -+ 1; 5040 and 8!
+55.5 comparison with Proposition 45.2 and the quadratic-residue sieve
+     QR sieve at 71 excludes 23 of 48, at 127 excludes 28 of 48; lock: 38 and 37
+55.6 the local constraint modulo 5040
+
+260 checks
+CERTIFIED: the 71/127 lock
+
+--- exit 0, 5.9 s ---

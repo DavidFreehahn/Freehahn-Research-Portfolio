@@ -1,0 +1,25 @@
+$ python3 scripts/brocard_pell.py --upto 16 --prop20 20000
+
+  n      K_n      S_n period digits(y)   k  V_k=S_n Brocard
+  4        6        2      2         1   1  True    True
+  5       30        2      2         1   1  True    True
+  6        5       12      4         1   4  False   False
+  7       35       12      2         1   2  True    True
+  8       70       24     16         9   4  False   False
+  9       70       72     48        30  12  False   False
+ 10        7      720      8         4   6  False   False
+ 11       77      720      4         2   2  False   False
+ 12      231     1440     56        48  24  False   False
+ 13     3003     1440    180       127  48  False   False
+ 14      858    10080     44        33  12  False   False
+ 15     1430    30240    156       127  30  False   False
+ 16     1430   120960    300       259  60  False   False
+
+Brocard solutions in range: [(4, 5), (5, 11), (7, 71)]
+71 + sqrt(5040) = (6 + sqrt(35))^2: True
+n=13: 71 | y: True; x mod 71^2 = 1; y has 127 digits
+Prop 2.0 (Correction 22.2) on non-square D <= 20000: 0 failures
+
+CERTIFIED: Brocard-Pell dictionary
+
+--- exit 0, 0.2 s ---
