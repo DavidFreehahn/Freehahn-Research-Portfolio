@@ -281,6 +281,10 @@ so the Brocard solution $(7,71)$ is the square of the fundamental unit of $\math
 
 Sections 2 and 3 are certified by [`scripts/ring5040.py`](./scripts/ring5040.py).
 
+![The 32 square roots of 1 mod 5040 on a circle, and the element orders of the two groups of order 1152](./figures/headline/ring5040.png)
+
+*(a) The 32 solutions of $x^2\equiv1\pmod{5040}$, placed around the circle by residue; the least above 1 is 71, since $71^2=5041$. (b) Element orders in the two groups of order 1152, both recomputed here: the units mod 5040 (exponent 12, none of order 8) and $W(F_4)$, generated from its 48 reflections. The counts match the tables above; the groups differ (Correction 20.2).*
+
 ### 4. Geometric Sorting and Sophie Germain primes (Baseline §3)
 
 **GS** is a set of 40 of the 144 unit classes mod 630 (residues $\lbrace11,23,41,53,71,83,101,113,131,143,157,173,191,197\rbrace$ mod 210, digital root in $\lbrace1,2,5,8\rbrace$). GS primes have density $5/18$.
@@ -292,6 +296,10 @@ Sections 2 and 3 are certified by [`scripts/ring5040.py`](./scripts/ring5040.py)
 - Long Cunningham chains ($p,2p+1,4p+3,8p+7$ all prime) live in four lanes $\lbrace89,149,179,209\rbrace$ mod 210, outside both sets. Proved, and checked on all 890 cases below $10^7$ (Correction 25.9.1: an earlier sieve bound had counted 319).
 
 Graded honestly: the counts are lemmas, the 5.2 is a prediction conditional on Hardy–Littlewood, the agreement is a computation, and the effect is local (mod 3, 5, 7). Baseline: [`docs/FREEHAHN-FRAMEWORK.md`](./docs/FREEHAHN-FRAMEWORK.md) §3. Certificates: [`scripts/gs_rotation.py`](./scripts/gs_rotation.py), [`scripts/framework_defs.py`](./scripts/framework_defs.py).
+
+![The share of Sophie Germain primes in GS approaching two thirds, and the per-class density ratio approaching 5.2](./figures/headline/gs_sophie.png)
+
+*Sophie Germain primes $7<p\le10^7$ (56,029 of them) from a fresh sieve, shown from $p=10^3$. (a) The running share in GS tends to 2/3, the share of the 45 admissible classes that GS holds; 0.669 at $10^7$. (b) Per class, the 40 GS classes hold 5.24 times as many as the 104 other unit classes mod 630, against the class-count prediction 26/5 (conditional on Hardy–Littlewood).*
 
 ### 5. Octonions, $E_8$ and the 1152 units (Supplements 19–20)
 
@@ -310,6 +318,10 @@ All rebuilt from definitions in exact rational arithmetic.
   [20.2]
 - **The 1344 dictionaries.** Signed permutations carrying the Cayley–Dickson octonion table onto Wilson's: exactly $1344=8\cdot168$. All preserve $L$; only 192 preserve the ring $A$; the 1344 carry $A$ onto the 7 maximal integral octonion orders. [20.4]
 - **Lattice counts.** $E_8$ has $240,2160,6720=240\thinspace\sigma_3(n)$ vectors of norm $2,4,6$; $E_4^3-720\Delta=1+196560q^2+\cdots$; $j=q^{-1}+744+196884q+\cdots$ with $196884=196560+324$. The icosian ring has 120 units and $\mathbb{Z}$-rank 8. [19.11, 20.6]
+
+<p align="center"><img src="./figures/headline/e8_petrie.png" width="420" alt="The 240 roots of E8 in its Coxeter plane, eight rings of thirty"></p>
+
+*The 240 roots of $E_8$, built here from coordinates, projected to the plane of a Coxeter element (Coxeter number 30): 8 rings of 30, coloured by ring, with the 6,720 edges of the root polytope in grey.*
 
 ### 6. The Leech lattice (Theorem 23.1; Computations 19.10, 20.5)
 
@@ -349,9 +361,17 @@ The standard generator is $G=[\thinspace I_{12}\mid A\thinspace]$ with $A$ the b
 - The hexacode (64 words, weights $0^1 4^{45} 6^{18}$) and the MOG rule regenerate the same 4096 words, enumerator $1+759x^8+2576x^{12}+759x^{16}+x^{24}$. [19.8]
 - $M_{11}=2047=23\cdot 89$: of the 186 irreducible binary polynomials of degree 11, exactly two have order 23, and they are the two Golay generators. The Golay code lives where the first composite Mersenne number splits.
 
+![The weight enumerator of the printed Golay code, and the Leech lattice minimal vectors built from it, by shape](./figures/headline/golay_leech.png)
+
+*(a) The code spanned by the matrix printed above: weight enumerator $1+759x^8+2576x^{12}+759x^{16}+x^{24}$. (b) The minimal vectors of the Leech lattice built explicitly from this code, by shape; all 196,560 are distinct and of one norm, and every inner product checked between them lies in $\lbrace0,\pm8,\pm16,\pm32\rbrace$ (scale $\sqrt8$).*
+
 ### 8. Why framework primes keep appearing in moonshine numbers (Theorem 24.A3, Logged 24.A5)
 
 Gross–Zagier's formula, implemented as a predictor (`scripts/gross_zagier.py`, 102/102 against direct high-precision evaluation), factors $J(d_1,d_2)^2$ before any $j$-value is computed. It accounts for every supersingular / singular-modulus appearance of framework numbers since Master 10 (e.g. first appearances of 1361 and 4159). One clean mechanism replaces a list of coincidences, and it also shows the cell primes are *not* enriched (1.30 vs 4.56 appearances). Also checked: $j\bigl(\tfrac{1+\sqrt{-163}}2\bigr)=-640320^3$, and the genus of $X_0(p)^+$ across the supersingular primes. [21.4, 20.8]
+
+![Every prime dividing a difference of singular moduli lies below the Gross–Zagier bound](./figures/headline/gross_zagier.png)
+
+*For the 35 coprime pairs among the nine class-number-1 discriminants, every prime dividing $j(\tau_1)-j(\tau_2)$, against $d_1d_2/4$. The $j$-values are computed here to 60 digits: $0, 1728, -15^3, 20^3, -32^3, -96^3, -960^3, -5280^3, -640320^3$. [Gross and Zagier 1985](https://doi.org/10.1515/crll.1985.355.191) bound every such prime by $d_1d_2/4$; the pairs $(-4,-d)$ reach it, with the prime $d$. Also confirmed: $J(-43,-163)^2=2^{38}3^{12}5^6 7^6 37^2 433^2$.*
 
 ### 9. More exact results
 
@@ -364,6 +384,10 @@ Gross–Zagier's formula, implemented as a predictor (`scripts/gross_zagier.py`,
 - **$\log_2 3$, exactly.** The convergent denominators $12,41,53,306$ computed with integer powers only; $53=41+12$ is forced by a partial quotient of 1. [26.1–26.2]
 - **The 720720 ladder.** $\mathrm{lcm}(1,\dots,n)=6!\prod_{7\le p\le n}p$ exactly for $16\le n\le 24$; so $720720=6!\cdot1001$ and 720720 − 17# = 210 · 1001 (17# = 2·3·5·7·11·13·17). [26.7]
 - **Pisano.** $\pi(5040)=240$; $\pi(n)=n$ exactly at $24,120,600,3000$ below 3100. [20.7]
+
+<p align="center"><img src="./figures/headline/goldberg.png" width="330" alt="The Goldberg polyhedron GP(12,6) with 5040 vertices"> <img src="./figures/headline/goldberg.gif" width="300" alt="GP(12,6) turning a fifth of a turn about a pentagon"></p>
+
+*The Goldberg polyhedron GP(12,6), built here as the dual of the geodesic sphere of class (12,6): $20(12^2+12\cdot6+6^2)=5040$ vertices, 7,560 edges and 2,522 faces, 12 of them pentagons (ringed); (12,6) is the only choice that gives 5,040. The animation turns it a fifth of a turn about a pentagon, which is a symmetry, so the loop is seamless.*
 
 ### 10. The Master 11 theorems
 
