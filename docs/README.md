@@ -35,8 +35,8 @@ The certified standard-library programs are in [`../scripts/`](../scripts/).
 
 ## Naming
 
-From 1 October 2026, **GS** means the set of baseline Definition 3.1 (residues \(T_{210}\), digital roots \(\{1,2,5,8\}\) mod 630). Records dated before Supplement 25, and the pre-Master-12 papers, use "GS" for the earlier residue list \(S_{210}\), which is now the companion set GS\(_-\).
+From 1 October 2026, **GS** means the set of baseline Definition 3.1 (residues $T_{210}$, digital roots $\lbrace1,2,5,8\rbrace$ mod 630). Records dated before Supplement 25, and the pre-Master-12 papers, use "GS" for the earlier residue list $S_{210}$, which is now the companion set GS$_-$.
 
 ## Note on notation
 
-The documents use `\( … \)` LaTeX delimiters. GitHub's Markdown preview does not render those; any MathJax/KaTeX viewer (VS Code, Obsidian, Typora, pandoc) does.
+The documents use `$ … $` LaTeX delimiters. GitHub's Markdown preview does not render those; any MathJax/KaTeX viewer (VS Code, Obsidian, Typora, pandoc) does.
