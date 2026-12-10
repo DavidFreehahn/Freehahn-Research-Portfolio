@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 18** · [Chapter 2 →](chapter-02.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 19** · [Chapter 2 →](chapter-02.md)
 
 ---
 
@@ -15,7 +15,7 @@ Perception Research Group · David Freehahn · New Philadelphia, Ohio
 
 This file is the document. It does not depend on the explorer, on a URL, or on `part-1/foundations.tex`. Save it as Markdown (`.md`) or plain text. The explorer, when used, regenerates the finite censuses from integer arithmetic; the theorems are the statements below.
 
-The $`n!`$ machine is **one chapter**. Master 11 remains the archive of $`\mathbb{Z}/5040\mathbb{Z}`$. Its registry, entries 1–159 with the status of each, is §R of this part ([chapter 18](chapter-18.md)). The statements are in [foundations.tex](../part-1/foundations.tex), and readable in [Part 1 of the record](../part-1/README.md). Supplements 15 through 61, after §14 and Appendix P, are the 22 September – 9 December computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
+The $`n!`$ machine is **one chapter**. Master 11 remains the archive of $`\mathbb{Z}/5040\mathbb{Z}`$. Its registry, entries 1–159 with the status of each, is §R of this part ([chapter 19](chapter-19.md)). The statements are in [foundations.tex](../part-1/foundations.tex), and readable in [Part 1 of the record](../part-1/README.md). Supplements 15 through 62, after §14 and Appendix P, are the 22 September – 9 December computations and reviews; the registry §R is last. They are not postponed until Brocard is closed.
 
 ---
 
@@ -96,7 +96,7 @@ Period of $`\sqrt{n!}`$ equals 2 at exactly those three $`n`$ in the range. Kern
 
 PARI one-liners: `core(n!)` is $`K_n`$; `quadunit(4*core(n!))` is the fundamental unit of the order $`\mathbb{Z}[\sqrt{K_n}]`$ of discriminant $`4K_n`$, which is the order this document uses (not the maximal order when $`K_n\equiv 1\pmod 4`$; see Remark 3.3); the period comes from the integer $`(m,d,a)`$-loop in `scripts/verify.gp`, not from `contfrac(sqrt(n!))`, which is floating (Appendix P). *Correction 19.1.*
 
-Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the $`10^9`$ counts: 19 checks, about 75 seconds). Base-free Kaprekar maps and the collapse criterion (Supplement 60): `python3 scripts/kaprekar_collapse.py` (standard library, 29 checks, about 10 seconds; `FULL=1` adds the recorded controls: 36 checks, about 10 seconds). Supplement 61 (the growth set, survival census, geometric weights and prime-gap rules) has no certificate yet (Open 61.12(6)); its data files are in [research/kaprekar/](../../research/kaprekar/).
+Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternionic_leech.py` (standard library, exact, 46 checks, about 3 to 4 minutes). Prime word in the modular group (Supplement 58): `python3 scripts/prime_word_psl2z.py` (standard library, 22 checks, about 20 seconds). Twin-admissible box, reduction theorem and twin variance law (Supplement 59): `python3 scripts/twin_box_variance.py` (standard library, 18 checks, about 20 seconds; `FULL=1` adds the $`10^9`$ counts: 19 checks, about 75 seconds). Base-free Kaprekar maps and the collapse criterion (Supplement 60): `python3 scripts/kaprekar_collapse.py` (standard library, 29 checks, about 10 seconds; `FULL=1` adds the recorded controls: 36 checks, about 10 seconds). Supplement 61 (the growth set, survival census, geometric weights and prime-gap rules) has no certificate yet (Open 61.12(6)); its data files are in [research/kaprekar/](../../research/kaprekar/). Supplement 62 (parity, descent and the largest prime factor) has no certificate yet (Open 62.5(4)); its runs at 25 digits used the [Kaprekar Orbit Explorer](../../research/kaprekar/explorer/), whose engine agrees with `kaprekar_collapse.py` on 2,932 values.
 
 ---
 
@@ -118,7 +118,7 @@ Quaternion and octonion checks (Supplements 56–57): `python3 scripts/quaternio
 13. Session record 17–18 September 2026  
 14. Archive map (Master 10 and 11)  
 P. PARI/GP verification (appendix)  
-15–61. Supplements, 22 September – 9 December 2026  
+15–62. Supplements, 22 September – 9 December 2026  
 R. Registry 1–159 (Master 11)  
 
 The sections that follow are the lemma record in full.
@@ -419,4 +419,4 @@ Census of $`k`$, $`\varepsilon_K`$, class number $`h(\mathbb{Q}(\sqrt{K_n}))`$ (
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 18** · [Chapter 2 →](chapter-02.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 19** · [Chapter 2 →](chapter-02.md)

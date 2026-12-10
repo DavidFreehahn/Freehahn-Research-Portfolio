@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 2 of 18** · [← Chapter 1](chapter-01.md) · [Chapter 3 →](chapter-03.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 2 of 19** · [← Chapter 1](chapter-01.md) · [Chapter 3 →](chapter-03.md)
 
 ---
 
@@ -330,4 +330,4 @@ This is not special to the seven anchors. The through-line with the fibre involu
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 2 of 18** · [← Chapter 1](chapter-01.md) · [Chapter 3 →](chapter-03.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 2 of 19** · [← Chapter 1](chapter-01.md) · [Chapter 3 →](chapter-03.md)

@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 6 of 18** · [← Chapter 5](chapter-05.md) · [Chapter 7 →](chapter-07.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 6 of 19** · [← Chapter 5](chapter-05.md) · [Chapter 7 →](chapter-07.md)
 
 ---
 
@@ -458,4 +458,4 @@ The framework uses the following text for this question. It replaces looser phra
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 6 of 18** · [← Chapter 5](chapter-05.md) · [Chapter 7 →](chapter-07.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 6 of 19** · [← Chapter 5](chapter-05.md) · [Chapter 7 →](chapter-07.md)

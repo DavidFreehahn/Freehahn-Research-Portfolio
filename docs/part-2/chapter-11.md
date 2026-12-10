@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 11 of 18** · [← Chapter 10](chapter-10.md) · [Chapter 12 →](chapter-12.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 11 of 19** · [← Chapter 10](chapter-10.md) · [Chapter 12 →](chapter-12.md)
 
 ---
 
@@ -236,4 +236,4 @@ The review advised holding the word "proved" until these were done. With them do
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 11 of 18** · [← Chapter 10](chapter-10.md) · [Chapter 12 →](chapter-12.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 11 of 19** · [← Chapter 10](chapter-10.md) · [Chapter 12 →](chapter-12.md)

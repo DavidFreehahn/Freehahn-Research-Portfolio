@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 13 of 18** · [← Chapter 12](chapter-12.md) · [Chapter 14 →](chapter-14.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 13 of 19** · [← Chapter 12](chapter-12.md) · [Chapter 14 →](chapter-14.md)
 
 ---
 
@@ -241,4 +241,4 @@ The argument is correct as written, once the two gaps in the corrections below a
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 13 of 18** · [← Chapter 12](chapter-12.md) · [Chapter 14 →](chapter-14.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 13 of 19** · [← Chapter 12](chapter-12.md) · [Chapter 14 →](chapter-14.md)

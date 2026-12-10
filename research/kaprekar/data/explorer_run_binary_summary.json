@@ -1,0 +1,91 @@
+{
+  "settings": {
+    "mode": "random",
+    "exp": 24,
+    "seed": 1209,
+    "from": "1900",
+    "weights": "binary",
+    "speed": "max",
+    "maxSteps": 400,
+    "timeMs": 4000,
+    "capValue": "1e60"
+  },
+  "statsFloor": "10^9",
+  "orbits": 51047,
+  "steps": 580656,
+  "ends": {
+    "0": 51047
+  },
+  "stepsToDropBelowStart": {
+    "1": 51047
+  },
+  "transitions": {
+    "afterOrdinary": {
+      "ordinary": 110988,
+      "growth": 0
+    },
+    "afterGrowth": {
+      "ordinary": 0,
+      "growth": 0
+    }
+  },
+  "growthPoints": {
+    "even": {
+      "count": 0,
+      "nextGrows": 0
+    },
+    "odd": {
+      "count": 0,
+      "nextGrows": 0
+    }
+  },
+  "oddGrowthCofactors": {},
+  "shrinkExponent": {
+    "bins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      31,
+      135,
+      451,
+      1010,
+      1796,
+      2890,
+      4036,
+      5200,
+      6466,
+      7531,
+      8592,
+      8709,
+      8442,
+      7993,
+      7546,
+      7273,
+      7079,
+      6729,
+      6639,
+      6330,
+      6059,
+      5824,
+      5761,
+      5650,
+      5446,
+      5590,
+      6127,
+      8139,
+      8557
+    ],
+    "binWidth": 0.025,
+    "mean": 0.6987932840363901,
+    "n": 162035
+  },
+  "stepRowsDropped": 380656
+}

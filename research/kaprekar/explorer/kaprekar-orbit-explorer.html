@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaprekar Orbit Explorer</title>
+<meta name="claude:search" content="An interactive explorer for the base-free Kaprekar map on prime factors. It runs the map with exact integer arithmetic in the browser and draws orbits live as they climb and fall, with a step map against the largest-prime-factor prediction, growth-after-growth and parity counts, a descent histogram and a step inspector. Results export as CSV and JSON. Scientific, research-notebook look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research notebook, exact and calm. IDEA: a laboratory plate where orbits are traced as they happen.
+   PICTURE: the live orbit trace, large, growth steps in carmine climbing over a blue descent.
+   COLOUR and TYPE: Literata on white (night #0f1217); carmine = growth, prussian = ordinary step; parity by shape.
+   LAYOUT: controls strip, then the trace with its live counts beside it, then four instruments, then export. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#596070,#9ea5b5);--rule:light-dark(#e2e5ea,#262c36);--panel:light-dark(#f5f6f8,#151a21);--grow:light-dark(#c1121f,#f0585a);--ord:light-dark(#1a64a8,#3f93d6);--fill:light-dark(#10131a,#e8eaef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}h2{font-size:19px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--mute);margin:0;max-width:70ch}.note{color:var(--mute);font-size:13.5px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ord);outline-offset:2px}
+.fig{position:relative}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-bottom:8px}.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+.ctrl label{display:grid;gap:2px;font-size:13.5px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#run{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.presets button{font-size:14px;min-height:36px;border-radius:18px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Watching the base-free Kaprekar map descend</h1>
+  <p class="sub">Each orbit is computed exactly as you watch: carmine steps grow, blue steps shrink. Rings mark odd values, dots even ones. Capped primorial weights, the map of Supplement 60.</p>
+  <div class="ctrl" role="group" aria-label="Run settings">
+    <label>Starts<div class="seg" id="mode">
+      <button data-v="random" aria-pressed="true">Random size</button><button data-v="family4p" aria-pressed="false">4P family</button><button data-v="range" aria-pressed="false">Range</button><button data-v="single" aria-pressed="false">One start</button></div></label>
+    <label id="lexp"><span>Size: about 10^<b id="expv">12</b></span><input id="exp" type="range" min="4" max="24" value="12" style="min-height:44px"></label>
+    <label id="lfrom" hidden>Start value<input id="from" inputmode="numeric" value="16777216" size="18"></label>
+    <label>Seed<input id="seed" type="number" value="1209" style="width:96px"></label>
+    <label>Weights<select id="weights"><option value="primorial">Capped primorial</option><option value="binary">Binary (all reach 0)</option></select></label>
+    <label>Speed<div class="seg" id="speed"><button data-v="watch" aria-pressed="false">Watch</button><button data-v="fast" aria-pressed="true">Fast</button><button data-v="max" aria-pressed="false">Max</button></div></label>
+    <label>Statistics count steps from<select id="floor"><option value="3">10^3</option><option value="6" selected>10^6</option><option value="9">10^9</option></select></label>
+    <button id="run">Run</button><button id="one">One orbit</button><button id="reset">Reset</button>
+  </div>
+  <div class="presets" aria-label="Examples"><span class="note" style="align-self:center">Examples:</span>
+    <button data-p="1900">Cycle Z(1900)</button><button data-p="20275029">Record climber 20,275,029</button>
+    <button data-p="22876224">Slowest below 2^25: 22,876,224</button><button data-p="1080764">A 27q case: 4·270,191</button></div>
+  <p class="note" id="rmsg" role="status" style="margin:8px 0 0;min-height:1.5em"></p>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding-top:6px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.trace{height:clamp(320px,52vh,520px);border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:15px}#stats span{white-space:nowrap}.kv b{font-variant-numeric:tabular-nums;text-align:right}#trans b{white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--rule);overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;border-radius:5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:6px}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap main">
+  <div>
+    <div class="fig trace"><canvas id="cTrace" aria-label="Orbit trace: value in digits against step"></canvas></div>
+    <div class="legend"><span><i class="sw" style="background:var(--grow)"></i>growth step, f(x) ≥ x</span><span><i class="sw" style="background:var(--ord)"></i>ordinary step</span><span>● even value · ○ odd value</span><span>dashed line: the orbit's start</span></div>
+  </div>
+  <div class="side">
+    <div class="card"><h2>So far</h2><p class="note" id="counting" style="margin:0 0 6px"></p><div class="kv" id="stats"></div></div>
+    <div class="card"><h2>Does growth follow growth?</h2>
+      <div id="trans"></div>
+      <p class="note" style="margin:4px 0 0">Consecutive steps with both values at or above the statistics floor.</p></div>
+  </div>
+</div></section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:800px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.phead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:4px}.phead h2{margin:0}
+.phead .seg button{min-height:36px;font-size:14px;padding:0 10px}
+#rmsg button{min-height:32px;font-size:14px;margin-left:8px}
+.small{height:300px;margin-top:8px}
+.hist{display:grid;gap:3px;margin-top:8px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.hist div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.5em;gap:8px;align-items:center}
+.hist span:last-child{text-align:right;color:var(--mute)}
+.hist i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ord);min-width:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:400}td.l,th.l{text-align:left}.scroll{overflow:auto;max-height:340px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap grid4">
+  <div class="panel"><h2>Step map: where each step lands</h2>
+    <p class="note" style="margin:0">Digits in against digits out. Above the diagonal, the step grew. The dotted line, out = in × 0.6243, is where the largest prime factor of a typical number lands (Golomb–Dickman). Since f(x) ≈ D₁(k)·P(x), each step lands above that line by the weight factor D₁(k).</p>
+    <div class="fig small"><canvas id="cMap" aria-label="Step map scatter"></canvas></div></div>
+  <div class="panel"><div class="phead"><h2 id="expTitle">Largest prime factor against Dickman</h2>
+      <div class="seg" id="expView" aria-label="What to bin"><button data-v="p" aria-pressed="true">Largest prime</button><button data-v="f" aria-pressed="false">Whole step</button></div></div>
+    <p class="note" style="margin:0" id="expNote"></p>
+    <div class="fig small"><canvas id="cExp" aria-label="Exponent histogram"></canvas></div></div>
+  <div class="panel"><div class="phead"><h2 id="descTitle">Steps until the orbit drops below its start</h2>
+      <div class="seg" id="descView" aria-label="Which count"><button data-v="drop" aria-pressed="true">Below start</button><button data-v="zero" aria-pressed="false">Reach 0</button></div></div>
+    <div class="hist" id="desc"></div><p class="note" id="descNote" style="margin:6px 0 0"></p></div>
+  <div class="panel"><h2>Parity of growth points</h2><div id="par"></div>
+    <p class="note">An odd number grows only if its cofactor n / P(n) is odd and below the outer gap D₁: 27 with 4 prime factors; 81, 135, 189 with 5; and so on. Growth points are mostly even, and their images are odd, so growth rarely follows growth.</p></div>
+</div></section>
+
+<style>.insp{display:grid;gap:10px}</style>
+<section class="band" style="padding-top:0"><div class="wrap insp">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between">
+    <div><h2>Inspector: the latest orbit, step by step</h2><p class="note" id="ihead" style="margin:0">Run an orbit to fill this table.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px" id="exports"><button data-x="steps">Steps CSV</button><button data-x="orbits">Orbits CSV</button><button data-x="summary">Summary JSON</button></div>
+  </div>
+  <p class="note" id="xinfo" style="margin:0"></p>
+  <p class="note" id="xmsg" style="margin:0" role="status"></p>
+  <div class="scroll"><table><thead><tr><th>Step</th><th class="l">Value x</th><th>Ω</th><th>Largest prime P</th><th>Cofactor x / P</th><th class="l">Step</th><th class="l">f(x)</th></tr></thead><tbody id="itab"></tbody></table></div>
+  <p class="note">Exact integer arithmetic in your browser (BigInt). Primes are tested by Miller–Rabin with bases 2 to 41, which is exact below 3.3 × 10²⁴; any step above that is flagged as a probable prime. The engine matches the repository's certified <code>kaprekar_collapse.py</code> on 2,932 test values up to 10²⁴. Each orbit is followed to 0 or a cycle, with caps of 400 steps, 4 seconds and 10⁶⁰.</p>
+</div></section>
+
+<script type="text/plain" id="engine-src">
+// Exact engine for the base-free Kaprekar map (runs in a Web Worker; also loadable in Node for tests).
+// Arithmetic is BigInt throughout. Primality: Miller-Rabin with bases 2..41, deterministic below 3.317e24;
+// above that it is a strong probable-prime test, and such steps are flagged.
+const SMALL = (() => { const s = []; for (let p = 2; p < 1000; p++) { let ok = true; for (const q of s) { if (q * q > p) break; if (p % q === 0) { ok = false; break; } } if (ok) s.push(p); } return s; })();
+const SMALLB = SMALL.map(BigInt);
+const MR_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
+const MR_EXACT = 3317044064679887385961981n;
+const PRIM = [1n, 2n, 6n, 30n, 210n, 2310n, 30030n, 510510n, 9699690n, 223092870n, 6469693230n];
+const WEIGHTS = {
+  primorial: i => PRIM[Math.min(i, 10)],
+  binary: i => 1n << BigInt(i)
+};
+let deadline = Infinity, probable = false;
+
+function modpow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function gcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+function isPrime(n) {
+  if (n < 2n) return false;
+  for (const p of SMALLB) { if (n === p) return true; if (n % p === 0n) return false; }
+  if (n < 1000000n) return true;
+  let d = n - 1n, s = 0; while ((d & 1n) === 0n) { d >>= 1n; s++; }
+  outer: for (const a of MR_BASES) {
+    let x = modpow(a, d, n);
+    if (x === 1n || x === n - 1n) continue;
+    for (let i = 1; i < s; i++) { x = x * x % n; if (x === n - 1n) continue outer; }
+    return false;
+  }
+  if (n >= MR_EXACT) probable = true;
+  return true;
+}
+function rho(n) {                                   // Pollard-Brent
+  if ((n & 1n) === 0n) return 2n;
+  for (let c = 1n; ; c++) {
+    const F = v => (v * v + c) % n;
+    let y = 2n, x = 2n, ys = 2n, g = 1n, q = 1n, r = 1, m = 64;
+    while (g === 1n) {
+      x = y; for (let i = 0; i < r; i++) y = F(y);
+      for (let k = 0; k < r && g === 1n; k += m) {
+        ys = y; const lim = Math.min(m, r - k);
+        for (let i = 0; i < lim; i++) { y = F(y); q = q * (x > y ? x - y : y - x) % n; }
+        g = gcd(q, n);
+        if (performance.now() > deadline) throw new Error('time');
+      }
+      r *= 2;
+    }
+    if (g === n) { do { ys = F(ys); g = gcd(x > ys ? x - ys : ys - x, n); } while (g === 1n); }
+    if (g !== n) return g;
+  }
+}
+const CACHE = new Map();
+function factor(n) {                                // prime factors with multiplicity, ascending
+  const hit = CACHE.get(n); if (hit) return hit;
+  const out = []; let m = n;
+  for (const p of SMALLB) { if (p * p > m) break; while (m % p === 0n) { out.push(p); m /= p; } }
+  const stack = m > 1n ? [m] : [];
+  while (stack.length) {
+    const x = stack.pop();
+    if (x < 1000000n || isPrime(x)) {
+      if (x < 1000000n && x > 1n) {                // finish small leftovers by trial division
+        let y = x; for (let p = 2n; p * p <= y; p++) while (y % p === 0n) { out.push(p); y /= p; }
+        if (y > 1n) out.push(y);
+      } else out.push(x);
+    } else { const d = rho(x); stack.push(d, x / d); }
+  }
+  out.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  if (CACHE.size > 200000) CACHE.clear();
+  CACHE.set(n, out);
+  return out;
+}
+function digits(n) { const a = factor(n); return a.length === 1 ? [1n, a[0]] : a; }   // a prime p is read as [1, p]
+function fmap(n, W) {
+  if (n < 2n) return 0n;
+  const a = digits(n), k = a.length; let s = 0n;
+  for (let j = 1; j <= (k >> 1); j++) s += (a[k - j] - a[j - 1]) * (W(k - j) - W(j - 1));
+  return s < 0n ? -s : s;
+}
+function lg10(x) { const s = x.toString(); const h = Number(s.slice(0, 15)); return Math.log10(h) + s.length - Math.min(15, s.length); }
+
+// one orbit, followed to 0 or a cycle (or a cap); every step is recorded
+function orbit(start, wname, opt) {
+  const W = WEIGHTS[wname]; const steps = []; const seen = new Map();
+  let x = start, tDesc = null, end = null, peak = start; probable = false;
+  deadline = performance.now() + opt.timeMs;
+  try {
+    for (let i = 0; i < opt.maxSteps; i++) {
+      if (x < 2n) { end = '0'; break; }
+      if (seen.has(x)) { const cyc = steps.slice(seen.get(x)).map(s => BigInt(s.x)); let v = cyc[0]; for (const c of cyc) if (c < v) v = c; end = 'Z(' + v + ')'; break; }
+      seen.set(x, i);
+      const a = digits(x), k = a.length, P = a[k - 1], fx = fmap(x, W);
+      const g = fx >= x;
+      steps.push({ x: x.toString(), fx: fx.toString(), k: (a[0] === 1n ? 1 : k), P: P.toString(), m: (x / P).toString(),
+                   odd: (x & 1n) === 1n, g, lx: lg10(x), lfx: fx > 0n ? lg10(fx) : null, prp: probable });
+      if (tDesc === null && fx < start) tDesc = i + 1;
+      if (fx > peak) peak = fx;
+      if (fx > opt.capValue) { end = 'cap'; break; }
+      x = fx;
+    }
+    if (end === null) end = 'cap';
+  } catch (e) { end = 'time'; }
+  return { start: start.toString(), steps, tDesc, end, peak: peak.toString(), lstart: lg10(start), lpeak: lg10(peak), prp: probable };
+}
+
+// seeded random starts (mulberry32), so a run can be repeated
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randDigits(r, e) { let s = ''; for (let i = 0; i < e; i++) s += Math.floor(r() * 10); return BigInt(s); }
+function nextPrime(n) { if (n <= 2n) return 2n; let p = n | 1n; while (!isPrime(p)) p += 2n; return p; }
+let gen = null;
+function makeGen(cfg) {
+  const r = rng(cfg.seed); const e = cfg.exp; const base = 10n ** BigInt(e);
+  let cur = cfg.from ? BigInt(cfg.from) : 2n;
+  return () => {
+    if (cfg.mode === 'random') return base + randDigits(r, e);
+    if (cfg.mode === 'range') return cur++;
+    if (cfg.mode === 'family4p') { let P; do { P = nextPrime(base + randDigits(r, e)); } while (P < 11n); return 4n * P; }
+    return BigInt(cfg.from);
+  };
+}
+if (typeof self !== 'undefined' && typeof window === 'undefined' && typeof self.postMessage === 'function') {
+  self.onmessage = ev => {
+    const msg = ev.data;
+    if (msg.type === 'config') { gen = makeGen(msg.cfg); return; }
+    if (msg.type === 'next') {
+      const out = [];
+      for (let i = 0; i < msg.count; i++) out.push(orbit(gen(), msg.cfg.weights, msg.cfg));
+      self.postMessage({ type: 'orbits', orbits: out });
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { fmap, factor, isPrime, orbit, WEIGHTS, makeGen };
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const LAMBDA = 0.624329988543550, MEDIAN = 0.606530659712633;
+const cfg = { mode: 'random', exp: 12, seed: 1209, from: '16777216', weights: 'primorial', speed: 'fast', maxSteps: 400, timeMs: 4000, capValue: 10n ** 60n };
+let worker, running = false, busy = false, A, recent = [], anim = null, floor = 6, undo = null, viewExp = 'p', viewDesc = 'drop';
+const STEP_CAP = 250000, ORBIT_CAP = 400000;          // export rows kept; past these, whole orbits are sampled evenly
+const PRIMW = [1, 2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870, 6469693230];
+const Wn = (w, i) => w === 'binary' ? 2 ** i : PRIMW[Math.min(i, 10)];
+const lgs = s => { const h = Number(s.slice(0, 15)); return Math.log10(h) + s.length - Math.min(15, s.length); };
+function mulberry(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Dickman: share of random whole numbers whose largest-prime exponent log P / log n falls in each bin of width 1/40
+let DK = null;
+function dickman() {
+  if (DK) return DK;
+  const h = 1e-3, N = 1000, T = 40, n = T * N, r = new Float64Array(n + 1);
+  for (let i = 0; i <= N; i++) r[i] = 1;
+  for (let i = N; i < n; i++) { const t = i * h; r[i + 1] = r[i] - h / 2 * (r[i - N] / t + r[i + 1 - N] / (t + h)); }   // t ρ'(t) = −ρ(t−1)
+  const G = new Float64Array(n + 1);                                                                            // G(t) = ∫₀ᵗ ρ(s)/(1+s) ds
+  for (let i = 0; i < n; i++) G[i + 1] = G[i] + h / 2 * (r[i] / (1 + i * h) + r[i + 1] / (1 + (i + 1) * h));
+  const Gt = t => t >= T ? G[n] : G[Math.round(t / h)];
+  DK = []; for (let b = 0; b < 40; b++) DK.push(Gt(b === 0 ? T : 40 / b - 1) - Gt(40 / (b + 1) - 1));
+  return DK;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => n.toLocaleString('en-US');
+const sci = s => s.length <= 9 ? Number(s).toLocaleString('en-US') : s[0] + '.' + s.slice(1, 4) + '×10^' + (s.length - 1);
+const big = s => s.length <= 15 ? Number(s).toLocaleString('en-US') : s.slice(0, 1) + '.' + s.slice(1, 4) + '×10^' + (s.length - 1);
+function fresh() {
+  return { orbits: 0, steps: 0, ends: {}, desc: {}, zero: {}, zSum: 0, zN: 0, zMax: null, trans: [[0, 0], [0, 0]], gp: { even: [0, 0], odd: [0, 0] }, oddCof: {},
+           exp: new Array(40).fill(0), expSum: 0, expN: 0, uOrdSum: 0, boostSum: 0, lpe: new Array(40).fill(0), lpeSum: 0, lpeN: 0,
+           gsN: 0, gsG: 0, pts: [], slow: null, climb: null,
+           stepBlocks: [], stepKept: 0, pStep: 1, orbitRows: [], pOrb: 1, rnd: mulberry((cfg.seed ^ 0x5eed5) >>> 0),
+           settings: { mode: cfg.mode, exp: cfg.exp, seed: cfg.seed, from: cfg.from, weights: cfg.weights }, floor };
+}
+const cell = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+const row = r => r.map(cell).join(',') + '\n';
+function thinSteps() { const keep = A.stepBlocks.filter(() => A.rnd() < 0.5); A.stepBlocks = keep; A.stepKept = keep.reduce((t, b) => t + b.n, 0); A.pStep /= 2; }
+function thinOrbits() { A.orbitRows = A.orbitRows.filter(() => A.rnd() < 0.5); A.pOrb /= 2; }
+A = fresh();
+function startWorker() {
+  if (worker) worker.terminate();
+  const src = $('#engine-src').textContent;
+  worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  worker.onmessage = onBatch;
+  worker.postMessage({ type: 'config', cfg: { ...cfg, capValue: undefined } });
+}
+function onBatch(ev) { busy = false; for (const o of ev.data.orbits) ingest(o); render(); if (running && !anim) pump(); }
+function pump() {
+  if (busy) return;
+  busy = true;
+  const count = cfg.speed === 'max' ? (cfg.exp > 18 ? 5 : 20) : 1;
+  worker.postMessage({ type: 'next', count, cfg: { ...cfg } });
+  if (cfg.mode === 'single') { running = false; $('#run').textContent = 'Run'; }
+}
+function ingest(o) {
+  A.orbits++; A.steps += o.steps.length; A.ends[o.end] = (A.ends[o.end] || 0) + 1;
+  const key = o.tDesc === null ? 'never' : o.tDesc; A.desc[key] = (A.desc[key] || 0) + 1;
+  const ratio = o.lpeak - o.lstart;
+  if (o.tDesc !== null && (!A.slow || o.tDesc > A.slow[0])) A.slow = [o.tDesc, o.start];
+  if (!A.climb || ratio > A.climb[0]) A.climb = [ratio, o.start];
+  const st = o.steps;
+  if (o.end === '0') {                                  // steps to 0 (a value of 1 still needs the step 1 -> 0)
+    const n = st.length + (st.length && st[st.length - 1].fx === '1' ? 1 : 0);
+    A.zero[n] = (A.zero[n] || 0) + 1; A.zSum += n; A.zN++; if (!A.zMax || n > A.zMax[0]) A.zMax = [n, o.start];
+  }
+  for (let i = 0; i < st.length; i++) {
+    const s = st[i]; const above = s.lx >= A.floor;
+    if (above) {
+      A.gsN++; if (s.g) A.gsG++;
+      const u = s.k === 1 ? 1 : lgs(s.P) / s.lx;       // largest-prime exponent of the value x
+      A.lpe[Math.min(39, Math.floor(u * 40))]++; A.lpeSum += u; A.lpeN++;
+      if (!s.g && s.lfx !== null) { A.uOrdSum += u; A.boostSum += s.k === 1 ? 0 : Math.log10(Wn(A.settings.weights, s.k - 1) - 1) / s.lx; }
+    }
+    if (above && s.lfx !== null) {
+      if (!s.g) { const e = s.lfx / s.lx; A.exp[Math.max(0, Math.min(39, Math.floor(e * 40)))]++; A.expSum += e; A.expN++; }
+      if (A.pts.length < 40000) A.pts.push([s.lx, s.lfx, s.g]); else A.pts[(A.steps + i) % 40000] = [s.lx, s.lfx, s.g];
+    }
+    if (s.g && above) {
+      const par = s.odd ? 'odd' : 'even'; A.gp[par][0]++;
+      if (i + 1 < st.length && st[i + 1].g) A.gp[par][1]++;
+      if (s.odd) { const kk = s.k + ':' + s.m; A.oddCof[kk] = (A.oddCof[kk] || 0) + 1; }
+    }
+    if (i > 0 && above && st[i - 1].lx >= A.floor) A.trans[st[i - 1].g ? 1 : 0][s.g ? 1 : 0]++;
+  }
+  // exports: whole orbits, each kept with the same probability, so a long run is sampled evenly from start to finish
+  if (A.rnd() < A.pStep) {
+    A.stepBlocks.push({ n: st.length, text: st.map((s, i) => row([o.start, i + 1, s.x, s.fx, s.k, s.P, s.m, s.odd ? 'odd' : 'even', s.g ? 1 : 0, s.lfx === null ? '' : (s.lfx / s.lx).toFixed(5), s.prp ? 1 : 0])).join('') });
+    A.stepKept += st.length; while (A.stepKept > STEP_CAP) thinSteps();
+  }
+  if (A.rnd() < A.pOrb) {
+    A.orbitRows.push(row([o.start, A.settings.weights, o.tDesc ?? '', st.length, o.peak, ratio.toFixed(3), o.end, st.filter(s => s.g).length, o.prp ? 1 : 0]));
+    while (A.orbitRows.length > ORBIT_CAP) thinOrbits();
+  }
+  recent.push(o); if (recent.length > 40) recent.shift();
+  if (cfg.speed === 'watch') { anim = { o, n: 0 }; tick(); }
+  inspect(o);
+}
+function tick() {
+  if (!anim) return;
+  anim.n++; drawTrace();
+  if (anim.n >= anim.o.steps.length) { anim = null; if (running) setTimeout(pump, 250); return; }
+  setTimeout(tick, 110);
+}
+// ---------- colours from tokens (resolved by the browser for the current theme)
+let C = {};
+function readColours() {
+  const p = document.createElement('i'); document.body.append(p);
+  for (const k of ['ink', 'mute', 'rule', 'grow', 'ord', 'bg']) { p.style.color = `var(--${k})`; C[k] = getComputedStyle(p).color; }
+  p.remove(); render();
+}
+function ctx(c) {
+  const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  g.font = '13px Literata, Georgia, serif'; return [g, r.width, r.height];
+}
+function nice(max, n) { const raw = max / n, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+function axes(g, W, H, m, xmax, ymax, xl, yl, xs = 5, ys = 5, fx = v => Math.round(v)) {
+  g.strokeStyle = C.rule; g.fillStyle = C.mute; g.lineWidth = 1; g.textAlign = 'center';
+  const sx = nice(xmax, W < 520 ? 3 : xs), sy = nice(ymax, H < 240 ? 3 : ys);
+  xmax = Math.ceil(xmax / sx - 1e-9) * sx; ymax = Math.ceil(ymax / sy - 1e-9) * sy;
+  for (let v = 0; v <= xmax + 1e-9; v += sx) { const x = m.l + (W - m.l - m.r) * v / xmax; g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, H - m.b); g.stroke(); g.fillText(fx(v), x, H - m.b + 16); }
+  g.textAlign = 'right';
+  for (let v = 0; v <= ymax + 1e-9; v += sy) { const y = H - m.b - (H - m.t - m.b) * v / ymax; g.beginPath(); g.moveTo(m.l, y); g.lineTo(W - m.r, y); g.stroke(); g.fillText(Math.round(v * 100) / 100, m.l - 6, y + 4); }
+  g.textAlign = 'center'; g.fillText(xl, m.l + (W - m.l - m.r) / 2, H - 6);
+  g.save(); g.translate(13, m.t + (H - m.t - m.b) / 2); g.rotate(-Math.PI / 2); g.fillText(yl, 0, 0); g.restore();
+  return [xmax, ymax];
+}
+function drawTrace() {
+  const [g, W, H] = ctx($('#cTrace')); const m = { l: 48, r: 14, t: 14, b: 40 };
+  const cur = anim ? anim.o : recent[recent.length - 1];
+  let xmax = 20, ymax = 8;
+  for (const o of recent) { xmax = Math.max(xmax, o.steps.length); ymax = Math.max(ymax, o.lpeak); }
+  [xmax, ymax] = axes(g, W, H, m, Math.min(xmax, 400), ymax, 'step', 'digits of the value (log₁₀)');
+  const X = i => m.l + (W - m.l - m.r) * i / xmax, Y = v => H - m.b - (H - m.t - m.b) * v / ymax;
+  const line = (o, n, alpha, w) => {
+    g.globalAlpha = alpha; g.lineWidth = w; const st = o.steps;
+    for (let i = 0; i < Math.min(n, st.length); i++) {
+      if (st[i].lfx === null) continue;
+      g.strokeStyle = st[i].g ? C.grow : C.ord; g.beginPath(); g.moveTo(X(i), Y(st[i].lx)); g.lineTo(X(i + 1), Y(Math.max(0, st[i].lfx))); g.stroke();
+    }
+    g.globalAlpha = 1;
+  };
+  for (const o of recent) if (o !== cur) line(o, Infinity, 0.18, 1);
+  if (!cur) { g.fillStyle = C.mute; g.textAlign = 'center'; g.fillText('Press Run to start tracing orbits', W / 2, H / 2); return; }
+  const n = anim ? anim.n : cur.steps.length;
+  g.setLineDash([5, 5]); g.strokeStyle = C.mute; g.lineWidth = 1; g.beginPath(); g.moveTo(m.l, Y(cur.lstart)); g.lineTo(W - m.r, Y(cur.lstart)); g.stroke(); g.setLineDash([]);
+  line(cur, n, 1, 2.2);
+  for (let i = 0; i < Math.min(n, cur.steps.length); i++) {
+    const s = cur.steps[i]; g.beginPath(); g.arc(X(i), Y(s.lx), 4, 0, 7);
+    g.lineWidth = 2; g.strokeStyle = s.g ? C.grow : C.ord;
+    if (s.odd) { g.fillStyle = C.bg; g.fill(); g.stroke(); } else { g.fillStyle = s.g ? C.grow : C.ord; g.fill(); }
+  }
+  g.fillStyle = C.ink; g.textAlign = 'left';
+  g.fillText(`start ${big(cur.start)} → ${cur.end === '0' ? 'reaches 0' : cur.end.startsWith('Z') ? 'enters ' + cur.end : 'stopped (' + cur.end + ')'}`, m.l + 8, m.t + 14);
+}
+function drawMap() {
+  const [g, W, H] = ctx($('#cMap')); const m = { l: 44, r: 12, t: 12, b: 40 };
+  let mx = 8; for (const p of A.pts) mx = Math.max(mx, p[0], p[1]);
+  [mx] = axes(g, W, H, m, mx, mx, 'digits in (log₁₀ x)', 'digits out', 4, 4);
+  const X = v => m.l + (W - m.l - m.r) * v / mx, Y = v => H - m.b - (H - m.t - m.b) * v / mx;
+  for (const p of A.pts) { g.fillStyle = p[2] ? C.grow : C.ord; g.globalAlpha = p[2] ? 0.55 : 0.22; g.fillRect(X(p[0]) - 1.2, Y(p[1]) - 1.2, 2.4, 2.4); }
+  g.globalAlpha = 1; g.strokeStyle = C.ink; g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(mx), Y(mx)); g.stroke();
+  g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(mx), Y(mx * LAMBDA)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.ink; g.textAlign = 'right'; g.fillText('out = in', X(mx) - 4, Y(mx) + 16); g.fillText('out = 0.62 × in', X(mx) - 4, Y(mx * LAMBDA) + 16);
+}
+function drawExp() {
+  const [g, W, H] = ctx($('#cExp')); const m = { l: 52, r: 12, t: 22, b: 40 };
+  const P = viewExp === 'p', bins = P ? A.lpe : A.exp, n = P ? A.lpeN : A.expN, mean = n ? (P ? A.lpeSum : A.expSum) / n : null;
+  const dk = P && n ? dickman().map(f => f * n) : null;
+  let top = Math.max(1, ...bins, ...(dk || [])); [, top] = axes(g, W, H, m, 1, top, P ? 'log P(x) / log x' : 'log f(x) / log x', P ? 'values' : 'steps', 4, 4, v => v.toFixed(2));
+  const X = v => m.l + (W - m.l - m.r) * v, Y = v => H - m.b - (H - m.t - m.b) * v / top;
+  for (let i = 0; i < 40; i++) if (bins[i]) { g.fillStyle = C.ord; g.fillRect(X(i / 40) + 1, Y(bins[i]), (W - m.l - m.r) / 40 - 2, H - m.b - Y(bins[i])); }
+  if (dk) { g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); dk.forEach((v, i) => { const x = X((i + 0.5) / 40); i ? g.lineTo(x, Y(v)) : g.moveTo(x, Y(v)); }); g.stroke(); g.lineWidth = 1; }
+  const mark = (v, lab, dy, dash) => { g.strokeStyle = C.ink; g.setLineDash(dash); g.beginPath(); g.moveTo(X(v), m.t); g.lineTo(X(v), H - m.b); g.stroke(); g.setLineDash([]); g.fillStyle = C.ink; g.textAlign = v > 0.62 ? 'left' : 'right'; g.fillText(lab, X(v) + (v > 0.62 ? 5 : -5), m.t + dy); };
+  mark(MEDIAN, '0.6065', 0, [2, 3]); mark(LAMBDA, '0.6243', 14, [6, 3]);
+  if (mean !== null) mark(mean, 'this run ' + mean.toFixed(3), 30, []);
+}
+function bar(p, col) { return `<div class="bar"><i style="width:${(100 * p).toFixed(1)}%;background:var(--${col})"></i></div>`; }
+function render() {
+  if (!C.ink) return;
+  const e = A.ends, z = k => e[k] || 0;
+  const other = Object.keys(e).filter(k => !['0', 'Z(80)', 'Z(1900)'].includes(k)).map(k => `${esc(k)} ${e[k]}`).join(', ');
+  const tot = A.trans[0][0] + A.trans[0][1] + A.trans[1][0] + A.trans[1][1];
+  $('#stats').innerHTML = [
+    ['Orbits', fmt(A.orbits)], ['Steps', fmt(A.steps)], ['Reach 0', fmt(z('0'))], ['Enter Z(80)', fmt(z('80') + z('Z(80)'))], ['Enter Z(1900)', fmt(z('Z(1900)'))],
+    ['Other endings', other || 'none'], ['Growth steps (above floor)', A.gsN ? (100 * A.gsG / A.gsN).toFixed(1) + '%' : '—'],
+    ['Steps to 0, mean', A.zN ? (A.zSum / A.zN).toFixed(2) : '—'], ['Longest path to 0', A.zMax ? `${A.zMax[0]} steps, from ${sci(A.zMax[1])}` : '—'],
+    ['Slowest drop below start', A.slow ? `${A.slow[0]} steps, from ${sci(A.slow[1])}` : '—'], ['Highest climb', A.climb ? `×10^${A.climb[0].toFixed(1)}, from ${sci(A.climb[1])}` : '—']
+  ].map(([k, v]) => `<span>${k}</span><b>${esc(v)}</b>`).join('');
+  const S = A.settings, sz = S.mode === 'random' ? `random starts near 10^${S.exp}` : S.mode === 'family4p' ? `4P starts, P near 10^${S.exp}` : S.mode === 'range' ? `consecutive starts from ${big(S.from)}` : `the start ${big(S.from)}`;
+  $('#counting').textContent = `Counting ${sz}, ${S.weights === 'binary' ? 'binary' : 'capped primorial'} weights${['random', 'family4p'].includes(S.mode) ? ', seed ' + S.seed : ''}; statistics from 10^${A.floor}.`;
+  const pe = viewExp === 'p';
+  $('#expTitle').textContent = pe ? 'Largest prime factor against Dickman' : 'How much a step shrinks';
+  $('#expNote').textContent = pe
+    ? 'Every value above the floor, binned by log P(x) / log x, where P(x) is its largest prime factor. Line: the Dickman law for random whole numbers. Marks: Dickman median 1/√e = 0.6065 and mean 0.6243, and this run\'s mean. Primes sit at 1.'
+    : 'Ordinary steps above the floor, binned by log f(x) / log x. Since f(x) ≈ D₁(k)·P(x), this is the largest-prime part plus a weight boost'
+      + (A.expN ? `: this run ${(A.expSum / A.expN).toFixed(3)} ≈ ${(A.uOrdSum / A.expN).toFixed(3)} + ${(A.boostSum / A.expN).toFixed(3)}.` : '.') + ' Primes sit at 1, since f(p) = p − 1.';
+  $('#xinfo').textContent = `Steps CSV: ${A.pStep === 1 ? 'every step of every orbit' : `every step of 1 orbit in ${1 / A.pStep}, sampled evenly across the run`} (${fmt(A.stepKept)} of ${fmt(A.steps)} steps). `
+    + `Orbits CSV: ${A.pOrb === 1 ? `all ${fmt(A.orbitRows.length)} orbits` : `1 orbit in ${1 / A.pOrb} (${fmt(A.orbitRows.length)} of ${fmt(A.orbits)})`}. The summary always covers every orbit.`;
+  const pg = A.trans[1][1] / Math.max(1, A.trans[1][0] + A.trans[1][1]), po = A.trans[0][1] / Math.max(1, A.trans[0][0] + A.trans[0][1]);
+  $('#trans').innerHTML = `<div class="kv"><span>After a growth step, the next grows</span><b>${(100 * pg).toFixed(1)}%</b></div>${bar(pg, 'grow')}
+    <div class="kv"><span>After an ordinary step, the next grows</span><b>${(100 * po).toFixed(1)}%</b></div>${bar(po, 'grow')}
+    <p class="note" style="margin:0">${fmt(A.trans[1][0] + A.trans[1][1])} steps after growth · ${fmt(A.trans[0][0] + A.trans[0][1])} after ordinary steps</p>`;
+  const gp = A.gp, gpt = gp.even[0] + gp.odd[0];
+  const cof = Object.entries(A.oddCof).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => { const [kk, mm] = k.split(':'); return `<tr><td>${esc(kk)}</td><td>${esc(mm)}</td><td>${v}</td></tr>`; }).join('');
+  $('#par').innerHTML = `<div class="kv" style="margin-top:8px"><span>Even growth points</span><b>${fmt(gp.even[0])} (${gpt ? (100 * gp.even[0] / gpt).toFixed(1) : 0}%)</b>
+    <span>· next step also grows</span><b>${gp.even[0] ? (100 * gp.even[1] / gp.even[0]).toFixed(1) : 0}%</b>
+    <span>Odd growth points</span><b>${fmt(gp.odd[0])} (${gpt ? (100 * gp.odd[0] / gpt).toFixed(1) : 0}%)</b>
+    <span>· next step also grows</span><b>${gp.odd[0] ? (100 * gp.odd[1] / gp.odd[0]).toFixed(1) : 0}%</b></div>
+    ${cof ? `<table style="margin-top:8px"><thead><tr><th>Ω of odd grower</th><th>cofactor</th><th>seen</th></tr></thead><tbody>${cof}</tbody></table>` : ''}`;
+  const D = viewDesc === 'zero' ? A.zero : A.desc;
+  $('#descTitle').textContent = viewDesc === 'zero' ? 'Steps until the orbit reaches 0' : 'Steps until the orbit drops below its start';
+  $('#descNote').textContent = viewDesc === 'zero' ? (A.zN ? `Mean ${(A.zSum / A.zN).toFixed(2)} steps over ${fmt(A.zN)} orbits that reach 0; orbits ending in a cycle are left out.` : '') : '';
+  const keys = Object.keys(D).filter(k => k !== 'never').map(Number).sort((a, b) => a - b), mxd = Math.max(1, ...Object.values(D));
+  $('#desc').innerHTML = keys.map(k => `<div><span>${k}</span><span><i style="width:${(100 * D[k] / mxd).toFixed(2)}%"></i></span><span>${fmt(D[k])}</span></div>`).join('')
+    + (D.never ? `<div><span>never</span><span><i style="width:${(100 * D.never / mxd).toFixed(2)}%;background:var(--grow)"></i></span><span>${fmt(D.never)}</span></div>` : '')
+    + (keys.length ? '' : '<p class="note">No orbits yet.</p>');
+  drawTrace(); drawMap(); drawExp();
+}
+function inspect(o) {
+  $('#ihead').textContent = `Start ${o.start}: ${o.steps.length} steps, ${o.tDesc ? 'first below its start after ' + o.tDesc + ' steps' : 'never below its start'}, ends ${o.end === '0' ? 'at 0' : o.end}.`;
+  $('#itab').innerHTML = o.steps.slice(0, 150).map((s, i) => {
+    return `<tr><td>${i + 1}</td><td class="l">${esc(s.x)}</td><td>${s.k}</td><td>${s.k === 1 ? 'x is prime' : esc(big(s.P))}</td><td>${esc(big(s.m))}</td>
+      <td class="l" style="color:var(--${s.g ? 'grow' : 'ord'})">${s.g ? '▲ grows' : '▼ shrinks'}${s.odd ? ' (odd)' : ''}</td><td class="l">${esc(s.fx)}${s.prp ? ' *' : ''}</td></tr>`;
+  }).join('');
+}
+// ---------- export
+const HEAD = { steps: ['start', 'step', 'x', 'f_x', 'omega', 'largest_prime', 'cofactor', 'parity', 'growth', 'log_ratio', 'probable_prime_flag'],
+               orbits: ['start', 'weights', 'steps_to_drop_below_start', 'steps_followed', 'peak', 'log10_peak_over_start', 'end', 'growth_steps', 'probable_prime_flag'] };
+function payload(kind) {
+  const avg = (s, n) => n ? s / n : null;
+  if (kind === 'summary') return JSON.stringify({ settings: { ...A.settings, speed: cfg.speed, maxSteps: cfg.maxSteps, timeMs: cfg.timeMs, capValue: '1e60' }, statsFloor: '10^' + A.floor,
+    orbits: A.orbits, steps: A.steps, ends: A.ends,
+    stepsToDropBelowStart: A.desc, stepsToZero: { histogram: A.zero, mean: avg(A.zSum, A.zN), orbits: A.zN, longest: A.zMax ? { steps: A.zMax[0], start: A.zMax[1] } : null },
+    transitions: { afterOrdinary: { ordinary: A.trans[0][0], growth: A.trans[0][1] }, afterGrowth: { ordinary: A.trans[1][0], growth: A.trans[1][1] } },
+    growthPoints: { even: { count: A.gp.even[0], nextGrows: A.gp.even[1] }, odd: { count: A.gp.odd[0], nextGrows: A.gp.odd[1] } }, oddGrowthCofactors: A.oddCof,
+    shrinkExponent: { bins: A.exp, binWidth: 0.025, mean: avg(A.expSum, A.expN), n: A.expN, meanLargestPrimePart: avg(A.uOrdSum, A.expN), meanWeightBoost: avg(A.boostSum, A.expN),
+      note: 'ordinary steps above the floor; log f(x)/log x is close to log P(x)/log x + log D1(k)/log x' },
+    largestPrimeExponent: { bins: A.lpe, binWidth: 0.025, mean: avg(A.lpeSum, A.lpeN), n: A.lpeN, dickmanBinShares: dickman().map(v => +v.toFixed(6)), note: 'every value above the floor' },
+    exports: { stepsCsv: { rows: A.stepKept, orbitSampleRate: A.pStep }, orbitsCsv: { rows: A.orbitRows.length, sampleRate: A.pOrb },
+      note: 'past the row caps, whole orbits are kept with one shared probability, so each CSV is an even sample of the whole run' },
+    stepRowsDropped: A.steps - A.stepKept }, null, 2);
+  return row(HEAD[kind]) + (kind === 'steps' ? A.stepBlocks.map(b => b.text).join('') : A.orbitRows.join(''));
+}
+let dl = null;
+$('#exports').addEventListener('click', async ev => {
+  const kind = ev.target.dataset.x; if (!kind) return;
+  const data = payload(kind), name = `kaprekar-${kind}-${new Date().toLocaleDateString('en-CA')}.${kind === 'summary' ? 'json' : 'csv'}`;
+  try {
+    if (dl) { await dl.save({ filename: name, data }); $('#xmsg').textContent = `Saved ${name}.`; return; }
+    await navigator.clipboard.writeText(data); $('#xmsg').textContent = `Saving files isn't available in this view, so the ${kind} data was copied to your clipboard (${fmt(data.length)} characters).`;
+  } catch (e) { $('#xmsg').textContent = e && e.code === 'declined' ? 'Save cancelled.' : `Could not save or copy (${e && (e.code || e.message) || 'error'}).`; }
+});
+// ---------- controls
+function setSeg(id, v) { for (const b of $$(`#${id} button`)) b.setAttribute('aria-pressed', String(b.dataset.v === v)); }
+function applyMode() {
+  setSeg('mode', cfg.mode); $('#lexp').hidden = !['random', 'family4p'].includes(cfg.mode); $('#lfrom').hidden = !['range', 'single'].includes(cfg.mode);
+}
+function syncControls() {
+  applyMode(); $('#exp').value = cfg.exp; $('#expv').textContent = cfg.exp; $('#seed').value = cfg.seed; $('#from').value = cfg.from;
+  $('#weights').value = cfg.weights; $('#floor').value = String(floor);
+}
+// Any change to what is counted starts the counts again, so one run never mixes settings.
+// The previous counts (and their worker, mid-sequence) are kept, so Undo can bring them back and carry on.
+function reconfigure(why) {
+  running = false; anim = null; $('#run').textContent = 'Run';
+  if (A.orbits) {
+    if (undo && undo.worker) undo.worker.terminate();
+    const u = { A, recent, floor: A.floor, cfg: { ...A.settings }, worker, inflight: busy, pending: [] };
+    if (worker) worker.onmessage = ev => { u.inflight = false; u.pending.push(...ev.data.orbits); };
+    undo = u; worker = null;
+    $('#rmsg').innerHTML = `${esc(why)}, so the counts started again (${fmt(u.A.orbits)} orbits set aside). <button id="undo">Undo</button>`;
+  } else if (why === 'Reset') $('#rmsg').textContent = '';
+  busy = false; A = fresh(); recent = []; startWorker(); render();
+}
+function doUndo() {
+  if (!undo) return;
+  running = false; anim = null; $('#run').textContent = 'Run';
+  if (worker) worker.terminate();
+  const u = undo; undo = null;
+  A = u.A; recent = u.recent; floor = u.floor; Object.assign(cfg, u.cfg); syncControls();
+  worker = u.worker; busy = u.inflight; worker.onmessage = onBatch;
+  for (const o of u.pending) ingest(o);
+  $('#rmsg').textContent = `Counts restored: ${fmt(A.orbits)} orbits.`; render();
+}
+$('#rmsg').addEventListener('click', e => { if (e.target.id === 'undo') doUndo(); });
+$('#mode').addEventListener('click', e => { const v = e.target.dataset.v; if (!v || v === cfg.mode) return; cfg.mode = v; applyMode(); reconfigure('The starts changed'); });
+$('#speed').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; cfg.speed = v; setSeg('speed', v); });
+$('#exp').addEventListener('input', e => { cfg.exp = +e.target.value; $('#expv').textContent = cfg.exp; });
+$('#exp').addEventListener('change', () => { if (cfg.exp !== A.settings.exp) reconfigure('The size changed'); });
+$('#seed').addEventListener('change', e => { cfg.seed = Math.trunc(+e.target.value) || 1; e.target.value = cfg.seed; if (cfg.seed !== A.settings.seed) reconfigure('The seed changed'); });
+$('#from').addEventListener('change', e => { const v = e.target.value.replace(/[^0-9]/g, ''); if (v && BigInt(v) >= 2n) { cfg.from = v; e.target.value = v; if (v !== A.settings.from) reconfigure('The start value changed'); } else e.target.value = cfg.from; });
+$('#weights').addEventListener('change', e => { cfg.weights = e.target.value; reconfigure('The weights changed'); });
+$('#floor').addEventListener('change', e => { floor = +e.target.value; reconfigure('The statistics floor changed'); });
+$('#run').addEventListener('click', () => { running = !running; $('#run').textContent = running ? 'Pause' : 'Run'; if (running) pump(); });
+$('#one').addEventListener('click', () => { running = false; $('#run').textContent = 'Run'; pump(); });
+$('#reset').addEventListener('click', () => reconfigure('Reset'));
+$('#expView').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; viewExp = v; setSeg('expView', v); render(); });
+$('#descView').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; viewDesc = v; setSeg('descView', v); render(); });
+$$('.presets button').forEach(b => b.addEventListener('click', () => {
+  const same = cfg.mode === 'single' && cfg.from === b.dataset.p;
+  cfg.mode = 'single'; cfg.from = b.dataset.p; $('#from').value = cfg.from; cfg.speed = 'watch'; setSeg('speed', 'watch'); applyMode();
+  if (!same) reconfigure('An example was loaded'); pump();
+}));
+const ro = new ResizeObserver(() => render()); for (const c of $$('canvas')) ro.observe(c);
+new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
+applyMode(); startWorker(); readColours();
+const cu = window.claude && window.claude.use; if (cu) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+}
+</script>
+</body>
+</html>

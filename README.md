@@ -57,7 +57,7 @@ Proved for every $n$, then audited line by line (Supplement 43). No fourth solut
 </tr>
 </table>
 
-**Also new:** [base-free Kaprekar maps](#base-free-kaprekar-maps-on-prime-factors-supplements-6061-79-december), with prime factors as digits. An exact criterion says when every orbit collapses to 0, the growth set has density 0, and below $2^{24}$ two cycles hold a steady 3.2% of starts (Supplements 60–61, with figures).
+**Also new:** [base-free Kaprekar maps](#base-free-kaprekar-maps-on-prime-factors-supplements-6062-79-december), with prime factors as digits. An exact criterion says when every orbit collapses to 0, the growth set has density 0, every start below $2^{25}$ ends in 0 or one of two cycles, and those cycles hold a steady 3.2% of starts, still 3.2% at 25 digits. Each step is the largest prime factor times a fading weight (Supplements 60–62, with figures and a live orbit explorer).
 
 **Also built from this work:** [Atlas](#atlas-ai-that-reads-and-edits-without-losing-anything), a tool that lets an AI read a long document in full and edit only what you ask, losslessly. It answered 16 of 16 questions on this 81,000-token record, where truncation answered 2.
 
@@ -278,7 +278,7 @@ Supplement 49 lists them all by cluster. The main ones:
   - Whether the two twist classes of no. 7 match two kinds of real structure on K3 surfaces with a symplectic $7{:}3$, and which of them is the $D_{12}^+$ row of Supplement 41 (Open 50.6(1), (3)).
 - **The twin variance law** (Open 59.7). Derive the second-order coefficient $b_q$ in closed form, the twin counterpart of Friedlander–Goldston's $\gamma+\log2\pi+\sum_{p\mid q}\log p/(p-1)$; prove the leading law for residue classes under a uniform Hardy–Littlewood hypothesis; compare the partial quotients of $\xi$ with Gauss–Kuzmin; test consecutive twins for class repulsion across the box.
 - **The quaternionic side** (Open 57.6). The structure of 57.4 over the integers of $\mathbb Q(\sqrt{-3},\sqrt{-7})$ on $\Lambda_{24}$ and its centralizer in $\mathrm{Co}_0$; the full monomial automorphism group of $\Lambda_{\mathbb H}$ with non-uniform units; a reading of Wilson (1982), Kirschmer and Elkies–Gross against 56–57.
-- **Base-free Kaprekar maps** (Opens 60.7, 61.12). Whether $(80,627)$ and $(1900,\dots,33321)$ are the only cycles under capped primorial weights (checked below $2^{24}$); whether the survival rate converges, and to what; which starts never reach 0; whether every weight system that breaks the collapse criterion has a cycle other than 0; a certificate for Supplement 61.
+- **Base-free Kaprekar maps** (Opens 60.7, 61.12, 62.5). Whether $(80,627)$ and $(1900,\dots,33321)$ are the only cycles under capped primorial weights (checked below $2^{25}$; it suffices that every growth point above $2^{25}$ later drops below itself); whether the survival rate converges, and to what; which starts never reach 0; whether every weight system that breaks the collapse criterion has a cycle other than 0; whether the binary collapse time is $1.916\ln\ln n$ in the limit, as the Dickman law predicts; certificates for Supplements 61 and 62.
 - **Logged, not claimed.** A map from $\lambda(5040)=12$ to the cell offset 12, and from Leech rank 24 to the conductor $k$.
 
 ---
@@ -341,9 +341,9 @@ Behind this sits **Supplement 27**: in $\mathbb{Z}[\alpha]$, $\alpha=\tfrac12(-1
 
 ## Latest results (12 October – 9 December 2026)
 
-Supplements 42–61 of [the research record, Part 2](docs/part-2/README.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
+Supplements 42–62 of [the research record, Part 2](docs/part-2/README.md). Each item is graded there, and each certificate in [`scripts/`](./scripts/) runs in CI.
 
-### Base-free Kaprekar maps on prime factors (Supplements 60–61, 7–9 December)
+### Base-free Kaprekar maps on prime factors (Supplements 60–62, 7–9 December)
 
 Kaprekar's routine sorts a number's digits, subtracts the ascending arrangement from the descending one, and repeats. The answer depends on the base. Here the digits are the prime factors of $n$, which no base changes, and the places carry weights $W_0<W_1<\cdots$ in the role of a base's place values; a prime $p$ is read as $(1,p)$. Pairing the places gives a closed form (Theorem 60.2.1): for prime factors $a_1\le\dots\le a_k$,
 
@@ -352,6 +352,10 @@ $$f_W(n)=\mathrm{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\big
 - **When every orbit collapses to 0 (Theorem 60.4.1).** $f(n)<n$ for every $n\ge2$ exactly when $W_1-W_0\le1$ and $W_{m-1}-W_0\le2^{m-1}$ for every $m\ge3$: the weights grow no faster than doubling. Binary weights sit on the boundary. Primorial weights $1,2,6,30,\dots$ fail at three factors ($f(44)=45$) and at four ($f(24)=29$). Golden-ratio weights pass; $e$ and $\pi$ fail (Proposition 61.7.1, Computation 61.7.2).
 - **The growth set has density 0 (Theorems 61.2.5, 61.2.8, 61.2.9).** Under primorial weights capped at 29#, every $n$ with $f(n)\ge n$ has $n/P(n)<64{,}463{,}596{,}641$, where $P(n)$ is its largest prime factor, and at most 36 prime factors. For three to five factors the growth set is described exactly.
 - **Two cycles and a steady 3.2% (Computations 61.3.1–61.3.2).** Below $2^{24}$ the only cycles other than $\lbrace0\rbrace$ are $(80,627)$ and $(1900,3637,3636,20719,20718,33321)$, and 3.2033% of starts end in one of them. Block by block the rate holds steady while the growth set thins out (Figure 1). Sixteen values carry 94.7% of the survivors into the cycles; seven of them are three-factor numbers with outer gap 16, which map to $80=5\cdot16$ (Proposition 61.5.1, Figure 2a).
+- **Parity and descent to $2^{25}$ (Proposition 62.1.1, Lemma 62.1.3, Computation 62.3.1).** $f(n)$ has the parity of $a_k-a_1$: odd numbers map to even ones and even numbers that are not powers of 2 to odd ones. So the cycles alternate odd and even and have even length, and the least member of any cycle is a growth point. Every start below $2^{25}$ ends in 0 or one of the two cycles.
+- **The family $4P$ at 25 digits (Proposition 62.1.4, Computations 62.3.2–62.3.3).** $f(4P)=5(P-2)$ always grows, and the orbit is back below $4P$ at the next step whenever $P-2$ has at most three prime factors: 98.66% of 381,155 starts with $P$ near $10^{24}$. Of those starts 3.200% end in a cycle, and of 3,000 random 25-digit starts 2.90%, against 3.2033% below $2^{24}$.
+- **A step is the largest prime factor times a fading weight (Identity 62.3.4, Computations 62.3.5–62.3.7).** $f(n)=D_1P(n)+R(m)$ exactly, so $\log f(n)/\log n$ is Dickman's $\log P(n)/\log n$ plus $\log D_1/\log n$, which falls from 0.236 at $10^6$ to 0.104 at $10^{24}$. Growth rarely follows growth (2.3% of steps, against 16.8% after an ordinary step) because growth points are mostly even and their images odd; growth can still come back one step later, so a two-step contraction at growth points is refuted.
+- **Binary weights to $10^{24}$ (Computations 62.4.1–62.4.2).** The mean number of steps to 0 grows like $\ln\ln n$, from 8.47 at $10^6$ to 11.86 at $10^{24}$, and halving never took more than 3 steps in 61,047 sampled starts.
 - **Prime pairs (Theorem 61.8.1, Corollaries 61.8.3 and 61.8.5).** The image of $p^r(p+g)^s$ does not depend on $p$, so each gap has a fixed list of surviving patterns. For every twin pair, $p^4(p+2)^5$ and $p^5(p+2)^4$ never reach 0; for 16 gaps $g\le200$ every such power reaches 0. Whether a start contains a prime pair barely changes its survival: no gap $g\le63$ moves it by 3 standard errors (Computation 61.8.6, Figure 2b).
 
 ![Survival by doubling block for five weight systems, and survival against growth-set share for capped primorial weights](./research/kaprekar/figures/fig1_survival_by_block.png)
@@ -362,7 +366,7 @@ $$f_W(n)=\mathrm{rd}\Bigl|\sum_{j=1}^{\lfloor k/2\rfloor}\bigl(a_{k+1-j}-a_j\big
 
 *Figure 2. Capped primorial weights. (a) The sixteen most frequent last values before an orbit enters a cycle, as shares of the 134,403 surviving starts below $2^{22}$ that are not cycle members. (b) Survival of starts in $[2^{20},2^{22})$ whose prime factors include a pair with gap $g$, with 95% Wilson intervals; the dashed line is the rate for all starts in the range.*
 
-- Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](./scripts/kaprekar_collapse.py): 29 checks, about 15 seconds (`FULL=1` adds the recorded controls: 36 checks). Three planted copies each fail. Supplement 61 has no certificate yet (Open 61.12(6)). Its figures are recomputed from scratch, and checked against the record, by [`research/kaprekar/make_figures.py`](./research/kaprekar/make_figures.py). The standalone master record and the data files are in [`research/kaprekar/`](./research/kaprekar/).
+- Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](./scripts/kaprekar_collapse.py): 29 checks, about 15 seconds (`FULL=1` adds the recorded controls: 36 checks). Three planted copies each fail. Supplements 61 and 62 have no certificate yet (Opens 61.12(6) and 62.5(4)). The figures of 61 are recomputed from scratch, and checked against the record, by [`research/kaprekar/make_figures.py`](./research/kaprekar/make_figures.py). The runs of 62 at 25 digits used the [Kaprekar Orbit Explorer](./research/kaprekar/explorer/), a single page that runs the map live in a browser and exports every step; its engine agrees with `kaprekar_collapse.py` on 2,932 values (`node test.js`), and `rebuild.js` reruns each run from its seed. The standalone master record and the data files are in [`research/kaprekar/`](./research/kaprekar/).
 
 ### Adinkra codes and what 1152 does and does not do (Supplement 53, 8 November)
 
@@ -646,7 +650,7 @@ In [`docs/`](./docs/): **one research record, in two parts**, with a summary to 
 |---|---|
 | [**Current results**](./docs/CURRENT-RESULTS.md) | **Start here.** The definitions in force and the results as of 2 October 2026, with no revision history; later results are in Part 2's supplements and on this page |
 | [**Research record, Part 1: Foundations**](docs/part-1/README.md) | The residue system mod $5040=7!$ and the registry of 159 entries with statements and proofs, to 11 September 2026 ([TeX source](docs/part-1/foundations.tex)) |
-| [**Research record, Part 2: Brocard, Pell and the lattices**](docs/part-2/README.md) | §§0–14, the PARI/GP appendix, Supplements 15–61 and the status of every registry entry, 18 September – 9 December 2026 |
+| [**Research record, Part 2: Brocard, Pell and the lattices**](docs/part-2/README.md) | §§0–14, the PARI/GP appendix, Supplements 15–62 and the status of every registry entry, 18 September – 9 December 2026 |
 | [Research program](./docs/PROGRAM.md) | Premise, the Brocard–Ramanujan literature, what is proved, reproducibility |
 | [Proofs: the Brocard–Pell dictionary](./docs/PROOFS-BROCARD-PELL.md) | Proposition 2.0, Theorems 2.1 and 4.1, Lemma 5.1, Proposition 2.5 |
 | [Lemmas](docs/lemmas/README.md) · [How GS was derived](./docs/GS-DERIVATION.md) | The lemma record for the $n!$ machine; the Supplement 25 companion |
@@ -679,7 +683,7 @@ Tests whether zeta-zero anomaly indices sit near generalized pentagonal numbers.
 ### [Base-free Kaprekar maps on prime factors](./research/kaprekar/)
 `number-theory` `dynamics` `python`
 
-The standalone master record of Supplements 60–61, its data files (prime-gap spectrum, entry values by weight system), and the program that recomputes and draws the two figures above. Supplement 60 is certified in [`scripts/`](./scripts/); Supplement 61 is not yet.
+The standalone master record of Supplements 60–62, its data files (prime-gap spectrum, entry values by weight system, descent to $2^{25}$, runs at 25 digits), the program that recomputes and draws the two figures above, and the Kaprekar Orbit Explorer: a page that runs the map with exact arithmetic in a browser, draws orbits live and exports every step, with its engine, a cross-check against the certificate and a script that rebuilds its runs. Supplement 60 is certified in [`scripts/`](./scripts/); Supplements 61 and 62 are not yet.
 
 ### [Wilson's Leech lattice and Nebe's 72-dimensional construction](./research/nebe72/)
 `lattices` `octonions` `python`
@@ -693,7 +697,7 @@ Builds Wilson's octonionic Leech lattice with its 196560 minimal vectors, puts $
 ```
 docs/           the research record (Part 1, foundations; Part 2, Brocard, Pell and the lattices), current results, proofs, program
 scripts/        thirty-nine certified programs and the claims index (standard library only)
-research/       pentagonal zero enrichment; kaprekar (master record, data and figures, Supplements 60–61); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
+research/       pentagonal zero enrichment; kaprekar (master record, data, figures and orbit explorer, Supplements 60–62); nebe72 (exploration code for Supplements 28–41; F_7 codes and the twists of no. 9, Supplement 49; K3, Supplement 50); brocard (SymPy cross-check, Supplement 43; hunt logs, Supplement 44; kernel-unit log, Supplement 45; class-group table and PARI data, Supplement 47; ledger logs, Supplement 48; mpmath/NumPy audit, Review 48.6; square-distance model and review checks, Supplement 49)
 tools/          github-math (converts new text into the math forms GitHub renders); the Freehahn Lab and s-Structure Lab explorers; the prime-flip engine (Supplements 58–59)
 ```
 

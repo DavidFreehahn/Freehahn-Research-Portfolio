@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 16 of 18** · [← Chapter 15](chapter-15.md) · [Chapter 17 →](chapter-17.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 16 of 19** · [← Chapter 15](chapter-15.md) · [Chapter 17 →](chapter-17.md)
 
 ---
 
@@ -425,4 +425,4 @@ The random model declares $`n\ge3`$ prime with probability $`1/\ln n`$ (seed 1).
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 16 of 18** · [← Chapter 15](chapter-15.md) · [Chapter 17 →](chapter-17.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 16 of 19** · [← Chapter 15](chapter-15.md) · [Chapter 17 →](chapter-17.md)

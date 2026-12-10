@@ -2,11 +2,11 @@
 
 **[Research record](../README.md) › Part 2: Brocard, Pell and the lattices**
 
-Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–61 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps) and the current status of all 159 registry entries (§R), 18 September – 9 December 2026.
+Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–62 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps) and the current status of all 159 registry entries (§R), 18 September – 9 December 2026.
 
 *Part 1 was earlier called Master Reference 11 and Part 2 Master Supplement 12: in the text, "Master 11" means [Part 1](../part-1/README.md) and "Master 12" means [Part 2](README.md). Start from [the current results](../CURRENT-RESULTS.md) for the statements as they stand.*
 
-In 18 chapters, so that GitHub draws every formula (it stops after about 1,500 on one page).
+In 19 chapters, so that GitHub draws every formula (it stops after about 1,500 on one page).
 
 **[Chapter 1](chapter-01.md)**
 
@@ -131,5 +131,9 @@ In 18 chapters, so that GitHub draws every formula (it stops after about 1,500 o
 **[Chapter 18](chapter-18.md)**
 
 - 61. Supplement, 9 December 2026: the base-free Kaprekar map continued — the growth set, the survival census, geometric weights and prime-gap rules
+
+**[Chapter 19](chapter-19.md)**
+
+- 62. Supplement, 9 December 2026: the base-free Kaprekar map — parity, descent and the largest prime factor
 - R. Registry 1–159 (Master 11)
 

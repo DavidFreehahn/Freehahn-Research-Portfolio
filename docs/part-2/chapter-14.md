@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 14 of 18** · [← Chapter 13](chapter-13.md) · [Chapter 15 →](chapter-15.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 14 of 19** · [← Chapter 13](chapter-13.md) · [Chapter 15 →](chapter-15.md)
 
 ---
 
@@ -444,4 +444,4 @@ Their example (GS, §3.1 and §4.6, Cited) is an elliptic K3 surface with three 
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 14 of 18** · [← Chapter 13](chapter-13.md) · [Chapter 15 →](chapter-15.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 14 of 19** · [← Chapter 13](chapter-13.md) · [Chapter 15 →](chapter-15.md)

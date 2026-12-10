@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 8 of 18** · [← Chapter 7](chapter-07.md) · [Chapter 9 →](chapter-09.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 8 of 19** · [← Chapter 7](chapter-07.md) · [Chapter 9 →](chapter-09.md)
 
 ---
 
@@ -593,4 +593,4 @@ Code: `experiments/iterative-signal-decay/` (corrected modules, `tests/test_core
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 8 of 18** · [← Chapter 7](chapter-07.md) · [Chapter 9 →](chapter-09.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 8 of 19** · [← Chapter 7](chapter-07.md) · [Chapter 9 →](chapter-09.md)

@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 5 of 18** · [← Chapter 4](chapter-04.md) · [Chapter 6 →](chapter-06.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 5 of 19** · [← Chapter 4](chapter-04.md) · [Chapter 6 →](chapter-06.md)
 
 ---
 
@@ -438,4 +438,4 @@ that is, $`p\equiv-1\pmod{30}`$ and $`p\bmod 7\in\{2,4,5,6\}`$.
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 5 of 18** · [← Chapter 4](chapter-04.md) · [Chapter 6 →](chapter-06.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 5 of 19** · [← Chapter 4](chapter-04.md) · [Chapter 6 →](chapter-06.md)

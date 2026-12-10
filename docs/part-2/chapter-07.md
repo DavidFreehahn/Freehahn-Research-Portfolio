@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 7 of 18** · [← Chapter 6](chapter-06.md) · [Chapter 8 →](chapter-08.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 7 of 19** · [← Chapter 6](chapter-06.md) · [Chapter 8 →](chapter-08.md)
 
 ---
 
@@ -509,4 +509,4 @@ Twelve of the shapes are fixed-point-free. Seven of their Monster classes, in bo
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 7 of 18** · [← Chapter 6](chapter-06.md) · [Chapter 8 →](chapter-08.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 7 of 19** · [← Chapter 6](chapter-06.md) · [Chapter 8 →](chapter-08.md)

@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 9 of 18** · [← Chapter 8](chapter-08.md) · [Chapter 10 →](chapter-10.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 9 of 19** · [← Chapter 8](chapter-08.md) · [Chapter 10 →](chapter-10.md)
 
 ---
 
@@ -393,4 +393,4 @@ an integer that depends on $`m`$ alone, and is not a square for $`m\ge1`$ (its t
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 9 of 18** · [← Chapter 8](chapter-08.md) · [Chapter 10 →](chapter-10.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 9 of 19** · [← Chapter 8](chapter-08.md) · [Chapter 10 →](chapter-10.md)

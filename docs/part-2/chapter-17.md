@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 17 of 18** · [← Chapter 16](chapter-16.md) · [Chapter 18 →](chapter-18.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 17 of 19** · [← Chapter 16](chapter-16.md) · [Chapter 18 →](chapter-18.md)
 
 ---
 
@@ -305,4 +305,4 @@ Only $`c=10`$ and $`c=11`$ avoid 0 entirely. The report's "$`+2`$: 2 fixed point
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 17 of 18** · [← Chapter 16](chapter-16.md) · [Chapter 18 →](chapter-18.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 17 of 19** · [← Chapter 16](chapter-16.md) · [Chapter 18 →](chapter-18.md)

@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 3 of 18** · [← Chapter 2](chapter-02.md) · [Chapter 4 →](chapter-04.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 3 of 19** · [← Chapter 2](chapter-02.md) · [Chapter 4 →](chapter-04.md)
 
 ---
 
@@ -418,4 +418,4 @@ on the $`5`$-simplex has ratio $`\rho=1417255/708216=2+823/708216`$. The Elliott
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 3 of 18** · [← Chapter 2](chapter-02.md) · [Chapter 4 →](chapter-04.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 3 of 19** · [← Chapter 2](chapter-02.md) · [Chapter 4 →](chapter-04.md)

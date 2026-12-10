@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 10 of 18** · [← Chapter 9](chapter-09.md) · [Chapter 11 →](chapter-11.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 10 of 19** · [← Chapter 9](chapter-09.md) · [Chapter 11 →](chapter-11.md)
 
 ---
 
@@ -178,4 +178,4 @@ satisfies $`0<|\Lambda|\approx2/\sqrt{n!}`$.
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 10 of 18** · [← Chapter 9](chapter-09.md) · [Chapter 11 →](chapter-11.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 10 of 19** · [← Chapter 9](chapter-09.md) · [Chapter 11 →](chapter-11.md)

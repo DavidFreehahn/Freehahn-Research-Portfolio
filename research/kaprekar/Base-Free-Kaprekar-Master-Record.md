@@ -3,9 +3,9 @@
 **Growth set, cycles and survival — master record**
 
 Perception Research Group · David Freehahn · New Philadelphia, Ohio  
-8 December 2026
+9 December 2026
 
-*This record collects the work of 7–8 December 2026 on the map of Master 12, Supplement 60. It is a standalone document. Master 12 and Supplement 60 are not amended by it. Every statement carries a grade from the classification below, and no statement is made beyond its grade.*
+*This record collects the work of 7–9 December 2026 on the map of Master 12, Supplement 60. It is a standalone document. Master 12 and Supplement 60 are not amended by it. Every statement carries a grade from the classification below, and no statement is made beyond its grade.*
 
 ---
 
@@ -215,6 +215,67 @@ Consequently $`\#\bigl(G\cap[1,x]\bigr)\le(C^\ast-1)\,\pi(x)`$, and $`G`$ has na
 
 **Remark 3.11 (scope).** Theorems 3.1 and 3.6, Corollary 3.2 and Lemmas 3.3 and 3.10 hold for any non-decreasing integer weights. Theorem 3.8 and Corollary 3.9 use $`W_i=W_{10}`$ for $`i\ge10`$. For uncapped primorial weights ($`W_i=p_i\#`$ for every $`i`$), $`C_k`$ is unbounded and the proof of Theorem 3.8 does not apply.
 
+**Proposition 3.12 (parity rule).** Let the weights be integers with $`W_0`$ odd and $`W_i`$ even for $`i\ge1`$; capped primorial and binary weights qualify. Then for every $`n\ge2`$, with $`a_1,a_k`$ as in Definition 1.1,
+```math
+f(n)\equiv a_k-a_1 \pmod 2 .
+```
+Hence: if $`n`$ is odd, $`f(n)`$ is even; if $`n`$ is even and not a power of 2, $`f(n)`$ is odd; $`f(2^e)=0`$ for $`e\ge2`$, and $`f(2)=1`$.
+
+*Proof.* The outer gap $`D_1=W_{k-1}-W_0`$ is even minus odd, hence odd, since $`k-1\ge1`$. For $`j\ge2`$, both indices of $`D_j=W_{k-j}-W_{j-1}`$ are at least 1, so $`D_j`$ is even. Taking the sum modulo 2 and dropping the absolute value, which does not change parity, gives $`f(n)\equiv a_k-a_1`$. If $`n`$ is odd, every $`a_i`$ is odd (for a prime, $`a_1=1`$), so $`a_k-a_1`$ is even. If $`n`$ is even and not a power of 2, $`a_1=2`$ and $`a_k`$ is odd. If $`n=2^e`$ with $`e\ge2`$, every $`a_i=2`$ and every term vanishes; $`f(2)=2-1=1`$. □
+
+- **Grade.** Proposition. Computation (exact): no failure for $`3\le n\le10^6`$, for 20,000 random $`n\in[10^{12},10^{18})`$ (seed 20261209), and on all 491,134 consecutive pairs of values in the 24,000 rebuilt orbits of Computation 4.6.
+
+**Corollary 3.13 (cycles alternate parity).** Under the weights of Proposition 3.12, no cycle other than $`\{0\}`$ contains a power of 2, its members alternate between odd and even, and its length is even.
+
+*Proof.* A power $`2^e`$ with $`e\ge2`$ maps to 0, and $`2\mapsto1\mapsto0`$, so a cycle containing a power of 2 contains 0 and is $`\{0\}`$. For the other members, Proposition 3.12 sends odd to even and even to odd. A closed sequence that alternates has even length. □
+
+- **Grade.** Corollary. $`Z(80)`$ has length 2 and $`Z(1900)`$ length 6.
+
+**Lemma 3.14 (least member of a cycle).** Let $`Z`$ be a cycle other than $`\{0\}`$, with least member $`v`$. Then $`v\in G`$, and every iterate of $`f`$ at $`v`$ is at least $`v`$. Consequently, if for some bound $`B`$ every $`v\in G`$ with $`v\ge B`$ has an iterate below $`v`$, then every cycle other than $`\{0\}`$ has its least member below $`B`$.
+
+*Proof.* $`f(v)`$ lies in $`Z`$, so $`f(v)\ge v`$ and $`v\in G`$. Every iterate of $`v`$ lies in $`Z`$, so none is below $`v`$. The last statement is the contrapositive. □
+
+- **Grade.** Lemma. It sharpens Lemma 3.10. With Computation 4.5, Open 14.1 follows if every $`v\in G`$ with $`v\ge2^{25}`$ has an iterate below $`v`$.
+
+**Proposition 3.15 (the family $`4P`$).** Let $`P\ge11`$ be prime. Then $`f(4P)=5(P-2)>4P`$. Moreover:
+
+1. If $`\Omega(P-2)\le3`$, then $`f(f(4P))<4P`$.
+2. If $`P-2=27q`$ with $`q\ge7`$ prime, or $`P-2=45q`$ with $`q\ge23`$ prime, then $`f(f(4P))=209q-571>4P`$.
+
+*Proof.* For $`4P`$ the factors are $`(2,2,P)`$ and $`D^{(3)}_1=W_2-W_0=5`$, so $`f(4P)=5(P-2)`$, which exceeds $`4P`$ for $`P\ge11`$. Write $`N=5(P-2)`$; $`P-2`$ is odd and at least 9, so every prime factor of $`N`$ is at least 3. All terms of Definition 1.1 are non-negative (proof of Theorem 3.1).
+
+- $`\Omega(P-2)=1`$: $`P-2=q`$ is a prime at least 11, and $`f(N)=(q-5)\,D^{(2)}_1=q-5<4P`$.
+- $`\Omega(P-2)=2`$: $`N`$ has three prime factors, the least at least 3 and the largest at most $`\max\bigl(5,(P-2)/3\bigr)`$. By the outer-gap rule (Proposition 6.1), $`f(N)=5(a_3-a_1)\le5\max\bigl(2,(P-2)/3-3\bigr)<4P`$.
+- $`\Omega(P-2)=3`$: $`N`$ has four prime factors and $`D^{(4)}=(29,4)`$, so $`f(N)=29(a_4-a_1)+4(a_3-a_2)\le33a_4-99`$, since $`a_1,a_2\ge3`$ and $`a_3\le a_4`$. Here $`P-2\ge27`$, so $`4P\ge116`$. If $`a_4\le5`$, then $`f(N)\le66`$. Otherwise $`a_4`$ is the largest factor of $`P-2`$, so $`a_4\le(P-2)/9`$ and $`f(N)\le\tfrac{33}{9}(P-2)-99<4P`$.
+- $`P-2=27q`$: $`N=3^3\cdot5\cdot q`$ with factors $`(3,3,3,5,q)`$ and $`D^{(5)}=(209,28)`$, so $`f(N)=209(q-3)+28(5-3)=209q-571`$, which exceeds $`4P=108q+8`$ for $`q\ge6`$. $`P-2=45q`$: the factors are $`(3,3,5,5,q)`$ and the same computation gives $`209q-571`$, which exceeds $`4P=180q+8`$ for $`q\ge20`$. □
+
+- **Grade.** Proposition. Example: $`P=270{,}191=27\cdot10{,}007+2`$ gives $`f(4P)=1{,}350{,}945`$ and $`f(f(4P))=2{,}090{,}892=209\cdot10{,}007-571`$. Computation 4.6 tests the proposition at 25 digits.
+
+**Corollary 3.16 (odd elements of the growth set).** Under capped primorial weights, let $`n\in G`$ be odd with $`\Omega(n)=k`$. Then $`k\ge2`$, the cofactor $`m`$ is odd, $`3^{k-1}\le m<C_k`$, and $`k\le23`$.
+
+*Proof.* Primes are not in $`G`$ (§3, proof of Theorem 3.8), so $`k\ge2`$. The cofactor of an odd number is odd, with $`k-1`$ odd prime factors, so $`m\ge3^{k-1}`$. Lemma 3.3 gives $`m<C_k\le C^\ast`$. Since $`3^{22}=31{,}381{,}059{,}609<C^\ast<3^{23}=94{,}143{,}178{,}827`$, $`k-1\le22`$. □
+
+- **Grade.** Corollary.
+
+**Computation 3.17 (odd cofactors below the outer gap).** Exact. By Corollary 3.2, an odd $`mP`$ with $`m<D_1`$ is in $`G`$ for every admissible prime $`P\ge-R(m)/(D_1-m)`$. The number of odd integers with $`k-1`$ prime factors below $`D_1`$ is:
+
+*Table 3.5. Odd cofactors below the outer gap.*
+
+| $`k`$ | $`D_1`$ | Odd cofactors $`m<D_1`$ | $`k`$ | $`D_1`$ | Odd cofactors $`m<D_1`$ |
+|---|---|---|---|---|---|
+| 2, 3 | 1, 5 | 0 | 12 | 6,469,693,229 | 387,230 |
+| 4 | 29 | 1 (27) | 13 | 6,469,693,229 | 112,343 |
+| 5 | 209 | 3 (81, 135, 189) | 14 | 6,469,693,229 | 32,012 |
+| 6 | 2,309 | 19 | 15 | 6,469,693,229 | 9,004 |
+| 7 | 30,029 | 133 | 16 | 6,469,693,229 | 2,464 |
+| 8 | 510,509 | 1,111 | 17 | 6,469,693,229 | 661 |
+| 9 | 9,699,689 | 9,815 | 18 | 6,469,693,229 | 171 |
+| 10 | 223,092,869 | 102,150 | 19 | 6,469,693,229 | 41 |
+| 11 | 6,469,693,229 | 1,315,425 | 20 | 6,469,693,229 | 9 |
+| | | | 21 | 6,469,693,229 | 2 |
+
+For $`k\ge22`$ there are none, since $`3^{21}>D_1`$. The odd cofactors need not be multiples of 27: for $`k=6`$ they include $`1{,}125=3^2\cdot5^3`$ and $`1{,}875=3\cdot5^4`$, for $`k=7`$ also $`15{,}625=5^6`$. The odd elements of $`G`$ with $`m>D_1`$ lie in the finite sets $`E_k`$ (Theorem 3.6).
+
 ---
 
 ## 4. Survey of orbits under capped primorial weights
@@ -251,6 +312,59 @@ The largest orbit value visited is approximately $`4.6\times10^{20}`$.
 | 5 | 72.2% | 20.8% |
 | 6 | 99.5% | 38.4% |
 
+**Computation 4.5 (descent below $`2^{25}`$).** Exact. Range $`2^{24}\le n<2^{25}`$, 16,777,216 starts. Every start has an iterate below itself. The first such iterate is the first step for 13,847,677 starts (82.54%) and comes within 9 steps for 99.961%. The most steps needed is 23, at $`n=22{,}876{,}224`$; next are 21 at 19,481,067 and 20 at 25,726,224. The largest ratio of orbit peak to start is about $`4.77\times10^{16}`$, at $`n=20{,}275{,}029`$. The largest value reached is $`967{,}145{,}114{,}607{,}083{,}321{,}472{,}451\approx9.7\times10^{23}`$, below $`3.3\times10^{24}`$, where the primality test of the program is exact. With Computation 4.1 and induction on $`n`$, every start below $`2^{25}=33{,}554{,}432`$ ends in 0, $`Z(80)`$ or $`Z(1900)`$.
+
+**Computation 4.6 (the family $`4P`$ at 25 digits).** Sampled. Starts $`4P`$, where $`P`$ is the least prime at or above $`10^{24}+r`$ and $`r`$ is a uniform 24-digit string (Kaprekar Orbit Explorer, seed 1209): 381,155 starts. The first 196,423 were exported and rebuilt row for row with the same engine, and the first 24,000 were rebuilt with every step. 210 of the 196,423 orbits passed a value above $`3.3\times10^{24}`$ whose factorization used a probable-prime test.
+
+- Every start has $`f(4P)>4P`$ (Proposition 3.15). The first iterate below $`4P`$ comes at step 2 for 376,061 starts (98.66%), at step 3 for 4,416, step 4 for 613, step 5 for 50, step 6 for 14 and step 7 for 1.
+- Of the 196,423 exported starts, 2,619 need 3 or more steps. In every one, $`\Omega(P-2)\ge4`$, as Proposition 3.15 requires. By $`\Omega(P-2)`$ they number 661 (4), 679 (5), 499 (6), 347 (7), 223 (8), 130 (9), 62 (10), 12 (11), 3 (12), 1 (13) and 2 (14). The most frequent cofactors of $`P-2`$ among them are 27 (355), 45 (306), 81 (131), 135 (97), 189 (84) and 225 (65).
+- 12,197 starts (3.200%) survive: 8,938 (73.28% of survivors) end in $`Z(80)`$ and 3,259 in $`Z(1900)`$.
+
+The counts for all 381,155 starts are the explorer's summary counts less the 3,577 random starts near $`10^{12}`$ that preceded them in the same run (their rows head the export).
+
+**Computation 4.7 (random starts at 25 digits).** Sampled. 3,000 starts uniform in $`[10^{24},2\cdot10^{24})`$ (explorer generator, seed 1209); values above $`3.3\times10^{24}`$ were tested as probable primes. 87 survive (2.90%; 66 in $`Z(80)`$, 21 in $`Z(1900)`$), $`z=-0.94`$ from 3.2033%. 2,826 (94.2%) have at least one growth step, and 160 (5.33%) reach or pass their start at some step. The 2,913 orbits that reach 0 take 21.2 steps on average and at most 66. Under binary weights the same 2,913 starts take 11.87 steps on average (Computation 5.4).
+
+**Identity 4.8 (step size).** For $`\Omega(n)=k\ge2`$, Theorem 3.1 gives $`f(n)=D_1P(n)+R(m)`$, so
+```math
+\frac{\log f(n)}{\log n}=\frac{\log P(n)}{\log n}+\frac{\log D_1}{\log n}+\frac{\log\bigl(1+R(m)/(D_1P(n))\bigr)}{\log n}.
+```
+Under capped primorial weights $`D_1\le29\#-1`$, so the middle term is at most $`22.59/\ln n`$. For random $`n`$ the first term has the Dickman distribution in the limit, with mean $`\lambda=0.624330`$ (the Golomb–Dickman constant) and median $`1/\sqrt e=0.606531`$.
+
+- **Grade.** Identity. The two constants were recomputed from their integrals.
+
+**Computation 4.9 (step size, random numbers and orbits).** Sampled.
+
+*Table 4.3. Random $`n`$ uniform in $`[10^e,2\cdot10^e)`$, seed 20261209; values with $`f(n)\le1`$ dropped. Means.*
+
+| $`n`$ near | Starts | $`\log P/\log n`$ | $`\log f/\log n`$ | $`\log D_1/\log n`$ | Remainder |
+|---|---|---|---|---|---|
+| $`10^6`$ | 3,000 | 0.644 | 0.878 | 0.236 | −0.001 |
+| $`10^{12}`$ | 3,000 | 0.637 | 0.805 | 0.167 | 0.000 |
+| $`10^{18}`$ | 2,000 | 0.632 | 0.763 | 0.131 | 0.000 |
+| $`10^{24}`$ | 600 | 0.645 | 0.749 | 0.104 | 0.000 |
+
+*Table 4.4. Orbits from 1,500 starts in each of $`[10^e,2\cdot10^e)`$, $`e=9,12,15,18`$ (seed 1210), followed while at or above $`10^6`$, against 1,500 random integers in each size range.*
+
+| Values in | Steps | Growth share, orbit / random | Mean $`\log f/\log x`$, orbit / random |
+|---|---|---|---|
+| $`[10^6,10^9)`$ | 12,350 | 19.1% / 14.5% | 0.876 / 0.845 |
+| $`[10^9,10^{12})`$ | 7,664 | 13.0% / 11.1% | 0.825 / 0.808 |
+| $`[10^{12},10^{15})`$ | 4,058 | 10.0% / 8.3% | 0.802 / 0.778 |
+| $`[10^{15},10^{18})`$ | 2,520 | 8.1% / 6.7% | 0.782 / 0.771 |
+| $`[10^{18},10^{21})`$ | 1,700 | 6.6% / 5.1% | 0.764 / 0.753 |
+
+All 6,000 orbits fell below $`10^6`$. In the 24,000 rebuilt orbits of Computation 4.6, 163,034 ordinary steps start at values of at least $`10^6`$; 3.52% of them are at primes, and the mean of $`\log f(x)/\log x`$ is 0.7737. For composite $`x`$, $`\log P(x)/\log x`$ averages 0.6038 and $`\log D_1/\log x`$ averages 0.1619; their sum, 0.7656, matches the measured 0.7655.
+
+**Computation 4.10 (growth after growth).** Sampled. Pairs of consecutive values both at least $`10^6`$.
+
+- In the run of Computation 4.6 (all 384,732 orbits, including the 3,577 random starts near $`10^{12}`$), the step after a growth step grows in 17,447 of 749,242 cases (2.33%); the step after an ordinary step, in 344,831 of 2,057,614 (16.76%). Of the 749,242 growth points, 718,133 (95.85%) are even. The next step grows after 1.40% of the even growth points and 23.71% of the odd ones.
+- Parity accounts for the difference. In the 24,000 rebuilt orbits, among values reached by an ordinary step, 2.13% of the odd values and 25.92% of the even values grow. Matching each image of a growth step with values of the same parity and number of digits predicts growth rates of 1.36% for odd images (observed 1.52%, 55,129 images) and 29.37% for even images (observed 26.87%, 2,166 images). By Proposition 3.12, the image of an even growth point is odd.
+- Odd growth points in the run of Computation 4.6 show 3,092 distinct pairs $`(k,m)`$. 3,084 have $`m<D_1`$ (Computation 3.17), and every odd cofactor below $`D_1`$ for $`k=4,5,6,7`$ occurs (1, 3, 19 and 133 of them), as do 771 of the 1,111 for $`k=8`$. The other 8 have $`m>D_1`$ and so lie in the finite sets $`E_k`$: $`m=30{,}051`$ ($`k=7`$); 511,029, 511,515, 514,431 and 520,425 ($`k=8`$); 224,784,315 ($`k=10`$); 6,682,043,025 ($`k=13`$); 7,694,992,305 ($`k=14`$). The largest $`k`$ among odd growth points is 15.
+
+**Refuted 4.11 (two-step contraction at growth points).** The statement that every $`n\in G`$ outside a thin set satisfies $`f(f(n))<n`$ (proposed in the session of 9 December 2026) is false. In the 24,000 rebuilt orbits of Computation 4.6, 5,811 of 46,769 growth points at or above $`10^6`$ (12.42%) have $`f(f(n))\ge n`$, against 4.65% of ordinary values. Counterexample: $`n=92{,}347{,}148{,}855{,}408{,}618{,}792{,}448`$, with $`\Omega(n)=12`$ and $`m=4{,}608`$. Then $`f(n)=7Q`$ with $`Q`$ prime, and $`f(f(n))=Q-7=18{,}522{,}374{,}865{,}677{,}462{,}828{,}650{,}751{,}712>n`$. An odd value $`pQ`$ with two prime factors steps to $`Q-p`$, since $`D^{(2)}_1=1`$, and so loses only the factor $`p`$. Growth rarely follows growth directly (Computation 4.10), but it can return after one step.
+
+**Computation 4.12 (the largest climb of the run).** Sampled. In the run of Computation 4.6, the start $`4P=4{,}649{,}201{,}287{,}203{,}330{,}463{,}337{,}548`$ reaches $`15{,}410{,}761{,}735{,}271{,}767{,}716{,}103{,}505{,}241{,}076{,}867\approx1.54\times10^{34}`$, about $`3.3\times10^9`$ times the start, after 5 steps, and reaches 0 after 21. The step ratios are 1.25, 1/63, $`1.40\times10^6`$, 1/7 and $`8.32\times10^5`$. The two large ones are $`D_1/m`$ with $`D_1=29\#-1`$: $`m=4{,}608=2^9\cdot3^2`$ ($`\Omega=12`$) and $`m=7{,}776=2^5\cdot3^5`$ ($`\Omega=11`$). Between them is the step $`7Q\mapsto Q-7`$ of Refuted 4.11.
+
 ---
 
 ## 5. Binary weights: collapse time
@@ -267,6 +381,25 @@ Binary weights satisfy (C), so every orbit reaches 0 (Theorem 60.4.1). Let $`s(n
 **Computation 5.2 (halving).** Exact, $`2\le n<2^{24}`$. $`h(n)\le5`$ for every $`n`$ in $`B_b`$, $`15\le b\le23`$. In $`B_{23}`$, 0.65% of starts have $`h(n)\ge3`$.
 
 **Refuted 5.3.** The statement $`2f(f(n))\le n`$ for all $`n\ge2`$ (proposed in a literature report of 8 December 2026) is false. It fails for 123,083 values below $`2^{24}`$; the smallest is 29: $`29\mapsto28\mapsto15`$.
+
+**Computation 5.4 (steps to 0 at large $`n`$).** Sampled. Binary weights; explorer generator, seed 1209. The 51,047 starts in $`[10^{24},2\cdot10^{24})`$ of the run of 9 December 2026, rebuilt row for row, and 2,000 starts in each of $`[10^e,2\cdot10^e)`$ for $`e=6,9,12,16,20`$. All values are below $`3.3\times10^{24}`$, so every primality decision is exact. Every orbit reaches 0, with $`f(x)<x`$ at every step (2.2).
+
+*Table 5.1. Steps to 0 under binary weights.*
+
+| Starts in | Starts | Mean $`s`$ | Largest $`s`$ |
+|---|---|---|---|
+| $`[10^6,2\cdot10^6)`$ | 2,000 | 8.47 | 17 |
+| $`[10^9,2\cdot10^9)`$ | 2,000 | 9.45 | 17 |
+| $`[10^{12},2\cdot10^{12})`$ | 2,000 | 10.26 | 18 |
+| $`[10^{16},2\cdot10^{16})`$ | 2,000 | 10.94 | 19 |
+| $`[10^{20},2\cdot10^{20})`$ | 2,000 | 11.43 | 19 |
+| $`[10^{24},2\cdot10^{24})`$ | 51,047 | 11.86 | 23 |
+
+- From $`10^9`$ to $`10^{24}`$ the means fit $`\bar s\approx2.03+2.45\ln\ln n`$, with residuals at most 0.06. The same line gives 8.01 and 8.87 for $`B_{16}`$ and $`B_{23}`$, against the exact 7.59 and 8.72 of Computation 5.1.
+- The largest $`s`$ near $`10^{24}`$ is 23, at $`n=1{,}320{,}862{,}233{,}863{,}294{,}998{,}632{,}759`$. The bound $`s(n)\le\log_2n+1.68`$ of Computation 5.1, 81 to 82 steps here, and the rule $`\max s\le b+2`$ hold for every sampled start.
+- Each step multiplies $`\log x`$ by $`\theta=\log f(x)/\log x`$. Over the 55,944 exported steps of the run from values of at least $`10^9`$ in the run, the mean of $`\theta`$ is 0.6998 and the mean of $`-\ln\theta`$ is 0.3889; a constant mean $`-\ln\theta`$ would give $`\bar s`$ a slope of $`1/0.3889=2.57`$ in $`\ln\ln n`$. If $`\theta`$ had the Dickman distribution of $`\log P(n)/\log n`$, the slope would be $`1/E[-\ln U]=1.916`$, with $`E[-\ln U]=0.52191`$ for a Dickman-distributed $`U`$ (Open 14.6).
+
+**Computation 5.5 (halving at large $`n`$).** Sampled. For the 51,047 starts near $`10^{24}`$ of Computation 5.4, $`h(n)=1`$ for 49,506, $`h(n)=2`$ for 1,517 and $`h(n)=3`$ for 24; no start needs more than 3 steps. In each of the five smaller samples, $`h(n)\le3`$. The share with $`h(n)\ge3`$ near $`10^{24}`$ is 0.047%, against 0.65% in $`B_{23}`$ (Computation 5.2).
 
 ---
 
@@ -662,9 +795,19 @@ The 143 Golay survivors end in $`Z(80)`$ (103) and $`Z(1900)`$ (40). Reading eac
 | Growth set exactly described for 3 to 5 prime factors | Theorem, computer-assisted | 3.5 |
 | Exceptions above the outer gap finite for each $`k`$; $`E_6`$, $`E_7`$, $`E_8`$ counted | Theorem; Computation | 3.6, 3.7 |
 | $`G`$ has natural density 0; $`n/P(n)<C^\ast`$; $`\Omega\le36`$ on $`G`$ (capped primorial weights) | Theorem; Corollary | 3.8, 3.9 |
+| Parity rule; nonzero cycles alternate parity and have even length | Proposition; Corollary | 3.12, 3.13 |
+| The least member of a nonzero cycle is in $`G`$ | Lemma | 3.14 |
+| $`f(4P)=5(P-2)`$; descent at step 2 when $`\Omega(P-2)\le3`$; the cases $`209q-571`$ | Proposition | 3.15 |
+| Odd elements of $`G`$ have $`\Omega\le23`$; odd cofactors below $`D_1`$ counted | Corollary; Computation | 3.16, 3.17 |
 | Two nonzero cycles; survival 3.2033% | Computation, $`n<2^{24}`$ | 4.1, 4.2 |
+| Every start below $`2^{25}`$ ends in 0, $`Z(80)`$ or $`Z(1900)`$ | Computation, $`n<2^{25}`$ | 4.5 |
+| The family $`4P`$ and random starts at 25 digits: descent; survival 3.200% and 2.90% | Computation (sampled) | 4.6, 4.7 |
+| $`f(n)=D_1P(n)+R(m)`$; step size follows the largest prime factor | Identity; Computation (sampled) | 4.8, 4.9 |
+| Growth rarely follows growth, accounted for by parity | Computation (sampled) | 4.10 |
+| Two-step contraction at growth points | Refuted | 4.11 |
 | Binary collapse within $`\log_2n+1.68`$ steps; halving within 5 steps for $`b\ge15`$ | Computation, $`n<2^{24}`$ | 5.1, 5.2 |
 | Two-step halving | Refuted | 5.3 |
+| Binary weights: mean steps to 0 grows like $`\ln\ln n`$ to $`10^{24}`$; halving within 3 steps | Computation (sampled) | 5.4, 5.5 |
 | Outer-gap rule (three factors) and five-factor form of $`f`$ | Proposition | 6.1 |
 | Cycle entry and last values before the cycle | Computation, $`n<2^{22}`$ | 6.3 |
 | Entry-value comparisons for five weight systems | Computation (sampled) | 7 |
@@ -681,15 +824,17 @@ The 143 Golay survivors end in $`Z(80)`$ (103) and $`Z(1900)`$ (40). Reading eac
 
 ## 14. Open problems
 
-**Open 14.1.** Under capped primorial weights, the only cycles other than $`\{0\}`$ are $`Z(80)`$ and $`Z(1900)`$ of Computation 4.1. Verified for every start below $`2^{24}`$.
+**Open 14.1.** Under capped primorial weights, the only cycles other than $`\{0\}`$ are $`Z(80)`$ and $`Z(1900)`$ of Computation 4.1. Verified for every start below $`2^{25}`$ (Computations 4.1 and 4.5). By Lemma 3.14 it follows if every $`v\in G`$ with $`v\ge2^{25}`$ has an iterate below $`v`$.
 
 **Open 14.2.** Under capped primorial weights, the survival rate of $`B_b`$ converges as $`b\to\infty`$; equivalently, the survivors have a natural density. The rates of $`B_{12}`$ to $`B_{21}`$ lie between 3.094% and 3.247%. The existence and value of the logarithmic density are likewise open.
 
-**Open 14.3.** Under binary weights, $`h(n)\le5`$ for every $`n\ge2^{15}`$. Verified below $`2^{24}`$.
+**Open 14.3.** Under binary weights, $`h(n)\le5`$ for every $`n\ge2^{15}`$. Verified below $`2^{24}`$; $`h(n)\le3`$ for all 61,047 sampled starts from $`10^6`$ to $`2\cdot10^{24}`$ (Computation 5.5).
 
 **Open 14.4.** The size of $`E_9`$.
 
 **Open 14.5.** Under unit-gap geometric weights with ratio $`e`$ and with ratio $`\pi`$, the coarse entry-value distributions of $`B_{20}`$ and $`B_{23}`$ differ beyond the permutation null ($`p=0.003`$ and $`p<0.004`$); whether these distributions converge as $`b\to\infty`$ is open.
+
+**Open 14.6.** Under binary weights, the mean of $`s(n)`$ over $`[x,2x)`$ is $`\bigl(1/E[-\ln U]+o(1)\bigr)\ln\ln x`$, where $`U`$ has the Dickman distribution of $`\log P(n)/\log n`$; the constant is $`1/E[-\ln U]=1.916`$. The sampled slope from $`10^9`$ to $`10^{24}`$ is 2.45 (Computation 5.4).
 
 ---
 
@@ -702,6 +847,9 @@ The 143 Golay survivors end in $`Z(80)`$ (103) and $`Z(1900)`$ (40). Reading eac
 | Entry values (§7) | Samples of $`B_{14},B_{17},B_{20},B_{23}`$ | Seed 20261208; permutation seed 1; 300 shuffles | `funnel_by_constant.json` |
 | Pair patterns and gap data (§9) | $`1\le g\le200`$; $`2^{20}\le n<2^{22}`$ | As above | `gap_spectrum_exact.csv`, `gap_spectrum_data.csv` |
 | Golay control (§10) | 4,095 codewords, 4,096 controls | Standard library; seed 20261207 | `golay_map_experiment.py` |
+| Descent below $`2^{25}`$ (4.5) | $`2^{24}\le n<2^{25}`$ | `f` and `factor` of `kaprekar_collapse.py`; caps 3,000 steps and $`10^{40}`$, not reached; 416 s | [`data/descent_2p24_2p25.json`](data/descent_2p24_2p25.json) |
+| Parity rule, $`4P`$ checks, step size (3.12, 3.15, 4.9) | $`n\le10^6`$; samples from $`10^6`$ to $`10^{24}`$ | `kaprekar_collapse.py`; seeds 20261209 (parity, Table 4.3), 1209 ($`4P`$ by $`\Omega(P-2)`$) and 1210 (Table 4.4) | Session record, 9 December 2026 |
+| Runs at 25 digits, capped primorial and binary (4.6, 4.7, 4.10–4.12, 5.4, 5.5) | $`4P`$ with $`P\in[10^{24},2\cdot10^{24})`$; starts in $`[10^e,2\cdot10^e)`$, $`e=6,\dots,24`$ | Kaprekar Orbit Explorer: BigInt arithmetic, Miller–Rabin with bases 2 to 41 (exact below $`3.3\times10^{24}`$), Pollard–Brent; seed 1209. The engine agrees with `kaprekar_collapse.py` on 2,932 values up to $`10^{24}`$. Exports rebuilt row for row with the same engine under Node.js ([`explorer/rebuild.js`](explorer/rebuild.js)) | Run summaries [`data/explorer_run_4p_summary.json`](data/explorer_run_4p_summary.json) and [`data/explorer_run_binary_summary.json`](data/explorer_run_binary_summary.json); per-start results [`data/binary_collapse_samples.csv`](data/binary_collapse_samples.csv) and [`data/random_1e24_primorial.csv`](data/random_1e24_primorial.csv); the program in [`explorer/`](explorer/) |
 | Anchors (2.3) | — | Asserted before each run | `kaprekar_collapse.py` (Master 12) |
 
 The per-start arrays of the $`2^{24}`$ survey are held in the work folder of the session of 7–8 December 2026 and are not reproduced here.

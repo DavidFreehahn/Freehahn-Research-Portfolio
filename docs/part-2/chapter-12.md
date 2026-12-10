@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 12 of 18** · [← Chapter 11](chapter-11.md) · [Chapter 13 →](chapter-13.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 12 of 19** · [← Chapter 11](chapter-11.md) · [Chapter 13 →](chapter-13.md)
 
 ---
 
@@ -182,4 +182,4 @@ g_n<G_n:=\frac{2\sqrt{K_n}\;L(1,\chi_{4K_n})}{2^{\mu_n-1}\,T_n}.
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 12 of 18** · [← Chapter 11](chapter-11.md) · [Chapter 13 →](chapter-13.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 12 of 19** · [← Chapter 11](chapter-11.md) · [Chapter 13 →](chapter-13.md)

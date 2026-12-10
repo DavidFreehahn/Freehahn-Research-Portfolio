@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 15 of 18** · [← Chapter 14](chapter-14.md) · [Chapter 16 →](chapter-16.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 15 of 19** · [← Chapter 14](chapter-14.md) · [Chapter 16 →](chapter-16.md)
 
 ---
 
@@ -255,4 +255,4 @@ For $`30\le n\le55`$, both primes fire at every $`n`$ (the table of the certific
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 15 of 18** · [← Chapter 14](chapter-14.md) · [Chapter 16 →](chapter-16.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 15 of 19** · [← Chapter 14](chapter-14.md) · [Chapter 16 →](chapter-16.md)

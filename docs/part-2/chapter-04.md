@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 4 of 18** · [← Chapter 3](chapter-03.md) · [Chapter 5 →](chapter-05.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 4 of 19** · [← Chapter 3](chapter-03.md) · [Chapter 5 →](chapter-05.md)
 
 ---
 
@@ -224,4 +224,4 @@ Only opposite conjugates on the two conditions give the Leech lattice (theta $`1
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 4 of 18** · [← Chapter 3](chapter-03.md) · [Chapter 5 →](chapter-05.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 4 of 19** · [← Chapter 3](chapter-03.md) · [Chapter 5 →](chapter-05.md)

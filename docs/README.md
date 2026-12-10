@@ -11,7 +11,7 @@ One record in two parts, with a summary to start from. Every statement is graded
 | Part | What it covers | Dates |
 |---|---|---|
 | [**Part 1: Foundations**](part-1/README.md) | The reduced residue system modulo $5040=7!$, its exceptional-group structure, the 5041 geometry, and the registry of 159 entries with statements and proofs ([TeX source](part-1/foundations.tex)) | to 11 September 2026 |
-| [**Part 2: Brocard, Pell and the lattices**](part-2/README.md) | Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–61 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps), and the current status of all 159 registry entries (§R) | 18 September – 9 December 2026 |
+| [**Part 2: Brocard, Pell and the lattices**](part-2/README.md) | Factorial kernels and the Brocard–Pell dictionary (§§0–14), the PARI/GP appendix, Supplements 15–62 (the lattice track, Brocard's problem, prime constellations, Kaprekar maps), and the current status of all 159 registry entries (§R) | 18 September – 9 December 2026 |
 
 **Earlier names.** Part 1 was called *Master Reference 11* and Part 2 *Master Supplement 12*. Inside the record, "Master 11" means Part 1 and "Master 12" means Part 2.
 
