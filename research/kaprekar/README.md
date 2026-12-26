@@ -43,6 +43,7 @@ The graded statements are Supplements 60, 61 and 62 of [Part 2](../../docs/part-
 | [`data/explorer_run_binary_summary.json`](data/explorer_run_binary_summary.json) | The explorer's summary of the binary-weight run: 51,047 random starts near $10^{24}$ (seed 1209). |
 | [`data/binary_collapse_samples.csv`](data/binary_collapse_samples.csv) | Binary weights: steps to 0 and halving steps for 61,047 starts, 2,000 in each of $[10^e,2\cdot10^e)$ for $e=6,9,12,16,20$ and the 51,047 of the run near $10^{24}$ (Computations 62.4.1–62.4.2). Columns `size_exp`, `start`, `steps_to_0`, `halving_steps`. |
 | [`data/random_1e24_primorial.csv`](data/random_1e24_primorial.csv) | Capped primorial weights on the first 3,000 starts of the binary run: steps to 0, ending, number of growth steps, and whether the orbit reaches its start again (Computation 62.3.3). |
+| [`data/kaprekar_dyadic_blocks.csv`](data/kaprekar_dyadic_blocks.csv) | For blocks $b=1,\dots,23$: survival and growth-set share under capped primorial weights; largest number of steps to 0, where it occurs, and halving steps under binary weights (Computations 61.3.2, 61.3.4, 61.4.1, 61.4.2; named in 61.13 as a session file). |
 | [`explorer/`](explorer/) | The Kaprekar Orbit Explorer and its engine; see below. |
 | [`make_figures.py`](make_figures.py) | Recomputes the census below $2^{22}$ under the five weight systems, checks it against the record's tables and the data file, and draws both figures. NumPy and Matplotlib; about 80 seconds and 2 GB of memory. |
 | `figures/` | The two figures above (PNG). |
@@ -60,6 +61,12 @@ a13b3f4d7cc5a71c861ef4e9c70e35ab3c7e44af50e3ddd5c5a230355ae544ea  data/binary_co
 dc541e09930251faeb9a307ef28537ca0be620cc04a7f64f098a738c8d30afb9  data/random_1e24_primorial.csv
 ```
 
+`data/kaprekar_dyadic_blocks.csv` was added on 26 December 2026 from the owner's copy of the session file:
+
+```
+3aa4d185d7ca51958eb5b6bc2ab78d78f7309fe921c5b41a7201cccda6b31c49  data/kaprekar_dyadic_blocks.csv
+```
+
 ## The Kaprekar Orbit Explorer
 
 [`explorer/kaprekar-orbit-explorer.html`](explorer/kaprekar-orbit-explorer.html) is a single page: download it and open it in a browser. It runs the map with exact integer arithmetic, draws each orbit as it climbs and falls, and counts as it goes: endings, steps to drop below the start and to reach 0, growth after growth, the parity of growth points with their odd cofactors, and the largest prime factor of every value against the Dickman law. Starts can be random at a chosen size, the family $4P$, a range or one value, under capped primorial or binary weights, with a seed. It exports every step and every orbit as CSV and the counts as JSON; past 250,000 steps or 400,000 orbits the CSV files keep whole orbits sampled evenly across the run, and the summary always covers every orbit.
@@ -69,9 +76,10 @@ dc541e09930251faeb9a307ef28537ca0be620cc04a7f64f098a738c8d30afb9  data/random_1e
 | [`explorer/engine.js`](explorer/engine.js) | The engine the page runs: the map, factoring (trial division, Miller–Rabin with bases 2 to 41, exact below $3.3\times10^{24}$, and Pollard–Brent), orbits and the start generators. |
 | [`explorer/test.js`](explorer/test.js), [`explorer/cases.json`](explorer/cases.json) | `node test.js` checks the engine against `kaprekar_collapse.py` on 2,932 values up to $10^{24}$, under both weight systems (0 mismatches). |
 | [`explorer/rebuild.js`](explorer/rebuild.js) | `node rebuild.js MODE EXP WEIGHTS COUNT [SKIP] [SEED]` reruns a run from its seed and prints the explorer's orbit rows, with steps to 0 and halving steps added. The runs of 9 December 2026 rebuild row for row. |
+| [`explorer/run_stats.js`](explorer/run_stats.js) | `node run_stats.js FROM TO [steps]` replays any block of the $4P$ run and prints its counts; `RUNS=1 python3 scripts/kaprekar_orbits.py` uses it. |
 
 ## Status of the code
 
-Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](../../scripts/kaprekar_collapse.py) (standard library, 29 checks; `FULL=1` adds the recorded controls; `PLANT=1..3` must fail), which CI runs on every push. Supplements 61 and 62 have no certificate yet (Opens 61.12(6) and 62.5(4)): their computations ran in interactive sessions and in the explorer on 7–9 December 2026, and §15 of the record gives ranges, methods and seeds. `make_figures.py` re-derives the figures' values from scratch and asserts them against the record, but it is not a certificate of the theorems.
+Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](../../scripts/kaprekar_collapse.py) (standard library, 29 checks; `FULL=1` adds the recorded controls; `PLANT=1..3` must fail), which CI runs on every push. Supplements 61 and 62 are certified by [`scripts/kaprekar_orbits.py`](../../scripts/kaprekar_orbits.py) (standard library, 140 checks; `FULL=1`, as CI runs it, follows every start below $2^{25}$; `RUNS=1` replays the runs at 25 digits with Node.js; `PLANT=1..3` must fail), which also lists the recorded figures that do not reproduce and the claims it cannot check. Their original computations ran in interactive sessions and in the explorer on 7–9 December 2026, and §15 of the record gives ranges, methods and seeds. `make_figures.py` re-derives the figures' values from scratch and asserts them against the record, but it is not a certificate of the theorems.
 
 The work began as a side question during the Kaggle Santa 2026 competition. This folder contains no competition code or data.

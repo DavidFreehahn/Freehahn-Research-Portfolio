@@ -12,7 +12,7 @@ In short:
 - **Orbits at large heights** (62.3). Every start below $`2^{25}`$ ends in 0, $`Z(80)`$ or $`Z(1900)`$. At 25 digits the survival rate is 3.200% for the family $`4P`$ and 2.90% for random starts. A step behaves as $`f(n)=D_1P(n)+R(m)`$: the largest prime factor plus a fading weight term. Growth rarely follows growth because of parity, but a two-step contraction at growth points is refuted.
 - **Binary weights at large $`n`$** (62.4). The mean number of steps to 0 grows like $`\ln\ln n`$ up to $`10^{24}`$; halving takes at most 3 steps in every sampled start.
 
-Certificate: none yet (Open 62.5(4)). Ranges, methods and seeds are in 62.6.
+Certificate: [`scripts/kaprekar_orbits.py`](../../scripts/kaprekar_orbits.py), with Supplement 61 (added 26 December 2026; `RUNS=1` replays the runs at 25 digits). Ranges, methods and seeds are in 62.6.
 
 ### 62.1 Parity, cycles and the family $`4P`$
 
@@ -162,7 +162,7 @@ Let $`s(n)`$ be the steps to 0 and $`h(n)`$ the least $`r`$ with $`2f^r(n)\le n`
 1. Open 61.12(1) is verified below $`2^{25}`$ (62.3.1). By 62.1.3 it follows if every $`v\in G`$ with $`v\ge2^{25}`$ has an iterate below $`v`$.
 2. Open 61.12(3): $`h(n)\le3`$ for all 61,047 sampled starts from $`10^6`$ to $`2\cdot10^{24}`$ (62.4.2).
 3. Under binary weights, the mean of $`s(n)`$ over $`[x,2x)`$ is $`\bigl(1/E[-\ln U]+o(1)\bigr)\ln\ln x`$, where $`U`$ has the Dickman distribution of $`\log P(n)/\log n`$; the constant is $`1/E[-\ln U]=1.916`$. The sampled slope from $`10^9`$ to $`10^{24}`$ is 2.45 (62.4.1).
-4. Write the certificate for Supplements 61 and 62 (extends 61.12(6)).
+4. Write the certificate for Supplements 61 and 62 (extends 61.12(6)). (Written 26 December 2026: `scripts/kaprekar_orbits.py`.)
 
 ### 62.6 Computation record
 

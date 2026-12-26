@@ -76,6 +76,8 @@ jobs:
         run: python3 scripts/twin_box_variance.py
       - name: Base-free Kaprekar maps on prime factors and the collapse criterion (Supplement 60)
         run: python3 scripts/kaprekar_collapse.py
+      - name: Base-free Kaprekar map, growth set, census to 2^25, gaps, parity and descent (Supplements 61-62)
+        run: FULL=1 python3 scripts/kaprekar_orbits.py
       - name: Kaprekar Orbit Explorer engine against the certificate's values (Supplement 62)
         run: node research/kaprekar/explorer/test.js
       - name: Lab observations, Correction 29.4.1 (Supplement 30)
