@@ -487,6 +487,12 @@ def step_row(x):
     return math.log(a[-1]) / math.log(x), (math.log(y) / math.log(x) if y > 1 else None), math.log(WP[k - 1] - 1 or 1) / math.log(x), y >= x
 
 
+def orbit_pairs(n):
+    """(x, f(x)) along the whole orbit; it can climb back above 10^6 after falling below."""
+    path, _ = follow(n)
+    return [(x, f(x)) for x in path if x]
+
+
 def tail_from_million(x):
     out = []
     while x >= 10 ** 6:
@@ -1369,13 +1375,15 @@ def s_runs():
     T = [[sum(s['transitions'][i][j] for s in S) for j in (0, 1)] for i in (0, 1)]
     top = max((s['climb'] for s in S), key=lambda c: c[0])
     check('62.3.8 the largest climb of the 4P starts', top[1:] == ['4649201287203330463337548', '15410761735271767716103505241076867', 21], f'{top}')
-    small = pool_map(tail_from_million, explorer_starts(12, 3577)); odd = Counter(); gp = [[0, 0], [0, 0]]
+    small = pool_map(orbit_pairs, explorer_starts(12, 3577)); odd = Counter(); gp = [[0, 0], [0, 0]]
     for t in small:
         for i, (x, y) in enumerate(t):
+            if x < 10 ** 6:
+                continue
             if x % 2 and y >= x:
                 a = factor(x); odd[f'{len(a)}:{x // a[-1]}'] += 1
-            if i + 1 < len(t):
-                g = t[i + 1][1] >= t[i + 1][0]; T[y >= x][g] += 1
+            if i + 1 < len(t) and y >= 10 ** 6:
+                g = t[i + 1][1] >= y; T[y >= x][g] += 1
                 if y >= x:
                     gp[x % 2][0] += 1; gp[x % 2][1] += g
     tr, G = R['transitions'], R['growthPoints']
