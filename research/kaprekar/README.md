@@ -70,6 +70,8 @@ dc541e09930251faeb9a307ef28537ca0be620cc04a7f64f098a738c8d30afb9  data/random_1e
 | [`explorer/test.js`](explorer/test.js), [`explorer/cases.json`](explorer/cases.json) | `node test.js` checks the engine against `kaprekar_collapse.py` on 2,932 values up to $10^{24}$, under both weight systems (0 mismatches). |
 | [`explorer/rebuild.js`](explorer/rebuild.js) | `node rebuild.js MODE EXP WEIGHTS COUNT [SKIP] [SEED]` reruns a run from its seed and prints the explorer's orbit rows, with steps to 0 and halving steps added. The runs of 9 December 2026 rebuild row for row. |
 
+The same folder holds the [Kaprekar Lab](explorer/kaprekar-lab.html), a page for the shifted maps $x\mapsto f(x+c)$ of Definition 60.1(2), which follows them through 0 and 1. Its test is described in the [explorer's README](explorer/README.md#kaprekar-lab).
+
 ## Status of the code
 
 Supplement 60 is certified by [`scripts/kaprekar_collapse.py`](../../scripts/kaprekar_collapse.py) (standard library, 29 checks; `FULL=1` adds the recorded controls; `PLANT=1..3` must fail), which CI runs on every push. Supplements 61 and 62 have no certificate yet (Opens 61.12(6) and 62.5(4)): their computations ran in interactive sessions and in the explorer on 7–9 December 2026, and §15 of the record gives ranges, methods and seeds. `make_figures.py` re-derives the figures' values from scratch and asserts them against the record, but it is not a certificate of the theorems.
