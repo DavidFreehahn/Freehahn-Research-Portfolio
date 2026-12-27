@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 19 of 19** · [← Chapter 18](chapter-18.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 19 of 20** · [← Chapter 18](chapter-18.md) · [Chapter 20 →](chapter-20.md)
 
 ---
 
@@ -355,4 +355,4 @@ Index of `docs/RECORD-PART-1-FOUNDATIONS.tex`, 11 September 2026. The statement 
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 19 of 19** · [← Chapter 18](chapter-18.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 19 of 20** · [← Chapter 18](chapter-18.md) · [Chapter 20 →](chapter-20.md)
