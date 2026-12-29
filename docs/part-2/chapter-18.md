@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 19** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 20** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
 
 ---
 
@@ -526,4 +526,4 @@ The files under `research/kaprekar/data/` are byte-identical to the run outputs 
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 19** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 20** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)

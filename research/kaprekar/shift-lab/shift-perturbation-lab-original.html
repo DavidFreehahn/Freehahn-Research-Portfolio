@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shift Perturbation Lab (+1 to +12 Sweep)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen">
+  <div class="max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Header -->
+    <header class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono mb-2">
+            <span>n ↦ n + c (c ∈ {0, 1, …, 12})</span>
+            <span class="text-slate-600">|</span>
+            <span>Mod-12 Wheel &amp; λ(5040) = 12 Period</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            +1 to +12 Additive Shift Perturbation Lab
+          </h1>
+          <p class="text-sm text-slate-400 mt-1 max-w-3xl">
+            Tests how pre-shifting an integer by <span class="font-mono text-slate-200">c ∈ [0..12]</span> prior to prime-factor sorting rotates residue classes mod 12, breaks symmetric prime-power <span class="font-mono text-slate-200">0</span>-drains, triggers exact linear prime steps (<span class="font-mono text-emerald-300">n + c prime</span>), and shifts attractor basins.
+          </p>
+        </div>
+
+        <!-- Engine Mode Switcher -->
+        <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+          <div class="inline-flex flex-wrap rounded-xl bg-slate-950 p-1 border border-slate-800 gap-1">
+            <button id="eng-primorial" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition">
+              1. Base-Free Primorial
+            </button>
+            <button id="eng-zeta-std" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+              2. Standard Zeta
+            </button>
+            <button id="eng-zeta-pf" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+              3. Prime-First Zeta
+            </button>
+          </div>
+          <div id="engine-formula-note" class="text-xs font-mono text-slate-400">
+            Rule: T_c(n) = PrimorialKaprekar(n + c) · Linear prime regime: T_c(n) = n + c − 1
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Seed & Perturbation Mode Controls -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label for="seed-input" class="text-xs font-mono text-slate-300">Base Seed n =</label>
+          <input id="seed-input" type="number" min="2" max="50000000" value="1297"
+            class="w-36 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none px-3 py-2 font-mono text-sm text-white" />
+
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+            <button id="mode-initial-shift" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition"
+              title="Apply +c once to seed n, then iterate unshifted Kaprekar">
+              Initial Shift: f^(k)(n + c)
+            </button>
+            <button id="mode-iterated-shift" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition"
+              title="Apply +c before EVERY step: x_{t+1} = f(x_t + c)">
+              Iterated Shift: x ↦ f(x + c)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Landmark Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono text-slate-400">Presets:</span>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-rose-500/15 text-rose-300 border border-rose-500/40 hover:bg-rose-500/25 transition" data-n="1297">1297</button>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition" data-n="80">80</button>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition" data-n="243">243 (3⁵ drain)</button>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition" data-n="5040">5040</button>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition" data-n="1413">1413 (γ₁)</button>
+          <button type="button" class="seed-preset px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition" data-n="1900">1900</button>
+        </div>
+      </div>
+
+      <!-- 4 Telemetry KPIs for Current 13-Channel Sweep -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Baseline (c = 0)</div>
+          <div id="kpi-baseline" class="font-mono text-sm font-semibold text-white mt-1">—</div>
+          <div id="kpi-baseline-sub" class="font-mono text-xs text-slate-400 mt-0.5">—</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Linear Prime Regime Hits</div>
+          <div id="kpi-prime-hits" class="font-mono text-sm font-semibold text-emerald-400 mt-1">—</div>
+          <div id="kpi-prime-hits-sub" class="font-mono text-xs text-slate-400 mt-0.5">Shifts where n + c is prime</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">0-Drain Escape Rate (c = 1..12)</div>
+          <div id="kpi-escape" class="font-mono text-sm font-semibold text-cyan-400 mt-1">—</div>
+          <div id="kpi-escape-sub" class="font-mono text-xs text-slate-400 mt-0.5">Non-zero attractors in sweep</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Peak Altitude Across c = 0..12</div>
+          <div id="kpi-peak" class="font-mono text-sm font-semibold text-amber-400 mt-1">—</div>
+          <div id="kpi-peak-sub" class="font-mono text-xs text-slate-400 mt-0.5">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 13-Channel Table & Selected Channel Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <!-- 13-Channel Comparison Matrix (8 cols) -->
+      <section class="xl:col-span-8 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold text-white">1. 13-Channel Perturbation Spectrum (c = 0 through +12)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Click any row <span class="font-mono text-slate-200">+c</span> to inspect its exact first-step algebraic formula, prime factorization, and full orbit trajectory.
+            </p>
+          </div>
+          <span id="sweep-mode-badge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300">
+            n mod 12 = 1
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
+          <table class="w-full text-left border-collapse font-mono text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                <th class="py-2.5 px-3">Shift +c</th>
+                <th class="py-2.5 px-3">n + c</th>
+                <th class="py-2.5 px-3">mod 12</th>
+                <th class="py-2.5 px-3">Factors of (n + c)</th>
+                <th class="py-2.5 px-3">Regime</th>
+                <th class="py-2.5 px-3">Step 1 Output</th>
+                <th class="py-2.5 px-3">Peak</th>
+                <th class="py-2.5 px-3">Terminal Attractor</th>
+              </tr>
+            </thead>
+            <tbody id="spectrum-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Selected Channel Detail & Trajectory Plot (4 cols) -->
+      <aside class="xl:col-span-4 space-y-6">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-white">2. Channel Inspector</h2>
+            <span id="insp-c-badge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40">
+              c = +0
+            </span>
+          </div>
+
+          <div id="channel-detail-box" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 font-mono text-xs space-y-2"></div>
+
+          <!-- Mini SVG Orbit Trajectory -->
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Orbit Trajectory (Log₁₀)</span>
+              <span id="traj-steps-label">—</span>
+            </div>
+            <svg id="channel-svg" viewBox="0 0 380 180" class="w-full h-44 block"></svg>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Section 3: Range-Wide Empirical Benchmark (n = 2..2,000 across c = 0..12) -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold text-white">3. Range-Wide Shift Benchmark (n ∈ [2..2,000] across all c = 0..12)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Measures how each shift <span class="font-mono text-slate-200">+c</span> alters the global <span class="font-mono text-slate-200">0</span>-drain capture rate, non-trivial cycle capture, and mean peak altitude across 1,999 integers—giving exact numbers for your write-up.
+          </p>
+        </div>
+        <button id="btn-run-benchmark" type="button"
+          class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 text-xs font-mono font-semibold transition shrink-0">
+          Run 13-Shift Benchmark (25,987 Orbits)
+        </button>
+      </div>
+
+      <div id="benchmark-status" class="text-xs font-mono text-slate-400">
+        Click "Run 13-Shift Benchmark" to compute the empirical table across c = 0..12 for the active engine and shift mode.
+      </div>
+
+      <div id="benchmark-table-wrap" class="hidden overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
+        <table class="w-full text-left border-collapse font-mono text-xs">
+          <thead>
+            <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+              <th class="py-2.5 px-3">Shift +c</th>
+              <th class="py-2.5 px-3">gcd(c, 12)</th>
+              <th class="py-2.5 px-3">0-Drain %</th>
+              <th class="py-2.5 px-3">Non-Zero Cycle %</th>
+              <th class="py-2.5 px-3">Prime-Regime Step 1 %</th>
+              <th class="py-2.5 px-3">Max Peak Altitude</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. PRIME SIEVE, PRIMORIALS & ZETA ZEROS
+      // =========================================================================
+      const SIEVE_MAX = 250000;
+      const isComposite = new Uint8Array(SIEVE_MAX + 1);
+      isComposite[0] = 1;
+      isComposite[1] = 1;
+      const primes = [];
+
+      for (let p = 2; p <= SIEVE_MAX; p++) {
+        if (!isComposite[p]) {
+          primes.push(p);
+          for (let m = p * p; m <= SIEVE_MAX; m += p) {
+            isComposite[m] = 1;
+          }
+        }
+      }
+
+      function isPrimeInt(n) {
+        if (n < 2) return false;
+        if (n <= SIEVE_MAX) return isComposite[n] === 0;
+        if (n % 2 === 0 || n % 3 === 0) return false;
+        for (let d = 5; d * d <= n; d += 6) {
+          if (n % d === 0 || n % (d + 2) === 0) return false;
+        }
+        return true;
+      }
+
+      function factorize(n) {
+        let rem = Math.trunc(n);
+        const factors = [];
+        for (let i = 0; i < primes.length; i++) {
+          const p = primes[i];
+          if (p * p > rem) break;
+          while (rem % p === 0) {
+            factors.push(p);
+            rem = Math.floor(rem / p);
+          }
+        }
+        if (rem > 1) factors.push(rem);
+        return factors;
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(Math.trunc(a));
+        b = Math.abs(Math.trunc(b));
+        while (b !== 0) {
+          const t = a % b;
+          a = b;
+          b = t;
+        }
+        return a;
+      }
+
+      // Primorial weights P_0 = 1, P_1 = 2, P_2 = 6, P_3 = 30, P_4 = 210...
+      const PRIMORIALS = [1, 2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870, 6469693230];
+      function getPrimorial(idx) {
+        return idx < PRIMORIALS.length ? PRIMORIALS[idx] : PRIMORIALS[PRIMORIALS.length - 1];
+      }
+
+      // First 25 Riemann zeta zeros
+      const ZETA_ZEROS = [
+        14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513,
+        32.935061587739189, 37.586178158825671, 40.918719012147495, 43.327073280914999,
+        48.005150881167159, 49.773832477672302, 52.970321477714460, 56.446247697063394,
+        59.347044002602353, 60.831778524609809, 65.112544048081606, 67.079810529494173,
+        69.546401711173979, 72.067157674481907, 75.704690699083933, 77.144840068874805,
+        79.337375020249367, 82.910380854086030, 84.735492980517050, 87.425274613125229,
+        88.809111207634465
+      ];
+
+      const ZETA_PRIME_FIRST = (() => {
+        const pIdx = [];
+        const cIdx = [];
+        ZETA_ZEROS.forEach((v, i) => {
+          if (isPrimeInt(i + 1)) pIdx.push(v);
+          else cIdx.push(v);
+        });
+        return [...pIdx, ...cIdx];
+      })();
+
+      // =========================================================================
+      // 2. SINGLE-STEP EVALUATORS FOR ALL THREE ENGINES
+      // =========================================================================
+      function evalStep(m, engine) {
+        if (m < 2) {
+          return { input: m, factors: [m], isPrimeRegime: false, next: 0, formula: '0 (trivial)' };
+        }
+        const raw = factorize(m);
+        const isPrimeRegime = raw.length === 1;
+        const working = isPrimeRegime ? [raw[0], 1] : [...raw];
+        const desc = [...working].sort((a, b) => b - a);
+        const asc = [...working].sort((a, b) => a - b);
+        const k = working.length;
+
+        if (engine === 'primorial') {
+          let sumBig = 0;
+          let sumSmall = 0;
+          for (let i = 0; i < k; i++) {
+            const w = getPrimorial(k - 1 - i);
+            sumBig += desc[i] * w;
+            sumSmall += asc[i] * w;
+          }
+          const next = Math.abs(sumBig - sumSmall);
+          const formula = isPrimeRegime
+            ? `Linear prime: (${m} - 1)·(2 - 1) = ${next}`
+            : `|${sumBig} - ${sumSmall}| = ${next}`;
+          return { input: m, factors: raw, isPrimeRegime, next, formula };
+        } else {
+          const weights = engine === 'zeta-std' ? ZETA_ZEROS : ZETA_PRIME_FIRST;
+          let sumBig = 0;
+          let sumSmall = 0;
+          for (let i = 0; i < k; i++) {
+            const w = weights[i] || (weights[weights.length - 1] + i * 2.5);
+            sumBig += desc[i] * w;
+            sumSmall += asc[i] * w;
+          }
+          const rawDiff = Math.abs(sumBig - sumSmall);
+          const next = Math.round(rawDiff);
+          const slope = Math.abs(weights[0] - weights[1]);
+          const formula = isPrimeRegime
+            ? `Linear prime: round((${m}-1)·${slope.toFixed(4)}) = ${next}`
+            : `round(|${sumBig.toFixed(2)} - ${sumSmall.toFixed(2)}|) = ${next}`;
+          return { input: m, factors: raw, isPrimeRegime, next, formula };
+        }
+      }
+
+      // Trace orbit under either:
+      // - 'initial': start at n + c, then iterate x -> evalStep(x)
+      // - 'iterated': start at n, iterate x -> evalStep(x + c)
+      function traceChannel(baseN, c, engine, shiftMode) {
+        const seen = new Map();
+        const traceSteps = [];
+        let cur = shiftMode === 'initial' ? baseN + c : baseN;
+        const MAX_ITERS = 90;
+
+        while (cur >= 2 && cur <= 1e12 && !seen.has(cur) && traceSteps.length < MAX_ITERS) {
+          seen.set(cur, traceSteps.length);
+          const effectiveInput = shiftMode === 'iterated' ? cur + c : cur;
+          const st = evalStep(effectiveInput, engine);
+          traceSteps.push({
+            stateVal: cur,
+            shiftedVal: effectiveInput,
+            factors: st.factors,
+            isPrimeRegime: st.isPrimeRegime,
+            next: st.next,
+            formula: st.formula
+          });
+          cur = st.next;
+        }
+
+        let lockStep = traceSteps.length;
+        let cycle = [];
+        if (cur === 0) {
+          cycle = [0];
+        } else if (seen.has(cur)) {
+          lockStep = seen.get(cur);
+          for (let i = lockStep; i < traceSteps.length; i++) {
+            cycle.push(traceSteps[i].stateVal);
+          }
+        } else {
+          cycle = [cur];
+        }
+
+        const startEffective = baseN + c;
+        const firstStep = evalStep(startEffective, engine);
+        const peak = Math.max(
+          startEffective,
+          ...traceSteps.map((s) => Math.max(s.stateVal, s.shiftedVal, s.next))
+        );
+
+        return {
+          c,
+          startEffective,
+          firstStep,
+          traceSteps,
+          lockStep,
+          cycle,
+          peak
+        };
+      }
+
+      function formatAttractor(cycle) {
+        if (cycle.length === 1 && cycle[0] === 0) {
+          return { label: '0 Drain', isZero: true, cls: 'text-slate-400' };
+        }
+        if (cycle.length === 1) {
+          return { label: `Fixed: ${cycle[0]}`, isZero: false, cls: 'text-emerald-300' };
+        }
+        if (cycle.length <= 4) {
+          return { label: `${cycle.length}-Cycle (${cycle.join(', ')})`, isZero: false, cls: 'text-amber-300' };
+        }
+        return {
+          label: `${cycle.length}-Cycle (min ${Math.min(...cycle)}, peak ${Math.max(...cycle).toLocaleString()})`,
+          isZero: false,
+          cls: 'text-rose-300'
+        };
+      }
+
+      // =========================================================================
+      // 3. STATE & RENDERERS
+      // =========================================================================
+      const state = {
+        baseN: 1297,
+        engine: 'primorial',      // 'primorial' | 'zeta-std' | 'zeta-pf'
+        shiftMode: 'initial',     // 'initial' | 'iterated'
+        selectedC: 0,
+        channels: []
+      };
+
+      function recomputeSweep() {
+        const list = [];
+        for (let c = 0; c <= 12; c++) {
+          list.push(traceChannel(state.baseN, c, state.engine, state.shiftMode));
+        }
+        state.channels = list;
+      }
+
+      function renderControls() {
+        const engMap = {
+          'primorial': document.getElementById('eng-primorial'),
+          'zeta-std': document.getElementById('eng-zeta-std'),
+          'zeta-pf': document.getElementById('eng-zeta-pf')
+        };
+        Object.entries(engMap).forEach(([key, btn]) => {
+          if (key === state.engine) {
+            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition';
+          } else {
+            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+          }
+        });
+
+        const initBtn = document.getElementById('mode-initial-shift');
+        const iterBtn = document.getElementById('mode-iterated-shift');
+        if (state.shiftMode === 'initial') {
+          initBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+          iterBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        } else {
+          iterBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+          initBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        }
+
+        const noteEl = document.getElementById('engine-formula-note');
+        if (state.engine === 'primorial') {
+          noteEl.textContent = 'Rule: T_c(n) = PrimorialKaprekar(n + c) · Linear prime regime: T_c(n) = n + c − 1';
+        } else if (state.engine === 'zeta-std') {
+          noteEl.textContent = 'Rule: Standard Zeta (γ₁, γ₂…) · Linear prime slope: Δ₁ = γ₂ − γ₁ ≈ 6.8873';
+        } else {
+          noteEl.textContent = 'Rule: Prime-First Zeta (γ₂, γ₃, γ₅…) · Flattened prime slope: Δ₁ = γ₃ − γ₂ ≈ 3.9888';
+        }
+      }
+
+      function renderKpisAndTable() {
+        const ch0 = state.channels[0];
+        const attr0 = formatAttractor(ch0.cycle);
+        document.getElementById('kpi-baseline').textContent = attr0.label;
+        document.getElementById('kpi-baseline-sub').textContent = `Step 1: ${state.baseN} → ${ch0.firstStep.next.toLocaleString()}`;
+
+        const shifted = state.channels.slice(1); // c = 1..12
+        const primeShifts = shifted.filter((ch) => ch.firstStep.isPrimeRegime).map((ch) => `+${ch.c}`);
+        document.getElementById('kpi-prime-hits').textContent = `${primeShifts.length} / 12 shifts`;
+        document.getElementById('kpi-prime-hits-sub').textContent =
+          primeShifts.length > 0 ? `Prime at c ∈ {${primeShifts.join(', ')}}` : 'None in +1..+12';
+
+        const escapedCount = shifted.filter((ch) => !formatAttractor(ch.cycle).isZero).length;
+        document.getElementById('kpi-escape').textContent = `${escapedCount} / 12 non-zero`;
+        document.getElementById('kpi-escape-sub').textContent = `${12 - escapedCount} hit 0 drain`;
+
+        let maxCh = state.channels[0];
+        state.channels.forEach((ch) => {
+          if (ch.peak > maxCh.peak) maxCh = ch;
+        });
+        document.getElementById('kpi-peak').textContent = maxCh.peak.toLocaleString();
+        document.getElementById('kpi-peak-sub').textContent = `Achieved at shift c = +${maxCh.c}`;
+
+        document.getElementById('sweep-mode-badge').textContent =
+          `n = ${state.baseN} · n mod 12 = ${state.baseN % 12}`;
+
+        const tbody = document.getElementById('spectrum-tbody');
+        tbody.innerHTML = '';
+
+        state.channels.forEach((ch) => {
+          const attr = formatAttractor(ch.cycle);
+          const isSel = ch.c === state.selectedC;
+          const tr = document.createElement('tr');
+          tr.className = (isSel ? 'bg-cyan-500/15 ' : 'hover:bg-slate-900/70 ') + 'cursor-pointer transition';
+
+          const mod12 = ch.startEffective % 12;
+          const isUnit12 = gcd(mod12, 12) === 1;
+          const regimeBadge = ch.firstStep.isPrimeRegime
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LINEAR PRIME</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700">COMPOSITE</span>`;
+
+          tr.innerHTML =
+            `<td class="py-2 px-3 font-semibold ${ch.c === 0 ? 'text-slate-300' : 'text-amber-300'}">+${ch.c}</td>` +
+            `<td class="py-2 px-3 text-white font-semibold">${ch.startEffective.toLocaleString()}</td>` +
+            `<td class="py-2 px-3 ${isUnit12 ? 'text-cyan-300' : 'text-slate-400'}">${mod12}${isUnit12 ? '★' : ''}</td>` +
+            `<td class="py-2 px-3 text-slate-300">{${ch.firstStep.factors.join('·')}}</td>` +
+            `<td class="py-2 px-3">${regimeBadge}</td>` +
+            `<td class="py-2 px-3 text-cyan-200">${ch.firstStep.next.toLocaleString()}</td>` +
+            `<td class="py-2 px-3 text-slate-300">${ch.peak.toLocaleString()}</td>` +
+            `<td class="py-2 px-3 font-semibold ${attr.cls}">${attr.label}</td>`;
+
+          tr.addEventListener('click', () => {
+            state.selectedC = ch.c;
+            renderKpisAndTable();
+            renderChannelInspector();
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderChannelInspector() {
+        const ch = state.channels[state.selectedC] || state.channels[0];
+        const attr = formatAttractor(ch.cycle);
+        document.getElementById('insp-c-badge').textContent = `c = +${ch.c}`;
+
+        const pathPreview = ch.traceSteps.slice(0, 8).map((s) => s.stateVal.toLocaleString()).join(' → ');
+        const detailBox = document.getElementById('channel-detail-box');
+        detailBox.innerHTML =
+          `<div><span class="text-slate-400">Shifted Input:</span> <strong class="text-white">${state.baseN} + ${ch.c} = ${ch.startEffective.toLocaleString()}</strong></div>` +
+          `<div><span class="text-slate-400">Factorization:</span> <span class="text-cyan-300">{${ch.firstStep.factors.join(' × ')}}</span></div>` +
+          `<div><span class="text-slate-400">Step 1 Formula:</span> <span class="text-emerald-300">${ch.firstStep.formula}</span></div>` +
+          `<div><span class="text-slate-400">Terminal Attractor:</span> <strong class="${attr.cls}">${attr.label}</strong></div>` +
+          `<div class="pt-1 border-t border-slate-800 text-[11px] text-slate-300 break-words"><span class="text-slate-400">Path:</span> ${pathPreview}${ch.traceSteps.length > 8 ? ' …' : ''}</div>`;
+
+        // Render mini SVG trajectory
+        const svg = document.getElementById('channel-svg');
+        svg.innerHTML = '';
+        const vals = ch.traceSteps.map((s) => s.stateVal);
+        if (ch.traceSteps.length > 0) {
+          vals.push(ch.traceSteps[ch.traceSteps.length - 1].next);
+        }
+        document.getElementById('traj-steps-label').textContent = `${ch.traceSteps.length} steps`;
+
+        const W = 380;
+        const H = 180;
+        const padL = 44;
+        const padR = 14;
+        const padT = 14;
+        const padB = 22;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const el = (tag, attrs) => {
+          const node = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+          return node;
+        };
+
+        const logs = vals.map((v) => (v <= 0 ? 0 : Math.log10(v + 1)));
+        const maxLog = Math.max(1, ...logs);
+        const xAt = (i) => (vals.length <= 1 ? padL + plotW / 2 : padL + (i / (vals.length - 1)) * plotW);
+        const yAt = (lg) => padT + plotH - (lg / maxLog) * plotH;
+
+        for (let g = 0; g <= 3; g++) {
+          const frac = g / 3;
+          const y = padT + plotH - frac * plotH;
+          svg.appendChild(el('line', { x1: padL, y1: y, x2: padL + plotW, y2: y, stroke: '#1e293b', 'stroke-width': 1 }));
+          const tick = Math.round(Math.pow(10, frac * maxLog) - 1);
+          const lbl = el('text', {
+            x: padL - 6, y: y + 3.5, fill: '#94a3b8',
+            'font-family': 'ui-monospace, monospace', 'font-size': 9, 'text-anchor': 'end'
+          });
+          lbl.textContent = tick >= 1e6 ? `${(tick / 1e6).toFixed(1)}M` : tick >= 1e3 ? `${(tick / 1e3).toFixed(0)}k` : String(tick);
+          svg.appendChild(lbl);
+        }
+
+        if (logs.length > 1) {
+          const d = logs.map((lg, i) => `${i === 0 ? 'M' : 'L'} ${xAt(i).toFixed(1)} ${yAt(lg).toFixed(1)}`).join(' ');
+          svg.appendChild(el('path', { d, fill: 'none', stroke: '#22d3ee', 'stroke-width': 2 }));
+        }
+
+        logs.forEach((lg, i) => {
+          const isZero = vals[i] === 0;
+          const inCyc = i >= ch.lockStep && !isZero;
+          svg.appendChild(el('circle', {
+            cx: xAt(i), cy: yAt(lg), r: 3.2,
+            fill: isZero ? '#64748b' : inCyc ? '#fbbf24' : '#22d3ee'
+          }));
+        });
+      }
+
+      // =========================================================================
+      // 4. RANGE-WIDE BENCHMARK (n = 2..2,000 across c = 0..12)
+      // =========================================================================
+      function runRangeBenchmark() {
+        const statusEl = document.getElementById('benchmark-status');
+        const wrapEl = document.getElementById('benchmark-table-wrap');
+        const tbody = document.getElementById('benchmark-tbody');
+        const eng = state.engine;
+        const sMode = state.shiftMode;
+
+        statusEl.textContent = 'Running 13-shift sweep across n = 2..2,000...';
+        tbody.innerHTML = '';
+        wrapEl.classList.remove('hidden');
+
+        let cCursor = 0;
+        const N_START = 2;
+        const N_END = 2000;
+        const N_COUNT = N_END - N_START + 1;
+
+        function stepBenchmarkChannel() {
+          if (cCursor > 12) {
+            statusEl.textContent = `Completed 13-shift benchmark across ${N_COUNT.toLocaleString()} integers [2..2,000] (${(13 * N_COUNT).toLocaleString()} total orbits).`;
+            return;
+          }
+
+          const c = cCursor;
+          let zeroCount = 0;
+          let primeStep1Count = 0;
+          let maxPeak = 0;
+
+          for (let n = N_START; n <= N_END; n++) {
+            const tr = traceChannel(n, c, eng, sMode);
+            if (tr.firstStep.isPrimeRegime) primeStep1Count++;
+            if (tr.cycle.length === 1 && tr.cycle[0] === 0) zeroCount++;
+            if (tr.peak > maxPeak) maxPeak = tr.peak;
+          }
+
+          const zeroPct = ((zeroCount / N_COUNT) * 100).toFixed(2);
+          const nonZeroPct = (((N_COUNT - zeroCount) / N_COUNT) * 100).toFixed(2);
+          const primePct = ((primeStep1Count / N_COUNT) * 100).toFixed(2);
+          const g12 = c === 0 ? 12 : gcd(c, 12);
+
+          const row = document.createElement('tr');
+          row.className = c === 0 ? 'bg-slate-900/90 font-semibold' : 'hover:bg-slate-900/60';
+          row.innerHTML =
+            `<td class="py-2 px-3 text-amber-300">+${c}${c === 0 ? ' (base)' : ''}</td>` +
+            `<td class="py-2 px-3 ${g12 === 1 ? 'text-cyan-300' : 'text-slate-400'}">${g12}</td>` +
+            `<td class="py-2 px-3 text-slate-300">${zeroPct}%</td>` +
+            `<td class="py-2 px-3 text-emerald-300">${nonZeroPct}%</td>` +
+            `<td class="py-2 px-3 text-cyan-200">${primePct}%</td>` +
+            `<td class="py-2 px-3 text-rose-300">${maxPeak.toLocaleString()}</td>`;
+          tbody.appendChild(row);
+
+          cCursor++;
+          requestAnimationFrame(stepBenchmarkChannel);
+        }
+
+        requestAnimationFrame(stepBenchmarkChannel);
+      }
+
+      // =========================================================================
+      // 5. EVENT LISTENERS & INITIALIZATION
+      // =========================================================================
+      function refreshAll() {
+        recomputeSweep();
+        renderControls();
+        renderKpisAndTable();
+        renderChannelInspector();
+      }
+
+      document.getElementById('eng-primorial').addEventListener('click', () => {
+        state.engine = 'primorial';
+        refreshAll();
+      });
+      document.getElementById('eng-zeta-std').addEventListener('click', () => {
+        state.engine = 'zeta-std';
+        refreshAll();
+      });
+      document.getElementById('eng-zeta-pf').addEventListener('click', () => {
+        state.engine = 'zeta-pf';
+        refreshAll();
+      });
+
+      document.getElementById('mode-initial-shift').addEventListener('click', () => {
+        state.shiftMode = 'initial';
+        refreshAll();
+      });
+      document.getElementById('mode-iterated-shift').addEventListener('click', () => {
+        state.shiftMode = 'iterated';
+        refreshAll();
+      });
+
+      document.getElementById('seed-input').addEventListener('change', (e) => {
+        const val = Math.max(2, Math.min(50000000, Math.trunc(Number(e.target.value)) || 1297));
+        state.baseN = val;
+        e.target.value = String(val);
+        refreshAll();
+      });
+
+      document.querySelectorAll('.seed-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.getAttribute('data-n')) || 1297;
+          state.baseN = val;
+          document.getElementById('seed-input').value = String(val);
+          refreshAll();
+        });
+      });
+
+      document.getElementById('btn-run-benchmark').addEventListener('click', runRangeBenchmark);
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 19** · [Chapter 2 →](chapter-02.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 20** · [Chapter 2 →](chapter-02.md)
 
 ---
 
@@ -419,4 +419,4 @@ Census of $`k`$, $`\varepsilon_K`$, class number $`h(\mathbb{Q}(\sqrt{K_n}))`$ (
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 19** · [Chapter 2 →](chapter-02.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 1 of 20** · [Chapter 2 →](chapter-02.md)
