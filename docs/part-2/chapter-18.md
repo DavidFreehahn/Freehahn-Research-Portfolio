@@ -1,4 +1,4 @@
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 19** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 20** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
 
 ---
 
@@ -17,7 +17,7 @@ In short:
 - **Prime pairs and gaps** (61.8). The image of $`p^r(p+g)^s`$ does not depend on $`p`$; exact rules for twin pairs and for 16 gaps with no surviving pattern; containing a prime pair does not change survival in the data.
 - **Control, literature, corrections, opens** (61.9–61.12).
 
-Certificate: none yet (Open 61.12(6)). Exact claims are recorded with their ranges, methods and seeds in 61.13; the anchors of 61.1 are asserted before each run.
+Certificate: [`scripts/kaprekar_orbits.py`](../../scripts/kaprekar_orbits.py), with Supplement 62 (added 26 December 2026; it lists the recorded figures that do not reproduce and the claims it cannot check). Exact claims are recorded with their ranges, methods and seeds in 61.13; the anchors of 61.1 are asserted before each run.
 
 ### 61.1 Definitions and conventions
 
@@ -499,7 +499,7 @@ Over $`1\le g\le63`$ the passing comparison gives $`|z|\ge3`$ for 44 of 48 gaps,
 3. Under binary weights, $`h(n)\le5`$ for every $`n\ge2^{15}`$. Verified below $`2^{24}`$.
 4. The size of $`E_9`$.
 5. Under unit-gap geometric weights with ratios $`e`$ and $`\pi`$, the coarse entry-value distributions of $`B_{20}`$ and $`B_{23}`$ differ beyond the permutation null ($`p=0.003`$, $`p<0.004`$); whether they converge is open.
-6. Write the certificate for this supplement.
+6. Write the certificate for this supplement. (Written 26 December 2026: `scripts/kaprekar_orbits.py`.)
 
 **Against Open 60.7.** 60.7(3) is narrowed: the growth set is described (61.2.5–61.2.9), every nonzero cycle meets it (61.2.10), and the values from which survivors enter the cycles are tabulated (61.5.3); a characterization of the survivors remains open. 60.7(4): each of the four geometric systems of 61.7 that violates (C) has a cycle other than 0 below $`2^{22}`$; consistent with a yes, not a proof. 60.7(5) is unchanged.
 
@@ -526,4 +526,4 @@ The files under `research/kaprekar/data/` are byte-identical to the run outputs 
 
 ---
 
-**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 19** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)
+**[Research record](../README.md) › [Part 2: Brocard, Pell and the lattices](README.md) › Chapter 18 of 20** · [← Chapter 17](chapter-17.md) · [Chapter 19 →](chapter-19.md)

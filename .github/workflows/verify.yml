@@ -76,8 +76,18 @@ jobs:
         run: python3 scripts/twin_box_variance.py
       - name: Base-free Kaprekar maps on prime factors and the collapse criterion (Supplement 60)
         run: python3 scripts/kaprekar_collapse.py
+      - name: Base-free Kaprekar map, growth set, census to 2^25, gaps, parity and descent (Supplements 61-62)
+        run: FULL=1 python3 scripts/kaprekar_orbits.py
       - name: Kaprekar Orbit Explorer engine against the certificate's values (Supplement 62)
         run: node research/kaprekar/explorer/test.js
+      - name: Supplement 63 (shifted-map cycles, binary halving bound h(n) <= 5, the continued fraction of xi)
+        run: python3 scripts/supp63_checks.py
+      - name: Descent under capped primorial weights, every start in [2^25, 2^26) against the stored run (Supplement 63.4)
+        run: |
+          pip install --quiet numpy
+          python3 scripts/kaprekar_descent.py 25 26
+      - name: Shift Perturbation Lab, fixed page against the Supplement 60 census (Supplement 63.5)
+        run: node research/kaprekar/shift-lab/test.js
       - name: Kaprekar Lab page, shifted maps through 0 and 1, against the certificate's values (Supplement 60)
         run: node research/kaprekar/explorer/lab-test.js
       - name: Lab observations, Correction 29.4.1 (Supplement 30)
