@@ -88,6 +88,8 @@ jobs:
           python3 scripts/kaprekar_descent.py 25 26
       - name: Shift Perturbation Lab, fixed page against the Supplement 60 census (Supplement 63.5)
         run: node research/kaprekar/shift-lab/test.js
+      - name: Kaprekar Lab page, shifted maps through 0 and 1, against the certificate's values (Supplement 60)
+        run: node research/kaprekar/explorer/lab-test.js
       - name: Lab observations, Correction 29.4.1 (Supplement 30)
         run: python3 scripts/lab_observations.py
       - name: QR family and the [72,36,16] question (Supplement 31)
