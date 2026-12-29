@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base-Free Primorial Kaprekar Lab</title>
+  <style>
+    /* =======================================================================
+       1. TELEMETRY DESIGN SYSTEM & LAYOUT TOKENS
+       ======================================================================= */
+    :root {
+      --bg-root: #0b0e14;
+      --bg-card: #131822;
+      --bg-panel: #0e131b;
+      --bg-elevated: #1a2232;
+      --border: #1e2636;
+      --border-strong: #2e3a52;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #5d6775;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.13);
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.14);
+      --emerald: #22c55e;
+      --emerald-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #ef4444;
+      --rose-bg: rgba(239, 68, 68, 0.14);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-root);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-root);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232c3d;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #33415c;
+    }
+
+    .app-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+    }
+
+    .subcard {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    /* Color utilities */
+    .c-sky { color: var(--sky); }
+    .c-violet { color: var(--violet); }
+    .c-emerald { color: var(--emerald); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+    .c-muted { color: var(--text-muted); }
+
+    /* Header */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .mode-switch { flex-wrap: wrap; }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 820px;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-main);
+    }
+
+    .mode-btn:disabled, select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .mode-btn.active-sky {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .mode-btn.active-violet {
+      background: var(--violet-bg);
+      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    /* Basin Summary Strip */
+    .basin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .basin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .basin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .basin-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-width: 0;
+    }
+
+    .basin-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .basin-num {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-top: 4px;
+    }
+
+    .basin-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Controls & Buttons */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    input[type="number"], input[type="text"], select {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--sky);
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.3;
+    }
+
+    .btn:hover {
+      background: #232e44;
+      border-color: #465a7e;
+    }
+
+    .btn-sky {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-rose {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-violet {
+      background: var(--violet-bg);
+      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    /* Main Workspace Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Step Breakdown Feed */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .step-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .step-item.is-cycle {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), rgba(14, 19, 27, 0.96));
+    }
+
+    .step-item.is-drain {
+      border-color: rgba(139, 148, 158, 0.45);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-right: 3px;
+    }
+
+    .pill-sp {
+      background: var(--violet-bg);
+      color: var(--violet);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+    }
+
+    .pill-rp {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-pad {
+      background: rgba(139, 148, 158, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(139, 148, 158, 0.3);
+    }
+
+    .pill-cycle {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    /* Trajectory SVG */
+    .chart-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    svg#trajectory-svg {
+      width: 100%;
+      height: 290px;
+      display: block;
+    }
+
+    /* 100x100 Heatmap */
+    .heatmap-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .heatmap-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-frame {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      max-width: 100%;
+      display: inline-block;
+    }
+
+    canvas#heatmap-canvas {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+
+    .hover-tooltip {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      z-index: 60;
+      background: rgba(11, 14, 20, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-main);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      max-width: 300px;
+    }
+
+    /* Tables */
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-panel);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #151c29;
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(30, 38, 54, 0.65);
+      word-break: break-word;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--rose-bg);
+      border: 1px solid var(--rose);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Runtime Error Boundary Banner -->
+    <div id="global-error-banner" class="error-banner" role="alert"></div>
+
+    <!-- Top Telemetry Header & Basin Readiness Counts -->
+    <header class="card">
+      <div class="header-row">
+        <div>
+          <div id="engine-ready-badge" class="badge-status">
+            <span class="dot-live"></span>
+            <span id="engine-ready-text">Computing BigInt basins for n = 2..10,001...</span>
+          </div>
+          <h1>Base-Free Primorial Kaprekar Lab</h1>
+          <p class="subtitle">
+            Evaluates integer prime-factor multisets against descending primorial weights <span class="mono c-sky">[P_{k-1}, P_{k-2}, …, P_0]</span> using <span class="mono c-violet">BigInt</span> arithmetic—completely independent of base-10 positional digits.
+          </p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+          <div class="mode-switch" role="group" aria-label="Kaprekar Mode Switcher">
+            <button id="btn-mode-standard" type="button" class="mode-btn active-sky">
+              Mode 1: Standard Primorial
+            </button>
+            <button id="btn-mode-superprime" type="button" class="mode-btn">
+              Mode 2: Super-Prime First
+            </button>
+          </div>
+          <div id="mode-caption" class="mono c-muted" style="font-size:11px; text-align:right;">
+            Primes p pad to [p, 1] · |desc·W − asc·W|
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Basin Counts Strip (n = 2..10,001, 10,000 integers) -->
+      <div id="basin-summary-grid" class="basin-grid"></div>
+    </header>
+
+    <!-- Interactive Controls & Quick Presets -->
+    <section class="card" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="input-n" class="mono c-muted" style="font-size:12px;">n =</label>
+          <input id="input-n" type="number" min="2" max="1000000000" value="80" style="width:150px;" />
+          <button id="btn-step" type="button" class="btn btn-sky">Step (+1)</button>
+          <button id="btn-play" type="button" class="btn btn-emerald">Play Orbit</button>
+          <button id="btn-trace-all" type="button" class="btn">Full Trace</button>
+          <button id="btn-reset" type="button" class="btn btn-rose">Reset</button>
+        </div>
+
+        <div id="orbit-status-readout" class="mono c-amber" style="font-size:12px;"></div>
+      </div>
+
+      <div class="control-group">
+        <span class="mono c-muted" style="font-size:12px;">Shift:</span>
+        <div class="mode-switch" role="group" aria-label="Shift rule">
+          <button id="btn-rule-none" type="button" class="mode-btn">None: f from n</button>
+          <button id="btn-rule-initial" type="button" class="mode-btn">Initial: f from n + c</button>
+          <button id="btn-rule-iterated" type="button" class="mode-btn">Iterated: x → f(x + c)</button>
+        </div>
+        <label for="select-c" class="mono c-muted" style="font-size:12px;">c =</label>
+        <select id="select-c"></select>
+        <span id="rule-caption" class="mono c-muted" style="font-size:11.5px;"></span>
+      </div>
+
+      <div class="control-group">
+        <span class="mono c-muted" style="font-size:11px;">Presets:</span>
+        <button type="button" class="btn preset-btn" data-n="80" data-mode="standard">80</button>
+        <button type="button" class="btn preset-btn" data-n="627" data-mode="standard">627</button>
+        <button type="button" class="btn preset-btn" data-n="1900" data-mode="standard">1900</button>
+        <button type="button" class="btn preset-btn" data-n="3637" data-mode="standard">3637</button>
+        <button type="button" class="btn preset-btn" data-n="20719" data-mode="standard">20719</button>
+        <button type="button" class="btn preset-btn" data-n="33321" data-mode="standard">33321</button>
+        <button type="button" class="btn preset-btn" data-n="4" data-mode="superprime">4</button>
+        <button type="button" class="btn preset-btn" data-n="5" data-mode="superprime">5</button>
+        <button type="button" class="btn preset-btn" data-n="27" data-mode="superprime">27</button>
+        <button type="button" class="btn preset-btn" data-n="58" data-mode="superprime">58</button>
+        <button type="button" class="btn preset-btn" data-n="5040" data-mode="standard">5040</button>
+        <button type="button" class="btn preset-btn" data-n="210" data-mode="standard">210</button>
+      </div>
+
+      <div class="control-group">
+        <span class="mono c-muted" style="font-size:11px;">Iterated shift:</span>
+        <button type="button" class="btn preset-btn" data-n="80" data-c="1">80, c = 1 (0 is a trap)</button>
+        <button type="button" class="btn preset-btn" data-n="80" data-c="2">80, c = 2 (cycle through 0)</button>
+        <button type="button" class="btn preset-btn" data-n="80" data-c="10">80, c = 10 (ends in (2, 5))</button>
+        <button type="button" class="btn preset-btn" data-n="269" data-c="3" data-log="1">269, c = 3 (52-cycle to 6.5 × 10¹⁷)</button>
+      </div>
+    </section>
+
+    <!-- Primary Workspace: Step-by-Step Arithmetic Cards + Trajectory Chart -->
+    <section class="main-grid">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="font-size:1rem; font-weight:600;">Step-by-Step Primorial Arithmetic</h2>
+          <span id="steps-counter-label" class="mono c-sky" style="font-size:11.5px;"></span>
+        </div>
+        <div id="steps-breakdown-list" class="steps-list"></div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="font-size:1rem; font-weight:600;">Orbit Trajectory</h2>
+          <button id="btn-scale-toggle" type="button" class="btn">Scale: Linear</button>
+        </div>
+
+        <div class="chart-box">
+          <svg id="trajectory-svg" viewBox="0 0 640 290" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div id="orbit-summary-box" class="subcard mono" style="font-size:12px; display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </section>
+
+    <!-- Interactive 100x100 Basin Heatmap (n = 2..10,001) -->
+    <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="controls-bar">
+        <div>
+          <h2 style="font-size:1.02rem; font-weight:600;">Interactive 100×100 Basin Heatmap (n = 2..10,001)</h2>
+          <p class="subtitle" style="font-size:12px; margin-top:2px;">
+            Row-major grid of 10,000 integers (<span class="mono">idx = 0..9999</span> maps to <span class="mono">n = idx + 2</span>). Hover any cell for tooltip telemetry; click to trace immediately.
+          </p>
+        </div>
+        <div id="heatmap-filter-buttons" class="control-group"></div>
+      </div>
+
+      <div class="heatmap-layout">
+        <div class="canvas-frame">
+          <canvas id="heatmap-canvas" width="560" height="560"></canvas>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+          <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+            <strong style="font-size:0.9rem;">Active Heatmap Cell Inspector</strong>
+            <div id="heatmap-selected-info" class="mono c-muted" style="font-size:12px;">
+              Hover or click any cell in the 100×100 grid.
+            </div>
+          </div>
+
+          <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+            <strong style="font-size:0.9rem;">Verified Attractor Cycle Anatomy</strong>
+            <div class="mono" style="font-size:11.5px; display:flex; flex-direction:column; gap:7px; line-height:1.55;">
+              <div>
+                <span class="c-amber">• (80, 627) 2-Cycle [Standard]:</span>
+                80 = {5, 2, 2, 2, 2} with W=[210, 30, 6, 2, 1] → |1118 − 491| = 627; 627 = {19, 11, 3} with W=[6, 2, 1] → |139 − 59| = 80.
+              </div>
+              <div>
+                <span class="c-rose">• 6-Cycle [Standard]:</span>
+                1900 → 3637 → 3636 → 20719 → 20718 → 33321 → 1900.
+              </div>
+              <div>
+                <span class="c-sky">• (4, 5) 2-Cycle [Super-Prime First]:</span>
+                4 = {2, 2} (symmetric → padded to {2, 2, 1}) ↔ 5 = {5★} (padded to {5★, 1}).
+              </div>
+              <div>
+                <span class="c-violet">• (27, 58) 2-Cycle [Super-Prime First]:</span>
+                27 = {3★, 3★, 3★} (symmetric → padded to {3★, 3★, 3★, 1}) ↔ 58 = {29, 2}.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primorial Sequence P_0..P_8 & Super-Prime Reference Tables -->
+    <section class="two-col">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <h2 style="font-size:1rem; font-weight:600;">Primorial Sequence P₀..P₈ (BigInt)</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>k</th>
+                <th>Primorial</th>
+                <th>Prime Product</th>
+                <th>Exact BigInt Value</th>
+              </tr>
+            </thead>
+            <tbody id="primorial-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <h2 style="font-size:1rem; font-weight:600;">Super-Prime Sieve (Primes at Prime 1-Based Indices)</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>1-Based Index m</th>
+                <th>Prime p_m</th>
+                <th>Is m Prime?</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="superprime-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Tooltip for Heatmap -->
+  <div id="hover-tooltip" class="hover-tooltip"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const errorBanner = document.getElementById('global-error-banner');
+      function showFatalError(msg) {
+        if (errorBanner) {
+          errorBanner.style.display = 'block';
+          errorBanner.textContent = 'Engine Error: ' + msg;
+        }
+      }
+
+      window.addEventListener('error', (ev) => {
+        showFatalError(ev.message || 'Unhandled script error');
+      });
+
+      try {
+        // =====================================================================
+        // 1. EXACT BIGINT PRIMORIALS & PRIME / SUPER-PRIME SIEVE
+        // [engine begin]  lab-test.js runs everything from here to [engine end] in Node; no DOM access in between.
+        // =====================================================================
+        // P_0 = 1, P_1 = 2, P_2 = 6, P_3 = 30, P_4 = 210, P_5 = 2310, P_6 = 30030...
+        const PRIMORIAL_FACTORS = [1n, 2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+        const P_SEQ = [1n];
+        for (let i = 1; i < PRIMORIAL_FACTORS.length; i++) {
+          P_SEQ.push(P_SEQ[i - 1] * PRIMORIAL_FACTORS[i]);
+        }
+
+        // Definition 60.1: the place weights are held at 29# = 6469693230 from place 10 on (Mode 1).
+        const HELD_PLACE = 10;
+
+        function getPrimorial(idx) {
+          if (idx < P_SEQ.length) return P_SEQ[idx];
+          let cur = P_SEQ[P_SEQ.length - 1];
+          let cand = PRIMORIAL_FACTORS[PRIMORIAL_FACTORS.length - 1] + 2n;
+          while (P_SEQ.length <= idx) {
+            if (isPrimeBigInt(cand)) {
+              cur = cur * cand;
+              P_SEQ.push(cur);
+            }
+            cand += 2n;
+          }
+          return P_SEQ[idx];
+        }
+
+        // Fast sieve up to 150,000 for trial division and 1-based prime index lookup
+        const SIEVE_LIMIT = 150000;
+        const sieveComposite = new Uint8Array(SIEVE_LIMIT + 1);
+        sieveComposite[0] = 1;
+        sieveComposite[1] = 1;
+        for (let p = 2; p * p <= SIEVE_LIMIT; p++) {
+          if (!sieveComposite[p]) {
+            for (let m = p * p; m <= SIEVE_LIMIT; m += p) {
+              sieveComposite[m] = 1;
+            }
+          }
+        }
+
+        const smallPrimes = [];
+        const primeToIndex1Based = new Map();
+        const superPrimeSet = new Set();
+
+        for (let x = 2; x <= SIEVE_LIMIT; x++) {
+          if (!sieveComposite[x]) {
+            smallPrimes.push(x);
+            const idx1 = smallPrimes.length;
+            primeToIndex1Based.set(x, idx1);
+            if (idx1 <= SIEVE_LIMIT && !sieveComposite[idx1]) {
+              superPrimeSet.add(x);
+            }
+          }
+        }
+
+        function isPrimeBigInt(nBig) {
+          if (nBig < 2n) return false;
+          if (nBig <= BigInt(SIEVE_LIMIT)) {
+            return sieveComposite[Number(nBig)] === 0;
+          }
+          if (nBig % 2n === 0n || nBig % 3n === 0n) return false;
+          let i = 5n;
+          while (i * i <= nBig) {
+            if (nBig % i === 0n || nBig % (i + 2n) === 0n) return false;
+            i += 6n;
+          }
+          return true;
+        }
+
+        // Primes above SIEVE_LIMIT need the count of primes below them. One larger sieve, built on first use, gives
+        // that count up to INDEX_LIMIT; past it the index is not computed and the orbit is reported as unresolved.
+        const INDEX_LIMIT = 20000000;
+        let indexSieve = null;
+
+        function getPrimeIndex1Based(p) {
+          if (primeToIndex1Based.has(p)) return primeToIndex1Based.get(p);
+          if (p > INDEX_LIMIT) throw new Unresolved('INDEX');
+          if (!indexSieve) {
+            indexSieve = new Uint8Array(INDEX_LIMIT + 1);
+            for (let q = 2; q * q <= INDEX_LIMIT; q++) {
+              if (!indexSieve[q]) for (let m = q * q; m <= INDEX_LIMIT; m += q) indexSieve[m] = 1;
+            }
+          }
+          let count = 0;
+          for (let x = 2; x <= p; x++) if (!indexSieve[x]) count++;
+          primeToIndex1Based.set(p, count);
+          return count;
+        }
+
+        function isSuperPrime(p) {
+          if (p <= 1) return false;
+          if (superPrimeSet.has(p)) return true;
+          if (p <= SIEVE_LIMIT) return false;
+          const idx1 = getPrimeIndex1Based(p);
+          return isPrimeBigInt(BigInt(idx1));
+        }
+
+        // Values are Numbers while they are safe integers and BigInts above that, never both for the same value.
+        function canon(v) {
+          return typeof v === 'bigint' && v <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(v) : v;
+        }
+        function addShift(x, c) {
+          return c === 0 ? x : canon(BigInt(x) + BigInt(c));
+        }
+        function compareValues(a, b) {
+          return a < b ? -1 : a > b ? 1 : 0;
+        }
+
+        // Why an orbit could not be followed to its end: RANGE, TIME or INDEX (see END_TEXT).
+        class Unresolved extends Error {}
+
+        // Miller-Rabin and Pollard-Brent, as in the Orbit Explorer's engine.js. With these bases the primality test
+        // is proved exact below MR_EXACT; no orbit is followed past it.
+        const MR_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
+        const MR_EXACT = 3317044064679887385961981n;
+        const FACTOR_TIME_MS = 8000;
+
+        function modpow(b, e, m) {
+          let r = 1n;
+          b %= m;
+          while (e > 0n) {
+            if (e & 1n) r = (r * b) % m;
+            b = (b * b) % m;
+            e >>= 1n;
+          }
+          return r;
+        }
+        function gcd(a, b) {
+          while (b) [a, b] = [b, a % b];
+          return a;
+        }
+        function isPrimeMR(n) {                       // n odd, with no prime factor below 1000
+          let d = n - 1n;
+          let s = 0;
+          while ((d & 1n) === 0n) { d >>= 1n; s++; }
+          outer: for (const a of MR_BASES) {
+            let x = modpow(a, d, n);
+            if (x === 1n || x === n - 1n) continue;
+            for (let i = 1; i < s; i++) {
+              x = (x * x) % n;
+              if (x === n - 1n) continue outer;
+            }
+            return false;
+          }
+          return true;
+        }
+        function rho(n) {
+          const deadline = performance.now() + FACTOR_TIME_MS;
+          for (let c = 1n; ; c++) {
+            const F = (v) => (v * v + c) % n;
+            let y = 2n, x = 2n, ys = 2n, g = 1n, q = 1n, r = 1;
+            while (g === 1n) {
+              x = y;
+              for (let i = 0; i < r; i++) y = F(y);
+              for (let k = 0; k < r && g === 1n; k += 64) {
+                ys = y;
+                const lim = Math.min(64, r - k);
+                for (let i = 0; i < lim; i++) { y = F(y); q = (q * (x > y ? x - y : y - x)) % n; }
+                g = gcd(q, n);
+                if (performance.now() > deadline) throw new Unresolved('TIME');
+              }
+              r *= 2;
+            }
+            if (g === n) {
+              do { ys = F(ys); g = gcd(x > ys ? x - ys : ys - x, n); } while (g === 1n);
+            }
+            if (g !== n) return g;
+          }
+        }
+
+        // Prime factors of n >= 2 with multiplicity, ascending. Trial division by the primes up to SIEVE_LIMIT is
+        // complete below SIEVE_LIMIT^2 = 2.25e10; larger values go through Miller-Rabin and Pollard-Brent.
+        function factorize(n) {
+          const factors = [];
+          if (n < SIEVE_LIMIT * SIEVE_LIMIT) {
+            let rem = n;
+            for (let i = 0; i < smallPrimes.length; i++) {
+              const p = smallPrimes[i];
+              if (p * p > rem) break;
+              while (rem % p === 0) {
+                factors.push(p);
+                rem /= p;
+              }
+            }
+            if (rem > 1) factors.push(rem);
+            return factors;
+          }
+          let m = BigInt(n);
+          if (m >= MR_EXACT) throw new Unresolved('RANGE');
+          for (let i = 0; smallPrimes[i] < 1000; i++) {
+            const p = BigInt(smallPrimes[i]);
+            while (m % p === 0n) {
+              factors.push(smallPrimes[i]);
+              m /= p;
+            }
+          }
+          const stack = m > 1n ? [m] : [];
+          while (stack.length) {
+            const v = stack.pop();
+            if (v < 1000000n || isPrimeMR(v)) {      // no factor below 1000, so v < 10^6 is prime
+              factors.push(canon(v));
+            } else {
+              const d = rho(v);
+              stack.push(d, v / d);
+            }
+          }
+          return factors.sort(compareValues);
+        }
+
+        // Descending weights [P_{k-1}, P_{k-2}, ..., P_0] as BigInt array; held at 29# when asked
+        function descendingWeightsBigInt(k, held) {
+          const arr = new Array(k);
+          for (let i = 0; i < k; i++) {
+            const place = k - 1 - i;
+            arr[i] = getPrimorial(held ? Math.min(place, HELD_PLACE) : place);
+          }
+          return arr;
+        }
+
+        function dotProductBigInt(factors, weights) {
+          let total = 0n;
+          for (let i = 0; i < factors.length; i++) {
+            total += BigInt(factors[i]) * weights[i];
+          }
+          return total;
+        }
+
+        // =====================================================================
+        // 2. SINGLE-STEP KAPREKAR FUNCTIONS (MODE 1 & MODE 2) WITH MEMOIZATION
+        // =====================================================================
+        const stepCache = {
+          standard: new Map(),
+          superprime: new Map()
+        };
+
+        function computeStepStandard(n) {
+          const cache = stepCache.standard;
+          if (cache.has(n)) return cache.get(n);
+
+          const rawFactors = factorize(n);
+          const padded = rawFactors.length === 1;
+          const working = padded ? [rawFactors[0], 1] : [...rawFactors];
+
+          const desc = [...working].sort((a, b) => compareValues(b, a));
+          const asc = [...working].sort(compareValues);
+          const weights = descendingWeightsBigInt(working.length, true);
+
+          const bigSum = dotProductBigInt(desc, weights);
+          const smallSum = dotProductBigInt(asc, weights);
+          const diffBig = bigSum >= smallSum ? bigSum - smallSum : smallSum - bigSum;
+          const nextNum = canon(diffBig);
+
+          const record = {
+            n,
+            rawFactors,
+            padded,
+            working,
+            bigArr: desc,
+            smallArr: asc,
+            weights,
+            bigSum,
+            smallSum,
+            diffBig,
+            next: nextNum
+          };
+          cache.set(n, record);
+          return record;
+        }
+
+        function computeStepSuperPrime(n) {
+          const cache = stepCache.superprime;
+          if (cache.has(n)) return cache.get(n);
+
+          const rawFactors = factorize(n);
+          // Symmetric prime power check: all prime factors are identical (e.g., 4=[2,2], 8=[2,2,2], 27=[3,3,3])
+          const allIdentical = rawFactors.length > 0 && new Set(rawFactors).size === 1;
+          const working = allIdentical ? [...rawFactors, 1] : [...rawFactors];
+
+          const superPrimes = [];
+          const regularPrimes = [];
+          const ones = [];
+
+          for (const f of working) {
+            if (f === 1) {
+              ones.push(1);
+            } else if (isSuperPrime(f)) {
+              superPrimes.push(f);
+            } else {
+              regularPrimes.push(f);
+            }
+          }
+
+          const spDesc = [...superPrimes].sort((a, b) => compareValues(b, a));
+          const rpDesc = [...regularPrimes].sort((a, b) => compareValues(b, a));
+          const rpAsc = [...regularPrimes].sort(compareValues);
+          const spAsc = [...superPrimes].sort(compareValues);
+
+          const bigArr = spDesc.concat(rpDesc, ones);
+          // The padded 1 is the smallest digit: last in the descending arrangement, first in the ascending one.
+          const smallArr = ones.concat(rpAsc, spAsc);
+          const weights = descendingWeightsBigInt(working.length, false);
+
+          const bigSum = dotProductBigInt(bigArr, weights);
+          const smallSum = dotProductBigInt(smallArr, weights);
+          const diffBig = bigSum >= smallSum ? bigSum - smallSum : smallSum - bigSum;
+          const nextNum = canon(diffBig);
+
+          const record = {
+            n,
+            rawFactors,
+            padded: allIdentical,
+            working,
+            bigArr,
+            smallArr,
+            weights,
+            bigSum,
+            smallSum,
+            diffBig,
+            next: nextNum
+          };
+          cache.set(n, record);
+          return record;
+        }
+
+        function kaprekarStep(n, mode) {
+          if (n < 2) return { n, trivial: true, rawFactors: [], padded: false, next: 0 };   // f(0) = f(1) = 0
+          for (const cache of Object.values(stepCache)) if (cache.size > 300000) cache.clear();
+          return mode === 'standard' ? computeStepStandard(n) : computeStepSuperPrime(n);
+        }
+
+        const NAMED_BASINS = {
+          standard: { '0': 'DRAIN_0', '80 627': 'CYCLE_80_627', '1900 3637 3636 20719 20718 33321': 'CYCLE_6' },
+          superprime: { '0': 'DRAIN_0', '4 5': 'CYCLE_4_5', '27 58': 'CYCLE_27_58' }
+        };
+
+        // The cycle, rotated to start at its least member, is the basin's name
+        function classifyBasin(cycleArr, mode) {
+          let at = 0;
+          cycleArr.forEach((v, i) => { if (v < cycleArr[at]) at = i; });
+          const key = cycleArr.slice(at).concat(cycleArr.slice(0, at)).join(' ');
+          return NAMED_BASINS[mode][key] || 'CYCLE ' + key;
+        }
+
+        // The three rules of Definition 60.1(2):
+        //   none      iterate f from n
+        //   initial   iterate f from n + c
+        //   iterated  iterate x -> f(x + c) from n. The shift is applied at every value, 0 and 1 included: 0 goes to
+        //             f(c), so 0 is an end only if f(c) = 0.
+        // An orbit ends when a value repeats, and only then is a cycle reported. `values` holds its distinct values,
+        // steps[i] the step taken from values[i]. Without a further shift 0 is fixed, and that step is not listed.
+        const MAX_VALUES = 5000;
+
+        function traceFullOrbit(startN, mode, rule = 'none', c = 0) {
+          const add = rule === 'iterated' ? c : 0;
+          const seenAt = new Map();
+          const values = [];
+          const steps = [];
+          let cur = rule === 'initial' ? addShift(startN, c) : startN;
+          let end = 'CYCLE';
+
+          try {
+            while (!seenAt.has(cur)) {
+              if (values.length >= MAX_VALUES) throw new Unresolved('CAP');
+              seenAt.set(cur, values.length);
+              values.push(cur);
+              if (cur === 0 && add === 0) break;
+              const st = { ...kaprekarStep(addShift(cur, add), mode), x: cur };
+              steps.push(st);
+              cur = st.next;
+            }
+          } catch (err) {
+            if (!(err instanceof Unresolved)) throw err;
+            end = err.message;
+          }
+
+          const resolved = end === 'CYCLE';
+          const lockStep = resolved ? seenAt.get(cur) : values.length;
+          const cycleValues = resolved ? values.slice(lockStep) : [];
+          return {
+            startN,
+            mode,
+            rule,
+            c,
+            values,
+            steps,
+            end,
+            lockStep,
+            cycleValues,
+            basinKey: resolved ? classifyBasin(cycleValues, mode) : 'UNRESOLVED'
+          };
+        }
+
+        const END_TEXT = {
+          CAP: `no value repeated within ${MAX_VALUES} values`,
+          RANGE: 'the orbit passed 3.3 × 10^24, where the primality test is no longer proved exact',
+          TIME: 'a factorization took too long',
+          INDEX: `a prime above ${INDEX_LIMIT.toLocaleString('en-US')} needs its index, which is not computed`
+        };
+        // [engine end]
+
+        // =====================================================================
+        // 3. NON-BLOCKING CHUNKED PRECOMPUTATION FOR n = 2..10,001
+        // =====================================================================
+        const RANGE_START = 2;
+        const RANGE_END = 10001; // 10,000 integers: n = 2..10,001 (idx = n - 2 in 0..9999)
+        const RANGE_COUNT = RANGE_END - RANGE_START + 1; // 10,000
+
+        const tables = new Map();
+
+        function currentShift() {
+          return state.rule === 'none' ? 0 : state.c;
+        }
+
+        function currentTable() {
+          const key = `${state.mode}|${state.rule}|${currentShift()}`;
+          if (!tables.has(key)) {
+            tables.set(key, {
+              mode: state.mode,
+              rule: state.rule,
+              c: currentShift(),
+              basins: new Array(RANGE_COUNT).fill('PENDING'),
+              stepsToAttractor: new Int16Array(RANGE_COUNT),
+              counts: {},
+              cursor: 0,
+              elapsedMs: 0,
+              done: false
+            });
+          }
+          return tables.get(key);
+        }
+
+        // Fills the table on show in slices of about 20 ms; a change of mode or shift leaves the old one where it stood.
+        let filling = false;
+
+        function fillCurrentTable() {
+          if (filling || currentTable().done) return;
+          filling = true;
+
+          function slice() {
+            const table = currentTable();
+            const t0 = performance.now();
+            while (table.cursor < RANGE_COUNT && performance.now() - t0 < 20) {
+              const idx = table.cursor++;
+              const tr = traceFullOrbit(idx + RANGE_START, table.mode, table.rule, table.c);
+              table.basins[idx] = tr.basinKey;
+              table.stepsToAttractor[idx] = tr.lockStep;
+              table.counts[tr.basinKey] = (table.counts[tr.basinKey] || 0) + 1;
+            }
+            table.elapsedMs += performance.now() - t0;
+            table.done = table.cursor >= RANGE_COUNT;
+            renderHeaderAndBasins();
+            renderHeatmapFilters();
+            drawHeatmapGrid();
+            updateHeatmapInspector(state.inspectedHeatmapN);
+            filling = !table.done;
+            if (filling) requestAnimationFrame(slice);
+          }
+
+          requestAnimationFrame(slice);
+        }
+
+        // =====================================================================
+        // 4. BASIN DEFINITIONS & APPLICATION STATE
+        // =====================================================================
+        const BASIN_INFO = {
+          PENDING: {
+            label: 'Computing...',
+            short: 'Pending',
+            color: '#1e293b',
+            cssClass: 'c-muted'
+          },
+          DRAIN_0: {
+            label: '0 Drain',
+            short: '0 Drain',
+            color: '#475569',
+            cssClass: 'c-muted'
+          },
+          CYCLE_80_627: {
+            label: '(80, 627) 2-Cycle',
+            short: '(80, 627)',
+            color: '#f59e0b',
+            cssClass: 'c-amber'
+          },
+          CYCLE_6: {
+            label: '6-Cycle (1900..33321)',
+            short: '6-Cycle',
+            color: '#ef4444',
+            cssClass: 'c-rose'
+          },
+          CYCLE_4_5: {
+            label: '(4, 5) 2-Cycle',
+            short: '(4, 5)',
+            color: '#38bdf8',
+            cssClass: 'c-sky'
+          },
+          CYCLE_27_58: {
+            label: '(27, 58) 2-Cycle',
+            short: '(27, 58)',
+            color: '#a78bfa',
+            cssClass: 'c-violet'
+          },
+          UNRESOLVED: {
+            label: 'Unresolved',
+            short: 'Unresolved',
+            color: '#f8fafc',
+            cssClass: 'c-muted'
+          }
+        };
+
+        // Other cycles are coloured by size of basin in the table on show; past the palette they share one colour.
+        const CYCLE_PALETTE = ['#2dd4bf', '#f472b6', '#a3e635', '#fb923c', '#818cf8'];
+        const OTHER_COLOR = '#854d0e';
+
+        function rankedCycles() {
+          const counts = currentTable().counts;
+          return Object.keys(counts)
+            .filter((k) => !BASIN_INFO[k])
+            .sort((a, b) => counts[b] - counts[a] || compareValues(a, b));
+        }
+
+        function basinInfo(key, ranked = rankedCycles()) {
+          if (BASIN_INFO[key]) return BASIN_INFO[key];
+          const vals = key.split(' ').slice(1);
+          const nums = vals.map((v) => BigInt(v));
+          const top = nums.reduce((a, b) => (b > a ? b : a), 0n);
+          const label = vals.length === 1
+            ? `Fixed point ${vals[0]}`
+            : vals.length <= 6
+            ? `(${vals.join(', ')}) ${vals.length}-Cycle`
+            : `${vals.length}-Cycle from ${vals[0]}, max ${top.toLocaleString('en-US')}`;
+          const color = CYCLE_PALETTE[ranked.indexOf(key)] || OTHER_COLOR;
+          return { label, short: vals.length <= 6 ? `(${vals.join(', ')})` : `${vals.length}-cycle from ${vals[0]}`, color, cssClass: 'c-emerald' };
+        }
+
+        function formatValue(v) {
+          return v.toLocaleString('en-US');
+        }
+
+        const state = {
+          mode: 'standard',
+          rule: 'none',
+          c: 1,
+          currentN: 80,
+          currentTrace: null,
+          revealedSteps: Infinity,
+          playTimer: null,
+          logScale: false,
+          heatmapFilter: 'ALL',
+          inspectedHeatmapN: 80
+        };
+
+        // =====================================================================
+        // 5. RENDERERS
+        // =====================================================================
+        function renderHeaderAndBasins() {
+          const isStd = state.mode === 'standard';
+          const btnStd = document.getElementById('btn-mode-standard');
+          const btnSp = document.getElementById('btn-mode-superprime');
+
+          btnStd.className = 'mode-btn' + (isStd ? ' active-sky' : '');
+          btnSp.className = 'mode-btn' + (!isStd ? ' active-violet' : '');
+
+          document.getElementById('mode-caption').textContent = isStd
+            ? 'Primes p pad to [p, 1] · weights held at 29# · |desc·W − asc·W|'
+            : 'Symmetric prime powers append 1 · Super-Primes first';
+
+          const shiftable = isStd;
+          ['none', 'initial', 'iterated'].forEach((rule) => {
+            const btn = document.getElementById('btn-rule-' + rule);
+            btn.className = 'mode-btn' + (state.rule === rule ? ' active-sky' : '');
+            btn.setAttribute('aria-pressed', String(state.rule === rule));
+            btn.disabled = !shiftable && rule !== 'none';
+          });
+          const cSelect = document.getElementById('select-c');
+          cSelect.value = String(state.c);
+          cSelect.disabled = state.rule === 'none';
+          const c = state.c;
+          document.getElementById('rule-caption').textContent = !shiftable
+            ? 'Shifts run in Mode 1 only: shifted orbits meet primes too large for Mode 2 to index.'
+            : state.rule === 'none'
+            ? 'Iterates f from n.'
+            : state.rule === 'initial'
+            ? `Adds ${c} once, then iterates f from n + ${c}.`
+            : `Adds ${c} at every step, at 0 and 1 too. Here 0 → f(${c}) = ${kaprekarStep(c, 'standard').next}` +
+              (kaprekarStep(c, 'standard').next === 0 ? ', so 0 is a trap.' : ', so 0 is not a trap.');
+
+          const pData = currentTable();
+          document.getElementById('engine-ready-text').textContent = pData.done
+            ? `Ready · n = 2..10,001 (10,000 values) in ${Math.max(1, Math.round(pData.elapsedMs)).toLocaleString('en-US')} ms`
+            : `Computing basins for n = 2..10,001: ${pData.cursor.toLocaleString('en-US')} done`;
+
+          const grid = document.getElementById('basin-summary-grid');
+          grid.innerHTML = '';
+
+          const counts = pData.counts;
+          const total = (test) => Object.keys(counts).reduce((sum, k) => sum + (test(k) ? counts[k] : 0), 0);
+          const through0 = (k) => k.startsWith('CYCLE 0 ');
+          const unresolved = counts.UNRESOLVED || 0;
+          const tiles = state.rule === 'iterated'
+            ? [
+                { label: 'Stuck at 0', color: '#475569', cssClass: 'c-muted', cnt: counts.DRAIN_0 || 0 },
+                { label: 'Cycle through 0', color: '#38bdf8', cssClass: 'c-sky', cnt: total(through0) },
+                { label: 'Cycle without 0', color: '#f59e0b', cssClass: 'c-amber', cnt: total((k) => k !== 'DRAIN_0' && k !== 'UNRESOLVED' && !through0(k)) }
+              ]
+            : (isStd ? ['DRAIN_0', 'CYCLE_80_627', 'CYCLE_6'] : ['DRAIN_0', 'CYCLE_4_5', 'CYCLE_27_58'])
+                .map((key) => ({ ...BASIN_INFO[key], cnt: counts[key] || 0 }));
+
+          tiles.forEach((info) => {
+            const pct = ((info.cnt / RANGE_COUNT) * 100).toFixed(2);
+            const card = document.createElement('div');
+            card.className = 'basin-card';
+            card.innerHTML =
+              `<div class="basin-title"><span class="swatch" style="background:${info.color};"></span>${info.label}</div>` +
+              `<div class="basin-num tabular ${info.cssClass}">${info.cnt.toLocaleString('en-US')} <span style="font-size:0.82rem;">(${pct}%)</span></div>` +
+              `<div class="basin-sub tabular">out of ${RANGE_COUNT.toLocaleString('en-US')} integers [2..10,001]</div>`;
+            grid.appendChild(card);
+          });
+
+          // 4th summary tile: most steps before the end cycle, over the resolved orbits
+          let maxSt = 0;
+          let maxStN = 2;
+          for (let i = 0; i < RANGE_COUNT; i++) {
+            if (pData.basins[i] !== 'UNRESOLVED' && pData.stepsToAttractor[i] > maxSt) {
+              maxSt = pData.stepsToAttractor[i];
+              maxStN = i + RANGE_START;
+            }
+          }
+
+          const fourth = document.createElement('div');
+          fourth.className = 'basin-card';
+          fourth.innerHTML =
+            `<div class="basin-title"><span class="swatch" style="background:#22c55e;"></span>Range Lock-In Depth</div>` +
+            `<div class="basin-num tabular c-emerald">Max ${maxSt} steps</div>` +
+            `<div class="basin-sub tabular">at n = ${maxStN} · ${unresolved.toLocaleString('en-US')} unresolved</div>`;
+          grid.appendChild(fourth);
+        }
+
+        // In Mode 1 the star is decoration, so it is shown only for primes the small sieve already covers.
+        function formatTokenPills(arr, mode) {
+          return arr
+            .map((val) => {
+              if (val === 1) {
+                return `<span class="pill pill-pad">1</span>`;
+              }
+              if (mode === 'superprime' ? isSuperPrime(val) : superPrimeSet.has(val)) {
+                return `<span class="pill pill-sp">${val}★</span>`;
+              }
+              return `<span class="pill pill-rp">${val}</span>`;
+            })
+            .join('');
+        }
+
+        function renderWorkspace() {
+          const tr = state.currentTrace;
+          if (!tr) return;
+
+          const shownSteps = tr.steps.slice(0, state.revealedSteps);
+          const listEl = document.getElementById('steps-breakdown-list');
+          listEl.innerHTML = '';
+
+          document.getElementById('steps-counter-label').textContent =
+            `Steps shown: ${shownSteps.length} / ${tr.steps.length} · Lock-in: ${tr.end === 'CYCLE' ? tr.lockStep : 'unknown'}`;
+
+          const bInfo = basinInfo(tr.basinKey);
+          const iterated = tr.rule === 'iterated';
+          const inEndCycle = (i) => tr.end === 'CYCLE' && tr.basinKey !== 'DRAIN_0' && i >= tr.lockStep;
+          const startText = tr.rule === 'initial' ? `n + c = ${formatValue(tr.values[0])}` : `n = ${formatValue(tr.startN)}`;
+          document.getElementById('orbit-status-readout').innerHTML =
+            `<strong>${startText}</strong> → <strong class="${bInfo.cssClass}">${bInfo.label}</strong>`;
+
+          shownSteps.forEach((st, idx) => {
+            const inCycle = inEndCycle(idx);
+            const item = document.createElement('div');
+            item.className = 'step-item' + (inCycle ? ' is-cycle' : st.next === 0 ? ' is-drain' : '');
+
+            const badge = inCycle
+              ? `<span class="pill pill-cycle">IN CYCLE</span>`
+              : st.next === 0
+              ? `<span class="pill pill-pad">${st.x === 0 ? '0 IS A TRAP' : '→ 0'}</span>`
+              : '';
+
+            const padTag = st.padded && !st.trivial
+              ? ` <span class="c-muted" style="font-size:11px;">(padded: ${st.working.join(', ')})</span>`
+              : '';
+
+            const from = iterated
+              ? `x = <strong class="c-sky">${formatValue(st.x)}</strong>, x + ${tr.c} = <strong class="c-sky">${formatValue(st.n)}</strong>`
+              : `${idx === 0 && tr.rule === 'initial' ? 'n + c' : 'n'} = <strong class="c-sky">${formatValue(st.n)}</strong>`;
+            const head =
+              `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">` +
+              `<span><strong style="color:#fff;">Step ${idx + 1}:</strong> ${from}${padTag}</span>` +
+              `<span>${badge}</span>` +
+              `</div>`;
+
+            item.innerHTML = st.trivial
+              ? head + `<div>f(${st.n}) = <strong style="color:#fff;">0</strong> <span class="c-muted">by definition: ${st.n} has no prime factors to arrange</span></div>`
+              : head +
+              `<div style="margin-bottom:4px;"><span class="c-muted">Factors:</span> ${formatTokenPills(st.working, tr.mode)}</div>` +
+              `<div style="margin-bottom:3px;"><span class="c-muted">Weights W:</span> [${st.weights.join(', ')}]</div>` +
+              `<div style="margin-bottom:3px;"><span class="c-muted">Big:</span> [${st.bigArr.join(', ')}] → <span class="c-emerald">${st.bigSum}</span></div>` +
+              `<div style="margin-bottom:5px;"><span class="c-muted">Small:</span> [${st.smallArr.join(', ')}] → <span class="c-rose">${st.smallSum}</span></div>` +
+              `<div style="border-top:1px solid var(--border); padding-top:5px;">` +
+              `|${st.bigSum} − ${st.smallSum}| = <strong style="color:#fff;">${formatValue(st.next)}</strong>` +
+              `</div>`;
+            listEl.appendChild(item);
+          });
+
+          // Summary box
+          const cycleText = tr.end !== 'CYCLE'
+            ? `not reached: ${END_TEXT[tr.end]}`
+            : tr.cycleValues.length === 1
+            ? `${formatValue(tr.cycleValues[0])} (fixed point)`
+            : `${tr.cycleValues.map(formatValue).join(' → ')} → ${formatValue(tr.cycleValues[0])}`;
+          const ruleText = tr.rule === 'none' ? 'none' : tr.rule === 'initial' ? `initial, from n + ${tr.c}` : `iterated, x → f(x + ${tr.c})`;
+
+          document.getElementById('orbit-summary-box').innerHTML =
+            `<div><span class="c-muted">Start n:</span> <strong style="color:#fff;">${formatValue(tr.startN)}</strong> · <span class="c-muted">Mode:</span> <strong>${state.mode === 'standard' ? 'Standard Primorial' : 'Super-Prime First'}</strong> · <span class="c-muted">Shift:</span> <strong>${ruleText}</strong></div>` +
+            `<div><span class="c-muted">Attractor:</span> <strong class="${bInfo.cssClass}">${bInfo.label}</strong> · <span class="c-muted">Steps to lock-in:</span> <strong>${tr.end === 'CYCLE' ? tr.lockStep : 'unknown'}</strong></div>` +
+            `<div><span class="c-muted">Cycle:</span> <span class="c-amber">${cycleText}</span></div>`;
+
+          renderTrajectoryChart(tr, shownSteps);
+        }
+
+        function renderTrajectoryChart(tr, shownSteps) {
+          const svg = document.getElementById('trajectory-svg');
+          svg.innerHTML = '';
+
+          const exact = [tr.values[0], ...shownSteps.map((st) => st.next)];
+          const series = exact.map(Number);
+          const peak = Math.max(...series);
+          const cycleLength = tr.cycleValues.length;
+          const labelEvery = Math.ceil(series.length / 14);
+          const tickText = (v) => (v >= 1e7 ? v.toExponential(1).replace('e+', 'e') : formatValue(v));
+
+          const W = 640;
+          const H = 290;
+          const padL = 62;
+          const padR = 22;
+          const padT = 22;
+          const padB = 34;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+
+          const ns = 'http://www.w3.org/2000/svg';
+          function makeEl(tag, attrs) {
+            const node = document.createElementNS(ns, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+              node.setAttribute(k, String(v));
+            }
+            return node;
+          }
+
+          function toPlotY(val) {
+            if (state.logScale) {
+              return val <= 0 ? 0 : Math.log10(val + 1);
+            }
+            return val;
+          }
+
+          const yVals = series.map(toPlotY);
+          const maxY = Math.max(1, ...yVals);
+
+          function xAt(i) {
+            if (series.length <= 1) return padL + plotW / 2;
+            return padL + (i / (series.length - 1)) * plotW;
+          }
+
+          function yAt(val) {
+            const ratio = toPlotY(val) / (maxY || 1);
+            return padT + plotH - ratio * plotH;
+          }
+
+          // Horizontal gridlines
+          for (let g = 0; g <= 4; g++) {
+            const frac = g / 4;
+            const y = padT + plotH - frac * plotH;
+            svg.appendChild(makeEl('line', {
+              x1: padL, y1: y, x2: padL + plotW, y2: y,
+              stroke: '#1e2636', 'stroke-width': 1
+            }));
+            const tickVal = state.logScale
+              ? Math.round(Math.pow(10, frac * maxY) - 1)
+              : Math.round(frac * maxY);
+            const txt = makeEl('text', {
+              x: padL - 8, y: y + 4,
+              fill: '#8b949e', 'font-family': 'ui-monospace, monospace',
+              'font-size': 10, 'text-anchor': 'end'
+            });
+            txt.textContent = tickText(tickVal);
+            svg.appendChild(txt);
+          }
+
+          // Connecting path
+          if (series.length > 1) {
+            const dPath = series
+              .map((v, i) => `${i === 0 ? 'M' : 'L'} ${xAt(i).toFixed(1)} ${yAt(v).toFixed(1)}`)
+              .join(' ');
+            svg.appendChild(makeEl('path', {
+              d: dPath,
+              fill: 'none',
+              stroke: '#38bdf8',
+              'stroke-width': 2.2
+            }));
+          }
+
+          // Data points & step labels
+          series.forEach((v, i) => {
+            const cx = xAt(i);
+            const cy = yAt(v);
+            const isCyclePt = tr.end === 'CYCLE' && tr.basinKey !== 'DRAIN_0' && i >= tr.lockStep;
+            const color = isCyclePt ? '#f59e0b' : v === 0 ? '#8b949e' : '#38bdf8';
+
+            svg.appendChild(makeEl('circle', {
+              cx, cy, r: isCyclePt ? 5.2 : 4.2,
+              fill: color, stroke: '#0b0e14', 'stroke-width': 1.5
+            }));
+
+            if (i % labelEvery === 0) {
+              const xLbl = makeEl('text', {
+                x: cx, y: H - 11,
+                fill: '#8b949e', 'font-family': 'ui-monospace, monospace',
+                'font-size': 10, 'text-anchor': 'middle'
+              });
+              xLbl.textContent = `t=${i}`;
+              svg.appendChild(xLbl);
+            }
+
+            if (series.length <= 14 || (isCyclePt && cycleLength <= 8 && series.length <= 24) || v === peak) {
+              const vLbl = makeEl('text', {
+                x: cx, y: Math.max(13, cy - 8),
+                fill: isCyclePt ? '#f59e0b' : '#e6edf3',
+                'font-family': 'ui-monospace, monospace',
+                'font-size': 9.5, 'text-anchor': 'middle'
+              });
+              vLbl.textContent = formatValue(exact[i]);
+              svg.appendChild(vLbl);
+            }
+          });
+        }
+
+        // =====================================================================
+        // 6. INTERACTIVE 100x100 BASIN HEATMAP (n = 2..10,001)
+        // =====================================================================
+        function renderHeatmapFilters() {
+          const ranked = rankedCycles();
+          const counts = currentTable().counts;
+          const named = state.rule === 'iterated'
+            ? ['DRAIN_0']
+            : state.mode === 'standard'
+            ? ['DRAIN_0', 'CYCLE_80_627', 'CYCLE_6']
+            : ['DRAIN_0', 'CYCLE_4_5', 'CYCLE_27_58'];
+          const filterKeys = ['ALL', ...named, ...ranked.slice(0, CYCLE_PALETTE.length)];
+          if (ranked.length > CYCLE_PALETTE.length) filterKeys.push('OTHER');
+          if (counts.UNRESOLVED) filterKeys.push('UNRESOLVED');
+
+          const wrap = document.getElementById('heatmap-filter-buttons');
+          wrap.innerHTML = '';
+
+          filterKeys.forEach((key) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const active = state.heatmapFilter === key;
+            btn.className = 'btn' + (active ? ' btn-sky' : '');
+            if (key === 'ALL') {
+              btn.textContent = 'All Basins';
+            } else {
+              const info = key === 'OTHER' ? { short: `${ranked.length - CYCLE_PALETTE.length} more cycles`, color: OTHER_COLOR } : basinInfo(key, ranked);
+              btn.innerHTML = `<span class="swatch" style="background:${info.color};"></span> ${info.short}`;
+            }
+            btn.addEventListener('click', () => {
+              state.heatmapFilter = key;
+              renderHeatmapFilters();
+              drawHeatmapGrid();
+            });
+            wrap.appendChild(btn);
+          });
+        }
+
+        function drawHeatmapGrid() {
+          const canvas = document.getElementById('heatmap-canvas');
+          const ctx = canvas.getContext('2d');
+          const cellSize = 5.6; // 100 * 5.6 = 560px
+          const pData = currentTable();
+
+          ctx.fillStyle = '#0b0e14';
+          ctx.fillRect(0, 0, 560, 560);
+
+          const ranked = rankedCycles();
+          const infoOf = {};
+          for (const key of ['PENDING', ...Object.keys(pData.counts)]) infoOf[key] = basinInfo(key, ranked);
+
+          for (let idx = 0; idx < RANGE_COUNT; idx++) {
+            const row = Math.floor(idx / 100);
+            const col = idx % 100;
+            const bKey = pData.basins[idx];
+            const info = infoOf[bKey];
+            const matchesFilter = state.heatmapFilter === 'ALL' || state.heatmapFilter === bKey ||
+              (state.heatmapFilter === 'OTHER' && ranked.indexOf(bKey) >= CYCLE_PALETTE.length);
+
+            ctx.globalAlpha = matchesFilter ? 0.96 : 0.14;
+            ctx.fillStyle = info.color;
+            ctx.fillRect(col * cellSize, row * cellSize, cellSize - 0.5, cellSize - 0.5);
+          }
+          ctx.globalAlpha = 1.0;
+
+          // Highlight selected cell if in range 2..10,001
+          if (state.inspectedHeatmapN >= RANGE_START && state.inspectedHeatmapN <= RANGE_END) {
+            const selIdx = state.inspectedHeatmapN - RANGE_START;
+            const sRow = Math.floor(selIdx / 100);
+            const sCol = selIdx % 100;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(sCol * cellSize + 0.5, sRow * cellSize + 0.5, cellSize - 1, cellSize - 1);
+          }
+        }
+
+        function updateHeatmapInspector(n) {
+          const box = document.getElementById('heatmap-selected-info');
+          if (n < RANGE_START || n > RANGE_END) {
+            box.textContent = `n = ${n} is outside the precomputed 2..10,001 heatmap range.`;
+            return;
+          }
+          const idx = n - RANGE_START;
+          const pData = currentTable();
+          const bKey = pData.basins[idx];
+          const steps = pData.stepsToAttractor[idx];
+          const info = basinInfo(bKey);
+          const facs = factorize(n).join(' × ');
+
+          box.innerHTML =
+            `<div><strong style="color:#fff;">n = ${n}</strong> (grid idx ${idx}, row ${Math.floor(idx / 100)}, col ${idx % 100})</div>` +
+            `<div>Factors: <span class="c-sky">${facs}</span></div>` +
+            `<div>Attractor: <strong class="${info.cssClass}">${info.label}</strong> · Steps to attractor: <strong>${steps}</strong></div>`;
+        }
+
+        // =====================================================================
+        // 7. PRIMORIAL & SUPER-PRIME REFERENCE TABLES
+        // =====================================================================
+        function renderReferenceTables() {
+          const pBody = document.getElementById('primorial-table-body');
+          pBody.innerHTML = '';
+          for (let k = 0; k <= 8; k++) {
+            const prodDesc = k === 0
+              ? '1 (empty product)'
+              : PRIMORIAL_FACTORS.slice(1, k + 1).map((x) => x.toString()).join(' × ');
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              `<td>P<sub>${k}</sub></td>` +
+              `<td class="c-sky">${k}#</td>` +
+              `<td class="c-muted">${prodDesc}</td>` +
+              `<td><strong style="color:#fff;">${getPrimorial(k).toString()}</strong></td>`;
+            pBody.appendChild(tr);
+          }
+
+          const spBody = document.getElementById('superprime-table-body');
+          spBody.innerHTML = '';
+          for (let m = 1; m <= 20; m++) {
+            const pVal = smallPrimes[m - 1];
+            const mIsPrime = !sieveComposite[m];
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              `<td>m = ${m}</td>` +
+              `<td><strong>${pVal}</strong></td>` +
+              `<td>${mIsPrime ? '<span class="c-violet">Yes (prime)</span>' : '<span class="c-muted">No</span>'}</td>` +
+              `<td>${mIsPrime ? '<span class="pill pill-sp">Super-Prime ★</span>' : '<span class="pill pill-rp">Regular Prime</span>'}</td>`;
+            spBody.appendChild(tr);
+          }
+        }
+
+        // =====================================================================
+        // 8. ACTIONS, ANIMATION & EVENT LISTENERS
+        // =====================================================================
+        function stopPlayback() {
+          if (state.playTimer !== null) {
+            clearInterval(state.playTimer);
+            state.playTimer = null;
+            document.getElementById('btn-play').textContent = 'Play Orbit';
+          }
+        }
+
+        function setTargetNumber(nVal, fullTrace = true) {
+          stopPlayback();
+          const parsed = Math.trunc(Number(nVal));
+          const clamped = Number.isFinite(parsed) ? Math.max(2, Math.min(1000000000, parsed)) : 80;
+          state.currentN = clamped;
+          state.inspectedHeatmapN = clamped;
+          document.getElementById('input-n').value = String(clamped);
+
+          const tr = traceFullOrbit(clamped, state.mode, state.rule, currentShift());
+          state.currentTrace = tr;
+          state.revealedSteps = fullTrace ? Infinity : Math.min(1, tr.steps.length);
+
+          renderWorkspace();
+          updateHeatmapInspector(clamped);
+          drawHeatmapGrid();
+        }
+
+        function stepForwardOne() {
+          stopPlayback();
+          if (!state.currentTrace) return;
+          const total = state.currentTrace.steps.length;
+          if (state.revealedSteps === Infinity) {
+            state.revealedSteps = total;
+          } else if (state.revealedSteps < total) {
+            state.revealedSteps += 1;
+          }
+          renderWorkspace();
+        }
+
+        function togglePlayOrbit() {
+          if (!state.currentTrace) return;
+          if (state.playTimer !== null) {
+            stopPlayback();
+            return;
+          }
+          const total = state.currentTrace.steps.length;
+          if (total === 0) return;
+          if (state.revealedSteps === Infinity || state.revealedSteps >= total) {
+            state.revealedSteps = 1;
+            renderWorkspace();
+          }
+          document.getElementById('btn-play').textContent = 'Pause';
+          state.playTimer = setInterval(() => {
+            if (state.revealedSteps < total) {
+              state.revealedSteps += 1;
+              renderWorkspace();
+            } else {
+              stopPlayback();
+            }
+          }, 420);
+        }
+
+        // Every change of mode or shift goes through here: new orbit, new table
+        function configure(change, n = state.currentN) {
+          stopPlayback();
+          Object.assign(state, change);
+          if (state.mode !== 'standard') state.rule = 'none';
+          state.heatmapFilter = 'ALL';
+          renderHeaderAndBasins();
+          renderHeatmapFilters();
+          setTargetNumber(n, true);
+          fillCurrentTable();
+        }
+
+        function setLogScale(on) {
+          state.logScale = on;
+          document.getElementById('btn-scale-toggle').textContent = `Scale: ${on ? 'Log10' : 'Linear'}`;
+        }
+
+        const cSelect = document.getElementById('select-c');
+        for (let c = 1; c <= 12; c++) cSelect.appendChild(new Option(String(c), String(c)));
+        cSelect.addEventListener('change', () => configure({ c: Number(cSelect.value) }));
+        ['none', 'initial', 'iterated'].forEach((rule) => {
+          document.getElementById('btn-rule-' + rule).addEventListener('click', () => configure({ rule }));
+        });
+
+        document.getElementById('btn-mode-standard').addEventListener('click', () => configure({ mode: 'standard' }));
+        document.getElementById('btn-mode-superprime').addEventListener('click', () => configure({ mode: 'superprime' }));
+
+        document.getElementById('btn-step').addEventListener('click', stepForwardOne);
+        document.getElementById('btn-play').addEventListener('click', togglePlayOrbit);
+        document.getElementById('btn-trace-all').addEventListener('click', () => {
+          stopPlayback();
+          state.revealedSteps = Infinity;
+          renderWorkspace();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          configure({ rule: 'none', c: 1 }, state.mode === 'standard' ? 80 : 4);
+        });
+
+        document.getElementById('input-n').addEventListener('change', (e) => {
+          setTargetNumber(e.target.value, true);
+        });
+        document.getElementById('input-n').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            setTargetNumber(e.target.value, true);
+          }
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const shift = btn.getAttribute('data-c');
+            if (shift) setLogScale(btn.hasAttribute('data-log'));
+            configure(
+              shift ? { mode: 'standard', rule: 'iterated', c: Number(shift) } : { mode: btn.getAttribute('data-mode'), rule: 'none' },
+              Number(btn.getAttribute('data-n'))
+            );
+          });
+        });
+
+        document.getElementById('btn-scale-toggle').addEventListener('click', () => {
+          setLogScale(!state.logScale);
+          renderWorkspace();
+        });
+
+        // Heatmap pointer hover & click
+        const hmCanvas = document.getElementById('heatmap-canvas');
+        const tooltipEl = document.getElementById('hover-tooltip');
+
+        function pointerToRangeN(evt) {
+          const rect = hmCanvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return null;
+          const col = Math.floor(((evt.clientX - rect.left) / rect.width) * 100);
+          const row = Math.floor(((evt.clientY - rect.top) / rect.height) * 100);
+          if (col < 0 || col >= 100 || row < 0 || row >= 100) return null;
+          return row * 100 + col + RANGE_START;
+        }
+
+        hmCanvas.addEventListener('mousemove', (evt) => {
+          const nVal = pointerToRangeN(evt);
+          if (nVal === null) {
+            tooltipEl.style.display = 'none';
+            return;
+          }
+          const idx = nVal - RANGE_START;
+          const pData = currentTable();
+          const bKey = pData.basins[idx];
+          const steps = pData.stepsToAttractor[idx];
+          const info = basinInfo(bKey);
+
+          tooltipEl.innerHTML =
+            `<div><strong>n = ${nVal}</strong></div>` +
+            `<div>Basin: <strong>${info.label}</strong></div>` +
+            `<div>Steps to attractor: <strong>${steps}</strong></div>`;
+          tooltipEl.style.display = 'block';
+          tooltipEl.style.left = `${Math.min(window.innerWidth - 310, evt.clientX + 14)}px`;
+          tooltipEl.style.top = `${Math.min(window.innerHeight - 90, evt.clientY + 14)}px`;
+          updateHeatmapInspector(nVal);
+        });
+
+        hmCanvas.addEventListener('mouseleave', () => {
+          tooltipEl.style.display = 'none';
+        });
+
+        hmCanvas.addEventListener('click', (evt) => {
+          const nVal = pointerToRangeN(evt);
+          if (nVal !== null) {
+            setTargetNumber(nVal, true);
+          }
+        });
+
+        // Initial Boot
+        renderReferenceTables();
+        configure({}, 80);
+      } catch (err) {
+        showFatalError(err && err.message ? err.message : String(err));
+      }
+    })();
+  </script>
+</body>
+</html>
